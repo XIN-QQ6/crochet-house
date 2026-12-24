@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>我的鉤織小屋</title>
+<meta name="claude:search" content="鉤織管理 APP 的第一階段版本，可以自訂首頁區塊、導覽列、主題配色與字體，並把資料存在裝置上供離線使用。畫面是柔和的手作風格，首頁有鉤織小屋插圖。">
+<meta name="theme-color" content="#F6D9D2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="鉤織小屋">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{--bg:#FFF6EE;--card:#FFFDFA;--text:#4B3A36;--primary:#A95363;--accent:#7E9B86;--sky:#F6D9D2;
+  --on-primary:#fff;--muted:color-mix(in srgb,var(--text) 78%,var(--bg));--line:color-mix(in srgb,var(--text) 15%,var(--bg));
+  --soft:color-mix(in srgb,var(--primary) 12%,var(--card));--soft2:color-mix(in srgb,var(--accent) 18%,var(--card));
+  --danger:#B3403A;--fs:16px;--ff:system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{font-size:var(--fs);background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--ff);line-height:1.55;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.ico{width:1.5em;height:1.5em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.muted{color:var(--muted)}.small{font-size:.875rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+#app{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+main{max-width:1080px;margin:0 auto;padding:0 16px 24px}
+.bar{display:flex;align-items:center;gap:8px;padding:calc(14px + env(safe-area-inset-top)) 0 12px}
+.bar h1{font-size:1.5rem;line-height:1.25;flex:1}
+
+.hero{position:relative;background:var(--sky);height:calc(236px + env(safe-area-inset-top));overflow:hidden}
+.hero>svg{position:absolute;bottom:0;height:158px;display:block}.hero>svg.hill{left:0;width:100%}.hero>svg.scene{right:0;width:min(100%,308px)}
+.hero .in{position:relative;max-width:1080px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) 16px 0;display:flex;gap:8px;align-items:flex-start}
+.hero h1{font-size:1.75rem;line-height:1.2;overflow-wrap:anywhere}
+.hero p{margin-top:4px}
+.hero .t{flex:1}
+
+nav{position:fixed;inset:auto 0 0 0;z-index:20;background:var(--card);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));display:flex;justify-content:center}
+nav button{flex:1;max-width:120px;min-height:54px;border:0;background:none;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:.8125rem;color:var(--muted);padding:4px 2px;white-space:nowrap}
+nav button[aria-current]{color:var(--primary);background:var(--soft);font-weight:700}
+nav .brand,nav .side{display:none}
+
+.btn{min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:8px 16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:var(--text)}
+.btn.pri{background:var(--primary);border-color:var(--primary);color:var(--on-primary);font-weight:700}
+.btn.bad{color:var(--danger);border-color:currentColor}
+.btn:disabled{opacity:.4;cursor:default}
+.ib{width:44px;height:44px;border:0;border-radius:14px;background:none;display:inline-flex;align-items:center;justify-content:center;flex:none;color:inherit}
+.ib:disabled{opacity:.25;cursor:default}
+.hero .ib{background:var(--card)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.grow{flex:1}
+
+.blocks{display:grid;gap:26px;margin-top:20px}
+.blk h2{font-size:1.125rem;margin-bottom:10px}
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(56px,1fr));gap:8px}
+.quick button,.quick a{min-height:84px;border:0;border-radius:18px;background:var(--soft);color:var(--text);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-decoration:none;font-size:.8125rem;padding:8px 0}
+.quick .ico{color:var(--primary)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));background:var(--soft2);border-radius:20px;padding:16px 8px}
+.nums div{padding:4px 12px}.nums div+div{border-left:1px solid var(--line)}
+.nums b{display:block;font-size:1.75rem;line-height:1.15;font-variant-numeric:tabular-nums}
+.list{background:var(--card);border-radius:20px;border:1px solid var(--line);overflow:hidden}
+.li{display:flex;align-items:center;gap:12px;padding:12px 14px;width:100%;text-align:left;background:none;border:0;min-height:56px;color:inherit;text-decoration:none}
+.li+.li{border-top:1px solid var(--line)}
+button.li:hover,a.li:hover{background:var(--soft)}
+.li .nm{font-weight:600;overflow-wrap:anywhere}
+.li>.ico{color:var(--primary)}
+.sw{width:52px;height:52px;border-radius:14px;flex:none;display:flex;align-items:center;justify-content:center;color:var(--primary);background:var(--soft)}
+.prog{height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:6px}
+.prog i{display:block;height:100%;border-radius:9px;background:var(--primary)}
+.pill{font-size:.8125rem;border-radius:9px;padding:2px 9px;background:var(--soft2);white-space:nowrap}
+.empty{background:var(--soft);border-radius:20px;padding:20px;display:flex;gap:14px;align-items:center}
+.empty .ico{width:40px;height:40px;stroke-width:1.4;color:var(--primary)}
+.months{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;align-items:end;height:150px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px}
+.months div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:.8125rem;gap:4px}
+.months i{display:block;width:100%;max-width:40px;border-radius:8px 8px 3px 3px;background:var(--accent);min-height:3px}
+.note{background:var(--soft2);border-radius:16px;padding:12px 14px;margin:14px 0 0}
+.note.warn{background:color-mix(in srgb,var(--danger) 14%,var(--card))}
+
+.set{margin-top:22px}.set h2{font-size:1rem;margin:0 4px 8px;color:var(--muted)}
+.soon{max-width:560px;margin:28px auto;text-align:center}
+.soon>.ico{width:84px;height:84px;stroke-width:1.1;color:var(--primary)}
+.soon ul{text-align:left;padding-left:1.3em;margin:16px auto;max-width:360px}
+.soon h2{font-size:1.375rem;margin:8px 0}
+
+.ov{position:fixed;inset:0;z-index:40;background:rgba(35,22,18,.45);display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--bg);width:100%;max-width:600px;max-height:92dvh;overflow:auto;border-radius:24px 24px 0 0;padding:0 16px calc(20px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+.sh{position:sticky;top:0;background:var(--bg);display:flex;align-items:center;padding:12px 0 10px;z-index:2}
+.sh h2{flex:1;font-size:1.25rem}
+.sheet h3{font-size:1rem;margin:22px 0 8px}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.pal button{border:2px solid var(--line);border-radius:16px;padding:0;overflow:hidden;background:var(--card);text-align:left}
+.pal button[aria-pressed=true]{border-color:var(--primary);box-shadow:0 0 0 2px var(--primary)}
+.pal i{display:flex;height:44px}.pal i b{flex:1}
+.pal span{display:block;padding:7px 10px;font-size:.9375rem}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1;min-width:72px;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:6px 8px}
+.seg button[aria-pressed=true]{background:var(--primary);border-color:var(--primary);color:var(--on-primary);font-weight:700}
+.f{display:block;margin:14px 0}.f span{display:block;margin-bottom:5px}
+.f input[type=text],.f input[type=url]{width:100%;min-height:48px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 12px;font-size:max(16px,1rem)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.cp{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 10px}
+.cp input{width:44px;height:44px;border:0;background:none;padding:0;flex:none}
+.act{display:flex;gap:10px;margin-top:20px}.act .btn{flex:1}
+details{border-bottom:1px solid var(--line)}summary{padding:14px 2px;font-weight:600;cursor:pointer}
+details p,details ol{margin:0 0 14px;padding-left:1.2em}details p{padding-left:2px}
+textarea{width:100%;min-height:150px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:10px;font-size:16px}
+
+#toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;background:var(--text);color:var(--bg);border-radius:14px;padding:11px 18px;width:max-content;max-width:calc(100vw - 32px);display:none;align-items:center;gap:12px}
+#toast.on{display:flex}#toast button{border:0;background:none;color:inherit;text-decoration:underline;font-weight:700;min-height:32px}
+
+@media(min-width:900px){
+  #app{padding:0 0 0 216px}
+  nav{inset:0 auto 0 0;width:216px;flex-direction:column;justify-content:flex-start;border:0;border-right:1px solid var(--line);padding:20px 14px;gap:4px;overflow:auto}
+  nav button{flex:none;max-width:none;flex-direction:row;justify-content:flex-start;gap:12px;font-size:1rem;padding:8px 14px;min-height:48px}
+  nav .brand{display:block;font-size:1.125rem;font-weight:700;padding:4px 14px 16px}
+  nav .side{display:flex}nav .more{display:none}
+  main,.hero .in{padding-left:28px;padding-right:28px}
+  .hero>svg{height:226px}.hero>svg.scene{width:441px;right:max(0px,calc((100% - 1080px)/2))}
+  .blocks{grid-template-columns:1fr 1fr;align-items:start}.blk.wide{grid-column:1/-1}
+  .ov{align-items:center}.sheet{border-radius:24px;max-height:88vh}
+  #toast{bottom:28px}
+}
+</style>
+</head>
+<body>
+<div id="app"><div id="page"><main><p class="muted" style="padding:40px 0;text-align:center">小屋開門中…</p></main></div></div>
+<nav id="nav" aria-label="主要導覽"></nav>
+<div id="sheet"></div>
+<div id="toast" role="status"></div>
+<input type="file" id="pickBackup" accept=".json,application/json" hidden>
+
+<script>
+/* ============================================================
+   我的鉤織小屋　第一階段：基礎架構及介面
+   目錄：1 版本　2 資料庫　3 設定　4 主題　5 圖示　6 首頁　7 其他頁面
+        8 設定視窗　9 備份　10 操作　11 啟動
+   ============================================================ */
+'use strict';
+
+/* ---------- 1 版本與更新紀錄 ---------- */
+var VERSION = '1.0.0';
+var CHANGELOG = [
+  { v: '1.0.0', d: '2026-12-24', items: ['建立首頁、導覽列、主題與設定', '資料存在裝置上，沒有網路也能開啟', '可以匯出及還原備份檔'] }
+];
+
+/* ---------- 2 資料庫（IndexedDB） ----------
+   每筆資料共同欄位：id、rev（修改次數）、createdAt、updatedAt、deletedAt（有值＝在回收桶）
+   works     作品　　name, status, category, tags[], coverId, hooks[], startDate, dueDate, doneDate, note, fav,
+                    progress{mode: percent|steps|rows|text, percent, done, total, text},
+                    materials[{materialId, variantId, name, unit, planned, actual}]（只記材料庫的識別碼與用量，不存庫存）, custom{}
+   steps     行數與步驟　workId, no, text, done, note, fileId
+   counters  計數器　workId, name, kind, value, step
+   counterLogs 計數紀錄　counterId, value, note
+   timeLogs  製作時間　workId, date, minutes
+   patterns  圖解　　name, category, url, text, fileIds[], workIds[], fav
+   stitches  針法　　nameZh, nameEn, symbol, desc, steps, note, fileIds[], builtin, fav
+   favorites 收藏　　kind, refId, folder, data
+   files     附件　　name, type, blob, group
+   settings  設定　　id＝設定名稱, value
+   history   舊版本（每筆資料保留最近 20 版）
+   outbox    等待同步到雲端的資料（第三階段使用，同一筆只記一次）
+   snapshots 還原備份前自動留下的副本                                   */
+var DATA = ['works', 'steps', 'counters', 'counterLogs', 'timeLogs', 'patterns', 'stitches', 'favorites', 'files', 'settings'];
+var KEEP_HISTORY = 20;
+
+var DB = (function () {
+  var db = null, mem = null;
+  function open() {
+    return new Promise(function (ok, no) {
+      if (!window.indexedDB) { no(new Error('此瀏覽器沒有 IndexedDB')); return; }
+      var r = indexedDB.open('crochet_house', 1);
+      r.onupgradeneeded = function () {
+        var d = r.result;
+        DATA.forEach(function (s) { d.createObjectStore(s, { keyPath: 'id' }); });
+        d.createObjectStore('history', { keyPath: 'key', autoIncrement: true }).createIndex('ref', 'ref');
+        d.createObjectStore('outbox', { keyPath: 'id' });
+        d.createObjectStore('snapshots', { keyPath: 'id' });
+      };
+      r.onsuccess = function () { db = r.result; db.onversionchange = function () { db.close(); }; ok(); };
+      r.onerror = function () { no(r.error); };
+    });
+  }
+  function useMemory() { mem = {}; DATA.concat('snapshots').forEach(function (s) { mem[s] = {}; }); }
+  function tx(stores, mode, fn) {
+    return new Promise(function (ok, no) {
+      var t = db.transaction(stores, mode), out = { v: undefined };
+      t.oncomplete = function () { ok(out.v); };
+      t.onerror = t.onabort = function () { no(t.error || new Error('資料沒有存成功')); };
+      fn(t, out);
+    });
+  }
+  function all(store) {
+    if (mem) return Promise.resolve(Object.keys(mem[store]).map(function (k) { return mem[store][k]; }));
+    return tx([store], 'readonly', function (t, out) { t.objectStore(store).getAll().onsuccess = function (e) { out.v = e.target.result; }; });
+  }
+  /* 儲存一筆：資料、舊版本、待同步記號在同一次交易完成，不會只存一半 */
+  function put(store, rec) {
+    var now = new Date().toISOString();
+    if (mem) {
+      var o = mem[store][rec.id], n = Object.assign({ deletedAt: '' }, o, rec, { rev: ((o && o.rev) || 0) + 1, createdAt: (o && o.createdAt) || now, updatedAt: now });
+      mem[store][rec.id] = n; return Promise.resolve(n);
+    }
+    return tx([store, 'history', 'outbox'], 'readwrite', function (t, out) {
+      var s = t.objectStore(store), h = t.objectStore('history');
+      s.get(rec.id).onsuccess = function (e) {
+        var old = e.target.result;
+        out.v = Object.assign({ deletedAt: '' }, old, rec, { rev: ((old && old.rev) || 0) + 1, createdAt: (old && old.createdAt) || now, updatedAt: now });
+        s.put(out.v);
+        t.objectStore('outbox').put({ id: store + ':' + rec.id, store: store, recId: rec.id, at: now });
+        if (old && store !== 'files') {
+          var ref = store + ':' + rec.id;
+          h.add({ ref: ref, at: now, rec: old });
+          h.index('ref').getAllKeys(ref).onsuccess = function (e2) {
+            var ks = e2.target.result; ks.slice(0, Math.max(0, ks.length - KEEP_HISTORY)).forEach(function (k) { h.delete(k); });
+          };
+        }
+      };
+    });
+  }
+  /* 直接移除（只用在範例資料） */
+  function drop(store, ids) {
+    if (mem) { ids.forEach(function (i) { delete mem[store][i]; }); return Promise.resolve(); }
+    return tx([store, 'outbox', 'history'], 'readwrite', function (t) {
+      ids.forEach(function (i) {
+        t.objectStore(store).delete(i); t.objectStore('outbox').delete(store + ':' + i);
+        t.objectStore('history').index('ref').getAllKeys(store + ':' + i).onsuccess = function (e) { e.target.result.forEach(function (k) { t.objectStore('history').delete(k); }); };
+      });
+    });
+  }
+  /* 還原：整批取代，全部成功才會生效；snap 是取代前的副本 */
+  function replaceAll(data, snap) {
+    if (mem) { DATA.forEach(function (s) { mem[s] = {}; (data[s] || []).forEach(function (r) { mem[s][r.id] = r; }); }); if (snap) mem.snapshots[snap.id] = snap; return Promise.resolve(); }
+    return tx(DATA.concat('history', 'outbox', 'snapshots'), 'readwrite', function (t) {
+      var now = new Date().toISOString();
+      if (snap) t.objectStore('snapshots').put(snap);
+      t.objectStore('history').clear(); t.objectStore('outbox').clear();
+      DATA.forEach(function (s) {
+        t.objectStore(s).clear();
+        (data[s] || []).forEach(function (r) {
+          t.objectStore(s).put(r);
+          t.objectStore('outbox').put({ id: s + ':' + r.id, store: s, recId: r.id, at: now });
+        });
+      });
+    });
+  }
+  return { open: open, useMemory: useMemory, all: all, put: put, drop: drop, replaceAll: replaceAll, isMemory: function () { return !!mem; } };
+})();
+
+/* ---------- 3 設定 ---------- */
+var DEFAULTS = {
+  appName: '我的鉤織小屋',
+  theme: { id: 'house', mode: 'light', size: 16, font: 'system' },
+  palettes: [],
+  nav: ['home', 'works', 'counter', 'patterns', 'settings'],
+  home: ['quick', 'nums', 'doing', 'progress', 'recent'],
+  quick: ['works', 'counter', 'patterns', 'stitches', 'library'],
+  nums: ['doing', 'done', 'rate'],
+  libraryUrl: '',
+  backupAt: ''
+};
+var S = {}, D = { works: [], timeLogs: [] }, page = 'home', saveQ = Promise.resolve();
+function clone(x) { return JSON.parse(JSON.stringify(x)); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function uid() { return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2, 12); }
+function pad(n) { return ('0' + n).slice(-2); }
+function ymd(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+function daysAgo(n) { var d = new Date(); d.setDate(d.getDate() - n); return ymd(d); }
+function when(iso) { var d = new Date(iso); return isNaN(d) ? '' : ymd(d) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+function hex(c) { return /^#[0-9a-f]{6}$/i.test(c); }
+function only(list, allowed) { var seen = {}; return (Array.isArray(list) ? list : []).filter(function (k) { return Object.prototype.hasOwnProperty.call(allowed, k) && !seen[k] && (seen[k] = 1); }); }
+function safeUrl(u) { try { var x = new URL(u); return x.protocol === 'https:' ? x.href : ''; } catch (e) { return ''; } }
+
+/* 讀進來的設定先檢查，格式不對就用預設值 */
+function cleanSettings(raw) {
+  var o = clone(DEFAULTS);
+  if (typeof raw.appName === 'string' && raw.appName.trim()) o.appName = raw.appName.trim().slice(0, 20);
+  if (Array.isArray(raw.palettes)) o.palettes = raw.palettes.filter(function (p) { return p && p.id && Array.isArray(p.c) && p.c.length === 6 && p.c.every(hex); })
+    .map(function (p) { return { id: String(p.id), name: String(p.name || '自訂').slice(0, 12), c: p.c }; });
+  var t = raw.theme || {};
+  if (PALS.concat(o.palettes).some(function (p) { return p.id === t.id; })) o.theme.id = t.id;
+  if (MODES[t.mode]) o.theme.mode = t.mode;
+  if (SIZES[t.size]) o.theme.size = Number(t.size);
+  if (FONTS[t.font]) o.theme.font = t.font;
+  if (raw.nav) o.nav = only(raw.nav, PAGES);
+  if (raw.home) o.home = only(raw.home, BLOCKS);
+  if (raw.quick) o.quick = only(raw.quick, PAGES);
+  if (raw.nums) o.nums = only(raw.nums, NUMS);
+  if (!o.nav.length) o.nav = ['home'];
+  o.libraryUrl = safeUrl(raw.libraryUrl || '');
+  o.backupAt = typeof raw.backupAt === 'string' ? raw.backupAt : '';
+  return o;
+}
+function setS(key, value) {
+  S[key] = value; applyTheme(); render(); drawSheet();
+  saveQ = saveQ.then(function () { return DB.put('settings', { id: key, value: clone(value) }); })
+    .then(tellOthers, function (e) { toast('設定沒有存成功：' + (e.message || e)); });
+  return saveQ;
+}
+function load() {
+  return Promise.all([DB.all('settings'), DB.all('works'), DB.all('timeLogs')]).then(function (r) {
+    var raw = {}; r[0].forEach(function (x) { raw[x.id] = x.value; });
+    S = cleanSettings(raw);
+    D.works = r[1].filter(function (w) { return !w.deletedAt; });
+    D.timeLogs = r[2].filter(function (w) { return !w.deletedAt; });
+  });
+}
+var channel = null; try { channel = new BroadcastChannel('crochet_house'); } catch (e) {}
+function tellOthers() { if (channel) channel.postMessage('changed'); }
+
+/* ---------- 4 主題　c = [背景, 卡片, 文字, 主色, 輔色, 首頁天空] ---------- */
+var PALS = [
+  { id: 'house', name: '玫瑰小屋', c: ['#FFF6EE', '#FFFDFA', '#4B3A36', '#A95363', '#7E9B86', '#F6D9D2'] },
+  { id: 'milktea', name: '焦糖奶茶', c: ['#F7EFE6', '#FFFBF6', '#4C3A2E', '#9A6A47', '#B49A6A', '#E8D3BC'] },
+  { id: 'meadow', name: '鼠尾草原', c: ['#F4F5EC', '#FEFEF9', '#36423A', '#58795F', '#C2946B', '#D5E1CC'] },
+  { id: 'sea', name: '晴空海鹽', c: ['#F1F7F9', '#FFFFFF', '#2E414C', '#3F7C95', '#D79A7C', '#CBE4EC'] },
+  { id: 'lilac', name: '紫藤花', c: ['#F8F4FA', '#FFFDFF', '#44394F', '#80629C', '#C98BA0', '#E2D5EC'] },
+  { id: 'lemon', name: '檸檬毛線', c: ['#FFFAE8', '#FFFEF8', '#453F2C', '#8A6B14', '#D98A62', '#FBE7A3'] }
+];
+var CNAMES = ['背景', '卡片', '文字', '主色', '輔色', '首頁天空'];
+var MODES = { light: '淺色', dark: '深色', auto: '跟隨裝置' };
+var SIZES = { 14: '小', 16: '標準', 18: '大', 20: '特大' };
+var FONTS = {
+  system: ['系統', 'system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif'],
+  round: ['圓體', '"Yuanti TC","Yuanti SC","GenJyuuGothic","jf-openhuninn-2.0",ui-rounded,"PingFang TC","Noto Sans TC",sans-serif'],
+  serif: ['明體', '"Songti TC","Noto Serif TC","PMingLiU",ui-serif,serif'],
+  kai: ['楷體', '"Kaiti TC","BiauKai","DFKai-SB","KaiTi",serif']
+};
+function mix(a, b, k) { function p(h, i) { return parseInt(h.slice(1 + i * 2, 3 + i * 2), 16); } return '#' + [0, 1, 2].map(function (i) { return ('0' + Math.round(p(a, i) * (1 - k) + p(b, i) * k).toString(16)).slice(-2); }).join(''); }
+function lum(h) { var c = [1, 3, 5].map(function (i) { var v = parseInt(h.slice(i, i + 2), 16) / 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; }
+function contrast(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); }
+function darkOf(c) {   // 深色模式：保留同一組顏色的感覺
+  return [mix('#191614', c[3], .07), mix('#26211F', c[3], .1), mix('#F4ECE6', c[0], .3), mix(c[3], '#FFFFFF', .42), mix(c[4], '#FFFFFF', .15), mix('#2A2322', c[3], .28)];
+}
+var darkMq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : { matches: false };
+function palette() { return PALS.concat(S.palettes).filter(function (p) { return p.id === S.theme.id; })[0] || PALS[0]; }
+function applyTheme() {
+  var dark = S.theme.mode === 'dark' || (S.theme.mode === 'auto' && darkMq.matches), c = dark ? darkOf(palette().c) : palette().c;
+  var st = document.documentElement.style;
+  ['--bg', '--card', '--text', '--primary', '--accent', '--sky'].forEach(function (k, i) { st.setProperty(k, c[i]); });
+  st.setProperty('--on-primary', contrast(c[3], '#FFFFFF') >= contrast(c[3], '#241A18') ? '#FFFFFF' : '#241A18');
+  st.setProperty('--danger', dark ? '#F09A92' : '#B3403A');
+  st.setProperty('--fs', S.theme.size + 'px'); st.setProperty('--ff', FONTS[S.theme.font][1]);
+  st.colorScheme = dark ? 'dark' : 'light';
+  $('meta[name=theme-color]').content = page === 'home' ? c[5] : c[0];
+  document.title = S.appName;
+}
+
+/* ---------- 5 圖示與插圖 ---------- */
+var IC = {
+  home: '<path d="M3.5 11.5 12 4l8.5 7.5M6 10v9.5h12V10"/><path d="M10 19.5V15a2 2 0 0 1 4 0v4.5"/>',
+  works: '<path d="M5 8.5h14l-1.2 11H6.2z"/><path d="M9 11V7a3 3 0 0 1 6 0v4"/>',
+  counter: '<rect x="4" y="5" width="16" height="14" rx="4"/><path d="M8 10v4M6.5 11.2 8 10M12 12h5M14.5 9.5v5"/>',
+  patterns: '<path d="M6 3.5h8.5L18.5 8v12.5H6z"/><path d="M14 3.5V8h4.5M9 12h6M9 15.5h6"/>',
+  stitches: '<path d="M8 20 17 7.5c1.6-2.6-1.8-4.8-3.4-2.4-.8 1.3.2 2.7 1.5 2.4"/><path d="M4.5 14c2-2 4 2 6 0"/>',
+  stats: '<path d="M5 19.5v-6M12 19.5v-14M19 19.5V10M3 19.5h18"/>',
+  favorites: '<path d="M12 19.5S4.5 15 4.5 9.6A4 4 0 0 1 12 7.8a4 4 0 0 1 7.5 1.8C19.500 15 12 19.500 12 19.500z"/>',
+  library: '<circle cx="11.500" cy="11" r="7"/><path d="M5.200 8.500c4-1 8.500.5 11.500 4.500M5 13c4-.7 7.500.8 10 4M9 4.500c3 1.700 5.500 5 6 10M12 18c.5 2.500 4 2.500 7 1.500"/>',
+  settings: '<path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/>',
+  more: '<circle cx="5" cy="12" r="1.300"/><circle cx="12" cy="12" r="1.300"/><circle cx="19" cy="12" r="1.300"/>',
+  up: '<path d="m6.500 14.500 5.500-5.500 5.500 5.500"/>', down: '<path d="m6.500 9.500 5.500 5.500 5.500-5.500"/>', next: '<path d="m9.500 6.500 5.500 5.500-5.500 5.500"/>',
+  x: '<path d="m6.500 6.500 11 11M17.500 6.500l-11 11"/>', plus: '<path d="M12 5v14M5 12h14"/>', edit: '<path d="M4.500 19.500h4L19 9l-4-4L4.500 15.500z"/>',
+  color: '<path d="M12 3.500S6 10 6 14.500a6 6 0 0 0 12 0C18 10 12 3.500 12 3.500z"/><path d="M9 14.500a3 3 0 0 0 3 3"/>',
+  save: '<path d="M12 4v11M7.500 10.500 12 15l4.500-4.500M5 19.500h14"/>', restore: '<path d="M12 15V4M7.500 8.500 12 4l4.500 4.500M5 19.500h14"/>',
+  book: '<path d="M12 6.500C10 5 7 4.500 4 5v13c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500v13"/>',
+  info: '<circle cx="12" cy="12" r="8.500"/><path d="M12 11v5M12 8v.2"/>', disk: '<rect x="4" y="5" width="16" height="6" rx="2"/><rect x="4" y="13" width="16" height="6" rx="2"/><path d="M7.500 8h.1M7.500 16h.1"/>',
+  star: '<path d="m12 4 2.400 5 5.600.7-4.100 3.800 1.100 5.500-5-2.800L7 19l1.100-5.500L4 9.700 9.600 9z"/>'
+};
+function ic(n) { return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">' + IC[n] + '</svg>'; }
+function $(s, el) { return (el || document).querySelector(s); }
+function scene() {
+  var scallop = '';   // 屋頂：一排一排的貝殼針
+  [[528, 62, 4], [510, 84, 5], [492, 106, 6], [474, 128, 7]].forEach(function (r, k) {
+    for (var i = 0; i < r[2]; i++) scallop += '<path d="M' + (r[0] + i * 36) + ' ' + r[1] + 'h36v8a18 18 0 0 1-36 0z" fill="var(--primary)" fill-opacity="' + (k % 2 ? 1 : .82) + '" stroke="var(--sky)" stroke-width="2"/>';
+  });
+  return '<svg class="hill" viewBox="0 0 900 236" preserveAspectRatio="none" aria-hidden="true">' +
+    '<path d="M0 196Q160 134 340 180T660 166T900 150V236H0z" fill="var(--accent)" opacity=".45"/><path d="M0 218Q220 200 450 214T900 210V236H0z" fill="var(--bg)"/></svg>' +
+    '<svg class="scene" viewBox="440 0 460 236" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><circle cx="752" cy="66" r="22" fill="var(--card)" opacity=".75"/>' +
+    '<path d="M655 34h20v36h-20z" fill="var(--accent)"/>' +
+    '<rect x="498" y="140" width="204" height="78" rx="6" fill="var(--card)"/>' + scallop +
+    '<path d="M578 218v-34a22 22 0 0 1 44 0v34z" fill="var(--accent)"/><circle cx="613" cy="198" r="2.500" fill="var(--card)"/>' +
+    '<g fill="var(--sky)" stroke="var(--primary)" stroke-width="3"><circle cx="538" cy="182" r="14"/><circle cx="662" cy="182" r="14"/><path d="M538 168v28M524 182h28M662 168v28M648 182h28" fill="none"/></g>' +
+    '<g transform="translate(790 184)"><circle r="34" fill="var(--primary)"/><g fill="none" stroke="var(--card)" stroke-width="2.500" opacity=".75"><path d="M-31-13Q0-20 30 14M-33 1Q-4-4 19 27M-14-31Q18-12 24 23M2-34Q31-14 32 10"/></g>' +
+    '<path d="M-52 30 20-46" stroke="var(--text)" stroke-width="5" stroke-linecap="round"/><path d="M20-46q8-9 14-3" fill="none" stroke="var(--text)" stroke-width="5" stroke-linecap="round"/></g>' +
+    '<path d="M766 210c-30 18-60 8-84 10s-50 12-80 4-70 2-100 2" fill="none" stroke="var(--primary)" stroke-width="3" stroke-linecap="round"/></svg>';
+}
+
+/* ---------- 6 首頁 ---------- */
+var PAGES = {
+  home: { n: '首頁' },
+  works: { n: '作品', soon: ['新增、編輯和複製作品', '照片、鉤針尺寸、日期和標籤', '用百分比、步驟、圈數或文字記錄進度', '計時或手動記錄製作時間'] },
+  counter: { n: '計數器', soon: ['圈數、行數、針數和自訂計數器', '每次增減的數字可以調整，也能復原', '計數時保持螢幕亮著', '和作品的行數一起記錄'] },
+  patterns: { n: '圖解', soon: ['收藏教學網址、圖片、PDF 和文字圖解', '從作品直接打開圖解', '加上自己的備註'] },
+  stitches: { n: '針法', soon: ['內建常用針法的中英文名稱和符號', '新增自己的針法和技巧', '收藏常用針法'] },
+  favorites: { n: '收藏', soon: ['集中放作品、圖解、針法、配色和網址', '自己建立收藏分類'] },
+  stats: { n: '統計', stage: '第六階段', soon: ['每月完成作品數和製作時數', '作品分類和常用針法', '自己選擇要看的統計'] },
+  library: { n: '材料庫' },
+  settings: { n: '設定' }
+};
+function isDone(w) { return w.status === '已完成'; }
+function isDoing(w) { return w.status === '進行中'; }
+function pct(w) {
+  var p = w.progress || {}, n = p.mode === 'percent' ? Number(p.percent) : (p.mode === 'steps' || p.mode === 'rows') && Number(p.total) > 0 ? Number(p.done) / Number(p.total) * 100 : NaN;
+  return isNaN(n) ? null : Math.max(0, Math.min(100, Math.round(n)));
+}
+function progText(w) {
+  var p = w.progress || {};
+  if (p.mode === 'rows') return '第 ' + (Number(p.done) || 0) + '／' + (Number(p.total) || 0) + ' 圈';
+  if (p.mode === 'steps') return (Number(p.done) || 0) + '／' + (Number(p.total) || 0) + ' 個步驟';
+  return p.mode === 'text' ? p.text || '' : '';
+}
+function byNew(f) { return function (a, b) { return String(b[f] || '') < String(a[f] || '') ? -1 : 1; }; }
+function minutes(month) { return D.timeLogs.reduce(function (s, t) { return s + (!month || String(t.date).slice(0, 7) === month ? Number(t.minutes) || 0 : 0); }, 0); }
+var NUMS = {
+  doing: ['進行中', function () { return D.works.filter(isDoing).length + ' 件'; }],
+  done: ['已完成', function () { return D.works.filter(isDone).length + ' 件'; }],
+  all: ['全部作品', function () { return D.works.length + ' 件'; }],
+  rate: ['完成率', function () { return D.works.length ? Math.round(D.works.filter(isDone).length / D.works.length * 100) + '%' : '—'; }],
+  month: ['本月完成', function () { var m = ymd(new Date()).slice(0, 7); return D.works.filter(function (w) { return isDone(w) && String(w.doneDate).slice(0, 7) === m; }).length + ' 件'; }],
+  hours: ['本月時數', function () { return Math.round(minutes(ymd(new Date()).slice(0, 7)) / 6) / 10 + ' 小時'; }]
+};
+function workRow(w, showBar) {
+  var p = pct(w), t = progText(w);
+  return '<div class="li"><span class="sw">' + ic('library') + '</span><div class="grow"><div class="nm">' + esc(w.name) + '</div>' +
+    '<div class="small muted">' + esc([w.category, t, showBar ? '' : isDone(w) ? '完成於 ' + w.doneDate : ''].filter(Boolean).join('　')) + '</div>' +
+    (showBar && p !== null ? '<div class="prog" role="progressbar" aria-label="' + esc(w.name) + '進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + p + '"><i style="width:' + p + '%"></i></div>' : '') + '</div>' +
+    (showBar ? (p !== null ? '<b>' + p + '%</b>' : '') : '<span class="pill">' + esc(w.status) + '</span>') + '</div>';
+}
+function rows(list, bar, empty) { return list.length ? '<div class="list">' + list.map(function (w) { return workRow(w, bar); }).join('') + '</div>' : '<div class="empty">' + ic('library') + '<p>' + empty + '</p></div>'; }
+function quickItem(k) {
+  if (k === 'library' && S.libraryUrl) return '<a href="' + esc(S.libraryUrl) + '" target="_blank" rel="noopener">' + ic(k) + '材料庫</a>';
+  return '<button data-act="go" data-v="' + k + '">' + ic(k) + (k === 'works' ? '新增作品' : PAGES[k].n) + '</button>';
+}
+var BLOCKS = {
+  quick: { n: '快速入口', wide: 1, h: function () { return '<div class="quick">' + S.quick.map(quickItem).join('') + '</div>'; } },
+  nums: { n: '作品數字', wide: 1, h: function () { return '<div class="nums">' + S.nums.map(function (k) { return '<div><b>' + NUMS[k][1]() + '</b><span class="small">' + NUMS[k][0] + '</span></div>'; }).join('') + '</div>'; } },
+  doing: { n: '進行中的作品', h: function () { return rows(D.works.filter(isDoing).sort(byNew('updatedAt')).slice(0, 5), false, '還沒有進行中的作品。'); } },
+  progress: { n: '作品進度', h: function () { return rows(D.works.filter(function (w) { return isDoing(w) && w.progress; }).sort(byNew('updatedAt')).slice(0, 5), true, '開始作品後，這裡會顯示做到哪裡。'); } },
+  recent: { n: '最近新增的作品', h: function () { return rows(D.works.slice().sort(byNew('createdAt')).slice(0, 5), false, '新增的作品會出現在這裡。'); } },
+  due: { n: '快到期的作品', h: function () {
+    var l = D.works.filter(function (w) { return w.dueDate && !isDone(w) && w.status !== '已放棄'; }).sort(function (a, b) { return a.dueDate < b.dueDate ? -1 : 1; }).slice(0, 5);
+    return l.length ? '<div class="list">' + l.map(function (w) { return '<div class="li"><div class="grow nm">' + esc(w.name) + '</div><span>' + esc(w.dueDate) + '</span></div>'; }).join('') + '</div>' : '<div class="empty">' + ic('library') + '<p>目前沒有設定完成日期的作品。</p></div>';
+  } },
+  months: { n: '每月完成作品', h: function () {
+    var now = new Date(), a = [5, 4, 3, 2, 1, 0].map(function (i) { var d = new Date(now.getFullYear(), now.getMonth() - i, 1), k = ymd(d).slice(0, 7); return [d.getMonth() + 1 + '月', D.works.filter(function (w) { return isDone(w) && String(w.doneDate).slice(0, 7) === k; }).length]; });
+    var m = Math.max.apply(null, a.map(function (x) { return x[1]; }).concat(1));
+    return '<div class="months">' + a.map(function (x) { return '<div><b>' + x[1] + '</b><i style="height:' + Math.round(x[1] / m * 70) + '%"></i>' + x[0] + '</div>'; }).join('') + '</div>';
+  } }
+};
+function hello() { var h = new Date().getHours(); return h < 5 ? '夜深了，鉤完這圈就休息吧' : h < 11 ? '早安，今天想鉤什麼？' : h < 18 ? '午安，來鉤幾針吧' : '晚安，放鬆鉤一下吧'; }
+function renderHome() {
+  return '<header class="hero">' + scene() + '<div class="in"><div class="t"><h1>' + esc(S.appName) + '</h1><p>' + hello() + '</p></div>' +
+    '<button class="ib" data-act="sheet" data-v="home" aria-label="自訂首頁">' + ic('edit') + '</button><button class="ib" data-act="go" data-v="settings" aria-label="設定">' + ic('settings') + '</button></div></header>' +
+    '<main>' + memNote() + (hasSample() ? '<div class="note row"><span class="grow">現在顯示的是範例作品。</span><button class="btn" data-act="sampleOff">清除範例</button></div>' : '') +
+    '<div class="blocks">' + (S.home.length ? S.home.map(function (k) { return '<section class="blk' + (BLOCKS[k].wide ? ' wide' : '') + '"><h2>' + BLOCKS[k].n + '</h2>' + BLOCKS[k].h() + '</section>'; }).join('') :
+      '<div class="empty blk wide">' + ic('edit') + '<p>首頁目前沒有區塊，按右上角的鉛筆加入。</p></div>') + '</div></main>';
+}
+function memNote() { return DB.isMemory() ? '<div class="note warn">這個瀏覽器目前不能儲存資料，關閉後內容會消失。請不要使用無痕視窗，或改用其他瀏覽器。</div>' : ''; }
+function hasSample() { return D.works.some(function (w) { return w.sample; }); }
+
+/* ---------- 7 其他頁面 ---------- */
+function bar(t) { return '<div class="bar"><h1>' + t + '</h1></div>'; }
+function renderSoon(k) {
+  var p = PAGES[k];
+  return '<main>' + bar(p.n) + '<div class="soon">' + ic(k) + '<h2>' + p.n + '會在' + (p.stage || '第二階段') + '開放</h2><p class="muted">到時候可以：</p><ul>' + p.soon.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div></main>';
+}
+function renderLibrary() {
+  return '<main>' + bar('材料庫') + '<div class="soon">' + ic('library') + (S.libraryUrl ?
+    '<h2>到材料庫查看材料</h2><p class="muted">直接在作品裡選材料，會在第四階段開放。</p><p style="margin-top:18px"><a class="btn pri" href="' + esc(S.libraryUrl) + '" target="_blank" rel="noopener">打開我的材料庫</a></p>' :
+    '<h2>先放上材料庫的網址</h2><p class="muted">之後就能從這裡打開「我的材料庫」。</p>') +
+    '<p style="margin-top:12px"><button class="btn' + (S.libraryUrl ? '' : ' pri') + '" data-act="sheet" data-v="library">' + (S.libraryUrl ? '修改網址' : '設定網址') + '</button></p></div></main>';
+}
+function setRow(icon, name, sub, sheet) { return '<button class="li" data-act="sheet" data-v="' + sheet + '">' + ic(icon) + '<span class="grow"><span class="nm">' + name + '</span>' + (sub ? '<br><span class="small muted">' + sub + '</span>' : '') + '</span>' + ic('next') + '</button>'; }
+function renderSettings() {
+  return '<main>' + bar('設定') + memNote() +
+    '<section class="set"><h2>外觀</h2><div class="list">' + setRow('color', '主題與字體', esc(palette().name) + '、' + MODES[S.theme.mode] + '、' + FONTS[S.theme.font][0], 'theme') + setRow('home', 'APP 名稱', esc(S.appName), 'name') + '</div></section>' +
+    '<section class="set"><h2>版面</h2><div class="list">' + setRow('edit', '首頁區塊', S.home.length + ' 個區塊', 'home') + setRow('more', '導覽列', S.nav.map(function (k) { return PAGES[k].n; }).join('、'), 'nav') + setRow('library', '材料庫網址', S.libraryUrl ? '已設定' : '尚未設定', 'library') + '</div></section>' +
+    '<section class="set"><h2>資料</h2><div class="list">' + setRow('save', '匯出備份檔', S.backupAt ? '上次匯出：' + when(S.backupAt) : '還沒有匯出過', 'export') + setRow('restore', '還原備份檔', '', 'import') + setRow('disk', '儲存狀態', '', 'storage') + setRow('star', '範例資料', hasSample() ? '目前已載入' : '先看看有作品時的首頁', 'sample') + '</div></section>' +
+    '<section class="set"><h2>說明</h2><div class="list">' + setRow('book', '使用教學', '', 'help') + setRow('info', '版本與更新紀錄', '版本 ' + VERSION, 'about') + '</div></section></main>';
+}
+function render() {
+  $('#page').innerHTML = page === 'home' ? renderHome() : page === 'settings' ? renderSettings() : page === 'library' ? renderLibrary() : renderSoon(page);
+  function nb(k, cls) { return '<button class="' + (cls || '') + '" data-act="go" data-v="' + k + '"' + (k === page ? ' aria-current="page"' : '') + '>' + ic(k) + PAGES[k].n + '</button>'; }
+  var fold = S.nav.length > 5, rest = S.nav.slice(4);
+  $('#nav').innerHTML = '<div class="brand">' + esc(S.appName) + '</div>' + S.nav.map(function (k, i) { return nb(k, fold && i > 3 ? 'side' : ''); }).join('') +
+    (fold ? '<button class="more" data-act="sheet" data-v="more"' + (rest.indexOf(page) >= 0 ? ' aria-current="page"' : '') + '>' + ic('more') + '更多</button>' : '');
+}
+
+/* ---------- 8 設定視窗 ---------- */
+var sheet = null, draft = null, lastFocus = null;
+function arrange(key, names, title) {   // 可以加入、移除、排序的清單
+  var on = S[key], off = Object.keys(names).filter(function (k) { return on.indexOf(k) < 0 && !(key === 'quick' && (k === 'home' || k === 'settings')); });
+  function nm(k) { return Array.isArray(names[k]) ? names[k][0] : names[k].n; }
+  return '<h3>' + title + '</h3><div class="list">' + (on.length ? on.map(function (k, i) {
+    return '<div class="li"><span class="grow nm">' + nm(k) + '</span>' +
+      '<button class="ib" data-act="mv" data-k="' + key + '" data-i="' + i + '" data-d="-1" aria-label="' + nm(k) + '往前移"' + (i ? '' : ' disabled') + '>' + ic('up') + '</button>' +
+      '<button class="ib" data-act="mv" data-k="' + key + '" data-i="' + i + '" data-d="1" aria-label="' + nm(k) + '往後移"' + (i < on.length - 1 ? '' : ' disabled') + '>' + ic('down') + '</button>' +
+      '<button class="ib" data-act="rm" data-k="' + key + '" data-i="' + i + '" aria-label="移除' + nm(k) + '"' + (key === 'nav' && on.length === 1 ? ' disabled' : '') + '>' + ic('x') + '</button></div>';
+  }).join('') : '<div class="li muted">目前沒有項目</div>') + '</div>' +
+    (off.length ? '<div class="row" style="margin-top:10px">' + off.map(function (k) { return '<button class="btn" data-act="add" data-k="' + key + '" data-v="' + k + '">' + ic('plus') + nm(k) + '</button>'; }).join('') + '</div>' : '');
+}
+function seg(k, opts) { return '<div class="seg">' + Object.keys(opts).map(function (v) { return '<button data-act="th" data-k="' + k + '" data-v="' + v + '" aria-pressed="' + (String(S.theme[k]) === v) + '">' + (Array.isArray(opts[v]) ? '<span style=\'font-family:' + opts[v][1] + '\'>' + opts[v][0] + '</span>' : opts[v]) + '</button>'; }).join('') + '</div>'; }
+var isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+var framed = (function () { try { return window.self !== window.top; } catch (e) { return true; } })();
+var SHEETS = {
+  theme: ['主題與字體', function () {
+    return '<h3>配色</h3><div class="pal">' + PALS.concat(S.palettes).map(function (p) {
+      return '<button data-act="pal" data-v="' + esc(p.id) + '" aria-pressed="' + (p.id === S.theme.id) + '"><i>' + [5, 3, 4, 0].map(function (i) { return '<b style="background:' + p.c[i] + '"></b>'; }).join('') + '</i><span>' + esc(p.name) + '</span></button>';
+    }).join('') + '</div><div class="row" style="margin-top:12px"><button class="btn" data-act="newPal">' + ic('plus') + '自訂配色卡</button>' +
+      (S.palettes.some(function (p) { return p.id === S.theme.id; }) ? '<button class="btn" data-act="editPal">' + ic('edit') + '編輯這組</button>' : '') + '</div>' +
+      '<h3>明暗</h3>' + seg('mode', MODES) + '<h3>字體大小</h3>' + seg('size', SIZES) + '<h3>字體</h3>' + seg('font', FONTS) + '<p class="small muted" style="margin-top:8px">裝置沒有安裝的字體，會改用相近的字體顯示。</p>';
+  }],
+  pal: ['自訂配色卡', function () {
+    var low = contrast(draft.c[2], draft.c[0]) < 4.5 || contrast(draft.c[2], draft.c[1]) < 4.5;
+    return '<label class="f"><span>名稱</span><input type="text" id="palName" maxlength="12" value="' + esc(draft.name) + '"></label><div class="cols">' +
+      CNAMES.map(function (n, i) { return '<label class="cp"><input type="color" data-c="' + i + '" value="' + draft.c[i] + '">' + n + '</label>'; }).join('') + '</div>' +
+      '<div id="palView" style="margin-top:16px">' + palView() + '</div><p class="note warn" id="palLow"' + (low ? '' : ' hidden') + '>文字和背景的顏色太接近，可能會看不清楚。</p>' +
+      '<div class="act">' + (draft.id ? '<button class="btn bad" data-act="delPal">刪除</button>' : '') + '<button class="btn pri" data-act="savePal">儲存並套用</button></div>';
+  }],
+  name: ['APP 名稱', function () { return '<label class="f"><span>顯示在首頁的名稱</span><input type="text" id="appName" maxlength="20" value="' + esc(S.appName) + '"></label><div class="act"><button class="btn pri" data-act="saveName">儲存</button></div>'; }],
+  home: ['自訂首頁', function () { return arrange('home', BLOCKS, '首頁區塊') + arrange('nums', NUMS, '「作品數字」要顯示的資料') + arrange('quick', PAGES, '「快速入口」的按鈕'); }],
+  nav: ['導覽列', function () { return arrange('nav', PAGES, '顯示的項目') + '<p class="small muted" style="margin-top:10px">手機超過 5 個時，後面的會收進「更多」。移除「設定」後，仍可從首頁右上角進入。</p>'; }],
+  more: ['更多', function () { return '<div class="list">' + S.nav.slice(4).map(function (k) { return '<button class="li" data-act="go" data-v="' + k + '">' + ic(k) + '<span class="grow nm">' + PAGES[k].n + '</span></button>'; }).join('') + '</div>'; }],
+  library: ['材料庫網址', function () { return '<label class="f"><span>你平常打開「我的材料庫」的網址</span><input type="url" id="libUrl" inputmode="url" placeholder="https://" value="' + esc(S.libraryUrl) + '"></label><p class="small muted">這裡只用來開啟材料庫，不會讀取或修改裡面的資料。</p><div class="act"><button class="btn pri" data-act="saveLib">儲存</button></div>'; }],
+  export: ['匯出備份檔', function () {
+    return '<p>備份檔包含這台裝置上的作品、設定和附件。請存到「檔案」、Google 雲端硬碟或電腦。</p>' +
+      (framed ? '<p class="note">預覽版不能下載檔案，可以改用「複製內容」。放到 GitHub 後就能下載。</p>' : '') +
+      '<div class="act">' + (framed ? '<button class="btn pri" data-act="copyBackup">複製內容</button>' : '<button class="btn pri" data-act="export">匯出備份檔</button>') + '</div>';
+  }],
+  import: ['還原備份檔', function () {
+    return '<p>還原後，會用備份檔的內容<b>取代這台裝置目前的資料</b>。還原前會先自動留一份副本。</p><div class="act"><button class="btn pri" data-act="pick">選擇備份檔</button></div>' +
+      (SNAP ? '<h3>上次還原前的資料</h3><div class="row"><span class="grow">' + when(SNAP.at) + '</span><button class="btn" data-act="undoRestore">換回這份</button></div>' : '');
+  }],
+  confirm: ['確認還原', function () {
+    var c = draft.data; return '<div class="list"><div class="li"><span class="grow">備份時間</span>' + esc(when(draft.at) || '沒有記錄') + '</div><div class="li"><span class="grow">作品</span>' + c.works.length + ' 件</div><div class="li"><span class="grow">附件</span>' + c.files.length + ' 個</div></div>' +
+      '<p class="note warn">目前這台裝置有 ' + D.works.length + ' 件作品，會被備份檔的內容取代。</p><div class="act"><button class="btn" data-act="close">取消</button><button class="btn bad" data-act="doRestore">確定還原</button></div>';
+  }],
+  storage: ['儲存狀態', function () {
+    return '<div class="list"><div class="li"><span class="grow">資料存在</span>' + (DB.isMemory() ? '暫時記憶體' : '這台裝置') + '</div><div class="li"><span class="grow">目前網路</span>' + (navigator.onLine ? '已連線' : '離線中') + '</div><div class="li"><span class="grow">離線開啟</span>' + (INFO.sw ? '已準備好' : framed ? '預覽版不支援' : '尚未準備好') + '</div>' +
+      '<div class="li"><span class="grow">雲端同步</span>第三階段開放</div><div class="li"><span class="grow">使用空間</span>' + (INFO.used == null ? '無法取得' : (INFO.used / 1048576).toFixed(1) + ' MB') + '</div><div class="li"><span class="grow">持久儲存</span>' + (INFO.keep ? '已啟用' : '未啟用') + '</div></div>' +
+      (INFO.keep ? '' : '<p class="small muted" style="margin-top:10px">持久儲存可以降低瀏覽器自動清除資料的機會。加到主畫面後再啟用，比較容易成功。</p><div class="act"><button class="btn pri" data-act="persist">啟用持久儲存</button></div>') +
+      '<p class="note">雲端同步完成前，資料只在這台裝置上。請定期匯出備份檔。</p>';
+  }],
+  sample: ['範例資料', function () {
+    return hasSample() ? '<p>清除後只會移除範例作品，不影響你的設定。</p><div class="act"><button class="btn pri" data-act="sampleOff">清除範例</button></div>' :
+      '<p>會加入 5 件範例作品，讓你看看首頁有資料時的樣子，之後可以一次清除。</p><div class="act"><button class="btn pri" data-act="sampleOn">載入範例</button></div>';
+  }],
+  help: ['使用教學', function () {
+    return '<details open><summary>把 APP 放到手機主畫面</summary><ol>' + (isIOS ? '<li>用 Safari 打開 APP 網址。</li><li>按「分享」按鈕。</li><li>選「加入主畫面」，再按「新增」。</li>' : '<li>用 Chrome 打開 APP 網址。</li><li>按右上角的「⋮」。</li><li>選「加到主畫面」或「安裝應用程式」。</li>') + '</ol></details>' +
+      '<details><summary>改變首頁的內容</summary><p>在首頁按右上角的鉛筆，可以加入、移除和調整區塊順序。</p></details>' +
+      '<details><summary>換顏色和字體</summary><p>到「設定」的「主題與字體」。按「自訂配色卡」可以調出自己的顏色。</p></details>' +
+      '<details><summary>沒有網路時使用</summary><p>有網路時先開啟過一次，之後沒有網路也能打開。「設定」的「儲存狀態」會顯示是否已準備好。</p></details>' +
+      '<details><summary>備份資料</summary><p>到「設定」按「匯出備份檔」。換手機時，在新手機選「還原備份檔」。</p></details>';
+  }],
+  about: ['版本與更新紀錄', function () { return CHANGELOG.map(function (c) { return '<h3>版本 ' + c.v + '（' + c.d + '）</h3><ul style="padding-left:1.3em;margin:0">' + c.items.map(function (i) { return '<li>' + i + '</li>'; }).join('') + '</ul>'; }).join(''); }],
+  copy: ['備份內容', function () { return '<p>全選並複製以下內容，貼到記事本存成 .json 檔。</p><textarea id="backupText" readonly>' + esc(draft.text) + '</textarea>'; }]
+};
+function palView() { var c = draft.c, on = contrast(c[3], '#FFFFFF') >= contrast(c[3], '#241A18') ? '#FFFFFF' : '#241A18'; return '<div style="border-radius:18px;overflow:hidden;background:' + c[0] + ';color:' + c[2] + '"><div style="background:' + c[5] + ';padding:14px;font-weight:700">首頁天空</div><div style="padding:14px"><div style="background:' + c[1] + ';border-radius:12px;padding:12px">卡片上的文字<div class="prog"><i style="width:60%;background:' + c[4] + '"></i></div></div><span style="display:inline-block;margin-top:10px;background:' + c[3] + ';color:' + on + ';border-radius:12px;padding:8px 16px">按鈕</span></div></div>'; }
+function openSheet(k) { if (!sheet) lastFocus = document.activeElement; sheet = k; $('#toast').className = ''; drawSheet(true); if (k === 'storage') readInfo().then(function () { if (sheet === 'storage') drawSheet(); }); }
+function drawSheet(fresh) {
+  var box = $('#sheet'), old = $('.sheet', box), top = old && !fresh ? old.scrollTop : 0;
+  document.body.style.overflow = sheet ? 'hidden' : '';
+  ['#app', '#nav'].forEach(function (s) { $(s).inert = !!sheet; });
+  if (!sheet) { box.innerHTML = ''; return; }
+  box.innerHTML = '<div class="ov" data-act="bg"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="sh"><h2 id="shT" tabindex="-1">' + SHEETS[sheet][0] + '</h2><button class="ib" data-act="close" aria-label="關閉">' + ic('x') + '</button></div>' + SHEETS[sheet][1]() + '</div></div>';
+  $('.sheet', box).scrollTop = top;
+  if (fresh) $('#shT').focus();
+}
+function closeSheet() { sheet = null; draft = null; drawSheet(); if (lastFocus && lastFocus.isConnected) lastFocus.focus(); }
+var tt = 0;
+function toast(msg, act, label) {
+  var t = $('#toast'); t.innerHTML = '<span>' + esc(msg) + '</span>' + (act ? '<button data-act="' + act + '">' + label + '</button>' : '');
+  t.className = 'on'; clearTimeout(tt); if (act !== 'reload') tt = setTimeout(function () { t.className = ''; }, 3200);
+}
+var INFO = { sw: false, keep: false, used: null }, SNAP = null;
+function readInfo() {
+  var st = navigator.storage || {};
+  return Promise.all([
+    st.persisted ? st.persisted().catch(function () { return false; }) : false,
+    st.estimate ? st.estimate().catch(function () { return {}; }) : {},
+    window.caches && navigator.serviceWorker && navigator.serviceWorker.controller ? caches.match('./index.html').catch(function () { return null; }) : null
+  ]).then(function (r) { INFO = { keep: !!r[0], used: r[1].usage == null ? null : r[1].usage, sw: !!r[2] }; }).catch(function () {});
+}
+
+/* ---------- 9 備份與還原 ---------- */
+function blobToUrl(b) { return new Promise(function (ok, no) { var r = new FileReader(); r.onload = function () { ok(r.result); }; r.onerror = function () { no(r.error); }; r.readAsDataURL(b); }); }
+function urlToBlob(u) { var m = /^data:([\w.+\/-]*);base64,(.*)$/.exec(u); if (!m) throw new Error('附件內容不完整'); var s = atob(m[2]), a = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return new Blob([a], { type: m[1] }); }
+function collect() { return Promise.all(DATA.map(DB.all)).then(function (r) { var o = {}; DATA.forEach(function (s, i) { o[s] = r[i]; }); return o; }); }
+function backupText() {
+  return saveQ.then(collect).then(function (o) {
+    return Promise.all(o.files.map(function (f) { return f.blob ? blobToUrl(f.blob).then(function (u) { var n = Object.assign({}, f); delete n.blob; n.dataUrl = u; return n; }) : f; }))
+      .then(function (fs) { o.files = fs; return JSON.stringify({ app: 'crochet-house', format: 1, version: VERSION, at: new Date().toISOString(), data: o }); });
+  });
+}
+function parseBackup(text) {
+  var j; try { j = JSON.parse(text); } catch (e) { throw new Error('這不是有效的備份檔'); }
+  if (!j || j.app !== 'crochet-house' || !j.data) throw new Error('這不是「我的鉤織小屋」的備份檔');
+  if (j.format > 1) throw new Error('備份檔的版本比較新，請先更新 APP');
+  var out = {};
+  DATA.forEach(function (s) {
+    var a = j.data[s] === undefined ? [] : j.data[s];
+    if (!Array.isArray(a) || a.some(function (r) { return !r || typeof r !== 'object' || typeof r.id !== 'string' || !r.id; })) throw new Error('備份檔內容不完整，沒有進行還原');
+    out[s] = s === 'files' ? a.map(function (f) { var n = Object.assign({}, f); if (n.dataUrl) { n.blob = urlToBlob(n.dataUrl); delete n.dataUrl; } return n; }) : a;
+  });
+  return { at: j.at, data: out };
+}
+function restore(data) {
+  return saveQ.then(collect).then(function (now) { return DB.replaceAll(data, { id: 'before-restore', at: new Date().toISOString(), data: now }); })
+    .then(function () { return Promise.all([load(), loadSnap()]); }).then(function () { applyTheme(); render(); closeSheet(); tellOthers(); });
+}
+function loadSnap() { return DB.all('snapshots').then(function (a) { SNAP = a.filter(function (x) { return x.id === 'before-restore'; })[0] || null; }); }
+
+/* ---------- 10 操作 ---------- */
+function samples() {
+  var w = [
+    ['小熊杯墊', '進行中', '居家', { mode: 'rows', done: 8, total: 12 }, 6, '', -9], ['奶油色針織帽', '進行中', '穿戴', { mode: 'percent', percent: 35 }, 12, '', -20],
+    ['鬱金香花束', '進行中', '花草', { mode: 'steps', done: 4, total: 5 }, 3, '', -4], ['雛菊鑰匙圈', '已完成', '小物', { mode: 'percent', percent: 100 }, 40, daysAgo(34), 0], ['聖誕小襪子', '已完成', '節慶', { mode: 'percent', percent: 100 }, 22, daysAgo(2), 0]
+  ].map(function (x, i) { return { id: 'sample-' + (i + 1), sample: true, name: x[0], status: x[1], category: x[2], progress: x[3], startDate: daysAgo(x[4]), dueDate: x[6] ? daysAgo(x[6]) : '', doneDate: x[5], tags: [], materials: [], note: '' }; });
+  return { works: w, timeLogs: [{ id: 'sample-t1', sample: true, workId: 'sample-1', date: daysAgo(0), minutes: 95 }, { id: 'sample-t2', sample: true, workId: 'sample-3', date: daysAgo(0), minutes: 50 }] };
+}
+function refresh() { return load().then(function () { applyTheme(); render(); drawSheet(); }); }
+function fail(e) { toast((e && e.message) || '沒有成功，請再試一次'); }
+function setPalette(p) {
+  var l = S.palettes.filter(function (x) { return x.id !== p.id; }).concat(p);
+  setS('palettes', l); setS('theme', Object.assign({}, S.theme, { id: p.id }));
+}
+var ACT = {
+  go: function (el) { if (sheet) closeSheet(); location.hash = 'p-' + el.dataset.v; },
+  sheet: function (el) { openSheet(el.dataset.v); },
+  close: closeSheet,
+  mv: function (el) { var k = el.dataset.k, i = +el.dataset.i, d = +el.dataset.d, a = S[k].slice(), x = a.splice(i, 1)[0]; a.splice(i + d, 0, x); setS(k, a); var b = $('[data-act=mv][data-k="' + k + '"][data-i="' + (i + d) + '"][data-d="' + d + '"]'); if (b && !b.disabled) b.focus(); },
+  rm: function (el) { var a = S[el.dataset.k].slice(); a.splice(+el.dataset.i, 1); setS(el.dataset.k, a); },
+  add: function (el) { setS(el.dataset.k, S[el.dataset.k].concat(el.dataset.v)); },
+  th: function (el) { var o = {}; o[el.dataset.k] = el.dataset.k === 'size' ? +el.dataset.v : el.dataset.v; setS('theme', Object.assign({}, S.theme, o)); },
+  pal: function (el) { setS('theme', Object.assign({}, S.theme, { id: el.dataset.v })); },
+  newPal: function () { draft = { id: '', name: '我的配色', c: palette().c.slice() }; openSheet('pal'); },
+  editPal: function () { draft = clone(palette()); openSheet('pal'); },
+  savePal: function () { setPalette({ id: draft.id || uid(), name: draft.name.trim() || '我的配色', c: draft.c }); draft = null; openSheet('theme'); toast('已套用配色'); },
+  delPal: function () {
+    var old = clone(palette()), id = draft.id; setS('theme', Object.assign({}, S.theme, { id: 'house' })); setS('palettes', S.palettes.filter(function (p) { return p.id !== id; }));
+    draft = null; openSheet('theme'); ACT.undoPal = function () { setPalette(old); toast('已復原'); }; toast('已刪除配色', 'undoPal', '復原');
+  },
+  saveName: function () { var v = $('#appName').value.trim(); if (!v) { toast('請輸入名稱'); return; } setS('appName', v); closeSheet(); toast('已儲存'); },
+  saveLib: function () { var v = $('#libUrl').value.trim(), u = safeUrl(v); if (v && !u) { toast('網址要以 https:// 開頭'); return; } setS('libraryUrl', u); closeSheet(); toast(u ? '已儲存' : '已清除網址'); },
+  export: function (el) {
+    el.disabled = true;
+    backupText().then(function (t) {
+      var name = 'crochet-house-backup-' + ymd(new Date()) + '.json', f = null, done = function () { setS('backupAt', new Date().toISOString()); closeSheet(); toast('已匯出備份檔'); };
+      try { f = new File([t], name, { type: 'application/json' }); } catch (e) {}
+      if (isIOS && f && navigator.canShare && navigator.canShare({ files: [f] })) return navigator.share({ files: [f] }).then(done, function (e) { if (e.name !== 'AbortError') throw e; el.disabled = false; });
+      var a = document.createElement('a'), u = URL.createObjectURL(new Blob([t], { type: 'application/json' })); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 30000); done();
+    }).catch(function (e) { el.disabled = false; fail(e); });
+  },
+  copyBackup: function () { backupText().then(function (t) { draft = { text: t }; openSheet('copy'); $('#backupText').select(); }).catch(fail); },
+  pick: function () { $('#pickBackup').value = ''; $('#pickBackup').click(); },
+  doRestore: function (el) { el.disabled = true; restore(draft.data).then(function () { toast('已還原備份'); }).catch(function (e) { el.disabled = false; fail(e); }); },
+  undoRestore: function (el) { el.disabled = true; restore(SNAP.data).then(function () { toast('已換回還原前的資料'); }).catch(function (e) { el.disabled = false; fail(e); }); },
+  persist: function () { var st = navigator.storage; (st && st.persist ? st.persist() : Promise.resolve(false)).catch(function () { return false; }).then(function (ok) { toast(ok ? '已啟用持久儲存' : '瀏覽器暫時沒有同意，請加到主畫面後再試'); return readInfo(); }).then(function () { drawSheet(); }); },
+  sampleOn: function (el) { el.disabled = true; var s = samples(); Promise.all(s.works.map(function (w) { return DB.put('works', w); }).concat(s.timeLogs.map(function (t) { return DB.put('timeLogs', t); }))).then(load).then(function () { closeSheet(); tellOthers(); if (page === 'home') render(); else location.hash = 'p-home'; toast('已載入範例作品'); }).catch(function (e) { el.disabled = false; fail(e); }); },
+  sampleOff: function () { function ids(a) { return a.filter(function (x) { return x.sample; }).map(function (x) { return x.id; }); } DB.drop('works', ids(D.works)).then(function () { return DB.drop('timeLogs', ids(D.timeLogs)); }).then(refresh).then(function () { if (sheet) closeSheet(); tellOthers(); toast('已清除範例作品'); }).catch(fail); },
+  reload: function () { location.reload(); }
+};
+document.addEventListener('click', function (e) {
+  var el = e.target.closest('[data-act]'); if (!el) return;
+  if (el.dataset.act === 'bg') { if (e.target === el && sheet !== 'pal') closeSheet(); return; }
+  if (ACT[el.dataset.act]) ACT[el.dataset.act](el);
+});
+document.addEventListener('input', function (e) {
+  if (sheet !== 'pal' || !draft) return;
+  if (e.target.id === 'palName') draft.name = e.target.value;
+  if (e.target.dataset.c && hex(e.target.value)) { draft.c[+e.target.dataset.c] = e.target.value; $('#palView').innerHTML = palView(); $('#palLow').hidden = contrast(draft.c[2], draft.c[0]) >= 4.5 && contrast(draft.c[2], draft.c[1]) >= 4.5; }
+});
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape' && sheet) closeSheet();
+  if (e.key === 'Enter' && !e.isComposing && e.target.matches && e.target.matches('#appName,#libUrl')) $('#sheet .act .pri').click();
+});
+$('#pickBackup').addEventListener('change', function (e) {
+  var f = e.target.files[0]; if (!f) return; e.target.value = '';
+  f.text().then(function (t) { draft = parseBackup(t); openSheet('confirm'); }).catch(fail);
+});
+function route() { var k = location.hash.replace(/^#p-/, ''); page = Object.prototype.hasOwnProperty.call(PAGES, k) ? k : 'home'; if (sheet) closeSheet(); applyTheme(); render(); window.scrollTo(0, 0); }
+
+/* ---------- 11 啟動 ---------- */
+function startSW() {
+  if (!('serviceWorker' in navigator) || framed || !(location.protocol === 'https:' || location.hostname === 'localhost')) return;
+  var had = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', function () { if (had) toast('有新版本可以使用', 'reload', '更新'); had = true; });
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(function () {});
+}
+DB.open().catch(function () { DB.useMemory(); }).then(load).then(loadSnap).then(function () {
+  window.addEventListener('hashchange', route);
+  if (darkMq.addEventListener) darkMq.addEventListener('change', applyTheme);
+  if (channel) channel.onmessage = function () { if (sheet !== 'pal') refresh(); };
+  route(); startSW(); readInfo();
+}).catch(function (e) { $('#page').innerHTML = '<main><p class="note warn" style="margin-top:40px">資料讀取失敗，請重新整理。資料沒有被刪除。<br><span class="small">' + esc(e && e.message) + '</span></p></main>'; });
+</script>
+</body>
+</html>
