@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>我的鉤織小屋</title>
-<meta name="claude:search" content="鉤織管理 APP，可以記錄作品進度、照片和製作時間，用計數器追蹤圈數，也能自訂首頁與配色，並把資料存在裝置上供離線使用。畫面是圓潤可愛的手作風格，首頁有鉤織小屋插圖。">
+<meta name="claude:search" content="鉤織管理 APP，可以記錄作品進度、照片和製作時間，用計數器追蹤圈數，點符號寫每一圈的做法，並收藏針法和圖解，也能自訂首頁與配色，並把資料存在裝置上供離線使用。畫面是圓潤可愛的手作風格，首頁有鉤織小屋插圖。">
 <meta name="theme-color" content="#F6D9D2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -187,35 +187,64 @@ textarea.lo{min-height:84px}.cols.two{grid-template-columns:1fr 1fr;gap:0 12px}.
 .cinfo{min-height:52px;padding:8px 8px 12px;text-align:center}.cinfo .mini{margin:6px auto 0}.cinfo .pre{max-height:7.5em;overflow:auto}
 .pm{display:grid;grid-template-columns:1fr 2fr;gap:12px}.pm button{border:0;border-radius:40px;height:92px;font-size:2.25rem;background:var(--soft);color:var(--primary);line-height:1}.pm .plus{background:var(--primary);color:var(--on-primary)}
 .zs .pm button{height:68px}.zl .pm button{height:132px;border-radius:52px}.pm button:active,.ib.rd:active{transform:scale(.95)}
-.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}.tools button{border:0;background:none;border-radius:22px;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:.875rem}.tools button:disabled{opacity:.35}.tools .ico{color:var(--primary)}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(56px,1fr));gap:6px;margin-top:10px}.tools button{border:0;background:none;border-radius:22px;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:.875rem}.tools button:disabled{opacity:.35}.tools .ico{color:var(--primary)}
 .others{margin-top:20px}.others b.mid{min-width:2.2em;text-align:center}.ib.rd{background:var(--soft);font-size:1.5rem;line-height:1}
 @keyframes up{0%{transform:translateY(12px) scale(.92)}60%{transform:translateY(-4px) scale(1.05)}}@keyframes dn{0%{transform:translateY(-10px)}}
 .up{animation:up .2s ease-out}.dn{animation:dn .16s ease-out}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(min-width:700px){.top2{grid-template-columns:300px 1fr;align-items:center}}
 @media(min-width:900px){.top .bar{padding-left:28px;padding-right:28px}.cards{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}}
+/* 符號鍵盤、針法、圖解、收藏（1.2.0） */
+.pad{touch-action:manipulation}.pprev{display:grid;gap:2px;margin-bottom:8px}.pprev button{border:0;background:none;text-align:left;padding:4px 8px;min-height:34px;border-radius:14px;font-size:.9375rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pbox{display:grid;grid-template-columns:auto 1fr 44px;gap:8px;align-items:start;background:var(--card);border:2px solid var(--primary);border-radius:26px;padding:6px 6px 6px 16px}.pbox textarea{border:0;background:none;min-height:0;height:3.6em;padding:4px;font-size:max(18px,1.125rem);line-height:1.5;resize:none;outline:0;border-radius:12px}.pbox [aria-pressed=true]{background:var(--soft);color:var(--primary)}
+#pinfo{min-height:3.2em;padding:6px 10px}.hint{color:var(--danger);font-weight:600}
+.pk{display:grid;gap:6px;margin-bottom:8px}.pk button{border:0;border-radius:18px;background:var(--card);min-height:46px;padding:2px;box-shadow:0 2px 6px color-mix(in srgb,var(--primary) 12%,transparent);font-size:1.25rem;user-select:none;-webkit-user-select:none;touch-action:manipulation;color:var(--text)}.pk button:active{background:var(--primary);color:var(--on-primary)}.pk button:disabled{opacity:.4}
+.pk.st{grid-template-columns:repeat(5,1fr)}.pk.st button{background:var(--soft);min-height:62px;display:grid;grid-template-columns:auto auto;justify-content:center;align-content:center;align-items:center;gap:0 4px}.pk.st b{font-size:1.0625rem;overflow-wrap:anywhere;line-height:1.1}.pk.st .ico{color:var(--primary);width:1.35rem;height:1.35rem}.pk.st span{grid-column:1/-1;font-size:.75rem;line-height:1.2}.pk.st button:not(:has(.ico)) b{grid-column:1/-1}.pk.st .mo .ico{grid-column:1/-1;margin:auto}.pk.st button:active .ico{color:inherit}
+.pk.nu{grid-template-columns:repeat(6,1fr)}.pk.fn{grid-template-columns:1fr 1fr 2fr 1fr}.pk.fn button{font-size:1.125rem}.pk.fn .ico{vertical-align:middle}.pad .act{margin-top:10px}
+.bpv{max-height:44vh;overflow:auto;background:var(--card);border-radius:24px;padding:4px 14px}.bl{display:grid;grid-template-columns:5em 1fr;gap:6px;padding:9px 0}.bl+.bl{border-top:1px solid var(--line)}
+.slet{color:var(--primary);font-size:1.0625rem;overflow:hidden;max-width:100%}.shero{display:flex;align-items:center;gap:20px;border-radius:30px;padding:18px 24px}.shero .xl{width:84px;height:84px;color:var(--primary);stroke-width:1.5;flex:none}.shero b.xl{display:grid;place-items:center;font-size:2.25rem;width:auto;min-width:84px}
+.steps{padding-left:1.5em;margin:0}.steps li{padding:4px 0}.lov>.ico{color:var(--primary)}
+.chart{display:block;width:100%;border:0;padding:0;background:var(--card);border-radius:28px;overflow:hidden;margin-top:16px;box-shadow:var(--sh)}.chart img{width:100%;display:block}
+.ph{position:relative;aspect-ratio:1;border-radius:24px;overflow:hidden;background:var(--soft)}.ph img{width:100%;height:100%;object-fit:cover}.ph .ib{position:absolute;right:4px;top:4px;background:var(--card);width:38px;height:38px}.pdf{height:100%;display:grid;place-content:center;justify-items:center;padding:30px 8px 8px;text-align:center;overflow-wrap:anywhere}
+.cut{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pc{display:grid;grid-template-columns:1fr 1fr;width:100%;height:100%;border-radius:50%;overflow:hidden}
+mark{background:var(--sky);color:inherit;border-radius:6px;padding:0 2px}.gs{gap:8px}.gs select{padding:8px 26px 8px 12px;background-position:calc(100% - 18px) 55%,calc(100% - 11px) 55%}
+.one.zm{overflow:auto;max-height:62dvh;cursor:zoom-in}.one.big2{cursor:zoom-out}.one.big2 img{width:250%;max-width:none;max-height:none}
+
+.ptabs{padding:4px 16px 10px}.ptabs .chip{min-height:40px;padding:2px 14px}.pk.st button:not(:has(b)) .ico{grid-column:1/-1;margin:auto}
+.ics{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px}.ics button{border:2px solid transparent;aspect-ratio:1;border-radius:20px;background:var(--card);display:grid;place-items:center;color:var(--primary);padding:0}.ics .ico{width:34px;height:34px}.ics [aria-pressed=true]{border-color:var(--primary);background:var(--soft)}
+#draw{display:block;width:min(100%,320px);aspect-ratio:1;margin:14px auto;background:var(--card);border:2px dashed var(--primary);border-radius:30px;touch-action:none;fill:none;stroke:var(--primary);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;cursor:crosshair}#draw .gd{stroke:var(--line);stroke-width:.3}
+.ov.top3{z-index:50;align-items:center;padding:20px}.dlg{background:var(--bg);border-radius:34px;padding:24px 20px 20px;width:100%;max-width:400px;text-align:center}.dlg h2{font-size:1.25rem;margin-bottom:6px}.dlg .btn{padding:8px 6px}
+@media(max-height:700px){.pprev{display:none}}
+.sw>.ico{width:32px;height:32px}
+.pbox>b{padding-top:.45em}.sy{stroke-width:1.7}.pk.st b.lg{font-size:.8125rem;letter-spacing:-.02em;overflow-wrap:normal;white-space:nowrap}.pk.st{max-height:222px;overflow-y:auto;padding:1px 1px 4px;overscroll-behavior:contain}
+@media(max-width:360px){.pk.st .ico{width:1.1rem;height:1.1rem}.pk.st b.lg{font-size:.6875rem}}
+.pk.st b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal}
 </style>
 </head>
 <body>
 <div id="app"><div id="page"><main><p class="muted" style="padding:40px 0;text-align:center">小屋開門中…</p></main></div></div>
 <nav id="nav" aria-label="主要導覽"></nav>
 <div id="sheet"></div>
+<div id="dlg"></div>
 <div id="toast" role="status"></div>
 <input type="file" id="pickBackup" accept=".json,application/json" hidden>
 <input type="file" id="pickPhoto" accept="image/*" multiple hidden>
 <input type="file" id="pickCamera" accept="image/*" capture="environment" hidden>
+<input type="file" id="pickPdf" accept="application/pdf,.pdf" multiple hidden>
 
 <script>
 /* ============================================================
-   我的鉤織小屋　第二階段前半：作品與計數器
-   目錄：1 版本　2 資料庫　3 設定　4 主題　5 圖示　6 首頁　7 其他頁面　7A 作品　7B 計數器
+   我的鉤織小屋　第二階段：作品、計數器、針法、圖解、收藏與搜尋
+   目錄：1 版本　2 資料庫　3 設定　4 主題　5 圖示　6 首頁　7 其他頁面　7A 作品　7B 計數器　7C 針法
+        7D 看懂文字圖解　7E 符號鍵盤　7F 針法頁　7G 圖解　7H 收藏　7I 搜尋
         8 設定視窗　9 備份　10 操作　11 啟動
    ============================================================ */
 'use strict';
 
 /* ---------- 1 版本與更新紀錄 ---------- */
-var VERSION = '1.1.0';
+var VERSION = '1.2.0';
 var CHANGELOG = [
+  { v: '1.2.0', d: '2026-12-24', items: ['新增符號鍵盤：點符號就能寫好一圈，按「下一圈」繼續，會自動算針數', '貼上文字圖解時，會自動認出 R1、第 1 圈、R4-6，並在加入前先預覽', '新增針法資料庫：內建 60 多種針法和符號，包含內半針 BLO、外半針 FLO，都可以編輯，也能新增自己的', '符號圖案可以改選別的，或用手指自己畫', '離開還沒儲存的內容時，可以選「取消、不儲存、儲存」', '新增圖解管理：網址、圖片、PDF、文字圖解，可以連結作品', '新增收藏頁和收藏分類', '新增全站搜尋', '刪除的圖解和針法也可以從設定找回'] },
   { v: '1.1.0', d: '2026-12-24', items: ['整體外觀改得更圓弧可愛，加入圓體字、貝殼花邊和毛線球', '新增作品管理：進度、照片、製作時間、分類、標籤、資料夾、自訂欄位和複製', '新增計數器：可以同時使用多個，也能和作品的圈數一起記錄', '新增每一圈的做法、備註和照片，可以一次貼上文字圖解', '刪除的作品可以從設定找回', '修正手機按「返回」會離開畫面，而不是關閉視窗的問題'] },
   { v: '1.0.0', d: '2026-12-24', items: ['建立首頁、導覽列、主題與設定', '資料存在裝置上，沒有網路也能開啟', '可以匯出及還原備份檔'] }
 ];
@@ -229,9 +258,9 @@ var CHANGELOG = [
    counters  計數器　workId（空白＝不屬於作品）, name, kind: round|row|stitch|custom, value, inc, dec, target, link, undo[]
    counterLogs 計數紀錄　counterId, workId, value, text, note, fileId
    timeLogs  製作時間　workId, date, minutes
-   patterns  圖解　　name, category, url, text, fileIds[], workIds[], fav
-   stitches  針法　　nameZh, nameEn, symbol, desc, steps, note, fileIds[], builtin, fav
-   favorites 收藏　　kind, refId, folder, data
+   patterns  圖解　　name, category, url, text, fileIds[], workIds[], note, fav
+   stitches  針法　　nameZh, nameEn, symbol, icon（圖案）, group, uses, makes, desc, steps, note, fileIds[], builtin, fav（內建針法只存改過的欄位）
+   favorites 收藏　　kind: work|pattern|stitch（只記分類 folder）| url（name, url）| palette（name, c）
    files     附件　　name, type, blob, thumb（縮圖）, workId, group: process|done|detail（空白＝某一圈的照片）
    settings  設定　　id＝設定名稱, value
    history   舊版本（每筆資料保留最近 20 版）
@@ -341,7 +370,7 @@ var DEFAULTS = {
   libraryUrl: '',
   backupAt: ''
 };
-var S = {}, LIVE = ['works', 'timeLogs', 'steps', 'counters', 'counterLogs', 'files'], D = { works: [], timeLogs: [], steps: [], counters: [], counterLogs: [], files: [], trash: [] }, page = 'home', arg = '', saveQ = Promise.resolve();
+var S = {}, LIVE = ['works', 'timeLogs', 'steps', 'counters', 'counterLogs', 'files', 'patterns', 'stitches', 'favorites'], D = { patterns: [], stitches: [], favorites: [], bin: { patterns: [], stitches: [] }, works: [], timeLogs: [], steps: [], counters: [], counterLogs: [], files: [], trash: [] }, page = 'home', arg = '', saveQ = Promise.resolve();
 function clone(x) { return JSON.parse(JSON.stringify(x)); }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function uid() { return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2, 12); }
@@ -396,6 +425,8 @@ function load() {
   return Promise.all([DB.all('settings')].concat(LIVE.map(DB.all))).then(function (r) {
     var raw = {}; r[0].forEach(function (x) { raw[x.id] = x.value; });
     S = cleanSettings(raw);
+    r[LIVE.indexOf('stitches') + 1] = withBuiltin(r[LIVE.indexOf('stitches') + 1]); VOC = null;
+    ['patterns', 'stitches'].forEach(function (k) { D.bin[k] = r[LIVE.indexOf(k) + 1].filter(function (x) { return x.deletedAt; }); });
     LIVE.forEach(function (k, i) { D[k] = r[i + 1].filter(function (x) { return !x.deletedAt; }); });
     D.trash = r[1].filter(function (w) { return w.deletedAt; });
     if (S.timer && !work(S.timer.workId)) S.timer = null;
@@ -446,6 +477,7 @@ function applyTheme() {
 
 /* ---------- 5 圖示與插圖 ---------- */
 var IC = {
+  search: '<circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 4.5 4.5"/>', del: '<path d="M9 6h8a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H9l-5.5-6z"/><path d="m11 9.5 5 5M16 9.5l-5 5"/>', keyboard: '<rect x="3" y="6.5" width="18" height="11" rx="3.5"/><path d="M7 10.5h.1M10.3 10.5h.1M13.7 10.5h.1M17 10.5h.1M8.5 14h7"/>',
   back: '<path d="M14.500 6.5 9 12l5.500 5.5"/>', check: '<path d="m6 12.5 4 4 8-9"/>', heart: '<path d="M12 19.5S4.500 15 4.5 9.6A4 4 0 0 1 12 7.8a4 4 0 0 1 7.5 1.8C19.500 15 12 19.5 12 19.5z"/>',
   heartOn: '<path fill="currentColor" d="M12 19.5S4.500 15 4.5 9.6A4 4 0 0 1 12 7.8a4 4 0 0 1 7.5 1.8C19.500 15 12 19.5 12 19.5z"/>',
   play: '<path fill="currentColor" d="M8.500 6.5v11l9-5.5z"/>', pause: '<path d="M9 7v10M15 7v10" stroke-width="3.5"/>', stop: '<rect x="7" y="7" width="10" height="10" rx="3" fill="currentColor"/>',
@@ -504,9 +536,10 @@ var PAGES = {
   home: { n: '首頁' },
   works: { n: '作品' },
   counter: { n: '計數器' },
-  patterns: { n: '圖解', soon: ['收藏教學網址、圖片、PDF 和文字圖解', '從作品直接打開圖解', '加上自己的備註'] },
-  stitches: { n: '針法', soon: ['內建常用針法的中英文名稱和符號', '新增自己的針法和技巧', '收藏常用針法'] },
-  favorites: { n: '收藏', soon: ['集中放作品、圖解、針法、配色和網址', '自己建立收藏分類'] },
+  patterns: { n: '圖解' },
+  stitches: { n: '針法' },
+  favorites: { n: '收藏' },
+  search: { n: '搜尋' },
   stats: { n: '統計', stage: '第六階段', soon: ['每月完成作品數和製作時數', '作品分類和常用針法', '自己選擇要看的統計'] },
   library: { n: '材料庫' },
   settings: { n: '設定' }
@@ -564,7 +597,7 @@ var BLOCKS = {
 function hello() { var h = new Date().getHours(); return h < 5 ? '夜深了，鉤完這圈就休息吧' : h < 11 ? '早安，今天想鉤什麼？' : h < 18 ? '午安，來鉤幾針吧' : '晚安，放鬆鉤一下吧'; }
 function renderHome() {
   return '<header class="hero">' + scene() + '<div class="in"><div class="t"><h1>' + esc(S.appName) + '</h1><p>' + hello() + '</p></div>' +
-    '<button class="ib" data-act="sheet" data-v="home" aria-label="自訂首頁">' + ic('edit') + '</button><button class="ib" data-act="go" data-v="settings" aria-label="設定">' + ic('settings') + '</button></div></header>' +
+    '<button class="ib" data-act="go" data-v="search" aria-label="搜尋">' + ic('search') + '</button><button class="ib" data-act="sheet" data-v="home" aria-label="自訂首頁">' + ic('edit') + '</button><button class="ib" data-act="go" data-v="settings" aria-label="設定">' + ic('settings') + '</button></div></header>' +
     '<main>' + memNote() + (hasSample() ? '<div class="note row"><span class="grow">現在顯示的是範例作品。</span><button class="btn" data-act="sampleOff">清除範例</button></div>' : '') +
     '<div class="blocks">' + (S.home.length ? S.home.map(function (k) { return '<section class="blk' + (BLOCKS[k].wide ? ' wide' : '') + '"><h2>' + BLOCKS[k].n + '</h2>' + BLOCKS[k].h() + '</section>'; }).join('') :
       '<div class="empty blk wide">' + ic('edit') + '<p>首頁目前沒有區塊，按右上角的鉛筆加入。</p></div>') + '</div></main>';
@@ -589,15 +622,15 @@ function renderSettings() {
   return bar('設定') + '<main>' + memNote() +
     '<section class="set"><h2>外觀</h2><div class="list">' + setRow('color', '主題與字體', esc(palette().name) + '、' + MODES[S.theme.mode] + '、' + FONTS[S.theme.font][0], 'theme') + setRow('home', 'APP 名稱', esc(S.appName), 'name') + '</div></section>' +
     '<section class="set"><h2>版面</h2><div class="list">' + setRow('edit', '首頁區塊', S.home.length + ' 個區塊', 'home') + setRow('more', '導覽列', S.nav.map(function (k) { return PAGES[k].n; }).join('、'), 'nav') + setRow('library', '材料庫網址', S.libraryUrl ? '已設定' : '尚未設定', 'library') + '</div></section>' +
-    '<section class="set"><h2>作品與計數器</h2><div class="list">' + setRow('works', '作品狀態', S.statuses.length + ' 種狀態', 'statuses') + setRow('counter', '計數器設定', CSTYLES[S.counter.style] + '、' + CSIZES[S.counter.size] + '按鈕', 'cset') + setRow('trash', '已刪除的作品', D.trash.length ? D.trash.length + ' 件' : '', 'trash') + '</div></section>' +
+    '<section class="set"><h2>作品與計數器</h2><div class="list">' + setRow('works', '作品狀態', S.statuses.length + ' 種狀態', 'statuses') + setRow('counter', '計數器設定', CSTYLES[S.counter.style] + '、' + CSIZES[S.counter.size] + '按鈕', 'cset') + setRow('trash', '已刪除的資料', D.trash.length + D.bin.patterns.length + D.bin.stitches.length ? D.trash.length + D.bin.patterns.length + D.bin.stitches.length + ' 筆' : '', 'trash') + '</div></section>' +
     '<section class="set"><h2>資料</h2><div class="list">' + setRow('save', '匯出備份檔', S.backupAt ? '上次匯出：' + when(S.backupAt) : '還沒有匯出過', 'export') + setRow('restore', '還原備份檔', '', 'import') + setRow('disk', '儲存狀態', '', 'storage') + setRow('star', '範例資料', hasSample() ? '目前已載入' : '先看看有作品時的首頁', 'sample') + '</div></section>' +
     '<section class="set"><h2>說明</h2><div class="list">' + setRow('book', '使用教學', '', 'help') + setRow('info', '版本與更新紀錄', '版本 ' + VERSION, 'about') + '</div></section></main>';
 }
 function render() {
   var sc = [].map.call(document.querySelectorAll('#page .chips'), function (x) { return x.scrollLeft; });
-  $('#page').innerHTML = page === 'works' ? renderWorks() : page === 'work' ? renderWork() : page === 'counter' ? renderCounter() : page === 'home' ? renderHome() : page === 'settings' ? renderSettings() : page === 'library' ? renderLibrary() : renderSoon(page);
+  $('#page').innerHTML = page === 'works' ? renderWorks() : page === 'work' ? renderWork() : page === 'counter' ? renderCounter() : page === 'stitches' ? renderStitches() : page === 'patterns' ? renderPatterns() : page === 'pattern' ? renderPattern() : page === 'favorites' ? renderFavorites() : page === 'search' ? renderSearch() : page === 'home' ? renderHome() : page === 'settings' ? renderSettings() : page === 'library' ? renderLibrary() : renderSoon(page);
   [].forEach.call(document.querySelectorAll('#page .chips'), function (x, i) { x.scrollLeft = sc[i] || 0; });
-  var here = page === 'work' ? 'works' : page;
+  var here = page === 'work' ? 'works' : page === 'pattern' ? 'patterns' : page;
   function nb(k, cls) { return '<button class="' + (cls || '') + '" data-act="go" data-v="' + k + '"' + (k === here ? ' aria-current="page"' : '') + '>' + ic(k) + PAGES[k].n + '</button>'; }
   var fold = S.nav.length > 5, rest = S.nav.slice(4);
   $('#nav').innerHTML = '<div class="brand">' + esc(S.appName) + '</div>' + S.nav.map(function (k, i) { return nb(k, fold && i > 3 ? 'side' : ''); }).join('') +
@@ -665,8 +698,9 @@ var SHEETS = {
   }],
   help: ['使用教學', function () {
     return '<details open><summary>把 APP 放到手機主畫面</summary><ol>' + (isIOS ? '<li>用 Safari 打開 APP 網址。</li><li>按「分享」按鈕。</li><li>選「加入主畫面」，再按「新增」。</li>' : '<li>用 Chrome 打開 APP 網址。</li><li>按右上角的「⋮」。</li><li>選「加到主畫面」或「安裝應用程式」。</li>') + '</ol></details>' +
-      '<details><summary>記錄一件作品</summary><ol><li>在「作品」按右上角的「＋」，輸入名稱後儲存。</li><li>進度選「圈／行」時，可以貼上文字圖解，每一行會變成一圈的做法。</li><li>按「計數器」開始鉤。每加一圈，作品的進度會一起更新。</li></ol></details>' +
+      '<details><summary>記錄一件作品</summary><ol><li>在「作品」按右上角的「＋」，輸入名稱後儲存。</li><li>進度選「圈／行」時，按「點符號寫」，點符號就能寫好一圈，再按「下一圈」。也可以整段貼上文字圖解，會自動分成一圈一圈。</li><li>按「計數器」開始鉤。每加一圈，作品的進度會一起更新。</li></ol></details>' +
       '<details><summary>使用計數器</summary><p>點毛線球或「+」都能加一。按「上一步」可以復原，點計數器的名字可以改數字、目標和每次增減的數量。</p></details>' +
+      '<details><summary>符號鍵盤的小技巧</summary><p>連點兩次 X 會變成 2X。先按 6 再按 X 是 6X。按右括號後再按 6，會變成 ×6。針數和上一圈對不起來時會提醒你。</p><p>到「針法」新增自己的針法並填符號，就會出現在鍵盤上。</p></details>' +
       '<details><summary>改變首頁的內容</summary><p>在首頁按右上角的鉛筆，可以加入、移除和調整區塊順序。</p></details>' +
       '<details><summary>換顏色和字體</summary><p>到「設定」的「主題與字體」。按「自訂配色卡」可以調出自己的顏色。</p></details>' +
       '<details><summary>沒有網路時使用</summary><p>有網路時先開啟過一次，之後沒有網路也能打開。「設定」的「儲存狀態」會顯示是否已準備好。</p></details>' +
@@ -678,7 +712,7 @@ var SHEETS = {
 function palView() { var c = draft.c, on = contrast(c[3], '#FFFFFF') >= contrast(c[3], '#241A18') ? '#FFFFFF' : '#241A18'; return '<div style="border-radius:18px;overflow:hidden;background:' + c[0] + ';color:' + c[2] + '"><div style="background:' + c[5] + ';padding:14px;font-weight:700">首頁天空</div><div style="padding:14px"><div style="background:' + c[1] + ';border-radius:12px;padding:12px">卡片上的文字<div class="prog"><i style="width:60%;background:' + c[4] + '"></i></div></div><span style="display:inline-block;margin-top:10px;background:' + c[3] + ';color:' + on + ';border-radius:12px;padding:8px 16px">按鈕</span></div></div>'; }
 var backing = false;
 function pushSheet() { try { if (!(history.state && history.state.sheet)) history.pushState({ sheet: 1 }, ''); } catch (e) {} }
-function openSheet(k) { if (!sheet) { lastFocus = document.activeElement; pushSheet(); } if (k === 'ask') ASK.back = sheet; if (!sheet) lastFocus = document.activeElement; sheet = k; $('#toast').className = ''; drawSheet(true); if (k === 'storage') readInfo().then(function () { if (sheet === 'storage') drawSheet(); }); }
+function openSheet(k) { if (!sheet) { lastFocus = document.activeElement; pushSheet(); } if (k === 'ask') ASK.back = sheet; else if (k !== sheet) edited = false; if (!sheet) lastFocus = document.activeElement; sheet = k; $('#toast').className = ''; drawSheet(true); if (k === 'storage') readInfo().then(function () { if (sheet === 'storage') drawSheet(); }); }
 function drawSheet(fresh) {
   var box = $('#sheet'), old = $('.sheet', box), top = old && !fresh ? old.scrollTop : 0;
   document.body.style.overflow = sheet ? 'hidden' : '';
@@ -691,12 +725,14 @@ function drawSheet(fresh) {
 /* 手機的「返回」會先關閉視窗；內容還沒儲存時先問一聲 */
 function closeSheet() { var s = history.state && history.state.sheet; hideSheet(); if (s) { backing = true; history.back(); } }
 function tryClose() {
+  if (hideLeave()) return true;
+  if (draft && draft.pad) { padCommit(); closeSheet(); render(); return false; }
   if (sheet === 'ask' && ASK.back) { openSheet(ASK.back); return true; }
-  if (draft && draft.dirty) { ACT.discard = function () { $('#toast').className = ''; closeSheet(); }; toast('內容還沒儲存', 'discard', '不存了'); return true; }
+  if (dirty()) { showLeave(); return true; }
   closeSheet(); return false;
 }
 function nav(h) { var s = history.state && history.state.sheet, same = location.hash === '#p-' + h; hideSheet(); if (page === 'works') ui.top = window.scrollY; if (s) location.replace('#p-' + h); else location.hash = 'p-' + h; if (same) route(); }
-function hideSheet() { sheet = null; draft = null; drawSheet(); if (lastFocus && lastFocus.isConnected) lastFocus.focus(); }
+function hideSheet() { hideLeave(); edited = false; sheet = null; draft = null; drawSheet(); if (lastFocus && lastFocus.isConnected) lastFocus.focus(); }
 var tt = 0;
 function toast(msg, act, label) {
   var t = $('#toast'); t.innerHTML = '<span>' + esc(msg) + '</span>' + (act ? '<button data-act="' + act + '">' + label + '</button>' : '');
@@ -713,7 +749,7 @@ function readInfo() {
 }
 
 /* ---------- 7A 作品 ---------- */
-var ui = { q: '', st: '', cat: '', folder: '', tag: '', month: '', fav: false, sort: 'updatedAt', allRows: {}, allLogs: {} };
+var ui = { q: '', st: '', cat: '', folder: '', tag: '', month: '', fav: false, sq: '', sf: '', pq: '', pc: '', pf: false, fk: '', ff: '', gq: '', gk: '', gc: '', gt: '', gd: '', sort: 'updatedAt', allRows: {}, allLogs: {} };
 var ST_TYPES = { doing: '製作中', done: '完成', other: '其他' };
 var MODE_N = { percent: '百分比', steps: '步驟', rows: '圈／行', text: '文字' };
 var GROUPS = { process: '製作過程', done: '完成作品', detail: '細節' };
@@ -738,6 +774,8 @@ function saveRec(store, patch) {
   var now = new Date().toISOString(), list = D[store], i = list.findIndex(function (x) { return x.id === patch.id; });
   var n = Object.assign({ deletedAt: '', createdAt: now }, list[i], patch, { updatedAt: now });
   if (i >= 0) list.splice(i, 1);
+  if (store === 'stitches') VOC = null;
+  if (D.bin[store]) { D.bin[store] = D.bin[store].filter(function (x) { return x.id !== n.id; }); if (n.deletedAt) D.bin[store].push(n); }
   if (n.deletedAt) { if (store === 'works') D.trash.push(n); } else { list.push(n); if (store === 'works') D.trash = D.trash.filter(function (x) { return x.id !== n.id; }); }
   saveQ = saveQ.then(function () { return DB.put(store, patch); }).then(tellOthers).catch(function (e) { toast('沒有存成功：' + (e.message || e)); return load().then(render); });
   return n;
@@ -757,7 +795,7 @@ function img(f, big) { return '<img src="' + imgUrl(f, big) + '" alt="' + esc(f.
 function coverOf(w) { var p = photosOf(w); return p.find(function (f) { return f.id === w.coverId; }) || p[0]; }
 function hash(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; }
 function cover(w) { var f = coverOf(w); return f ? img(f) : ball(hash(w.name || '') % 3, isDone(w) ? 'happy' : ''); }
-function shrink(file) {   // 照片存進裝置前先縮小，約 0.3 MB 一張
+function shrink(file, max) {   // 照片存進裝置前先縮小，約 0.3 MB 一張
   return new Promise(function (ok, no) {
     var u = URL.createObjectURL(file), im = new Image();
     im.onerror = function () { URL.revokeObjectURL(u); no(new Error('這張照片的格式無法讀取，請改用 JPG 或 PNG')); };
@@ -770,17 +808,17 @@ function shrink(file) {   // 照片存進裝置前先縮小，約 0.3 MB 一張
           c.toBlob(function (b) { if (b) r(b); else n(new Error('照片處理失敗，請再試一次')); }, 'image/jpeg', q);
         });
       }
-      to(1600, .82).then(function (b) { return to(480, .8).then(function (t) { URL.revokeObjectURL(u); ok({ blob: b, thumb: t, type: 'image/jpeg' }); }); }).catch(no);
+      to(max || 1600, .82).then(function (b) { return to(480, .8).then(function (t) { URL.revokeObjectURL(u); ok({ blob: b, thumb: t, type: 'image/jpeg' }); }); }).catch(no);
     };
     im.src = u;
   });
 }
-var PICK = null;
-function pickPhoto(camera, fn) { PICK = fn; var el = $(camera ? '#pickCamera' : '#pickPhoto'); el.value = ''; el.click(); }
+var PICK = null, PICKMAX = 0;
+function pickPhoto(camera, fn, max) { PICK = fn; PICKMAX = max; var el = $(camera ? '#pickCamera' : '#pickPhoto'); el.value = ''; el.click(); }
 function gotPhotos(e) {
-  var fs = [].slice.call(e.target.files), fn = PICK; if (!fs.length || !fn) return;
+  var fs = [].slice.call(e.target.files), fn = PICK, mx = PICKMAX; if (!fs.length || !fn) return;
   toast('照片處理中…');
-  fs.reduce(function (p, f) { return p.then(function (a) { return shrink(f).then(function (o) { a.push(Object.assign({ id: uid(), name: f.name || '照片' }, o)); return a; }, function (er) { a.err = er; return a; }); }); }, Promise.resolve([]))
+  fs.reduce(function (p, f) { return p.then(function (a) { return shrink(f, mx).then(function (o) { a.push(Object.assign({ id: uid(), name: f.name || '照片' }, o)); return a; }, function (er) { a.err = er; return a; }); }); }, Promise.resolve([]))
     .then(function (a) { if (a.length) fn(a); if (a.err) fail(a.err); else $('#toast').className = ''; });
 }
 
@@ -816,9 +854,9 @@ function renderWorks() {
 /* 作品內容 */
 function sec(title, body, right) { return '<section class="blk"><div class="hd"><h2>' + title + '</h2>' + (right || '') + '</div>' + body + '</section>'; }
 function tick(act, id, on, label) { return '<button class="tick" data-act="' + act + '" data-v="' + esc(id) + '" aria-pressed="' + !!on + '" aria-label="' + esc(label) + '"><i>' + ic('check') + '</i></button>'; }
-function recBody(r) { var f = r && r.fileId && D.files.find(function (x) { return x.id === r.fileId; }); return (r && r.text ? '<div class="pre">' + esc(r.text) + '</div>' : '') + (r && r.note ? '<div class="small muted pre">' + esc(r.note) + '</div>' : '') + (f ? '<button class="mini" data-act="photo" data-v="' + f.id + '" aria-label="看照片">' + img(f) + '</button>' : ''); }
-function rowLine(w, no, r, cur) {
-  return '<div class="li rw' + (no === cur ? ' now' : '') + '">' + tick('rowTick', no, r && r.done, '第 ' + no + ' ' + unit(w) + '完成') + '<div class="grow"><div class="nm">第 ' + no + ' ' + unit(w) + (no === cur ? '<span class="pill">現在</span>' : '') + '</div>' + recBody(r) + '</div><button class="ib" data-act="rec" data-w="' + esc(w.id) + '" data-n="' + no + '" aria-label="編輯第 ' + no + ' ' + unit(w) + '">' + ic('edit') + '</button></div>';
+function recBody(r, prev) { var f = r && r.fileId && D.files.find(function (x) { return x.id === r.fileId; }); return (r && r.text ? '<div class="pre">' + esc(r.text) + '</div>' + (r.kind === 'step' ? '' : rowHint(r.text, prev)) : '') + (r && r.note ? '<div class="small muted pre">' + esc(r.note) + '</div>' : '') + (f ? '<button class="mini" data-act="photo" data-v="' + f.id + '" aria-label="看照片">' + img(f) + '</button>' : ''); }
+function rowLine(w, no, r, cur, prev) {
+  return '<div class="li rw' + (no === cur ? ' now' : '') + '">' + tick('rowTick', no, r && r.done, '第 ' + no + ' ' + unit(w) + '完成') + '<div class="grow"><div class="nm">第 ' + no + ' ' + unit(w) + (no === cur ? '<span class="pill">現在</span>' : '') + '</div>' + recBody(r, prev) + '</div><button class="ib" data-act="rec" data-w="' + esc(w.id) + '" data-n="' + no + '" aria-label="編輯第 ' + no + ' ' + unit(w) + '">' + ic('edit') + '</button></div>';
 }
 function progressBody(w) {
   var m = mode(w), p = pct(w);
@@ -831,9 +869,9 @@ function progressBody(w) {
     }).join('') + '<div class="li"><button class="btn" data-act="newStep">' + ic('plus') + '加步驟</button><button class="btn" data-act="sheet" data-v="bulk">一次貼上多行</button></div></div>';
   }
   var t = total(w), cur = rowsMax(w) + 1, rs = rowsOf(w), last = t || Math.max(cur + 1, Object.keys(rs).reduce(function (a, k) { return rs[k].text || rs[k].note || rs[k].fileId ? Math.max(a, +k) : a; }, 0)), all = ui.allRows[w.id], from = all ? 1 : Math.max(1, Math.min(cur - 1, last - 4)), to = all ? last : Math.min(last, from + 4), h = '';
-  for (var i = from; i <= to; i++) h += rowLine(w, i, rs[i], cur);
+  for (var i = from; i <= to; i++) h += rowLine(w, i, rs[i], cur, (rs[i - 1] || {}).text);
   return '<div class="list"><div class="li"><div class="grow"><b class="mid">' + progText(w) + '</b>' + (p === null ? '' : meter(w, p)) + '</div>' + (p === null ? '' : '<b>' + p + '%</b>') + '</div>' + h +
-    '<div class="li wrap">' + (last > 5 || all ? '<button class="btn" data-act="allRows">' + (all ? '只看現在這幾' + unit(w) : '看全部 ' + last + ' ' + unit(w)) + '</button>' : '') + '<button class="btn" data-act="sheet" data-v="bulk">貼上文字圖解</button></div></div>';
+    '<div class="li wrap">' + (last > 5 || all ? '<button class="btn" data-act="allRows">' + (all ? '只看現在這幾' + unit(w) : '看全部 ' + last + ' ' + unit(w)) + '</button>' : '') + '<button class="btn pri" data-act="pad">' + ic('stitches') + '點符號寫</button><button class="btn" data-act="sheet" data-v="bulk">貼上文字圖解</button></div></div>';
 }
 function timerSec() { var t = S.timer; return t ? t.acc + (t.at ? Math.max(0, (Date.now() - Date.parse(t.at)) / 1000) : 0) : 0; }
 function clock(s) { s = Math.floor(s); return (s >= 3600 ? Math.floor(s / 3600) + ':' : '') + pad(Math.floor(s / 60) % 60) + ':' + pad(s % 60); }
@@ -856,15 +894,15 @@ function photoBody(w) {
 function infoRow(n, v) { return v ? '<div class="kv"><span class="muted">' + esc(n) + '</span><span class="pre">' + v + '</span></div>' : ''; }
 function renderWork() {
   var w = work(arg);
-  if (!w) return bar('作品', '', 'works') + '<main><div class="soon">' + ball(2, 'sleep') + '<h2>找不到這件作品</h2><p class="muted">可能已經刪除，可以到「設定」的「已刪除的作品」找回。</p><p style="margin-top:18px"><button class="btn pri" data-act="go" data-v="works">回到作品</button></p></div></main>';
+  if (!w) return bar('作品', '', 'works') + '<main><div class="soon">' + ball(2, 'sleep') + '<h2>找不到這件作品</h2><p class="muted">可能已經刪除，可以到「設定」的「已刪除的資料」找回。</p><p style="margin-top:18px"><button class="btn pri" data-act="go" data-v="works">回到作品</button></p></div></main>';
   var f = coverOf(w), src = safeUrl(w.source || '');
   var info = infoRow('鉤針', esc((w.hooks || []).join('、'))) + infoRow('線材與顏色', esc(w.yarn)) + infoRow('教學來源', src ? '<a href="' + esc(src) + '" target="_blank" rel="noopener">' + esc(src) + '</a>' : esc(w.source)) + infoRow('開始', esc(w.startDate)) + infoRow('預計完成', esc(w.dueDate)) + infoRow('實際完成', esc(w.doneDate)) +
     infoRow('資料夾', esc(w.folder)) + infoRow('標籤', esc((w.tags || []).join('、'))) + (w.custom || []).map(function (c) { return infoRow(c.k, esc(c.v)); }).join('') + infoRow('備註', esc(w.note));
   return bar(esc(w.name), '<button class="ib" data-act="fav" aria-label="收藏" aria-pressed="' + !!w.fav + '">' + ic(w.fav ? 'heartOn' : 'heart') + '</button><button class="ib" data-act="sheet" data-v="workMore" aria-label="更多操作">' + ic('more') + '</button>', 'works') +
     '<main><div class="top2">' + (f ? '<button class="cov" data-act="photo" data-v="' + f.id + '">' + img(f, true) + '</button>' : '<div class="cov tone' + hash(w.name) % 3 + '">' + cover(w) + '</div>') +
     '<div class="grow"><div class="row"><button class="pill tap" data-act="sheet" data-v="status">' + esc(stOf(w.status).n) + ic('down') + '</button>' + (w.category ? '<span class="pill">' + esc(w.category) + '</span>' : '') + '</div>' +
-    '<div class="quick four"><button data-act="count" data-v="' + esc(w.id) + '">' + ic('counter') + '計數器</button>' + (src ? '<a href="' + esc(src) + '" target="_blank" rel="noopener">' + ic('patterns') + '看教學</a>' : '') + '<button data-act="addPhoto">' + ic('camera') + '加照片</button><button data-act="editWork">' + ic('edit') + '編輯</button></div></div></div>' +
-    '<div class="blocks">' + sec('進度', progressBody(w)) + sec('製作時間', timeBody(w)) + sec('照片', photoBody(w), '<button class="btn sm" data-act="addPhoto">' + ic('plus') + '加照片</button>') +
+    '<div class="quick four"><button data-act="count" data-v="' + esc(w.id) + '">' + ic('counter') + '計數器</button>' + (patternsOf(w).length ? '<button data-act="go" data-v="pattern/' + esc(patternsOf(w)[0].id) + '">' + ic('patterns') + '看圖解</button>' : src ? '<a href="' + esc(src) + '" target="_blank" rel="noopener">' + ic('patterns') + '看教學</a>' : '') + '<button data-act="addPhoto">' + ic('camera') + '加照片</button><button data-act="editWork">' + ic('edit') + '編輯</button></div></div></div>' +
+    '<div class="blocks">' + sec('進度', progressBody(w)) + sec('圖解', patternBody(w), '<button class="btn sm" data-act="sheet" data-v="linkPatterns">' + ic('plus') + '連結圖解</button>') + sec('製作時間', timeBody(w)) + sec('照片', photoBody(w), '<button class="btn sm" data-act="addPhoto">' + ic('plus') + '加照片</button>') +
     sec('作品資料', '<div class="panel">' + (info || '<p class="muted">還沒有填其他資料。</p>') + '<p class="small muted" style="margin-top:12px">從材料庫選材料會在第四階段開放。</p></div>') + '</div></main>';
 }
 function fInput(k, label, type, extra) { return '<label class="f"><span>' + label + '</span><input type="' + (type || 'text') + '" data-f="' + k + '" value="' + esc(draft.f[k]) + '" ' + (extra || '') + '></label>'; }
@@ -924,14 +962,9 @@ Object.assign(SHEETS, {
   workMore: ['更多操作', function () { return '<div class="list"><button class="li" data-act="editWork">' + ic('edit') + '<span class="grow nm">編輯</span></button><button class="li" data-act="copyWork">' + ic('copy') + '<span class="grow"><span class="nm">複製成新作品</span><br><span class="small muted">帶走作品資料和每' + unit(work(arg)) + '的說明，進度從頭開始</span></span></button><button class="li" data-act="askDelWork">' + ic('trash') + '<span class="grow nm">刪除作品</span></button></div>'; }],
   ask: [function () { return ASK.title; }, function () { return '<p>' + ASK.text + '</p><div class="act"><button class="btn" data-act="close">取消</button><button class="btn bad" data-act="askYes">' + ASK.label + '</button></div>'; }],
   ptext: ['文字進度', function () { if (!draft) form({ text: work(arg).progress.text || '' }); return '<textarea data-f="text" aria-label="文字進度" placeholder="例如：身體完成，正在鉤左耳">' + esc(draft.f.text) + '</textarea><div class="act"><button class="btn pri" data-act="savePtext">儲存</button></div>'; }],
-  bulk: ['貼上多行內容', function () {
-    var w = work(arg), rs = rowsOf(w), next = Object.keys(rs).reduce(function (a, k) { return rs[k].text ? Math.max(a, +k) : a; }, 0) + 1;
-    if (!draft) form({ text: '', from: next });
-    return '<p>每一行會變成' + (mode(w) === 'rows' ? '一' + unit(w) : '一個步驟') + '，空白行會略過。</p>' + (mode(w) === 'rows' ? fInput('from', '從第幾' + unit(w) + '開始', 'number', 'min="1" max="2000" inputmode="numeric"') : '') + '<textarea data-f="text" aria-label="內容" style="margin-top:10px" placeholder="環形起針 6X（6）&#10;6V（12）&#10;(X, V)×6（18）">' + esc(draft.f.text) + '</textarea><div class="act"><button class="btn pri" data-act="saveBulk">加入</button></div>';
-  }],
   rec: [function () { return draft.title; }, function () {
     var ph = draft.f.fileId && D.files.find(function (x) { return x.id === draft.f.fileId; });
-    return '<label class="f"><span>' + (draft.step ? '步驟' : '做法') + '</span><textarea class="lo" data-f="text" placeholder="例如：(X, V)×6">' + esc(draft.f.text) + '</textarea></label><label class="f"><span>備註</span><textarea class="lo" data-f="note">' + esc(draft.f.note) + '</textarea></label>' +
+    return '<label class="f"><span>' + (draft.step ? '步驟' : '做法') + '</span><textarea class="lo" data-f="text" placeholder="例如：(X, V)×6">' + esc(draft.f.text) + '</textarea></label>' + (draft.step || draft.c && draft.c.kind !== 'round' && draft.c.kind !== 'row' ? '' : '<button class="btn sm" data-act="recPad">' + ic('stitches') + '點符號輸入</button>') + '<label class="f"><span>備註</span><textarea class="lo" data-f="note">' + esc(draft.f.note) + '</textarea></label>' +
       (ph ? '<div class="one">' + img(ph) + '</div>' : '') + '<div class="row"><button class="btn sm" data-act="recPhoto" data-v="1">' + ic('camera') + '拍照</button><button class="btn sm" data-act="recPhoto">' + ic('picture') + '選照片</button>' + (ph ? '<button class="btn sm" data-act="recNoPhoto">移除照片</button>' : '') + '</div>' +
       '<div class="act">' + (draft.step && draft.id ? '<button class="btn bad" data-act="delStep">刪除</button>' : '') + '<button class="btn pri" data-act="saveRecord">儲存</button></div>';
   }],
@@ -940,7 +973,7 @@ Object.assign(SHEETS, {
   photo: ['照片', function () {
     var f = D.files.find(function (x) { return x.id === draft.id; }); if (!f) return '<p>這張照片已經刪除。</p>';
     var w = f.group && work(f.workId);
-    return '<div class="one">' + img(f, true) + '</div>' + (w ? '<h3>分類</h3>' + '<div class="seg">' + Object.keys(GROUPS).map(function (g) { return '<button data-act="regroup" data-v="' + g + '" aria-pressed="' + (f.group === g) + '">' + GROUPS[g] + '</button>'; }).join('') + '</div><div class="act"><button class="btn bad" data-act="delPhoto">刪除</button><button class="btn pri" data-act="setCover"' + (w.coverId === f.id ? ' disabled' : '') + '>' + (w.coverId === f.id ? '目前的封面' : '設為封面') + '</button></div>' : '');
+    return '<div class="one zm" data-act="zoom">' + img(f, true) + '</div><p class="small muted" style="text-align:center">點圖片可以放大</p>' + (w ? '<h3>分類</h3>' + '<div class="seg">' + Object.keys(GROUPS).map(function (g) { return '<button data-act="regroup" data-v="' + g + '" aria-pressed="' + (f.group === g) + '">' + GROUPS[g] + '</button>'; }).join('') + '</div><div class="act"><button class="btn bad" data-act="delPhoto">刪除</button><button class="btn pri" data-act="setCover"' + (w.coverId === f.id ? ' disabled' : '') + '>' + (w.coverId === f.id ? '目前的封面' : '設為封面') + '</button></div>' : '');
   }],
   filter: ['篩選與排序', function () {
     function pick(k, t, l) { return l.length ? '<h3>' + t + '</h3><div class="chips in">' + l.map(function (v) { return '<button class="chip" data-act="fpick" data-k="' + k + '" data-v="' + esc(v) + '" aria-pressed="' + (ui[k] === v) + '">' + esc(v) + '</button>'; }).join('') + '</div>' : ''; }
@@ -956,13 +989,390 @@ Object.assign(SHEETS, {
   stEdit: [function () { return draft.id ? '修改狀態' : '新增狀態'; }, function () {
     var fix = draft.id === '進行中' || draft.id === '已完成';
     return fInput('n', '名稱', 'text', 'maxlength="10"') + (fix ? '' : '<div class="f"><span>算在哪一類</span>' + fSeg('t', ST_TYPES) + '</div>') + '<div class="act">' + (draft.id && !fix ? '<button class="btn bad" data-act="stDel">移除</button>' : '') + '<button class="btn pri" data-act="stSave">儲存</button></div>';
-  }],
-  trash: ['已刪除的作品', function () { return D.trash.length ? '<div class="list">' + D.trash.slice().sort(byNew('deletedAt')).map(function (w) { return '<div class="li"><span class="grow"><span class="nm">' + esc(w.name) + '</span><br><span class="small muted">' + when(w.deletedAt) + ' 刪除</span></span><button class="btn sm" data-act="untrash" data-v="' + esc(w.id) + '">還原</button></div>'; }).join('') + '</div>' : '<div class="empty">' + ball(1, 'sleep') + '<p>這裡是空的。</p></div>'; }]
+  }]
 });
 var ASK = {};
 function ask(title, text, label, fn) { ASK = { title: title, text: text, label: label, fn: fn }; openSheet('ask'); }
 
 function keepOpen() { var d = $('.sheet details'); if (d) draft.open = d.open; }
+
+/* ---------- 7C 針法資料庫 ----------
+   uses＝用掉上一圈幾針，makes＝做出幾針；空白＝不列入針數計算。
+   內建針法寫在程式裡，資料庫只存使用者改過的欄位（id 以 b- 開頭）。 */
+function dT(x, y, x2, y2, n) {   // 一支長針符號：從針腳 (x,y) 到頂端 (x2,y2)，n＝斜線數
+  var s = 'M' + x + ' ' + y + 'L' + x2 + ' ' + y2, i, k, a, b;
+  for (i = 0; i < n; i++) { k = (n > 2 ? .4 : .5) + i * .17; a = x + (x2 - x) * k; b = y + (y2 - y) * k; s += 'M' + (a - 2.4).toFixed(1) + ' ' + (b + 1.3).toFixed(1) + 'l4.8-2.6'; }
+  return s;
+}
+function dX(x, y, r) { return 'M' + (x - r) + ' ' + (y - r) + 'l' + 2 * r + ' ' + 2 * r + 'M' + (x + r) + ' ' + (y - r) + 'l' + -2 * r + ' ' + 2 * r; }
+function dCap(x, y, w) { return 'M' + (x - w) + ' ' + y + 'h' + 2 * w; }
+function dFan(xs, n, inv) { return xs.map(function (x) { return inv ? dT(x, 20, 12, 4.5, n) : dT(12, 20, x, 5, n) + dCap(x, 5, xs.length > 3 ? 1.6 : 2.6); }).join('') + (inv ? dCap(12, 4.5, 3.5) : ''); }
+function pt(d) { return '<path d="' + d + '"/>'; }
+function el(x, y, a, b, f, r) { return '<ellipse cx="' + x + '" cy="' + y + '" rx="' + a + '" ry="' + b + '"' + (f ? ' fill="currentColor"' : '') + (r ? ' transform="rotate(' + r + ' ' + x + ' ' + y + ')"' : '') + '/>'; }
+var LENS = 'M12 20.5C5 15 6 7.5 12 4.5 18 7.5 19 15 12 20.5z', BARREL = 'M8 6.5C4.5 11 7 17 12 20.5 17 17 19.5 11 16 6.5', STEM_R = 'M12 14.5q4.5.5 3.5 4-1.2 3-4.5 2-2-1-1.5-3', STEM_L = 'M12 14.5q-4.5.5-3.5 4 1.2 3 4.5 2 2-1 1.5-3', TICK = 'M9.700 13.3l4.600-2.5';
+var SICON = {
+  'b-ch': el(12, 12, 8, 4.6), 'b-sl': el(12, 12, 6, 3.8, 1), 'b-sc': pt(dX(12, 12, 5.5)), 'b-inc': pt(dX(12, 7.5, 4) + 'M5.500 13L12 20l6.500-7'), 'b-inc3': pt(dX(12, 7.5, 4) + 'M5.500 13L12 20l6.500-7M12 13.5V20'), 'b-dec': pt('M5.500 11L12 4l6.500 7' + dX(12, 16.5, 4)), 'b-dec3': pt('M5.500 11L12 4l6.500 7M12 4v6.500' + dX(12, 16.5, 4)),
+  'b-rib': pt(dX(12, 10, 5) + 'M6 19.5h12'), 'b-twist': pt(dX(12, 15, 4.5)) + el(12, 6.5, 2.2, 3), 'b-rsc': pt(dX(12, 14.5, 5) + 'M6 6q3-3.5 6 0t6 0'), 'b-fpsc': pt(dX(12, 7.5, 3.8) + STEM_R), 'b-bpsc': pt(dX(12, 7.5, 3.8) + STEM_L), 'b-lpsc': pt(dX(12, 8, 3.5) + 'M5 5v8a7 7 0 0 0 14 0V5'),
+  'b-blo': '<path d="M4.500 9.5q7.500-6 15 0" stroke-width="3.2"/><path d="M4.500 16.5q7.500-6 15 0" stroke-dasharray="1 3.5"/>', 'b-flo': '<path d="M4.500 9.5q7.500-6 15 0" stroke-dasharray="1 3.5"/><path d="M4.500 16.5q7.500-6 15 0" stroke-width="3.2"/>', 'b-mr': el(12, 12, 7.5, 7.5) + el(12, 12, 1.2, 1.2, 1),
+  'b-hdc': pt(dCap(12, 5, 5.5) + dT(12, 20, 12, 5, 0)), 'b-hdcinc': pt(dFan([6, 18], 0)), 'b-hdcinc3': pt(dFan([5, 12, 19], 0)), 'b-hdcdec': pt(dFan([6, 18], 0, 1)), 'b-hdcdec3': pt(dFan([5, 12, 19], 0, 1)), 'b-puff': pt(dCap(12, 4.5, 3.5) + LENS + 'M12 20.5v-16'), 'b-puff2': pt('M12 20.5C6 16 7 11 12 9.5 17 11 18 16 12 20.5zM12 20.5v-11' + dCap(12, 3.5, 4)) + el(12, 6.5, 2, 2.6),
+  'b-pophdc': pt(BARREL + 'M10 8.5L12 20.5 14 8.5') + el(12, 6, 4.6, 2.2), 'b-xhdc': pt(dT(6, 20, 18, 5, 0) + dT(18, 20, 6, 5, 0) + dCap(6, 5, 2.5) + dCap(18, 5, 2.5)), 'b-fphdc': pt(dCap(12, 4, 4.5) + 'M12 4v10.500' + STEM_R), 'b-bphdc': pt(dCap(12, 4, 4.5) + 'M12 4v10.500' + STEM_L), 'b-puffside': pt('M9 20.5C3.500 15 4.5 7.5 9 4.5 13.5 7.5 14 15 9 20.5zM9 20.5v-16') + el(17.5, 11, 2.2, 6, 0, 14),
+  'b-dc': pt(dCap(12, 4.5, 5.5) + dT(12, 20, 12, 4.5, 1)), 'b-tr': pt(dCap(12, 4, 5.5) + dT(12, 20.5, 12, 4, 2)), 'b-dtr': pt(dCap(12, 3.5, 5.5) + dT(12, 21, 12, 3.5, 3)), 'b-trtr': pt(dCap(12, 3, 5.5) + dT(12, 21.5, 12, 3, 4)),
+  'b-dcinc': pt(dFan([6, 18], 1)), 'b-dcinc3': pt(dFan([5, 12, 19], 1)), 'b-dcdec': pt(dFan([6, 18], 1, 1)), 'b-dcdec3': pt(dFan([5, 12, 19], 1, 1)), 'b-dcdec4': pt(dFan([3.5, 9, 15, 20.5], 1, 1)), 'b-bobble': pt(dCap(12, 4.5, 3.5) + LENS + 'M12 20.5v-16' + TICK + 'M5 14l3.500-2M15.500 12.8l3.500-2'), 'b-bobtr': pt(dCap(12, 4, 3.5) + LENS + 'M12 20.5v-16M12 20.5C8 15 9 7.5 12 4.5 15 7.5 16 15 12 20.5M5.500 11h13M6 14h12'), 'b-bob2': pt('M12 20.5C6 16 7 11 12 9.5 17 11 18 16 12 20.5zM12 20.5v-11M9.700 16.3l4.600-2.5' + dCap(12, 3.5, 4)) + el(12, 6.5, 2, 2.6),
+  'b-pop': pt(BARREL + 'M10 8.5L12 20.5 14 8.5M5.500 13.5h13') + el(12, 6, 4.6, 2.2), 'b-poptr': pt(BARREL + 'M10 8.5L12 20.5 14 8.5M12 8.5v12M5.500 12h13M6.300 15h11.400') + el(12, 6, 4.6, 2.2), 'b-xdc': pt(dT(6, 20, 18, 5, 1) + dT(18, 20, 6, 5, 1) + dCap(6, 5, 2.5) + dCap(18, 5, 2.5)), 'b-xtr': pt(dT(6, 20, 18, 5, 2) + dT(18, 20, 6, 5, 2) + dCap(6, 5, 2.5) + dCap(18, 5, 2.5)),
+  'b-xdcl': pt(dT(18, 20, 6, 5, 1) + dCap(6, 5, 2.5) + dCap(18, 5, 2.5) + 'M18 5l-4.5 5.6M10.500 14.4L6 20'), 'b-xdcr': pt(dT(6, 20, 18, 5, 1) + dCap(6, 5, 2.5) + dCap(18, 5, 2.5) + 'M6 5l4.500 5.6M13.500 14.4L18 20'), 'b-x13l': pt('M21 20L4 5M2 5h4M4 20l3-6M9 20l3-6M14 20l1-2M9.500 9L11 5M14 11l3-6M19 12l2-7M9.500 5h3M15.500 5h3'), 'b-x13r': pt('M3 20L20 5M18 5h4M20 20l-3-6M15 20l-3-6M10 20l-1-2M14.500 9L13 5M10 11L7 5M5 12L3 5M11.500 5h3M5.500 5h3'),
+  'b-fp': pt(dCap(12, 3.5, 4.5) + 'M12 3.5v11M9.700 10.3l4.600-2.5' + STEM_R), 'b-bp': pt(dCap(12, 3.5, 4.5) + 'M12 3.5v11M9.700 10.3l4.600-2.5' + STEM_L), 'b-lpdc': pt('M9 4.5h6M12 4.5v9M10 10l4-2M5 5v8a7 7 0 0 0 14 0V5'), 'b-bullion': pt(dCap(12, 3.5, 4.5) + 'M12 3.5v18') + el(12, 9.5, 3, 1.7) + el(12, 13, 3, 1.7) + el(12, 16.5, 3, 1.7),
+  'b-shell': pt(dFan([2.8, 7.4, 12, 16.6, 21.2], 1)), 'b-shell2': pt(dFan([3, 7.5, 16.5, 21], 1)) + el(12, 5.5, 2.6, 1.6), 'b-cross': pt('M12 13L5 5M12 13l7-8M12 13l-7 8M12 13l7 8M3 5h4M17 5h4M7 10l3-2.5M14 7.5l3 2.5M7 16l3 2.5M14 18.5l3-2.5') + el(12, 5, 2.6, 1.6), 'b-crosstr': pt('M12 13L5 5M12 13l7-8M12 13l-7 8M12 13l7 8M3 5h4M17 5h4M6 9.5l3-2.5M8 11.5l3-2.5M15 7l3 2.5M13 9l3 2.5M6 16.5l3 2.5M8 14.5l3 2.5M15 19l3-2.5M13 17l3-2.5') + el(12, 5, 2.6, 1.6),
+  'b-y': pt('M12 21v-8.5M12 12.5L6 5M12 12.5L18 5M4 5h4M16 5h4M9.700 18l4.600-2.5M7.500 10l3-2.5M13.500 7.5l3 2.5') + el(12, 5, 2.4, 1.5), 'b-iy': pt('M12 3.5v9M8 3.5h8M12 12.5L6 20.5M12 12.5l6 8M9.700 9.5l4.600-2.5M7.500 15.5l3 2.5M13.500 18l3-2.5'),
+  'b-picot': el(6.8, 11, 2.2, 4, 0, 14) + el(12, 5.8, 4, 2.2) + el(17.2, 11, 2.2, 4, 0, -14) + el(12, 18, 2.6, 2, 1), 'b-arch': el(6.5, 13, 2.2, 4.4, 0, 28) + el(12, 7.5, 4.2, 2.2) + el(17.5, 13, 2.2, 4.4, 0, -28), 'b-solomon': pt('M5 5C12 4 20 11 18.5 18 17 22 9 14 5 5z'), 'b-filet': pt('M5 5v15M19 5v15M2 5h6M16 5h6M3 13.5l4-2.2M17 13.5l4-2.2') + el(10, 5, 1.8, 1.4) + el(14, 5, 1.8, 1.4), 'b-mesh': pt(dX(3.8, 19, 2) + dX(20.2, 19, 2)) + el(5.5, 12.5, 1.5, 2.8, 0, 22) + el(9.3, 7.5, 1.5, 2.6, 0, 55) + el(14.7, 7.5, 1.5, 2.6, 0, -55) + el(18.5, 12.5, 1.5, 2.8, 0, -22)
+};
+var GROUP = { s: '短針', h: '中長針', d: '長針', o: '花樣' };
+/* id, 中文, 英文, 符號, 用掉幾針, 做出幾針, 其他寫法, 說明, 步驟, 分組 */
+var BUILTIN = [
+  ['b-sc', '短針', 'sc（single crochet）', 'X', 1, 1, ['sc'], '最常用的基本針，織片緊密，玩偶幾乎都用它。', '鉤針穿入針目\n鉤線拉出，針上有 2 個線圈\n再鉤線，一次穿過 2 個線圈', 's'],
+  ['b-inc', '短針加針', 'sc inc（2 sc in same st）', 'V', 1, 2, ['inc', '加針', '∨', '一針鉤二短針', '一針鉤兩短針'], '在同一個針目裡鉤 2 個短針，針數會多 1 針。', '在針目裡鉤 1 個短針\n在同一個針目再鉤 1 個短針', 's'],
+  ['b-inc3', '一針鉤三短針', '3 sc in same st', 'W', 1, 3, [], '在同一個針目裡鉤 3 個短針，針數會多 2 針。', '在同一個針目裡鉤 3 個短針', 's'],
+  ['b-dec', '短針減針', 'sc2tog', 'A', 2, 1, ['sc2tog', 'dec', '減針', '二短針併一針', '∧'], '把 2 個針目併成 1 針，針數會少 1 針。', '鉤針穿入第 1 個針目，鉤線拉出\n穿入第 2 個針目，鉤線拉出，針上有 3 個線圈\n鉤線，一次穿過 3 個線圈', 's'],
+  ['b-dec3', '三短針併一針', 'sc3tog', 'M', 3, 1, ['sc3tog'], '把 3 個針目併成 1 針，針數會少 2 針。', '依序穿入 3 個針目，每次都鉤線拉出，針上有 4 個線圈\n鉤線，一次穿過 4 個線圈', 's'],
+  ['b-hdc', '中長針', 'hdc（half double crochet）', 'T', 1, 1, ['hdc', '半長針'], '高度介於短針和長針之間。', '鉤針先繞線 1 次\n穿入針目，鉤線拉出，針上有 3 個線圈\n再鉤線，一次穿過 3 個線圈', 'h'],
+  ['b-dc', '長針', 'dc（double crochet）', 'F', 1, 1, ['dc'], '比短針高，織片較柔軟，常用在祖母方格和圍巾。', '鉤針先繞線 1 次\n穿入針目，鉤線拉出，針上有 3 個線圈\n鉤線穿過 2 個線圈\n再鉤線穿過剩下 2 個線圈', 'd'],
+  ['b-tr', '長長針', 'tr（treble crochet）', 'E', 1, 1, ['tr', '三長針'], '比長針再高一些，織片較鏤空。', '鉤針先繞線 2 次\n穿入針目，鉤線拉出，針上有 4 個線圈\n每次鉤線穿過 2 個線圈，共 3 次', 'd'],
+  ['b-ch', '鎖針', 'ch（chain）', 'CH', '', '', ['chain', '辮子針', '○'], '起針和立針常用。計算針數時不包含鎖針。', '線在鉤針上，鉤線\n從線圈中拉出', 'o'],
+  ['b-sl', '引拔針', 'sl st（slip stitch）', 'SL', '', '', ['slst', 'sl st', 'ss', '引拔', '●'], '用來接合一圈或移動位置。計算針數時不包含引拔針。', '鉤針穿入針目\n鉤線，一次穿過針目和針上的線圈', 'o'],
+  ['b-blo', '內半針', 'BLO（back loop only）', 'BLO', 0, 0, ['bl', '後半針'], '搭配其他針法使用，例如 BLO 6X。針目頂端有兩條線，只挑離自己較遠的那一條，會留下一條橫線。', '看著針目頂端的兩條線\n鉤針只穿過離自己較遠的那一條\n照原本的針法鉤完', 's'],
+  ['b-flo', '外半針', 'FLO（front loop only）', 'FLO', 0, 0, ['fl', '前半針'], '搭配其他針法使用，例如 FLO 6X。針目頂端有兩條線，只挑靠近自己的那一條。', '看著針目頂端的兩條線\n鉤針只穿過靠近自己的那一條\n照原本的針法鉤完', 's'],
+  ['b-mr', '環形起針', 'magic ring', 'MR', 0, 0, ['環起', '魔術環'], '從中心往外鉤圓形時的起頭，中間可以完全收緊。', '線在手指上繞一圈\n鉤針穿入線環，鉤線拉出\n鉤 1 個鎖針固定\n在線環裡鉤第一圈的針目\n拉緊線頭，把中心收小', 'o'],
+  ['b-rib', '短針條針', 'sc in back loop', '', 1, 1, ['條針', '稜針', '筋編'], '短針只挑內半針，織片會出現橫條。每段翻面往返鉤時稱為稜針，會形成立體的條紋。', '只穿過針目離自己較遠的那一條線\n照短針鉤完', 's'],
+  ['b-twist', '扭短針', 'twisted sc', '', 1, 1, [], '短針扭轉半圈後再完成，常用來收邊。', '穿入針目，鉤線拉出\n把鉤針轉一圈，讓線圈扭轉\n鉤線，一次穿過 2 個線圈', 's'],
+  ['b-rsc', '逆短針', 'reverse sc（crab stitch）', 'RSC', 1, 1, ['反短針'], '往反方向鉤短針，常用來收邊。', '不翻面，往右邊的下一個針目穿入\n鉤線拉出，針上有 2 個線圈\n鉤線，一次穿過 2 個線圈', 's'],
+  ['b-fpsc', '表引短針', 'FPsc（front post sc）', 'FPSC', 1, 1, ['外鉤短針'], '從正面繞過下方針目的針柱鉤短針，紋路會凸出來。', '從正面右側穿入，繞過針柱，再從正面左側穿出\n鉤線拉出，照短針鉤完', 's'],
+  ['b-bpsc', '裏引短針', 'BPsc（back post sc）', 'BPSC', 1, 1, ['內鉤短針'], '從背面繞過下方針目的針柱鉤短針，紋路會凹進去。', '從背面右側穿入，繞過針柱，再從背面左側穿出\n鉤線拉出，照短針鉤完', 's'],
+  ['b-lpsc', '短針環形針', 'loop stitch（sc）', '', 1, 1, ['短針圈圈針'], '在織片背面留下線圈，像毛茸茸的捲毛。', '鉤針穿入針目\n用左手中指把線往下壓，留出一個線圈\n鉤住線拉出，再照短針鉤完', 's'],
+  ['b-hdcinc', '中長針加針', 'hdc inc', 'TV', 1, 2, ['一針鉤二中長針'], '在同一個針目裡鉤 2 個中長針。', '在同一個針目裡鉤 2 個中長針', 'h'],
+  ['b-hdcinc3', '一針鉤三中長針', '3 hdc in same st', 'TW', 1, 3, [], '在同一個針目裡鉤 3 個中長針。', '在同一個針目裡鉤 3 個中長針', 'h'],
+  ['b-hdcdec', '中長針減針', 'hdc2tog', 'TA', 2, 1, ['hdc2tog', '二中長針併一針'], '把 2 個中長針併成 1 針。', '繞線，穿入第 1 個針目，鉤線拉出\n繞線，穿入第 2 個針目，鉤線拉出，針上有 5 個線圈\n鉤線，一次穿過 5 個線圈', 'h'],
+  ['b-hdcdec3', '三中長針併一針', 'hdc3tog', 'TM', 3, 1, ['hdc3tog'], '把 3 個中長針併成 1 針。', '每次繞線後穿入下一個針目，鉤線拉出，共 3 次\n鉤線，一次穿過針上所有線圈', 'h'],
+  ['b-puff', '中長針玉針', '3 hdc cluster（puff）', 'PUFF', 1, 1, ['ps', '泡芙針', '中長針棗形針'], '在同一個針目拉出多個線圈再合成一針，摸起來蓬鬆。常見是 3 個中長針。', '繞線，穿入針目，拉出較長的線圈\n在同一個針目重複，共 3 次\n鉤線，一次穿過針上所有線圈', 'h'],
+  ['b-puff2', '變化中長針玉針', 'puff variation', '', 1, 1, ['變化中長針棗形針'], '收針分成兩次，頂端比較緊實。', '照中長針玉針拉出所有線圈\n鉤線，穿過線圈但留下最後 1 個\n再鉤線，穿過剩下 2 個線圈', 'h'],
+  ['b-puffside', '蓬鬆玉針', 'puff stitch variation', '', 1, 1, ['蓬鬆棗形針'], '先做一個玉針，再從側面拉出線圈一起收，形狀更膨。', '依圖解指定的次數，在同一個針目拉出長線圈\n鉤線收起來\n依圖解從側面再拉線圈，一起收成一針', 'h'],
+  ['b-pophdc', '中長針爆米花針', '5 hdc popcorn', '', 1, 1, [], '鉤 5 個中長針後，把頭尾接起來，會凸出來。', '在同一個針目鉤 5 個中長針\n取下鉤針，從第 1 針頂端穿入，再穿回剛才的線圈\n把線圈拉出\n鉤 1 個鎖針固定', 'h'],
+  ['b-xhdc', '中長針交叉針', 'crossed hdc', '', 2, 2, ['中長針交叉'], '跳過 1 針先鉤下一針，再回頭鉤跳過的那一針。', '跳過 1 個針目，在下一個針目鉤 1 個中長針\n回到跳過的針目，再鉤 1 個中長針', 'h'],
+  ['b-fphdc', '表引中長針', 'FPhdc（front post hdc）', 'FPHDC', 1, 1, ['外鉤中長針'], '從正面繞過針柱鉤中長針，紋路會凸出來。', '鉤針先繞線 1 次\n從正面右側穿入，繞過針柱，再從正面左側穿出\n鉤線拉出，照中長針鉤完', 'h'],
+  ['b-bphdc', '裏引中長針', 'BPhdc（back post hdc）', 'BPHDC', 1, 1, ['內鉤中長針'], '從背面繞過針柱鉤中長針，紋路會凹進去。', '鉤針先繞線 1 次\n從背面右側穿入，繞過針柱，再從背面左側穿出\n鉤線拉出，照中長針鉤完', 'h'],
+  ['b-dtr', '三卷長針', 'dtr（double treble crochet）', 'DTR', 1, 1, ['四長針', '三螺旋長針'], '比長長針再高一些。', '鉤針先繞線 3 次\n穿入針目，鉤線拉出，針上有 5 個線圈\n每次鉤線穿過 2 個線圈，共 4 次', 'd'],
+  ['b-trtr', '四卷長針', 'trtr（triple treble crochet）', 'TRTR', 1, 1, [], '很高的針目，常用在大片鏤空花樣。', '鉤針先繞線 4 次\n穿入針目，鉤線拉出，針上有 6 個線圈\n每次鉤線穿過 2 個線圈，共 5 次', 'd'],
+  ['b-dcinc', '長針加針', 'dc inc', 'FV', 1, 2, ['一針鉤二長針'], '在同一個針目裡鉤 2 個長針。', '在同一個針目裡鉤 2 個長針', 'd'],
+  ['b-dcinc3', '一針鉤三長針', '3 dc in same st', 'FW', 1, 3, [], '在同一個針目裡鉤 3 個長針，針數會多 2 針。', '在同一個針目裡鉤 3 個長針', 'd'],
+  ['b-dcdec', '長針減針', 'dc2tog', 'FA', 2, 1, ['dc2tog', '二長針併一針'], '把 2 個長針併成 1 針。', '鉤 1 個長針，留下最後一次不穿過\n在下一個針目重複一次，針上有 3 個線圈\n鉤線，一次穿過 3 個線圈', 'd'],
+  ['b-dcdec3', '三長針併一針', 'dc3tog', 'FM', 3, 1, ['dc3tog'], '把 3 個長針併成 1 針，針數會少 2 針。', '在 3 個針目各鉤 1 個長針，都留下最後一次不穿過\n針上有 4 個線圈\n鉤線，一次穿過 4 個線圈', 'd'],
+  ['b-dcdec4', '四長針併一針', 'dc4tog', '', 4, 1, ['dc4tog'], '把 4 個長針併成 1 針。', '在 4 個針目各鉤 1 個長針，都留下最後一次不穿過\n針上有 5 個線圈\n鉤線，一次穿過 5 個線圈', 'd'],
+  ['b-bobble', '長針玉針', '3 dc cluster（bobble）', 'BO', 1, 1, ['玉針', '棗形針', '枣形针', '長針棗形針'], '在同一個針目鉤多個未完成的長針，再一次收起來。常見是 3 個長針。', '鉤 1 個長針，留下最後一次不穿過\n在同一個針目重複，共 3 次\n鉤線，一次穿過針上所有線圈', 'd'],
+  ['b-bob2', '變化長針玉針', 'dc cluster variation', '', 1, 1, ['變化長針棗形針'], '收針分成兩次，頂端比較緊實。', '照長針玉針鉤好未完成的長針\n鉤線，穿過線圈但留下最後 1 個\n再鉤線，穿過剩下 2 個線圈', 'd'],
+  ['b-bobtr', '長長針玉針', '5 tr cluster', '', 1, 1, ['長長針棗形針'], '用 5 個長長針做成的大玉針。', '鉤 1 個長長針，留下最後一次不穿過\n在同一個針目重複，共 5 次\n鉤線，一次穿過針上所有線圈', 'd'],
+  ['b-pop', '爆米花針', '5 dc popcorn', 'PC', 1, 1, ['長針爆米花針'], '鉤 5 個長針後，把頭尾接起來，會明顯凸出。', '在同一個針目鉤 5 個長針\n取下鉤針，從第 1 個長針頂端穿入，再穿回剛才的線圈\n把線圈拉出\n鉤 1 個鎖針固定', 'd'],
+  ['b-poptr', '長長針爆米花針', '6 tr popcorn', '', 1, 1, [], '用 6 個長長針做成，凸起更大。', '在同一個針目鉤 6 個長長針\n取下鉤針，從第 1 針頂端穿入，再穿回剛才的線圈\n把線圈拉出\n鉤 1 個鎖針固定', 'd'],
+  ['b-fp', '表引長針', 'FPdc（front post dc）', 'FPDC', 1, 1, ['外鉤長針', '正拉針'], '從正面繞過下方針目的針柱，紋路會凸出來。', '鉤針先繞線 1 次\n從正面右側穿入，繞過針柱，再從正面左側穿出\n鉤線拉出，照長針鉤完', 'd'],
+  ['b-bp', '裏引長針', 'BPdc（back post dc）', 'BPDC', 1, 1, ['內鉤長針', '反拉針'], '從背面繞過下方針目的針柱，紋路會凹進去。', '鉤針先繞線 1 次\n從背面右側穿入，繞過針柱，再從背面左側穿出\n鉤線拉出，照長針鉤完', 'd'],
+  ['b-xdc', '長針交叉針', '2 crossed dc', '', 2, 2, ['二長針交叉', '長針交叉'], '跳過 1 針先鉤下一針，再回頭鉤跳過的那一針。', '跳過 1 個針目，在下一個針目鉤 1 個長針\n回到跳過的針目，再鉤 1 個長針，包住前一針', 'd'],
+  ['b-xtr', '長長針交叉針', '2 crossed tr', '', 2, 2, ['長長針交叉'], '用長長針做的交叉針。', '跳過 1 個針目，在下一個針目鉤 1 個長長針\n回到跳過的針目，再鉤 1 個長長針', 'd'],
+  ['b-xdcl', '左上長針交叉', 'left crossed dc', '', 2, 2, ['長針左上交叉'], '往左斜的那一針在上面，兩針不互相包住。', '跳過 1 個針目，在下一個針目鉤 1 個長針\n依圖解從前方或後方回到跳過的針目，再鉤 1 個長針\n確認往左斜的針目在上面', 'd'],
+  ['b-xdcr', '右上長針交叉', 'right crossed dc', '', 2, 2, ['長針右上交叉'], '往右斜的那一針在上面，兩針不互相包住。', '跳過 1 個針目，在下一個針目鉤 1 個長針\n依圖解從前方或後方回到跳過的針目，再鉤 1 個長針\n確認往右斜的針目在上面', 'd'],
+  ['b-x13l', '左上一對三交叉', '1 over 3 crossed dc（left）', '', 4, 4, ['長針左上一對三交叉'], '1 個長針和 3 個長針交叉，往左斜的針目在上面。', '依圖解跳過指定的針目，先鉤一邊的長針\n再回到跳過的針目，鉤另一邊的長針\n確認往左斜的針目在上面', 'd'],
+  ['b-x13r', '右上一對三交叉', '1 over 3 crossed dc（right）', '', 4, 4, ['長針右上一對三交叉'], '1 個長針和 3 個長針交叉，往右斜的針目在上面。', '依圖解跳過指定的針目，先鉤一邊的長針\n再回到跳過的針目，鉤另一邊的長針\n確認往右斜的針目在上面', 'd'],
+  ['b-lpdc', '長針環形針', 'loop stitch（dc）', '', 1, 1, ['長針圈圈針'], '用長針做的線圈針，線圈會留在背面。', '繞線，穿入針目\n用左手中指把線往下壓，留出一個線圈\n鉤住線拉出，再照長針鉤完', 'd'],
+  ['b-bullion', '卷針', 'bullion stitch', '', 1, 1, ['長針卷針'], '在鉤針上繞很多圈再一次穿過，像一條小麻花。', '依圖解在鉤針上繞線多次\n穿入針目，鉤線拉出\n鉤線，一次穿過所有繞線\n再鉤線完成', 'd'],
+  ['b-shell', '松針', '5 dc shell', 'SH', '', '', ['松編', '扇形針'], '在同一個針目鉤 5 個長針，展開像扇子。前後常會跳過幾針，所以不計算針數。', '先跳過圖解指定的針目\n在同一個針目鉤 5 個長針（依圖解增減）\n再跳過指定的針目，用短針或引拔針固定', 'o'],
+  ['b-shell2', '貝殼針', 'shell with chain', '', '', '', [], '和松針相似，中間多了鎖針，會有一個小洞。', '在同一個針目鉤 2 個長針\n鉤鎖針（數量依圖解）\n在同一個針目再鉤 2 個長針', 'o'],
+  ['b-cross', '十字針', 'cross stitch（dc）', '', '', '', ['長針十字針'], '兩個長針交叉成十字，中間有鎖針。', '繞線 2 次，穿入針目，鉤線拉出，穿過 2 個線圈\n繞線，跳過指定針目後穿入，鉤線拉出\n每次穿過 2 個線圈，直到完成\n鉤指定數量的鎖針，再於交叉處鉤 1 個長針', 'o'],
+  ['b-crosstr', '長長針十字針', 'cross stitch（tr）', '', '', '', [], '用長長針做的十字針，花樣更大。', '照十字針的做法，每一支改成長長針的高度\n繞線次數和鎖針數量依圖解', 'o'],
+  ['b-y', 'Y字針', 'Y stitch', '', '', '', [], '一支長的針目上再長出一支，形狀像 Y。', '鉤 1 個長長針\n鉤指定數量的鎖針\n在長長針的中間鉤 1 個長針', 'o'],
+  ['b-iy', '反Y字針', 'inverted Y stitch', '', '', '', [], '下面兩支、上面一支，形狀像倒過來的 Y。', '繞線 2 次，穿入第 1 個針目，鉤線拉出，穿過 2 個線圈\n繞線，穿入第 2 個指定針目，鉤線拉出，穿過 2 個線圈\n把兩支合起來，再照長針鉤完', 'o'],
+  ['b-picot', '結粒針', 'ch-3 picot', 'PICOT', '', '', ['小鏈針', '小鍊針'], '花邊上的小圓粒，常用 3 個鎖針。', '鉤 3 個鎖針\n鉤針穿回圖解指定的位置\n鉤引拔針', 'o'],
+  ['b-arch', '三鎖針橋', 'ch-3 arch', '', '', '', ['變化結粒針', '變化的結粒針'], '用 3 個鎖針形成小拱橋，常用在花邊。', '鉤 3 個鎖針\n在圖解指定的位置鉤短針固定', 'o'],
+  ['b-solomon', '七寶針', "Solomon's knot", '', '', '', [], '拉長的線圈加上短針固定，織片很輕薄。', '把針上的線圈拉長\n鉤線拉出 1 個鎖針\n鉤針穿入鎖針後方的線，鉤 1 個短針固定', 'o'],
+  ['b-filet', '方格花樣', 'filet crochet', '', '', '', ['方眼編'], '長針和鎖針排成一格一格的鏤空方格。', '鉤 1 個長針\n鉤 2 個鎖針，跳過 2 個針目\n再鉤 1 個長針，重複', 'o'],
+  ['b-mesh', '網狀花樣', 'chain mesh', '', '', '', ['網編', '波浪網'], '用鎖針拱橋做成的網子。', '鉤指定數量的鎖針\n跳過指定的針目，鉤 1 個短針固定\n重複到這一段結束', 'o']
+].map(function (x) { return { id: x[0], builtin: true, nameZh: x[1], nameEn: x[2], symbol: x[3], uses: x[4], makes: x[5], alias: x[6], desc: x[7], steps: x[8], group: x[9], icon: '', note: '', fileIds: [], fav: false, createdAt: '', deletedAt: '' }; });
+var PAD_FIRST = ['b-sc', 'b-inc', 'b-dec', 'b-inc3', 'b-dec3', 'b-hdc', 'b-dc', 'b-tr', 'b-ch', 'b-sl', 'b-blo', 'b-flo', 'b-mr'];
+function withBuiltin(stored) {
+  var m = {}; stored.forEach(function (s) { m[s.id] = s; });
+  return BUILTIN.map(function (b) { return Object.assign({}, b, m[b.id]); }).concat(stored.filter(function (s) { return !BUILTIN.some(function (b) { return b.id === s.id; }); }));
+}
+function stitch(id) { return D.stitches.find(function (s) { return s.id === id; }); }
+/* 圖案：空白＝用原本的；b-…＝選另一個內建圖案；p:…＝自己畫的線條 */
+function iconOf(s) { var k = String(s.icon || ''); return /^p:[MLl\d.\s-]+$/.test(k) ? pt(k.slice(2)) : SICON[k] || SICON[s.id] || ''; }
+function svgIcon(h, cls) { return '<svg class="ico sy ' + (cls || '') + '" viewBox="0 0 24 24" aria-hidden="true">' + h + '</svg>'; }
+function sicon(s, cls) { var h = iconOf(s); return h ? svgIcon(h, cls) : '<b class="slet ' + (cls || '') + '">' + esc(s.symbol || s.nameZh.slice(0, 1)) + '</b>'; }
+function key(s) { return s.symbol || s.nameZh; }
+function countText(s) { return s.makes === '' || s.makes == null ? '不列入針數' : Number(s.uses) === 0 && Number(s.makes) === 0 ? '不增加針數' : '用掉 ' + s.uses + ' 針，做出 ' + s.makes + ' 針'; }
+
+/* ---------- 7D 看懂文字圖解 ---------- */
+var VOC = null, READ = {};
+function voc() {
+  if (VOC) return VOC;
+  var m = {}, sy = [];
+  function add(k, s) { k = String(k || '').trim().toUpperCase(); if (k && !m[k]) m[k] = s; }
+  D.stitches.filter(function (s) { return !s.builtin; }).concat(D.stitches.filter(function (s) { return s.builtin; })).forEach(function (s) { add(s.symbol, s); sy.push(key(s)); });
+  D.stitches.forEach(function (s) { add(s.nameZh, s); add(s.nameZh.replace(/\s/g, ''), s); (s.alias || []).forEach(function (a) { add(a, s); }); });
+  READ = {};
+  return VOC = { m: m, lit: Object.keys(m).filter(function (k) { return !/^[A-Z]+$/.test(k); }).sort(function (a, b) { return b.length - a.length; }), sym: sy.sort(function (a, b) { return b.length - a.length; }) };
+}
+function half(s) { return String(s).replace(/[０-９Ａ-Ｚａ-ｚ]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 65248); }).replace(/[（［【\[]/g, '(').replace(/[）］】\]]/g, ')'); }
+/* 讀一圈：回傳針法名稱、針數；有看不懂的字就回傳 null，原文照樣保留 */
+function readRow(text) {
+  var v = voc(); if (Object.prototype.hasOwnProperty.call(READ, text)) return READ[text];
+  var s = half(text).trim(), say = null, dm = /\s*(?:\(\s*共?\s*(\d+)\s*(?:針|针|sts?)?\s*\)|[=＝]\s*(\d+)\s*(?:針|针|sts?)?|共\s*(\d+)\s*(?:針|针))\s*[.。]?$/i.exec(s);
+  if (dm && dm.index > 0) { say = Number(dm[1] || dm[2] || dm[3]); s = s.slice(0, dm.index); }
+  var i = 0, bad = false;
+  function skip() { while (i < s.length && /[\s,，、+.。;；]/.test(s[i])) i++; }
+  function num() { var m = /^\d+/.exec(s.slice(i)); if (!m) return 0; i += m[0].length; return Number(m[0]); }
+  function times() {   // ×6、*6、x6、重複 6 次
+    var m = /^\s*(?:[×✕*＊]|x(?=\s*\d)|重[複复])\s*(\d+)\s*(?:次|組|组|遍)?/i.exec(s.slice(i)); if (!m) return 0; i += m[0].length; return Number(m[1]);
+  }
+  function one() {   // 一種針法，可能一次讀出好幾個（例如 XXV）
+    var r = s.slice(i), up = r.toUpperCase(), k, run, out = [], j, l;
+    for (j = 0; j < v.lit.length; j++) if (up.indexOf(v.lit[j]) === 0) { i += v.lit[j].length; return [v.m[v.lit[j]]]; }
+    run = /^[A-Za-z]+/.exec(r); if (!run) return null; k = run[0].toUpperCase();
+    if (v.m[k]) { i += k.length; return [v.m[k]]; }
+    if (run[0] !== k && !/^[xva]+$/.test(run[0])) return null;
+    for (j = 0; j < k.length; j += l) { for (l = k.length - j; l > 0 && !v.m[k.substr(j, l)]; l--); if (!l) return null; out.push(v.m[k.substr(j, l)]); }
+    i += k.length; return out;
+  }
+  function seq(inner) {
+    var out = [], n, g, st, t;
+    for (;;) {
+      skip(); if (i >= s.length) { if (inner) bad = true; return out; }
+      if (s[i] === ')') { if (!inner) bad = true; return out; }
+      n = num(); if (n) { t = /^\s*(個|个|針|针)?\s*/.exec(s.slice(i)); i += t[0].length; }
+      if (s[i] === '(') { i++; g = seq(true); if (bad) return out; i++; t = times(); out.push({ g: g, n: (n || 1) * (t || 1) }); continue; }
+      if (s[i] === '×' && !/^×\s*\d/.test(s.slice(i))) { i++; st = [v.m.X || v.m['短針']]; } else st = one();
+      if (!st || !st[0]) { bad = true; return out; }
+      if (!n) { t = times(); if (!t && /^\d+(?!\s*[\dA-Za-z(\u4e00-\u9fff])/.test(s.slice(i))) t = num(); n = t || 1; if (t && st.length > 1) { bad = true; return out; } st.forEach(function (x) { out.push({ s: x, n: n }); }); }
+      else st.forEach(function (x, k) { out.push({ s: x, n: k ? 1 : n }); });
+    }
+  }
+  var tree = seq(false), res = null;
+  if (!bad && tree.length) {
+    var loose = false;
+    var sum = function (l) { return l.reduce(function (a, x) { var y; if (x.g) y = sum(x.g); else { if (x.s.makes === '' || x.s.makes == null) loose = true; y = { u: Number(x.s.uses) || 0, m: Number(x.s.makes) || 0 }; } return { u: a.u + y.u * x.n, m: a.m + y.m * x.n }; }, { u: 0, m: 0 }); };
+    var words = function (l) { return l.map(function (x) { return x.g ? '（' + words(x.g) + '）' + (x.n > 1 ? '×' + x.n : '') + '、' : (x.n > 1 ? x.n + ' ' : '') + x.s.nameZh + (x.s.id === 'b-blo' || x.s.id === 'b-flo' ? ' ' : '、'); }).join('').replace(/[、 ]$/, ''); };
+    var t = sum(tree); res = { uses: t.u, makes: t.m, loose: loose, words: words(tree), say: say };
+  }
+  return READ[text] = res;
+}
+/* 顯示在一圈下面的小字：中文說明、針數和提醒 */
+function rowHint(text, prev) {
+  var r = text && readRow(text), p = prev && readRow(prev), w = '';
+  if (!r) return '';
+  if (r.say !== null && !r.loose && r.makes && r.say !== r.makes) w = '圖解寫 ' + r.say + ' 針，算起來是 ' + r.makes + ' 針';
+  else if (p && !p.loose && !r.loose && p.makes && r.uses && p.makes !== r.uses) w = '上一圈有 ' + p.makes + ' 針，這圈用了 ' + r.uses + ' 針';
+  return '<div class="small muted">' + esc(r.words) + (r.makes ? '・共 ' + r.makes + ' 針' : '') + '</div>' + (w ? '<div class="small hint">' + w + '</div>' : '');
+}
+/* 把整段文字切成一圈一圈：認得 R1、第 1 圈、1.、R4-6；沒有圈數時，一行就是一圈 */
+function splitPattern(text, from) {
+  var rows = [], cur = null, off = 0, last = 0, res = { rows: rows, marked: false, again: false, skipped: [] };
+  var NUM = '(\\d{1,4})(?:\\s*[-~～–至到]\\s*(?:R|第)?\\s*(\\d{1,4}))?';
+  var RE = new RegExp('(^|[\\s;；。,，])(?:第\\s*' + NUM + '\\s*[圈行排段]|R(?:nd|ow|ound)?s?\\.?\\s*' + NUM + '(?![\\dA-Za-z]))\\s*[:：.、)）]?', 'gi'), RL = new RegExp('^\\s*' + NUM + '\\s*(?:[:：.、）]|\\)(?!\\s*[×*x]))\\s*(?=\\S)');
+  var lines = String(text).split(/\r?\n/).map(function (x) { return x.trim(); }).filter(Boolean);
+  function open(a, b) {
+    a = Number(a); b = Number(b || a); if (b < a) b = a;
+    if (a + off <= last) { off = last; if (a === 1) res.again = true; }
+    cur = { a: a + off, b: Math.min(b + off, 2000), t: '' }; last = cur.b; rows.push(cur); res.marked = true;
+  }
+  lines.forEach(function (ln) {
+    var h = half(ln), m, p = 0, hits = []; RE.lastIndex = 0;
+    while ((m = RE.exec(h))) { hits.push({ s: m.index + m[1].length, e: m.index + m[0].length, a: m[2] || m[4], b: m[3] || m[5] }); if (m[0] === '') RE.lastIndex++; }
+    if (!hits.length && (m = RL.exec(h))) hits.push({ s: 0, e: m[0].length, a: m[1], b: m[2] });
+    if (!hits.length) { if (cur) cur.t += (cur.t ? ' ' : '') + ln; else res.skipped.push(ln); return; }
+    if (hits[0].s > 0) { p = ln.slice(0, hits[0].s).trim(); if (cur) cur.t += (cur.t ? ' ' : '') + p; else if (p) res.skipped.push(p); }
+    hits.forEach(function (x, i) { open(x.a, x.b); cur.t = ln.slice(x.e, i + 1 < hits.length ? hits[i + 1].s : undefined).replace(/[\s;；,，]+$/, '').trim(); });
+  });
+  if (!res.marked) {
+    res.skipped = []; from = Math.max(1, Math.floor(Number(from) || 1));
+    lines.reduce(function (a, l) { return a.concat(l.split(/[;；]/)); }, []).map(function (x) { return x.trim(); }).filter(Boolean).forEach(function (t, i) { rows.push({ a: from + i, b: from + i, t: t }); });
+  }
+  res.list = []; rows.forEach(function (r) { if (r.t) for (var n = r.a; n <= r.b; n++) res.list.push({ no: n, text: r.t }); });
+  return res;
+}
+
+/* ---------- 7E 符號鍵盤 ---------- */
+function padGet(n) { return draft.w ? rowsOf(draft.w)[n] : logOf(draft.c, n); }
+function padUnit() { return draft.w ? unit(draft.w) : KINDS[draft.c.kind][1]; }
+function openPad(w, c, n) {
+  if (!n) { var rs = rowsOf(w); n = Object.keys(rs).reduce(function (a, k) { return rs[k].text ? Math.max(a, +k) : a; }, 0) + 1; }
+  draft = { pad: true, w: w, c: c, no: Math.min(n, 2000), tab: 'c', kb: false }; draft.t = (padGet(draft.no) || {}).text || ''; openSheet('pad'); padFocus();
+}
+function padFocus() { var t = $('#pt'); if (t) { t.focus({ preventScroll: true }); t.setSelectionRange(t.value.length, t.value.length); } }
+function padCommit() {
+  var t = draft.t.trim(), old = (padGet(draft.no) || {}).text || '', w = draft.w; if (t === old) return;
+  if (w) {
+    saveRow(w, draft.no, { text: t });
+    if (total(w) && draft.no > total(w)) draft.w = saveRec('works', { id: w.id, progress: Object.assign({}, w.progress, { total: draft.no }) });
+  } else saveRec('counterLogs', { id: draft.c.id + '-' + draft.no, counterId: draft.c.id, workId: draft.c.workId, value: draft.no, text: t });
+}
+function padGo(n) { if (n < 1 || n > 2000) return; padCommit(); draft.no = n; draft.t = (padGet(n) || {}).text || ''; drawSheet(); padFocus(); }
+function padInfo() {
+  var pv = draft.no > 1 ? (padGet(draft.no - 1) || {}).text : '', t = draft.t.trim();
+  return !t ? '<div class="small muted">點下面的符號，寫這一' + padUnit() + '的做法。</div>' : rowHint(t, pv) || '<div class="small muted">這段文字會照原樣保留。</div>';
+}
+function endSym(s) { return voc().sym.find(function (y) { return s.slice(-y.length).toUpperCase() === y.toUpperCase(); }); }
+/* 按下一個鍵：自動補逗號；同一個符號連按會變成 2X、3X；括號後面的數字會變成 ×6 */
+function padType(b, k, isSym) {
+  var y = endSym(b), m, need = b && !/[(,，、×*\s]$/.test(b) && (y || !/\d$/.test(b) || /[)×*]\s*\d+$/.test(b)) ? ', ' : '';
+  if (isSym) {
+    if (/(BLO|FLO)$/.test(b) && !/^(BLO|FLO)$/.test(k)) return b + ' ' + k;   // 內半針、外半針後面接針法
+    if (y && y.toUpperCase() === k.toUpperCase()) { m = /(^|[^\d×*])(\d*)$/.exec(b.slice(0, -y.length)); if (m && (!m[1] || /[\s(,，、]/.test(m[1]))) return b.slice(0, b.length - y.length - m[2].length) + ((Number(m[2]) || 1) + 1) + k; }
+    return b + need + k;
+  }
+  if (/\d/.test(k)) return b + (y ? ', ' : /\)$/.test(b) ? '×' : '') + k;
+  if (k === '(') return b + need + k;
+  if (k === ',') return b && !/[(,\s]$/.test(b) ? b + ', ' : b;
+  if (k === 'del') { if (/, $/.test(b)) return b.slice(0, -2); return y ? b.slice(0, -y.length) : b.slice(0, -1); }
+  return b + k;
+}
+function padPress(k, isSym) {
+  var t = $('#pt'), a = t.selectionStart, z = t.selectionEnd, b = t.value.slice(0, a), e = t.value.slice(z), n = a !== z && k === 'del' ? b : padType(b, k, isSym);
+  if ((n + e).length > 500) return;
+  t.value = draft.t = n + e; t.setSelectionRange(n.length, n.length); t.scrollTop = t.scrollHeight; $('#pinfo').innerHTML = padInfo();
+}
+function padTabs() { return [['c', '常用']].concat(Object.keys(GROUP).map(function (k) { return [k, GROUP[k]]; })).map(function (t) { return chip('padTab', t[0], t[1], draft.tab === t[0]); }).join(''); }
+function padKeys() {   // 常用：基本針法，加上收藏的和自己新增的
+  var first = PAD_FIRST.map(stitch).filter(Boolean), l = draft.tab === 'c' ? first.concat(D.stitches.filter(function (s) { return first.indexOf(s) < 0 && (!s.builtin || s.fav); })) : D.stitches.filter(function (s) { return (s.group || 'o') === draft.tab; });
+  return l.map(function (s) { var h = iconOf(s); return '<button data-act="pk" data-s="1" data-v="' + esc(key(s)) + '" aria-label="' + esc(s.nameZh) + '">' + (h ? svgIcon(h) : '') + (s.symbol ? '<b' + (s.symbol.length > 2 ? ' class="lg"' : '') + '>' + esc(s.symbol) + '</b>' : '') + '<span>' + esc(s.nameZh) + '</span></button>'; }).join('') + '<button data-act="padNew" class="mo">' + ic('plus') + '<span>新增符號</span></button>';
+}
+
+/* ---------- 7F 針法頁 ---------- */
+function seen(list, q, f) { q = q.trim().toLowerCase(); return q ? list.filter(function (x) { return f(x).join(' ').toLowerCase().indexOf(q) >= 0; }) : list; }
+function sText(s) { return [s.nameZh, s.nameEn, s.symbol, s.desc, s.note].concat(s.alias || []); }
+function stitchRows(l) { return '<div class="list">' + l.map(function (s) { return '<button class="li" data-act="stitch" data-v="' + esc(s.id) + '"><span class="sw tone1">' + sicon(s) + '</span><span class="grow"><span class="nm">' + esc(s.nameZh) + '</span><br><span class="small muted">' + esc(s.nameEn) + '</span></span>' + (s.fav ? '<span class="lov">' + ic('heartOn') + '</span>' : '') + (s.symbol ? '<span class="pill">' + esc(s.symbol) + '</span>' : '') + '</button>'; }).join('') + '</div>'; }
+function stitchList() {
+  var l = seen(D.stitches, ui.sq, sText).filter(function (s) { return ui.sf === 'fav' ? s.fav : ui.sf === 'mine' ? !s.builtin : ui.sf ? (s.group || 'o') === ui.sf : true; });
+  l = l.filter(function (s) { return !s.builtin; }).concat(l.filter(function (s) { return s.builtin; }));
+  return l.length ? stitchRows(l) : '<div class="soon">' + ball(1, 'sleep') + '<h2>' + (ui.sf === 'mine' && !ui.sq ? '還沒有自己的針法' : ui.sf === 'fav' && !ui.sq ? '還沒有收藏的針法' : '找不到這個針法') + '</h2><p style="margin-top:14px"><button class="btn pri" data-act="newStitch">' + ic('plus') + '新增針法</button></p></div>';
+}
+function renderStitches() {
+  return bar('針法', '<button class="ib on" data-act="newStitch" aria-label="新增針法">' + ic('plus') + '</button>') + '<main>' + memNote() + '<input type="search" id="sq" placeholder="找名稱、英文或符號" aria-label="找針法" value="' + esc(ui.sq) + '">' +
+    '<div class="chips">' + chip('sfil', '', '全部', !ui.sf) + chip('sfil', 'fav', '收藏', ui.sf === 'fav') + chip('sfil', 'mine', '我新增的', ui.sf === 'mine') + Object.keys(GROUP).map(function (k) { return chip('sfil', k, GROUP[k], ui.sf === k); }).join('') + '</div><div id="sfound">' + stitchList() + '</div></main>';
+}
+function filesOf(x) { return (x.fileIds || []).map(function (i) { return D.files.find(function (f) { return f.id === i; }); }).filter(Boolean); }
+function isPdf(f) { return f.type === 'application/pdf'; }
+function fFiles(pdf) {
+  return '<div class="f"><span>' + (pdf ? '圖片或 PDF' : '照片') + '</span>' + (draft.files.length ? '<div class="photos">' + draft.files.map(function (f, i) { return '<div class="ph">' + (isPdf(f) ? '<div class="pdf">' + ic('patterns') + '<span class="small">' + esc(f.name) + '</span></div>' : img(f)) + '<button class="ib" data-act="fdel" data-i="' + i + '" aria-label="移除' + esc(f.name) + '">' + ic('x') + '</button></div>'; }).join('') + '</div>' : '') +
+    '<div class="row" style="margin-top:8px"><button class="btn sm" data-act="fadd" data-v="cam">' + ic('camera') + '拍照</button><button class="btn sm" data-act="fadd" data-v="pic">' + ic('picture') + '選照片</button>' + (pdf ? '<button class="btn sm" data-act="fadd" data-v="pdf">' + ic('patterns') + '選 PDF</button>' : '') + '</div></div>';
+}
+function saveFiles(old) {   // 把表單裡新加的附件存起來，移除的先標記刪除
+  var ids = draft.files.map(function (f) { return f.id; });
+  draft.files.forEach(function (f) { if (!D.files.some(function (x) { return x.id === f.id; })) saveRec('files', Object.assign(f, { workId: '', group: '' })); });
+  (old || []).forEach(function (i) { if (ids.indexOf(i) < 0 && D.files.some(function (f) { return f.id === i; })) saveRec('files', { id: i, deletedAt: new Date().toISOString() }); });
+  return ids;
+}
+var CK = { n: '算 1 針', v: '加針', a: '減針', o: '自己填', z: '不算針數' };
+function ckOf(s) { return s.makes === '' || s.makes == null ? 'z' : s.uses == 1 && s.makes == 1 ? 'n' : s.uses == 1 && s.makes == 2 ? 'v' : s.uses == 2 && s.makes == 1 ? 'a' : 'o'; }
+function stitchForm(s, ret) {
+  form({ nameZh: s ? s.nameZh : '', nameEn: s ? s.nameEn || '' : '', symbol: s ? s.symbol || '' : '', group: s ? s.group || 'o' : 's', icon: s ? s.icon || '' : '', ck: s ? ckOf(s) : 'n', uses: s && s.uses !== '' ? s.uses : 1, makes: s && s.makes !== '' ? s.makes : 1, desc: s ? s.desc || '' : '', steps: s ? s.steps || '' : '', note: s ? s.note || '' : '' }, s && s.id);
+  draft.files = s ? filesOf(s) : []; draft.ret = ret; openSheet('stitchForm'); if (!s) $('[data-f=nameZh]').focus();
+}
+/* 自己畫圖案：用手指在方格裡畫，存成線條 */
+var PEN = null;
+function strokes() { return (draft.f.icon.indexOf('p:') === 0 ? draft.f.icon.slice(2) : '').split(/(?=M)/).filter(Boolean); }
+function setStrokes(l) { draft.f.icon = l.length ? 'p:' + l.join('') : ''; draft.dirty = true; }
+function drawBox() { return '<svg id="draw" viewBox="0 0 24 24" role="img" aria-label="畫圖案的地方"><path class="gd" d="M12 1v22M1 12h22"/><path id="dl" d="' + esc(strokes().join('')) + '"/></svg>'; }
+document.addEventListener('pointerdown', function (e) {
+  var b = e.target.closest('#draw'); if (!b || PEN) return; e.preventDefault(); try { b.setPointerCapture(e.pointerId); } catch (x) {}
+  PEN = { id: e.pointerId, p: [penAt(b, e)] };
+});
+function penAt(b, e) { var r = b.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 24, (e.clientY - r.top) / r.height * 24].map(function (v) { return Math.round(Math.max(1, Math.min(23, v)) * 10) / 10; }); }
+function penPath(p) { return 'M' + p[0].join(' ') + (p.length > 1 ? p.slice(1).map(function (q) { return 'L' + q.join(' '); }).join('') : 'L' + (p[0][0] + .1).toFixed(1) + ' ' + p[0][1]); }
+document.addEventListener('pointermove', function (e) {
+  if (!PEN || PEN.id !== e.pointerId || !$('#draw')) return; var q = penAt($('#draw'), e), l = PEN.p[PEN.p.length - 1];
+  if (Math.abs(q[0] - l[0]) + Math.abs(q[1] - l[1]) < .5) return; PEN.p.push(q); $('#dl').setAttribute('d', strokes().join('') + penPath(PEN.p));
+});
+['pointerup', 'pointercancel'].forEach(function (n) { document.addEventListener(n, function (e) { if (!PEN || PEN.id !== e.pointerId) return; var p = PEN.p; PEN = null; if (!$('#draw')) return; if (n === 'pointerup') setStrokes(strokes().concat(penPath(p)).slice(0, 60)); drawSheet(); }); });
+
+/* ---------- 7G 圖解 ---------- */
+function pattern(id) { return D.patterns.find(function (p) { return p.id === id; }); }
+function patternsOf(w) { return D.patterns.filter(function (p) { return (p.workIds || []).indexOf(w.id) >= 0; }); }
+function webUrl(u) { try { var x = new URL(u); return x.protocol === 'https:' || x.protocol === 'http:' ? x.href : ''; } catch (e) { return ''; } }
+function pText(p) { return [p.name, p.category, p.text, p.note, p.url]; }
+function pKinds(p) { var f = filesOf(p); return [f.some(function (x) { return !isPdf(x); }) ? '圖片' : '', f.some(isPdf) ? 'PDF' : '', p.text ? '文字' : '', p.url ? '網址' : ''].filter(Boolean).join('、'); }
+function pPic(p) { var f = filesOf(p).find(function (x) { return !isPdf(x); }); return f ? img(f) : ball(hash(p.name) % 3); }
+function patternRow(p) { return '<button class="li" data-act="go" data-v="pattern/' + esc(p.id) + '"><span class="sw tone' + hash(p.name) % 3 + '">' + pPic(p) + '</span><span class="grow"><span class="nm">' + esc(p.name) + '</span><br><span class="small muted">' + esc([p.category, pKinds(p)].filter(Boolean).join('・')) + '</span></span>' + (p.fav ? '<span class="lov">' + ic('heartOn') + '</span>' : '') + ic('next') + '</button>'; }
+function pCats() { var o = {}; D.patterns.forEach(function (p) { if (p.category) o[p.category] = 1; }); return Object.keys(o).sort(); }
+function patternList() {
+  var l = seen(D.patterns, ui.pq, pText).filter(function (p) { return (!ui.pc || p.category === ui.pc) && (!ui.pf || p.fav); }).sort(byNew('updatedAt'));
+  if (l.length) return '<div class="list">' + l.map(patternRow).join('') + '</div>';
+  return '<div class="soon">' + ball(0, D.patterns.length ? '' : 'sleep') + '<h2>' + (D.patterns.length ? '沒有符合的圖解' : '把喜歡的圖解收進來') + '</h2><p class="muted">可以放網址、圖片、PDF 或文字圖解。</p><p style="margin-top:18px"><button class="btn pri" data-act="newPattern">' + ic('plus') + '新增圖解</button></p></div>';
+}
+function renderPatterns() {
+  return bar('圖解', '<button class="ib on" data-act="newPattern" aria-label="新增圖解">' + ic('plus') + '</button>') + '<main>' + memNote() + '<input type="search" id="pq" placeholder="找名稱、文字圖解或備註" aria-label="找圖解" value="' + esc(ui.pq) + '">' +
+    '<div class="chips">' + chip('pfil', '', '全部', !ui.pc && !ui.pf) + chip('pfav', '', '收藏', ui.pf) + pCats().map(function (c) { return chip('pfil', c, c, ui.pc === c); }).join('') + '</div><div id="pfound">' + patternList() + '</div></main>';
+}
+function renderPattern() {
+  var p = pattern(arg);
+  if (!p) return bar('圖解', '', 'patterns') + '<main><div class="soon">' + ball(2, 'sleep') + '<h2>找不到這份圖解</h2><p class="muted">可能已經刪除，可以到「設定」的「已刪除的資料」找回。</p></div></main>';
+  var fs = filesOf(p), pics = fs.filter(function (f) { return !isPdf(f); }), u = webUrl(p.url || ''), ws = (p.workIds || []).map(work).filter(Boolean);
+  return bar(esc(p.name), '<button class="ib" data-act="pstar" aria-label="收藏" aria-pressed="' + !!p.fav + '">' + ic(p.fav ? 'heartOn' : 'heart') + '</button><button class="ib" data-act="editPattern" aria-label="編輯">' + ic('edit') + '</button>', 'patterns') + '<main>' +
+    (p.category ? '<p><span class="pill">' + esc(p.category) + '</span></p>' : '') +
+    (u || fs.some(isPdf) ? '<div class="row" style="margin-top:14px">' + (u ? '<a class="btn pri" href="' + esc(u) + '" target="_blank" rel="noopener">打開教學網址</a>' : '') + fs.filter(isPdf).map(function (f) { return '<a class="btn" href="' + imgUrl(f, true) + '" target="_blank" rel="noopener">' + ic('patterns') + esc(f.name) + '</a>'; }).join('') + '</div>' : '') +
+    pics.map(function (f) { return '<button class="chart" data-act="photo" data-v="' + f.id + '">' + img(f, true) + '</button>'; }).join('') +
+    '<div class="blocks">' + (p.text ? sec('文字圖解', '<div class="panel"><p class="pre">' + esc(p.text) + '</p><p style="margin-top:14px"><button class="btn pri" data-act="sheet" data-v="toWork">' + ic('works') + '放進作品的每一圈</button></p></div>') : '') + (p.note ? sec('備註', '<div class="panel pre">' + esc(p.note) + '</div>') : '') +
+    sec('使用這份圖解的作品', (ws.length ? '<div class="list">' + ws.map(function (w) { return workRow(w, false); }).join('') + '</div>' : '<p class="muted">還沒有連結作品。</p>'), '<button class="btn sm" data-act="sheet" data-v="linkWorks">' + ic('plus') + '連結作品</button>') + '</div></main>';
+}
+function patternForm(p, wid) {
+  form({ name: p ? p.name : '', category: p ? p.category || '' : '', url: p ? p.url || '' : '', text: p ? p.text || '' : '', note: p ? p.note || '' : '' }, p && p.id);
+  draft.files = p ? filesOf(p) : []; draft.wid = wid; openSheet('patternForm'); if (!p) $('[data-f=name]').focus();
+}
+function patternBody(w) {
+  var l = patternsOf(w); return l.length ? '<div class="list">' + l.map(patternRow).join('') + '</div>' : '<div class="empty">' + ball(2, 'sleep') + '<p>還沒有連結圖解。</p></div>';
+}
+
+/* ---------- 7H 收藏 ---------- */
+var FK = { work: '作品', pattern: '圖解', stitch: '針法', palette: '配色', url: '網址' };
+function favItems() {
+  function on(k, l, n, sub) { return l.filter(function (x) { return x.fav; }).map(function (x) { var r = D.favorites.find(function (f) { return f.id === k + ':' + x.id; }); return { kind: k, id: x.id, name: x[n], sub: sub(x), folder: (r && r.folder) || '', at: x.updatedAt, x: x }; }); }
+  return on('work', D.works, 'name', function (w) { return stOf(w.status).n; }).concat(on('pattern', D.patterns, 'name', pKinds), on('stitch', D.stitches, 'nameZh', function (s) { return s.nameEn; }),
+    D.favorites.filter(function (f) { return f.kind === 'url' || f.kind === 'palette'; }).map(function (f) { return { kind: f.kind, id: f.id, name: f.name, sub: f.kind === 'url' ? f.url : '配色組合', folder: f.folder || '', at: f.updatedAt, x: f }; }));
+}
+function favFolders() { var o = {}; favItems().forEach(function (i) { if (i.folder) o[i.folder] = 1; }); return Object.keys(o).sort(); }
+function favRow(i) {
+  var pic = i.kind === 'work' ? cover(i.x) : i.kind === 'pattern' ? pPic(i.x) : i.kind === 'stitch' ? sicon(i.x) : i.kind === 'url' ? ic('next') : '<span class="pc">' + [5, 3, 4, 0].map(function (k) { return '<i style="background:' + i.x.c[k] + '"></i>'; }).join('') + '</span>';
+  var inn = '<span class="sw tone' + hash(i.name || '') % 3 + '">' + pic + '</span><span class="grow"><span class="nm">' + esc(i.name) + '</span><br><span class="small muted cut">' + esc([FK[i.kind], i.folder, i.kind === 'palette' ? '' : i.sub].filter(Boolean).join('・')) + '</span></span>';
+  return '<div class="lrow">' + (i.kind === 'url' ? '<a class="li" href="' + esc(webUrl(i.x.url)) + '" target="_blank" rel="noopener">' + inn + '</a>' : '<button class="li" data-act="' + { work: 'go', pattern: 'go', stitch: 'stitch', palette: 'usePal' }[i.kind] + '" data-v="' + esc({ work: 'work/', pattern: 'pattern/' }[i.kind] || '') + esc(i.id) + '">' + inn + '</button>') +
+    '<button class="ib" data-act="favMore" data-k="' + i.kind + '" data-v="' + esc(i.id) + '" aria-label="' + esc(i.name) + '的收藏分類">' + ic('more') + '</button></div>';
+}
+function renderFavorites() {
+  var all = favItems(), l = all.filter(function (i) { return (!ui.fk || i.kind === ui.fk) && (!ui.ff || i.folder === ui.ff); }).sort(byNew('at')), fs = favFolders();
+  return bar('收藏', '<button class="ib on" data-act="sheet" data-v="favAdd" aria-label="新增收藏">' + ic('plus') + '</button>') + '<main>' + memNote() + '<div class="chips" style="padding-top:0">' + chip('fkind', '', '全部', !ui.fk) + Object.keys(FK).map(function (k) { return chip('fkind', k, FK[k], ui.fk === k); }).join('') + '</div>' +
+    (fs.length ? '<div class="chips" style="padding-top:0">' + chip('ffold', '', '所有分類', !ui.ff) + fs.map(function (f) { return chip('ffold', f, f, ui.ff === f); }).join('') + '</div>' : '') +
+    (l.length ? '<div class="list">' + l.map(favRow).join('') + '</div>' : '<div class="soon">' + ball(0, 'sleep') + '<h2>' + (all.length ? '這裡還沒有收藏' : '還沒有收藏') + '</h2><p class="muted">在作品、圖解或針法按愛心，就會出現在這裡。</p></div>') + '</main>';
+}
+function setFolder(k, id, folder) { if (k === 'url' || k === 'palette') saveRec('favorites', { id: id, folder: folder }); else saveRec('favorites', { id: k + ':' + id, kind: k, refId: id, folder: folder }); }
+
+/* ---------- 7I 全站搜尋 ---------- */
+var STORE = { work: 'works', pattern: 'patterns', stitch: 'stitches' };
+function wText(w) { return [w.name, w.category, w.folder, w.note, w.yarn, w.source, mode(w) === 'text' ? w.progress.text : ''].concat(w.tags || [], w.hooks || [], (w.custom || []).map(function (c) { return c.k + ' ' + c.v; }), kids('steps', w).map(function (s) { return [s.text, s.note].join(' '); })); }
+function around(texts, q) {   // 找到的那一小段，讓人知道為什麼符合
+  var t = texts.filter(Boolean).find(function (x) { return String(x).toLowerCase().indexOf(q) >= 0; }); if (!t) return '';
+  t = String(t).replace(/\s+/g, ' '); var i = t.toLowerCase().indexOf(q), a = Math.max(0, i - 12); if (i < 0) return '';
+  return (a ? '…' : '') + esc(t.slice(a, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length, i + q.length + 24));
+}
+function searchBody() {
+  var q = ui.gq.trim().toLowerCase(), since = ui.gd === 'm' ? daysAgo(30) : ui.gd === 'y' ? ymd(new Date()).slice(0, 4) + '-01-01' : '';
+  if (!q && !ui.gc && !ui.gt && !since) return '<div class="soon">' + ball(1) + '<h2>想找什麼？</h2><p class="muted">可以找作品、每一圈的做法、圖解文字、針法和備註。材料名稱會在第四階段連上材料庫後加入。</p></div>';
+  function get(k, l, f) { return ui.gk && ui.gk !== k ? [] : seen(l, q, f).filter(function (x) { return (!ui.gc || x.category === ui.gc) && (!ui.gt || (x.tags || []).indexOf(ui.gt) >= 0) && (!since || String(x.updatedAt || '').slice(0, 10) >= since); }).sort(byNew('updatedAt')).slice(0, 50); }
+  var out = [['work', D.works, wText, 'name'], ['pattern', D.patterns, pText, 'name'], ['stitch', D.stitches, sText, 'nameZh']].map(function (g) {
+    var l = get(g[0], g[1], g[2]); if (!l.length) return '';
+    return '<section class="blk" style="margin-top:20px"><h2>' + FK[g[0]] + '（' + l.length + '）</h2><div class="list">' + l.map(function (x) {
+      return '<button class="li" data-act="' + (g[0] === 'stitch' ? 'stitch' : 'go') + '" data-v="' + (g[0] === 'stitch' ? '' : g[0] + '/') + esc(x.id) + '"><span class="sw tone' + hash(x[g[3]]) % 3 + '">' + (g[0] === 'work' ? cover(x) : g[0] === 'pattern' ? pPic(x) : sicon(x)) + '</span><span class="grow"><span class="nm">' + esc(x[g[3]]) + '</span>' + (q ? '<br><span class="small muted">' + around(g[2](x), q) + '</span>' : '') + '</span>' + ic('next') + '</button>';
+    }).join('') + '</div></section>';
+  }).join('');
+  return out || '<div class="soon">' + ball(2, 'sleep') + '<h2>沒有找到</h2><p class="muted">換個字或放寬條件再試試。</p></div>';
+}
+function sel(k, all, list) { return '<select data-g="' + k + '" aria-label="' + all + '"><option value="">' + all + '</option>' + list.map(function (v) { var a = [].concat(v); return '<option value="' + esc(a[0]) + '"' + (ui[k] === a[0] ? ' selected' : '') + '>' + esc(a[1] || a[0]) + '</option>'; }).join('') + '</select>'; }
+function renderSearch() {
+  var cats = uniq('category').concat(pCats()).filter(function (x, i, a) { return a.indexOf(x) === i; }).sort();
+  return bar('搜尋', '', 'home') + '<main><input type="search" id="gq" placeholder="輸入關鍵字" aria-label="搜尋全部資料" value="' + esc(ui.gq) + '"><div class="chips">' + chip('gkind', '', '全部', !ui.gk) + Object.keys(STORE).map(function (k) { return chip('gkind', k, FK[k], ui.gk === k); }).join('') + '</div>' +
+    '<div class="cols three gs">' + sel('gc', '所有分類', cats) + sel('gt', '所有標籤', uniq('tags')) + sel('gd', '不限日期', [['m', '最近 30 天'], ['y', '今年']]) + '</div><div id="gfound">' + searchBody() + '</div></main>';
+}
 
 /* ---------- 9 備份與還原 ---------- */
 function blobToUrl(b) { return new Promise(function (ok, no) { var r = new FileReader(); r.onload = function () { ok(r.result); }; r.onerror = function () { no(r.error); }; r.readAsDataURL(b); }); }
@@ -1076,9 +1486,8 @@ Object.assign(ACT, {
     kids('steps', w).forEach(function (s) { if (s.text || s.note) saveRec('steps', { id: s.kind === 'row' ? id + '-r' + s.no : uid(), workId: id, kind: s.kind, no: s.no, text: s.text || '', note: s.note || '', fileId: '', done: false }); });
     nav('work/' + id); toast('已複製成新作品');
   },
-  askDelWork: function () { var w = work(arg); ask('刪除「' + esc(w.name) + '」？', '作品會移到「已刪除的作品」，之後可以從設定找回。', '刪除作品', function () { hideSheet(); if (S.timer && S.timer.workId === w.id) stopTimer(true); nav('works'); remove('works', w.id, '已刪除作品'); }); },
+  askDelWork: function () { var w = work(arg); ask('刪除「' + esc(w.name) + '」？', '作品會移到「已刪除的資料」，之後可以從設定找回。', '刪除作品', function () { hideSheet(); if (S.timer && S.timer.workId === w.id) stopTimer(true); nav('works'); remove('works', w.id, '已刪除作品'); }); },
   askYes: function () { ASK.fn(); },
-  untrash: function (el) { var w = D.trash.find(function (x) { return x.id === el.dataset.v; }); D.works.push(w); saveRec('works', { id: w.id, deletedAt: '' }); render(); drawSheet(); toast('已還原「' + w.name + '」'); },
   savePtext: function () { var w = work(arg); saveRec('works', { id: w.id, progress: Object.assign({}, w.progress, { text: draft.f.text.trim() }) }); closeSheet(); render(); toast('已更新進度'); },
   allRows: function () { ui.allRows[arg] = !ui.allRows[arg]; render(); },
   allLogs: function () { ui.allLogs[arg] = !ui.allLogs[arg]; render(); },
@@ -1091,29 +1500,18 @@ Object.assign(ACT, {
     form({ text: (r && r.text) || '', note: (r && r.note) || '', fileId: (r && r.fileId) || '' }, el.dataset.s);
     draft.step = !!el.dataset.s; draft.w = w; draft.c = c; draft.no = n; draft.title = draft.step ? '編輯步驟' : '第 ' + n + ' ' + (w ? unit(w) : KINDS[c.kind][1]); openSheet('rec');
   },
-  saveRecord: function () {
+  saveRecord: function (stay) {
     var f = draft.f, p = { text: f.text.trim(), note: f.note.trim(), fileId: f.fileId };
     if (draft.step) {
       if (!p.text) { toast('請寫下這個步驟'); return; }
       if (draft.id) saveRec('steps', Object.assign({ id: draft.id }, p)); else { var w = work(arg), l = stepsOf(w); saveRec('steps', Object.assign({ id: uid(), workId: w.id, kind: 'step', no: l.length ? l[l.length - 1].no + 1 : 1, done: false }, p)); }
     } else if (draft.w) saveRow(draft.w, draft.no, p); else saveRec('counterLogs', Object.assign({ id: draft.c.id + '-' + draft.no, counterId: draft.c.id, workId: draft.c.workId, value: draft.no }, p));
+    if (stay === true) { render(); return; }
     closeSheet(); render(); toast('已儲存');
   },
   delStep: function () { var id = draft.id; closeSheet(); remove('steps', id, '已刪除步驟'); },
   recPhoto: function (el) { var d = draft; pickPhoto(el.dataset.v, function (a) { var f = saveRec('files', Object.assign(a[0], { workId: d.w ? d.w.id : d.c ? d.c.workId : arg, group: '' })); d.f.fileId = f.id; d.dirty = true; if (draft === d) drawSheet(); }); },
   recNoPhoto: function () { draft.f.fileId = ''; draft.dirty = true; drawSheet(); },
-  saveBulk: function () {
-    var w = work(arg), l = draft.f.text.split(/\r?\n/).map(function (x) { return x.trim(); }).filter(Boolean), from = Math.max(1, Math.floor(Number(draft.f.from) || 1));
-    if (!l.length) { toast('請先貼上內容'); return; }
-    if (from + l.length > 2001) { toast('最多 2000 ' + unit(w)); return; }
-    function go() {
-      if (mode(w) === 'rows') { l.forEach(function (t, i) { saveRow(w, from + i, { text: t }); }); if (total(w) && from + l.length - 1 > total(w)) saveRec('works', { id: w.id, progress: Object.assign({}, w.progress, { total: from + l.length - 1 }) }); }
-      else { var st = stepsOf(w), n = st.length ? st[st.length - 1].no : 0; l.forEach(function (t, i) { saveRec('steps', { id: uid(), workId: w.id, kind: 'step', no: n + i + 1, text: t, note: '', fileId: '', done: false }); }); }
-      closeSheet(); render(); toast('已加入 ' + l.length + ' ' + (mode(w) === 'rows' ? unit(w) : '個步驟'));
-    }
-    var rs = rowsOf(w), hit = mode(w) === 'rows' ? l.filter(function (t, i) { var r = rs[from + i]; return r && r.text && r.text !== t; }).length : 0;
-    if (hit) ask('取代原本的內容？', '有 ' + hit + ' ' + unit(w) + '已經寫過做法，會換成新貼上的內容。備註、照片和完成記號會保留。', '取代', go); else go();
-  },
   tStart: function (el) { if (S.timer) stopTimer(true); setS('timer', { workId: el.dataset.v, at: new Date().toISOString(), acc: 0 }); },
   tPause: function () { setS('timer', { workId: S.timer.workId, at: '', acc: timerSec() }); },
   tResume: function () { setS('timer', { workId: S.timer.workId, at: new Date().toISOString(), acc: S.timer.acc }); },
@@ -1186,9 +1584,9 @@ function wake() {
 function digits(n) { return 'd' + Math.min(5, String(n).length); }
 function cInfo(c) {
   if (c.kind !== 'round' && c.kind !== 'row') { var g0 = goalOf(c), l0 = c.value ? logOf(c, c.value) : null; return (g0 ? '<div class="muted">目標 ' + g0 + ' ' + KINDS[c.kind][1] + '</div>' : '') + recBody(l0); }
-  var w = linked(c), g = goalOf(c), n = c.value + 1, u = w ? unit(w) : KINDS[c.kind][1], r = w ? rowsOf(w)[n] : logOf(c, n);
+  var w = linked(c), g = goalOf(c), n = c.value + 1, u = w ? unit(w) : KINDS[c.kind][1], pv = w ? rowsOf(w)[n - 1] : logOf(c, n - 1), r = w ? rowsOf(w)[n] : logOf(c, n);
   if (g && c.value >= g) return '<div class="nm">' + g + ' ' + u + '都完成了</div>';
-  return '<div class="nm">接著鉤第 ' + n + ' ' + u + (g ? '<span class="muted">（共 ' + g + ' ' + u + '）</span>' : '') + '</div>' + recBody(r);
+  return '<div class="nm">接著鉤第 ' + n + ' ' + u + (g ? '<span class="muted">（共 ' + g + ' ' + u + '）</span>' : '') + '</div>' + recBody(r, (pv || {}).text);
 }
 function wreath() { var s = '', i; for (i = 0; i < 20; i++) s += '<g transform="rotate(' + i * 18 + ' 100 100)">' + (i % 5 ? '<path d="M100 6q10 9 0 24q-10-15 0-24z" fill="var(--accent)" opacity="' + (i % 2 ? .95 : .65) + '" transform="rotate(' + (i % 2 ? 32 : -26) + ' 100 18)"/>' : '<g fill="var(--primary)"><circle cx="100" cy="10" r="6"/><circle cx="107" cy="15" r="6"/><circle cx="104" cy="23" r="6"/><circle cx="96" cy="23" r="6"/><circle cx="93" cy="15" r="6"/></g><circle cx="100" cy="17" r="4.5" fill="var(--sky)"/>') + '</g>'; return '<svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="78" fill="var(--card)"/>' + s + '</svg>'; }
 function face() {
@@ -1207,7 +1605,7 @@ function renderCounter() {
     '<button class="face" data-act="inc" data-v="' + c.id + '" aria-label="加 ' + (c.inc || 1) + '">' + face() + '<b id="cv" class="' + digits(c.value) + '" aria-live="polite">' + c.value + '</b></button>' +
     '<div class="cinfo" id="cinfo">' + cInfo(c) + '</div>' +
     '<div class="pm"><button data-act="dec" data-v="' + c.id + '" aria-label="減 ' + (c.dec || 1) + '">−' + (c.dec > 1 ? c.dec : '') + '</button><button class="plus" data-act="inc" data-v="' + c.id + '" aria-label="加 ' + (c.inc || 1) + '">+' + (c.inc || 1) + '</button></div>' +
-    '<div class="tools"><button id="cundo" data-act="cundo"' + ((c.undo || []).length ? '' : ' disabled') + '>' + ic('undo') + '上一步</button><button data-act="creset">' + ic('reset') + '歸零</button><button data-act="cnote">' + ic('note') + '記一筆</button>' + (w ? '<button data-act="go" data-v="work/' + esc(w.id) + '">' + ic('works') + '看作品</button>' : '<button data-act="sheet" data-v="clogs">' + ic('rows') + '看紀錄</button>') + '</div></section>' +
+    '<div class="tools"><button id="cundo" data-act="cundo"' + ((c.undo || []).length ? '' : ' disabled') + '>' + ic('undo') + '上一步</button><button data-act="creset">' + ic('reset') + '歸零</button><button data-act="cnote">' + ic('note') + '記一筆</button>' + (w ? '<button data-act="go" data-v="work/' + esc(w.id) + '">' + ic('works') + '看作品</button>' + (patternsOf(w).length ? '<button data-act="go" data-v="pattern/' + esc(patternsOf(w)[0].id) + '">' + ic('patterns') + '看圖解</button>' : '') : '<button data-act="sheet" data-v="clogs">' + ic('rows') + '看紀錄</button>') + '</div></section>' +
     (l.length > 1 ? '<div class="blk others"><h2>其他計數器</h2><div class="list">' + l.filter(function (x) { return x !== c; }).map(function (x) {
       return '<div class="li"><button class="nmb grow" data-act="cmain" data-v="' + x.id + '"><span class="nm">' + esc(x.name) + '</span></button><button class="ib rd" data-act="dec" data-v="' + x.id + '" aria-label="' + esc(x.name) + '減 ' + (x.dec || 1) + '">−</button><b class="mid" data-cv="' + x.id + '">' + x.value + '</b><button class="ib rd on" data-act="inc" data-v="' + x.id + '" aria-label="' + esc(x.name) + '加 ' + (x.inc || 1) + '">+</button></div>';
     }).join('') + '</div></div>' : '') + '</main>';
@@ -1260,9 +1658,184 @@ Object.assign(ACT, {
   cpref: function (el) { var o = {}; o[el.dataset.k] = el.dataset.v; setS('counter', Object.assign({}, S.counter, o)); }
 });
 
+/* 針法、圖解、收藏、搜尋的視窗與操作 */
+Object.assign(SHEETS, {
+  bulk: [function () { return mode(work(arg)) === 'rows' ? '貼上文字圖解' : '貼上多個步驟'; }, function () {
+    var w = work(arg), rs = rowsOf(w), rw = mode(w) === 'rows', next = Object.keys(rs).reduce(function (a, k) { return rs[k].text ? Math.max(a, +k) : a; }, 0) + 1;
+    if (!draft) form({ text: '', from: next });
+    return '<p class="muted">' + (rw ? '整段貼上就好，會自動認出 R1、第 1 圈、R4-6。沒有寫圈數時，一行就是一' + unit(w) + '。' : '每一行會變成一個步驟，空白行會略過。') + '</p><textarea data-f="text" aria-label="內容" style="margin-top:10px" placeholder="' + (rw ? 'R1：6X&#10;R2：6V（12）&#10;R3：(X, V)×6（18）&#10;R4-6：18X' : '鉤花瓣&#10;鉤葉子&#10;組合') + '">' + esc(draft.f.text) + '</textarea>' +
+      (rw ? '<div id="bfrom"' + (splitPattern(draft.f.text, 1).marked ? ' hidden' : '') + '>' + fInput('from', '從第幾' + unit(w) + '開始', 'number', 'min="1" max="2000" inputmode="numeric"') + '</div><div id="bprev">' + bulkPreview() + '</div>' : '') + '<div class="act stick"><button class="btn pri" data-act="saveBulk">加入</button></div>';
+  }],
+  pad: [function () { return '點符號寫做法'; }, function () {
+    var n = draft.no, u = padUnit(), p = '', k; for (k = Math.max(1, n - 2); k < n; k++) p += '<button data-act="padAt" data-v="' + k + '"><span class="muted">第 ' + k + ' ' + u + '</span> ' + (esc((padGet(k) || {}).text) || '<span class="muted">空白</span>') + '</button>';
+    return '<div class="pad">' + (p ? '<div class="pprev">' + p + '</div>' : '') + '<div class="pbox"><b>第 ' + n + ' ' + u + '</b><textarea id="pt" rows="2" maxlength="500" enterkeyhint="next" aria-label="第 ' + n + ' ' + u + '的做法"' + (draft.kb ? '' : ' inputmode="none"') + '>' + esc(draft.t) + '</textarea><button class="ib" data-act="padKb" aria-label="' + (draft.kb ? '收起鍵盤' : '用鍵盤打字') + '" aria-pressed="' + draft.kb + '">' + ic('keyboard') + '</button></div><div id="pinfo">' + padInfo() + '</div>' +
+      '<div class="chips ptabs">' + padTabs() + '</div><div class="pk st">' + padKeys() + '</div><div class="pk nu">' + ['1', '2', '3', '4', '5', '(', '6', '7', '8', '9', '0', ')'].map(function (x) { return '<button data-act="pk" data-v="' + x + '">' + x + '</button>'; }).join('') + '</div>' +
+      '<div class="pk fn"><button data-act="pk" data-v="×">×</button><button data-act="pk" data-v=",">，</button><button data-act="padSame"' + (n > 1 ? '' : ' disabled') + '>同上一' + u + '</button><button data-act="pk" data-v="del" aria-label="刪除一個">' + ic('del') + '</button></div>' +
+      '<div class="act"><button class="btn" data-act="padDone">完成</button><button class="btn pri" style="flex:2" data-act="padNext">下一' + u + ic('next') + '</button></div></div>';
+  }],
+  stitch: [function () { var s = stitch(draft.id); return s ? esc(s.nameZh) : '針法'; }, function () {
+    var s = stitch(draft.id); if (!s) return '<p>這個針法已經刪除。</p>';
+    return '<div class="shero tone1">' + sicon(s, 'xl') + '<div>' + (s.symbol ? '<b class="mid">' + esc(s.symbol) + '</b>' : '') + '<div class="muted">' + esc(s.nameEn) + '</div><div class="small muted">' + countText(s) + '</div></div></div>' + (s.desc ? '<p class="pre" style="margin-top:14px">' + esc(s.desc) + '</p>' : '') +
+      (s.steps ? '<h3>怎麼鉤</h3><ol class="steps">' + s.steps.split('\n').filter(Boolean).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>' : '') + (s.note ? '<h3>我的技巧</h3><p class="pre">' + esc(s.note) + '</p>' : '') +
+      filesOf(s).map(function (f) { return '<div class="one" style="margin-top:12px">' + img(f, true) + '</div>'; }).join('') +
+      '<div class="act stick"><button class="btn" data-act="sfav" aria-pressed="' + !!s.fav + '">' + ic(s.fav ? 'heartOn' : 'heart') + (s.fav ? '已收藏' : '收藏') + '</button><button class="btn pri" data-act="editStitch">' + ic('edit') + '編輯</button></div>';
+  }],
+  stitchForm: [function () { return draft.view === 'pick' ? '選圖案' : draft.view === 'draw' ? '自己畫圖案' : draft.id ? '編輯針法' : '新增針法'; }, function () {
+    var f = draft.f, me = { id: draft.id, icon: f.icon, symbol: f.symbol, nameZh: f.nameZh || '？' }, b = BUILTIN.find(function (x) { return x.id === draft.id; });
+    if (draft.view === 'pick') return '<div class="ics">' + Object.keys(SICON).map(function (k) { return '<button data-act="icSet" data-v="' + k + '" aria-label="' + esc(BUILTIN.find(function (x) { return x.id === k; }).nameZh) + '" aria-pressed="' + ((f.icon || draft.id) === k) + '">' + svgIcon(SICON[k]) + '</button>'; }).join('') + '</div><div class="act stick"><button class="btn" data-act="icView" data-v="">返回</button></div>';
+    if (draft.view === 'draw') return '<p class="muted">用手指在方格裡畫，可以分成好幾筆。</p>' + drawBox() + '<div class="row" style="justify-content:center"><button class="btn sm" data-act="icUndo">' + ic('undo') + '上一筆</button><button class="btn sm" data-act="icClear">清除重畫</button></div><div class="act"><button class="btn pri" data-act="icView" data-v="">畫好了</button></div>';
+    return '<div class="shero tone1">' + sicon(me, 'xl') + '<div class="row"><button class="btn sm" data-act="icView" data-v="pick">選圖案</button><button class="btn sm" data-act="icView" data-v="draw">' + ic('edit') + '自己畫</button>' + (f.icon ? '<button class="btn sm" data-act="icSet" data-v="">' + (b ? '用原本的' : '只用文字') + '</button>' : '') + '</div></div>' +
+      '<div class="cols two">' + fInput('nameZh', '中文名稱', 'text', 'maxlength="20" autocomplete="off"') + fInput('symbol', '符號縮寫', 'text', 'maxlength="8" autocomplete="off" autocapitalize="characters" placeholder="例如：Q"') + '</div><p class="small muted">符號縮寫會出現在鍵盤上；空白時會用中文名稱。</p>' + fInput('nameEn', '英文名稱', 'text', 'maxlength="40" autocomplete="off"') +
+      '<div class="f"><span>分組</span>' + fSeg('group', GROUP) + '</div><div class="f"><span>計算針數時</span>' + fSeg('ck', CK) + '</div>' + (f.ck === 'o' ? '<div class="cols two">' + fInput('uses', '用掉上一圈幾針', 'number', 'min="0" max="20" inputmode="numeric"') + fInput('makes', '做出幾針', 'number', 'min="0" max="20" inputmode="numeric"') + '</div>' : '') +
+      '<label class="f"><span>說明</span><textarea class="lo" data-f="desc">' + esc(f.desc) + '</textarea></label><label class="f"><span>操作步驟（一行一步）</span><textarea class="lo" data-f="steps">' + esc(f.steps) + '</textarea></label><label class="f"><span>我的技巧</span><textarea class="lo" data-f="note">' + esc(f.note) + '</textarea></label>' + fFiles(false) +
+      (b ? '<button class="btn sm" data-act="stReset">' + ic('reset') + '恢復內建的內容</button>' : '') + '<div class="act stick">' + (draft.id ? '<button class="btn bad" data-act="askDelStitch">刪除</button>' : '') + '<button class="btn pri" data-act="saveStitch">儲存</button></div>';
+  }],
+  patternForm: [function () { return draft.id ? '編輯圖解' : '新增圖解'; }, function () {
+    return fInput('name', '名稱', 'text', 'maxlength="60" autocomplete="off"') + fInput('category', '分類', 'text', 'maxlength="20" placeholder="例如：玩偶、花邊"') + fChips('category', pCats()) + fInput('url', '教學網址', 'url', 'inputmode="url" placeholder="https://"') + fFiles(true) +
+      '<label class="f"><span>文字圖解</span><textarea data-f="text" placeholder="R1：6X&#10;R2：6V（12）">' + esc(draft.f.text) + '</textarea></label><label class="f"><span>備註</span><textarea class="lo" data-f="note">' + esc(draft.f.note) + '</textarea></label>' +
+      '<div class="act stick">' + (draft.id ? '<button class="btn bad" data-act="askDelPattern">刪除</button>' : '') + '<button class="btn pri" data-act="savePattern">儲存</button></div>';
+  }],
+  linkWorks: ['連結作品', function () { var p = pattern(arg); return D.works.length ? '<div class="list">' + D.works.slice().sort(byNew('updatedAt')).map(function (w) { return '<button class="li" data-act="plink" data-w="' + esc(w.id) + '" data-p="' + esc(p.id) + '"><span class="grow nm">' + esc(w.name) + '</span>' + ((p.workIds || []).indexOf(w.id) >= 0 ? ic('check') : '') + '</button>'; }).join('') + '</div><div class="act"><button class="btn pri" data-act="close">完成</button></div>' : '<p>還沒有作品。</p>'; }],
+  linkPatterns: ['連結圖解', function () { return (D.patterns.length ? '<div class="list">' + D.patterns.slice().sort(byNew('updatedAt')).map(function (p) { return '<button class="li" data-act="plink" data-w="' + esc(arg) + '" data-p="' + esc(p.id) + '"><span class="grow nm">' + esc(p.name) + '</span>' + ((p.workIds || []).indexOf(arg) >= 0 ? ic('check') : '') + '</button>'; }).join('') + '</div>' : '') + '<div class="act"><button class="btn" data-act="newPattern" data-w="' + esc(arg) + '">' + ic('plus') + '新增圖解</button>' + (D.patterns.length ? '<button class="btn pri" data-act="close">完成</button>' : '') + '</div>'; }],
+  toWork: ['放進哪件作品？', function () { var l = D.works.filter(function (w) { return !isDone(w); }).sort(byNew('updatedAt')); return '<p class="muted">會先讓你看分好的每一圈，確認後才加入。</p><div class="list" style="margin-top:12px">' + l.map(function (w) { return '<button class="li" data-act="pto" data-v="' + esc(w.id) + '"><span class="grow"><span class="nm">' + esc(w.name) + '</span>' + (mode(w) === 'rows' ? '' : '<br><span class="small muted">進度會改用「圈／行」，原本的進度會保留</span>') + '</span>' + ic('next') + '</button>'; }).join('') + '</div>' + (l.length ? '' : '<p>還沒有製作中的作品，請先新增一件。</p>'); }],
+  favAdd: ['新增收藏', function () { if (!draft) form({ url: '', name: '', folder: '' }); return '<h3>教學網址</h3>' + fInput('url', '網址', 'url', 'inputmode="url" placeholder="https://"') + fInput('name', '名稱', 'text', 'maxlength="60"') + fInput('folder', '收藏分類（可空白）', 'text', 'maxlength="20"') + fChips('folder', favFolders()) + '<div class="act"><button class="btn pri" data-act="saveFavUrl">收藏網址</button></div><h3>配色組合</h3><button class="btn" data-act="saveFavPal">' + ic('color') + '收藏目前的配色「' + esc(palette().name) + '」</button>'; }],
+  favMore: ['收藏分類', function () { return fInput('folder', '放在哪個分類', 'text', 'maxlength="20" placeholder="輸入新的，或點選下面的分類"') + fChips('folder', favFolders()) + '<div class="act"><button class="btn bad" data-act="unfav">取消收藏</button><button class="btn pri" data-act="saveFolder">儲存</button></div>'; }],
+  trash: ['已刪除的資料', function () {
+    var l = D.trash.map(function (x) { return ['works', x, x.name, '作品']; }).concat(D.bin.patterns.map(function (x) { return ['patterns', x, x.name, '圖解']; }), D.bin.stitches.map(function (x) { return ['stitches', x, x.nameZh, '針法']; })).sort(function (a, b) { return a[1].deletedAt < b[1].deletedAt ? 1 : -1; });
+    return l.length ? '<div class="list">' + l.map(function (r) { return '<div class="li"><span class="grow"><span class="nm">' + esc(r[2]) + '</span><br><span class="small muted">' + r[3] + '，' + when(r[1].deletedAt) + ' 刪除</span></span><button class="btn sm" data-act="untrash" data-s="' + r[0] + '" data-v="' + esc(r[1].id) + '">還原</button></div>'; }).join('') + '</div>' : '<div class="empty">' + ball(1, 'sleep') + '<p>這裡是空的。</p></div>';
+  }]
+});
+function bulkPreview() {
+  var w = work(arg), r = splitPattern(draft.f.text, draft.f.from), u = unit(w), warn = 0, prev = '', h; if (!r.list.length) return '';
+  h = r.list.slice(0, 200).map(function (x, i) { var t = rowHint(x.text, i && r.list[i - 1].no === x.no - 1 ? prev : ''); prev = x.text; if (t.indexOf('hint') > 0) warn++; return '<div class="bl"><b>第 ' + x.no + ' ' + u + '</b><div><div class="pre">' + esc(x.text) + '</div>' + t + '</div></div>'; }).join('');
+  return '<h3>會分成 ' + r.list.length + ' ' + u + '</h3>' + (r.again ? '<p class="note">圖解裡的' + u + '數重新從 1 開始，可能是不同部位，後面的會接著往下排。如果要分開記錄，請分成兩件作品。</p>' : '') + (warn ? '<p class="note warn">有 ' + warn + ' ' + u + '的針數對不起來，請看標示的地方。</p>' : '') +
+    (r.skipped.length ? '<p class="small muted" style="margin:8px 0">開頭沒有' + u + '數的文字不會加入：' + esc(r.skipped.join('、').slice(0, 80)) + '</p>' : '') + '<div class="bpv">' + h + '</div>';
+}
+var PENDING = null;
+Object.assign(ACT, {
+  saveBulk: function () {
+    var w = work(arg), rw = mode(w) === 'rows', u = unit(w), l = rw ? splitPattern(draft.f.text, draft.f.from).list : draft.f.text.split(/\r?\n/).map(function (x) { return x.trim(); }).filter(Boolean);
+    if (!l.length) { toast('請先貼上內容'); return; }
+    var top = rw ? l[l.length - 1].no : l.length; if (top > 2000 || l.length > 2000) { toast('最多 2000 ' + (rw ? u : '個步驟')); return; }
+    function go() {
+      if (rw) { l.forEach(function (x) { saveRow(w, x.no, { text: x.text }); }); if (total(w) && top > total(w)) saveRec('works', { id: w.id, progress: Object.assign({}, w.progress, { total: top }) }); }
+      else { var st = stepsOf(w), n = st.length ? st[st.length - 1].no : 0; l.forEach(function (t, i) { saveRec('steps', { id: uid(), workId: w.id, kind: 'step', no: n + i + 1, text: t, note: '', fileId: '', done: false }); }); }
+      closeSheet(); render(); toast('已加入 ' + l.length + ' ' + (rw ? u : '個步驟'));
+    }
+    var rs = rowsOf(w), hit = rw ? l.filter(function (x) { var r = rs[x.no]; return r && r.text && r.text !== x.text; }).length : 0;
+    if (hit) ask('取代原本的內容？', '有 ' + hit + ' ' + u + '已經寫過做法，會換成新貼上的內容。備註、照片和完成記號會保留。', '取代', go); else go();
+  },
+  pad: function () { openPad(work(arg)); },
+  recPad: function () { var w = draft.w, c = draft.c, n = draft.no; ACT.saveRecord(true); openPad(w, c, n); },
+  pk: function (el) { padPress(el.dataset.v, !!el.dataset.s); },
+  padTab: function (el) { draft.tab = el.dataset.v; $('.ptabs').innerHTML = padTabs(); $('.pk.st').innerHTML = padKeys(); padFocus(); },
+  padNew: function () { padCommit(); stitchForm(null, { w: draft.w, c: draft.c, n: draft.no }); },
+  padKb: function () { draft.kb = !draft.kb; var t = $('#pt'); t.blur(); if (draft.kb) t.removeAttribute('inputmode'); else t.setAttribute('inputmode', 'none'); $('[data-act=padKb]').setAttribute('aria-pressed', draft.kb); padFocus(); },
+  padAt: function (el) { padGo(+el.dataset.v); },
+  padNext: function () { padGo(draft.no + 1); },
+  padSame: function () { var p = (padGet(draft.no - 1) || {}).text; if (!p) { toast('上一' + padUnit() + '還是空白'); return; } $('#pt').value = draft.t = p; $('#pinfo').innerHTML = padInfo(); padFocus(); },
+  padDone: function () { tryClose(); },
+  sfil: function (el) { ui.sf = el.dataset.v; render(); },
+  stitch: function (el) { draft = { id: el.dataset.v }; openSheet('stitch'); },
+  sfav: function () { var s = stitch(draft.id); saveRec('stitches', { id: s.id, fav: !s.fav }); render(); drawSheet(); },
+  newStitch: function () { stitchForm(null); },
+  editStitch: function () { stitchForm(stitch(draft.id)); },
+  icView: function (el) { draft.view = el.dataset.v; if (draft.view === 'draw' && draft.f.icon.indexOf('p:') !== 0) draft.keep = draft.f.icon; drawSheet(true); },
+  icSet: function (el) { draft.f.icon = el.dataset.v === draft.id ? '' : el.dataset.v; draft.view = ''; draft.dirty = true; drawSheet(true); },
+  icUndo: function () { setStrokes(strokes().slice(0, -1)); if (!draft.f.icon) draft.f.icon = draft.keep || ''; drawSheet(); },
+  icClear: function () { draft.f.icon = draft.keep || ''; draft.dirty = true; drawSheet(); },
+  stReset: function () { var b = BUILTIN.find(function (x) { return x.id === draft.id; }), f = draft.f; ['nameZh', 'nameEn', 'symbol', 'desc', 'steps', 'group'].forEach(function (k) { f[k] = b[k]; }); f.icon = ''; f.ck = ckOf(b); f.uses = b.uses === '' ? 1 : b.uses; f.makes = b.makes === '' ? 1 : b.makes; draft.dirty = true; drawSheet(); toast('已換回內建內容，按「儲存」才會生效'); },
+  saveStitch: function () {
+    var f = draft.f, s = draft.id ? stitch(draft.id) : null, n = f.nameZh.trim(), y = f.symbol.trim(), c = { n: [1, 1], v: [1, 2], a: [2, 1], z: ['', ''], o: [Math.max(0, Math.floor(Number(f.uses) || 0)), Math.max(0, Math.floor(Number(f.makes) || 0))] }[f.ck];
+    if (draft.view) { draft.view = ''; drawSheet(true); }
+    if (!n) { toast('請輸入中文名稱'); return; }
+    if (!y && /^\d|[()（）\[\],，、×*;；:：]/.test(n)) { toast('沒有符號縮寫時，名稱不能用數字開頭，也不能有括號或逗號'); return; }
+    if (y && (/^\d|[()（）\[\],，、×*;；:：\s]/.test(y))) { toast('符號不能用數字開頭，也不能有括號、逗號或空格'); return; }
+    var kk = (y || n).toUpperCase(), same = D.stitches.find(function (x) { return x !== s && key(x).toUpperCase() === kk; }); if (same) { toast('「' + same.nameZh + '」已經使用 ' + key(same)); return; }
+    var rec = { nameZh: n, nameEn: f.nameEn.trim(), symbol: y, uses: c[0], makes: c[1], group: f.group, icon: f.icon, desc: f.desc.trim(), steps: f.steps.trim(), note: f.note.trim() }, p = { id: draft.id || uid() };
+    Object.keys(rec).forEach(function (k) { if (!s || s[k] !== rec[k]) p[k] = rec[k]; });
+    p.fileIds = saveFiles(s && s.fileIds); if (!s) Object.assign(p, { builtin: false, fav: false, alias: [] });
+    var ret = draft.ret; saveRec('stitches', p); if (ret) { render(); openPad(ret.w, ret.c, ret.n); } else { closeSheet(); render(); } toast(s ? '已儲存' : '已新增，可以在鍵盤的「常用」找到');
+  },
+  askDelStitch: function () { var s = stitch(draft.id); ask('刪除「' + esc(s.nameZh) + '」？', '已經寫好的做法不會改變，但不會再顯示這個針法的說明。之後可以從設定找回。', '刪除針法', function () { closeSheet(); remove('stitches', s.id, '已刪除針法'); }); },
+  fadd: function (el) {
+    var d = draft, v = el.dataset.v; function got(a) { d.files = d.files.concat(a); d.dirty = true; if (draft === d) drawSheet(); }
+    if (v === 'pdf') { PDFTO = got; $('#pickPdf').value = ''; $('#pickPdf').click(); } else pickPhoto(v === 'cam', got, 2400);
+  },
+  fdel: function (el) { draft.files.splice(+el.dataset.i, 1); draft.dirty = true; drawSheet(); },
+  pfil: function (el) { ui.pc = el.dataset.v; if (!ui.pc) ui.pf = false; render(); },
+  pfav: function () { ui.pf = !ui.pf; render(); },
+  newPattern: function (el) { patternForm(null, el.dataset.w); },
+  editPattern: function () { patternForm(pattern(arg)); },
+  savePattern: function () {
+    var f = draft.f, p = draft.id ? pattern(draft.id) : null, n = f.name.trim(), u = f.url.trim(), wid = draft.wid;
+    if (!n) { toast('請輸入圖解名稱'); return; } if (u && !webUrl(u)) { toast('網址要以 https:// 或 http:// 開頭'); return; }
+    var r = { id: draft.id || uid(), name: n, category: f.category.trim(), url: u ? webUrl(u) : '', text: f.text.trim(), note: f.note.trim(), fileIds: saveFiles(p && p.fileIds) }; if (!p) Object.assign(r, { workIds: wid ? [wid] : [], fav: false });
+    saveRec('patterns', r); if (p || wid) { closeSheet(); render(); } else nav('pattern/' + r.id); toast(p ? '已儲存' : '圖解收好了');
+  },
+  askDelPattern: function () { var p = pattern(draft.id); ask('刪除「' + esc(p.name) + '」？', '作品裡已經寫好的做法不會改變。之後可以從設定找回這份圖解。', '刪除圖解', function () { hideSheet(); nav('patterns'); remove('patterns', p.id, '已刪除圖解'); }); },
+  pstar: function () { var p = pattern(arg); saveRec('patterns', { id: p.id, fav: !p.fav }); render(); },
+  plink: function (el) { var p = pattern(el.dataset.p), l = p.workIds || [], w = el.dataset.w; saveRec('patterns', { id: p.id, workIds: l.indexOf(w) >= 0 ? l.filter(function (x) { return x !== w; }) : l.concat(w) }); render(); drawSheet(); },
+  pto: function (el) {
+    var p = pattern(arg), id = el.dataset.v, w = work(id);
+    if ((p.workIds || []).indexOf(id) < 0) saveRec('patterns', { id: p.id, workIds: (p.workIds || []).concat(id) });
+    PENDING = function () { if (mode(w) !== 'rows') { saveRec('works', { id: id, progress: Object.assign({}, w.progress, { mode: 'rows', unit: unit(w), total: total(w) }) }); render(); } form({ text: p.text, from: 1 }); openSheet('bulk'); };
+    nav('work/' + id);
+  },
+  zoom: function (el) { el.classList.toggle('big2'); },
+  fkind: function (el) { ui.fk = el.dataset.v; render(); },
+  ffold: function (el) { ui.ff = el.dataset.v; render(); },
+  favMore: function (el) { var k = el.dataset.k, id = el.dataset.v, i = favItems().find(function (x) { return x.kind === k && x.id === id; }); form({ folder: i.folder }, id); draft.kind = k; openSheet('favMore'); },
+  saveFolder: function () { setFolder(draft.kind, draft.id, draft.f.folder.trim()); if (ui.ff && favFolders().indexOf(ui.ff) < 0) ui.ff = ''; closeSheet(); render(); toast('已儲存'); },
+  unfav: function () {
+    var k = draft.kind, id = draft.id; closeSheet();
+    if (STORE[k]) { saveRec(STORE[k], { id: id, fav: false }); render(); undoToast('已取消收藏', function () { saveRec(STORE[k], { id: id, fav: true }); render(); }); } else remove('favorites', id, '已取消收藏');
+  },
+  saveFavUrl: function () { var f = draft.f, u = webUrl(f.url.trim()); if (!u) { toast('網址要以 https:// 或 http:// 開頭'); return; } saveRec('favorites', { id: uid(), kind: 'url', url: u, name: f.name.trim() || new URL(u).hostname, folder: f.folder.trim() }); closeSheet(); render(); toast('已收藏網址'); },
+  saveFavPal: function () { var p = palette(); if (D.favorites.some(function (f) { return f.kind === 'palette' && f.c.join() === p.c.join(); })) { toast('這組配色已經收藏了'); return; } saveRec('favorites', { id: uid(), kind: 'palette', name: p.name, c: p.c.slice(), folder: draft.f.folder.trim() }); closeSheet(); render(); toast('已收藏配色'); },
+  usePal: function (el) { var f = D.favorites.find(function (x) { return x.id === el.dataset.v; }), old = S.theme.id, p = PALS.concat(S.palettes).find(function (x) { return x.c.join() === f.c.join(); }); if (p) setS('theme', Object.assign({}, S.theme, { id: p.id })); else setPalette({ id: uid(), name: f.name, c: f.c.slice() }); undoToast('已套用「' + f.name + '」', function () { setS('theme', Object.assign({}, S.theme, { id: old })); }); },
+  gkind: function (el) { ui.gk = el.dataset.v; render(); },
+  untrash: function (el) { var s = el.dataset.s, x = (s === 'works' ? D.trash : D.bin[s]).find(function (r) { return r.id === el.dataset.v; }); D[s].push(x); saveRec(s, { id: x.id, deletedAt: '' }); render(); drawSheet(); toast('已還原「' + (x.name || x.nameZh) + '」'); }
+});
+var PDFTO = null;
+$('#pickPdf').addEventListener('change', function (e) {
+  var l = [].slice.call(e.target.files), ok = l.filter(function (f) { return f.size <= 40 * 1048576 && (f.type === 'application/pdf' || /\.pdf$/i.test(f.name)); });
+  if (ok.length < l.length) toast('只能加入 40 MB 以內的 PDF'); if (!ok.length || !PDFTO) return; var to = PDFTO;
+  Promise.all(ok.map(function (f) { return f.arrayBuffer().then(function (b) { if (String.fromCharCode.apply(null, new Uint8Array(b.slice(0, 4))) !== '%PDF') throw new Error('「' + f.name + '」不是有效的 PDF'); return { id: uid(), name: f.name, type: 'application/pdf', blob: new Blob([b], { type: 'application/pdf' }) }; }); })).then(to).catch(fail);
+});
+/* 符號鍵盤：按鍵時保留游標位置，不讓手機鍵盤跳出來 */
+document.addEventListener('pointerdown', function (e) { if (e.target.closest('.pk')) e.preventDefault(); });
+document.addEventListener('mousedown', function (e) { if (e.target.closest('.pk')) e.preventDefault(); });
+document.addEventListener('input', function (e) {
+  var t = e.target;
+  if (t.id === 'pt') { draft.t = t.value.replace(/\n/g, ' '); $('#pinfo').innerHTML = padInfo(); }
+  if (t.id === 'sq') { ui.sq = t.value; $('#sfound').innerHTML = stitchList(); }
+  if (t.id === 'pq') { ui.pq = t.value; $('#pfound').innerHTML = patternList(); }
+  if (t.id === 'gq') { ui.gq = t.value; $('#gfound').innerHTML = searchBody(); }
+  if (sheet === 'bulk' && t.dataset.f && $('#bprev')) { $('#bprev').innerHTML = bulkPreview(); $('#bfrom').hidden = splitPattern(draft.f.text, 1).marked; }
+});
+document.addEventListener('change', function (e) { var g = e.target.dataset.g; if (g) { ui[g] = e.target.value; $('#gfound').innerHTML = searchBody(); } });
+document.addEventListener('keydown', function (e) { if (e.target.id === 'pt' && e.key === 'Enter' && !e.isComposing) { e.preventDefault(); ACT.padNext(); } });
+
+/* 離開還沒儲存的內容：取消、不儲存、儲存 */
+var SAVERS = { work: 'saveWork', ptext: 'savePtext', bulk: 'saveBulk', rec: 'saveRecord', time: 'saveTime', stEdit: 'stSave', cedit: 'csave', stitchForm: 'saveStitch', patternForm: 'savePattern', favAdd: 'saveFavUrl', favMore: 'saveFolder', pal: 'savePal', name: 'saveName', library: 'saveLib' };
+var edited = false;
+function dirty() { return SAVERS[sheet] && (edited || (draft && draft.dirty)); }
+function showLeave() {
+  $('#dlg').innerHTML = '<div class="ov top3"><div class="dlg" role="alertdialog" aria-modal="true" aria-labelledby="dlT"><h2 id="dlT">內容還沒儲存</h2><p class="muted">要儲存剛才的修改嗎？</p><div class="act"><button class="btn" data-act="lvStay">取消</button><button class="btn" data-act="lvDrop">不儲存</button><button class="btn pri" data-act="lvSave">儲存</button></div></div></div>';
+  $('#sheet').inert = true; $('#toast').className = ''; $('#dlg .pri').focus();
+}
+function hideLeave() { if (!$('#dlg').innerHTML) return false; $('#dlg').innerHTML = ''; $('#sheet').inert = false; return true; }
+Object.assign(ACT, {
+  lvStay: hideLeave,
+  lvDrop: function () { hideLeave(); closeSheet(); },
+  lvSave: function () { hideLeave(); ACT[SAVERS[sheet]]({}); }
+});
+document.addEventListener('input', function (e) { if (/^(palName|appName|libUrl)$/.test(e.target.id) || e.target.dataset.c) edited = true; });
+
 document.addEventListener('click', function (e) {
   var el = e.target.closest('[data-act]'); if (!el) return;
-  if (el.dataset.act === 'bg') { if (e.target === el && sheet !== 'pal') tryClose(); return; }
+  if (el.dataset.act === 'bg') { if (e.target === el) tryClose(); return; }
   if (ACT[el.dataset.act]) ACT[el.dataset.act](el);
 });
 document.addEventListener('input', function (e) {
@@ -1301,8 +1874,9 @@ document.addEventListener('visibilitychange', wake);
 setInterval(function () { var l = document.querySelectorAll('.tclock'); if (l.length && S.timer) l.forEach(function (x) { x.textContent = clock(timerSec()); }); }, 1000);
 function route() {
   var k = location.hash.replace(/^#p-/, ''), i = k.indexOf('/'), id = i < 0 ? '' : k.slice(i + 1); if (i >= 0) k = k.slice(0, i);
-  var was = page; arg = id; page = k === 'work' && id ? 'work' : Object.prototype.hasOwnProperty.call(PAGES, k) ? k : 'home';
+  var was = page; arg = id; page = (k === 'work' || k === 'pattern') && id ? k : Object.prototype.hasOwnProperty.call(PAGES, k) ? k : 'home';
   if (sheet) hideSheet(); applyTheme(); render(); window.scrollTo(0, page === 'works' && was === 'work' ? ui.top || 0 : 0); wake();
+  if (PENDING) { var fn = PENDING; PENDING = null; fn(); }
 }
 
 /* ---------- 11 啟動 ---------- */
