@@ -219,6 +219,18 @@ mark{background:var(--sky);color:inherit;border-radius:6px;padding:0 2px}.gs{gap
 .pbox>b{padding-top:.45em}.sy{stroke-width:1.7}.pk.st b.lg{font-size:.8125rem;letter-spacing:-.02em;overflow-wrap:normal;white-space:nowrap}.pk.st{max-height:222px;overflow-y:auto;padding:1px 1px 4px;overscroll-behavior:contain}
 @media(max-width:360px){.pk.st .ico{width:1.1rem;height:1.1rem}.pk.st b.lg{font-size:.6875rem}}
 .pk.st b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal}
+.pinf{display:flex;gap:8px;align-items:flex-start}.pinf #pinfo{flex:1}.pinf .btn{margin-top:6px;padding:4px 12px}
+.syms{display:flex;flex-wrap:wrap;align-items:center;font-size:1.0625rem}.ico.in{width:1.5em;height:1.5em;color:var(--primary);margin:0 1px}.slet.in{margin:0 2px}.cinfo .syms{justify-content:center}
+.pk.st.n1 button{min-height:56px}.pk.st.n1 .ico{width:2rem;height:2rem}.pk.st.n1 b:not(.lg){font-size:1.375rem}.pk.st.n1 b.lg{font-size:1rem}.pk.st.n1 span{font-size:.875rem}.pk.st button:not(:has(span)):not(:has(b)) .ico{width:2rem;height:2rem}
+.pk.st.n1 .mo .ico{width:1.35rem;height:1.35rem}.pk.st.n1 .mo span{font-size:.75rem}
+@media(max-width:350px){.pk.st{grid-template-columns:repeat(4,1fr)}}
+.ib.tr{color:var(--muted,inherit);margin-left:-8px}.rw .ib{width:42px}
+.ib.cl.ok{color:var(--primary)}.ib.cl.bad{background:var(--primary)!important;color:var(--on-primary)}.ib.cl.run .ico,.clst.run .ico{animation:clp 1.1s ease-in-out infinite alternate}@keyframes clp{to{opacity:.35}}
+.clst{display:flex;gap:14px;align-items:center;background:var(--soft);border-radius:22px;padding:16px;overflow-wrap:anywhere}.clst .ico{width:34px;height:34px;color:var(--primary);flex:none}
+.cfb{border:2px solid var(--line);background:var(--card);border-radius:20px;padding:12px;text-align:left;color:inherit;font:inherit;overflow-wrap:anywhere;min-height:72px}.cfb[aria-pressed=true]{border-color:var(--primary);background:var(--soft)}.cfr{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cfi img{width:100%;border-radius:14px;display:block}.cdot{display:inline-block;width:22px;height:22px;border-radius:50%;border:1px solid var(--line)}
+.nopic{display:grid;place-content:center;justify-items:center;width:100%;height:100%;min-height:80px;background:var(--soft);color:var(--primary)}
+.hero .t{min-width:0}.hero .in{gap:6px}.hero .cl~.ib,.hero .ib.cl{width:40px;height:40px}.hero:has(.cl) h1{font-size:clamp(1.15rem,5.6vw,1.75rem)}.lost{flex-wrap:wrap;justify-content:flex-end}.lost .grow{flex:1 0 100%}
+.sw img{width:100%;height:100%;object-fit:cover}
 </style>
 </head>
 <body>
@@ -242,8 +254,10 @@ mark{background:var(--sky);color:inherit;border-radius:6px;padding:0 2px}.gs{gap
 'use strict';
 
 /* ---------- 1 版本與更新紀錄 ---------- */
-var VERSION = '1.2.0';
+var VERSION = '1.3.0';
 var CHANGELOG = [
+  { v: '1.3.0', d: '2026-12-24', items: ['新增雲端同步：手機、平板、電腦用同一份資料，沒有網路時先存在裝置，連上後自動同步', '兩台裝置改了同一個地方時，會讓你選要保留哪一份', '照片和 PDF 會存到你的 Google 雲端硬碟，沒下載到這台的會標示出來', '新增雲端備份與還原，有修改的日子每天自動備份', '每一圈、每一行、每個步驟旁邊都有垃圾桶，刪除後會自動往前補，也可以復原', '「已刪除的資料」可以設定保留天數，也能找回照片、計數器、製作時間和某一圈', '可以查看並換回以前的版本', '編輯到一半 APP 被關掉，下次打開可以繼續編輯', '重複次數改用 *，例如 (X, V)*6，才不會和短針 X 搞混'] },
+  { v: '1.2.1', d: '2026-12-24', items: ['點到視窗旁邊時，視窗不會再關閉', '沒有寫步驟或做法也能儲存，空白的圈會保留', '符號鍵盤和每一圈的做法，可以自己選要顯示圖案、縮寫或中文名稱'] },
   { v: '1.2.0', d: '2026-12-24', items: ['新增符號鍵盤：點符號就能寫好一圈，按「下一圈」繼續，會自動算針數', '貼上文字圖解時，會自動認出 R1、第 1 圈、R4-6，並在加入前先預覽', '新增針法資料庫：內建 60 多種針法和符號，包含內半針 BLO、外半針 FLO，都可以編輯，也能新增自己的', '符號圖案可以改選別的，或用手指自己畫', '離開還沒儲存的內容時，可以選「取消、不儲存、儲存」', '新增圖解管理：網址、圖片、PDF、文字圖解，可以連結作品', '新增收藏頁和收藏分類', '新增全站搜尋', '刪除的圖解和針法也可以從設定找回'] },
   { v: '1.1.0', d: '2026-12-24', items: ['整體外觀改得更圓弧可愛，加入圓體字、貝殼花邊和毛線球', '新增作品管理：進度、照片、製作時間、分類、標籤、資料夾、自訂欄位和複製', '新增計數器：可以同時使用多個，也能和作品的圈數一起記錄', '新增每一圈的做法、備註和照片，可以一次貼上文字圖解', '刪除的作品可以從設定找回', '修正手機按「返回」會離開畫面，而不是關閉視窗的問題'] },
   { v: '1.0.0', d: '2026-12-24', items: ['建立首頁、導覽列、主題與設定', '資料存在裝置上，沒有網路也能開啟', '可以匯出及還原備份檔'] }
@@ -264,7 +278,9 @@ var CHANGELOG = [
    files     附件　　name, type, blob, thumb（縮圖）, workId, group: process|done|detail（空白＝某一圈的照片）
    settings  設定　　id＝設定名稱, value
    history   舊版本（每筆資料保留最近 20 版）
-   outbox    等待同步到雲端的資料（第三階段使用，同一筆只記一次）
+   outbox    等待同步到雲端的資料（同一筆只記一次）
+   purged    任何一筆有這個記號＝已永久刪除，只留編號，讓其他裝置也刪除
+   meta      只屬於這台裝置：雲端連線、上次同步的內容、還沒儲存的表單（不同步、不備份）
    snapshots 還原備份前自動留下的副本                                   */
 var DATA = ['works', 'steps', 'counters', 'counterLogs', 'timeLogs', 'patterns', 'stitches', 'favorites', 'files', 'settings'];
 var KEEP_HISTORY = 20;
@@ -274,9 +290,11 @@ var DB = (function () {
   function open() {
     return new Promise(function (ok, no) {
       if (!window.indexedDB) { no(new Error('此瀏覽器沒有 IndexedDB')); return; }
-      var r = indexedDB.open('crochet_house', 1);
+      var r = indexedDB.open('crochet_house', 2);
       r.onupgradeneeded = function () {
         var d = r.result;
+        d.createObjectStore('meta', { keyPath: 'id' });   // 1.3.0 新增；原本的資料不受影響
+        if (d.objectStoreNames.contains('works')) return;
         DATA.forEach(function (s) { d.createObjectStore(s, { keyPath: 'id' }); });
         d.createObjectStore('history', { keyPath: 'key', autoIncrement: true }).createIndex('ref', 'ref');
         d.createObjectStore('outbox', { keyPath: 'id' });
@@ -284,6 +302,7 @@ var DB = (function () {
       };
       r.onsuccess = function () { db = r.result; db.onversionchange = function () { db.close(); }; ok(); };
       r.onerror = function () { no(r.error); };
+      r.onblocked = function () { $('#page').innerHTML = '<main><p class="note warn" style="margin-top:40px">請先關閉其他打開小屋的分頁或視窗，這裡就會繼續。</p></main>'; };
     });
   }
   function useMemory() { mem = {}; DATA.concat('snapshots').forEach(function (s) { mem[s] = {}; }); }
@@ -312,7 +331,8 @@ var DB = (function () {
         var old = e.target.result;
         out.v = Object.assign({ deletedAt: '' }, old, rec, { rev: ((old && old.rev) || 0) + 1, createdAt: (old && old.createdAt) || now, updatedAt: now });
         s.put(out.v);
-        t.objectStore('outbox').put({ id: store + ':' + rec.id, store: store, recId: rec.id, at: now });
+        var ob = t.objectStore('outbox'), ok = store + ':' + rec.id;
+        ob.get(ok).onsuccess = function (e3) { ob.put({ id: ok, store: store, recId: rec.id, at: now + '#' + out.v.rev, tries: (e3.target.result || {}).tries || [] }); };
         if (old && store !== 'files') {
           var ref = store + ':' + rec.id;
           h.add({ ref: ref, at: now, rec: old });
@@ -339,7 +359,7 @@ var DB = (function () {
     return tx(DATA.concat('history', 'outbox', 'snapshots'), 'readwrite', function (t) {
       var now = new Date().toISOString();
       if (snap) t.objectStore('snapshots').put(snap);
-      t.objectStore('history').clear(); t.objectStore('outbox').clear();
+      t.objectStore('outbox').clear();
       DATA.forEach(function (s) {
         t.objectStore(s).clear();
         (data[s] || []).forEach(function (r) {
@@ -349,7 +369,7 @@ var DB = (function () {
       });
     });
   }
-  return { open: open, useMemory: useMemory, all: all, put: put, drop: drop, replaceAll: replaceAll, isMemory: function () { return !!mem; } };
+  return { tx: tx, open: open, useMemory: useMemory, all: all, put: put, drop: drop, replaceAll: replaceAll, isMemory: function () { return !!mem; } };
 })();
 
 /* ---------- 3 設定 ---------- */
@@ -362,15 +382,18 @@ var DEFAULTS = {
   quick: ['works', 'counter', 'patterns', 'stitches', 'library'],
   nums: ['doing', 'done', 'rate'],
   statuses: [{ id: '尚未開始', n: '尚未開始', t: 'other' }, { id: '準備材料中', n: '準備材料中', t: 'other' }, { id: '進行中', n: '進行中', t: 'doing' }, { id: '暫停中', n: '暫停中', t: 'other' }, { id: '已完成', n: '已完成', t: 'done' }, { id: '已放棄', n: '已放棄', t: 'other' }],
+  keyShow: ['icon', 'abbr', 'name'],
+  rowShow: ['abbr', 'name', 'count'],
   worksView: 'card',
   counter: { style: 'cute', size: 'm', sound: false, vibrate: true, wake: true },
   cur: { ctx: '', act: {} },
   timer: null,
   look: 0,
   libraryUrl: '',
+  trashDays: 30,
   backupAt: ''
 };
-var S = {}, LIVE = ['works', 'timeLogs', 'steps', 'counters', 'counterLogs', 'files', 'patterns', 'stitches', 'favorites'], D = { patterns: [], stitches: [], favorites: [], bin: { patterns: [], stitches: [] }, works: [], timeLogs: [], steps: [], counters: [], counterLogs: [], files: [], trash: [] }, page = 'home', arg = '', saveQ = Promise.resolve();
+var S = {}, LIVE = ['works', 'timeLogs', 'steps', 'counters', 'counterLogs', 'files', 'patterns', 'stitches', 'favorites'], D = { patterns: [], stitches: [], favorites: [], bin: { timeLogs: [], steps: [], counters: [], counterLogs: [], files: [], patterns: [], stitches: [], favorites: [] }, works: [], timeLogs: [], steps: [], counters: [], counterLogs: [], files: [], trash: [] }, page = 'home', arg = '', saveQ = Promise.resolve(), WR = 0, USED = {};
 function clone(x) { return JSON.parse(JSON.stringify(x)); }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function uid() { return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2, 12); }
@@ -403,6 +426,7 @@ function cleanSettings(raw) {
     var st = raw.statuses.filter(function (x) { return x && x.id && x.n && ['doing', 'done', 'other'].indexOf(x.t) >= 0; }).map(function (x) { return { id: String(x.id), n: String(x.n).slice(0, 10), t: x.t }; });
     if (['進行中', '已完成'].every(function (k) { return st.some(function (x) { return x.id === k; }); })) o.statuses = st;
   }
+  [['keyShow', KSHOW], ['rowShow', RSHOW]].forEach(function (x) { var l = only(raw[x[0]], x[1]); if (l.some(function (k) { return k !== 'count'; })) o[x[0]] = l; });
   if (raw.worksView === 'list') o.worksView = 'list';
   var c = raw.counter || {};
   if (CSTYLES[c.style]) o.counter.style = c.style;
@@ -411,30 +435,33 @@ function cleanSettings(raw) {
   if (raw.cur && typeof raw.cur.ctx === 'string' && raw.cur.act && typeof raw.cur.act === 'object') o.cur = { ctx: raw.cur.ctx, act: Object.assign({}, raw.cur.act) };
   var tm = raw.timer; if (tm && typeof tm.workId === 'string' && tm.acc >= 0 && (!tm.at || !isNaN(Date.parse(tm.at)))) o.timer = { workId: tm.workId, at: tm.at || '', acc: Number(tm.acc) };
   o.look = raw.look || 0;
+  if (raw.trashDays !== undefined && TD[raw.trashDays]) o.trashDays = Number(raw.trashDays);
   o.libraryUrl = safeUrl(raw.libraryUrl || '');
   o.backupAt = typeof raw.backupAt === 'string' ? raw.backupAt : '';
   return o;
 }
 function setS(key, value) {
-  S[key] = value; applyTheme(); render(); drawSheet();
+  WR++; S[key] = value; applyTheme(); render(); drawSheet();
   saveQ = saveQ.then(function () { return DB.put('settings', { id: key, value: clone(value) }); })
     .then(tellOthers, function (e) { toast('設定沒有存成功：' + (e.message || e)); });
   return saveQ;
 }
-function load() {
-  return Promise.all([DB.all('settings')].concat(LIVE.map(DB.all))).then(function (r) {
-    var raw = {}; r[0].forEach(function (x) { raw[x.id] = x.value; });
-    S = cleanSettings(raw);
-    r[LIVE.indexOf('stitches') + 1] = withBuiltin(r[LIVE.indexOf('stitches') + 1]); VOC = null;
-    ['patterns', 'stitches'].forEach(function (k) { D.bin[k] = r[LIVE.indexOf(k) + 1].filter(function (x) { return x.deletedAt; }); });
-    LIVE.forEach(function (k, i) { D[k] = r[i + 1].filter(function (x) { return !x.deletedAt; }); });
-    D.trash = r[1].filter(function (w) { return w.deletedAt; });
-    if (S.timer && !work(S.timer.workId)) S.timer = null;
-    if (D.works.some(function (w) { return w.sample && w.id.length < 10; })) return dropSamples().then(putSamples).then(load);   // 1.0.0 的範例換成新版範例
-  });
+function readAll() { return Promise.all([DB.all('settings')].concat(LIVE.map(DB.all))); }
+function load() { return readAll().then(assign); }
+function assign(r) {
+  var raw = {}; r[0].forEach(function (x) { raw[x.id] = x.value; });
+  S = cleanSettings(raw); USED = {};
+  r[LIVE.indexOf('steps') + 1].forEach(function (x) { USED[x.id] = 1; });
+  LIVE.forEach(function (k, i) { r[i + 1] = r[i + 1].filter(function (x) { return !x.purged; }); });
+  r[LIVE.indexOf('stitches') + 1] = withBuiltin(r[LIVE.indexOf('stitches') + 1]); VOC = null;
+  LIVE.forEach(function (k, i) { D[k] = r[i + 1].filter(function (x) { return !x.deletedAt; }); if (k !== 'works') D.bin[k] = r[i + 1].filter(function (x) { return x.deletedAt; }); });
+  D.trash = r[1].filter(function (w) { return w.deletedAt; });
+  if (S.timer && !work(S.timer.workId)) S.timer = null;
+  if (D.works.some(function (w) { return w.sample && w.id.length < 10; })) return dropSamples().then(putSamples).then(load);   // 1.0.0 的範例換成新版範例
 }
 var channel = null; try { channel = new BroadcastChannel('crochet_house'); } catch (e) {}
-function tellOthers() { if (channel) channel.postMessage('changed'); }
+function tell() { if (channel) channel.postMessage('changed'); }
+function tellOthers() { tell(); kick(); }
 
 /* ---------- 4 主題　c = [背景, 卡片, 文字, 主色, 輔色, 首頁天空] ---------- */
 var PALS = [
@@ -477,7 +504,7 @@ function applyTheme() {
 
 /* ---------- 5 圖示與插圖 ---------- */
 var IC = {
-  search: '<circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 4.5 4.5"/>', del: '<path d="M9 6h8a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H9l-5.5-6z"/><path d="m11 9.5 5 5M16 9.5l-5 5"/>', keyboard: '<rect x="3" y="6.5" width="18" height="11" rx="3.5"/><path d="M7 10.5h.1M10.3 10.5h.1M13.7 10.5h.1M17 10.5h.1M8.5 14h7"/>',
+  cloud: '<path d="M7 18.500a4.500 4.500 0 0 1-.4-9 5.800 5.800 0 0 1 11.200 1.300A3.900 3.900 0 0 1 17.500 18.500z"/>', cloudUp: '<path d="M7 18.500a4.500 4.500 0 0 1-.4-9 5.800 5.800 0 0 1 11.200 1.300A3.900 3.900 0 0 1 17.500 18.500M12 20v-7.500M9.200 15 12 12.200 14.800 15"/>', cloudOff: '<path d="M7 18.500a4.500 4.500 0 0 1-.4-9 5.800 5.800 0 0 1 11.200 1.300A3.900 3.900 0 0 1 17.500 18.500zM4 4l16 17"/>', cloudAsk: '<path d="M7 18.500a4.500 4.500 0 0 1-.4-9 5.800 5.800 0 0 1 11.200 1.300A3.900 3.900 0 0 1 17.500 18.500zM12 10v3.500M12 15.900v.1"/>', eye: '<path d="M2.5 12S6 6 12 6s9.5 6 9.5 6-3.500 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.6"/>', search: '<circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 4.5 4.5"/>', del: '<path d="M9 6h8a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H9l-5.5-6z"/><path d="m11 9.5 5 5M16 9.5l-5 5"/>', keyboard: '<rect x="3" y="6.5" width="18" height="11" rx="3.5"/><path d="M7 10.5h.1M10.3 10.5h.1M13.7 10.5h.1M17 10.5h.1M8.5 14h7"/>',
   back: '<path d="M14.500 6.5 9 12l5.500 5.5"/>', check: '<path d="m6 12.5 4 4 8-9"/>', heart: '<path d="M12 19.5S4.500 15 4.5 9.6A4 4 0 0 1 12 7.8a4 4 0 0 1 7.5 1.8C19.500 15 12 19.5 12 19.5z"/>',
   heartOn: '<path fill="currentColor" d="M12 19.5S4.500 15 4.5 9.6A4 4 0 0 1 12 7.8a4 4 0 0 1 7.5 1.8C19.500 15 12 19.5 12 19.5z"/>',
   play: '<path fill="currentColor" d="M8.500 6.5v11l9-5.5z"/>', pause: '<path d="M9 7v10M15 7v10" stroke-width="3.5"/>', stop: '<rect x="7" y="7" width="10" height="10" rx="3" fill="currentColor"/>',
@@ -597,8 +624,8 @@ var BLOCKS = {
 function hello() { var h = new Date().getHours(); return h < 5 ? '夜深了，鉤完這圈就休息吧' : h < 11 ? '早安，今天想鉤什麼？' : h < 18 ? '午安，來鉤幾針吧' : '晚安，放鬆鉤一下吧'; }
 function renderHome() {
   return '<header class="hero">' + scene() + '<div class="in"><div class="t"><h1>' + esc(S.appName) + '</h1><p>' + hello() + '</p></div>' +
-    '<button class="ib" data-act="go" data-v="search" aria-label="搜尋">' + ic('search') + '</button><button class="ib" data-act="sheet" data-v="home" aria-label="自訂首頁">' + ic('edit') + '</button><button class="ib" data-act="go" data-v="settings" aria-label="設定">' + ic('settings') + '</button></div></header>' +
-    '<main>' + memNote() + (hasSample() ? '<div class="note row"><span class="grow">現在顯示的是範例作品。</span><button class="btn" data-act="sampleOff">清除範例</button></div>' : '') +
+    cloudBtn() + '<button class="ib" data-act="go" data-v="search" aria-label="搜尋">' + ic('search') + '</button><button class="ib" data-act="sheet" data-v="home" aria-label="自訂首頁">' + ic('edit') + '</button><button class="ib" data-act="go" data-v="settings" aria-label="設定">' + ic('settings') + '</button></div></header>' +
+    '<main>' + memNote() + cloudNote() + lostNote() + (hasSample() ? '<div class="note row"><span class="grow">現在顯示的是範例作品。</span><button class="btn" data-act="sampleOff">清除範例</button></div>' : '') +
     '<div class="blocks">' + (S.home.length ? S.home.map(function (k) { return '<section class="blk' + (BLOCKS[k].wide ? ' wide' : '') + '"><h2>' + BLOCKS[k].n + '</h2>' + BLOCKS[k].h() + '</section>'; }).join('') :
       '<div class="empty blk wide">' + ic('edit') + '<p>首頁目前沒有區塊，按右上角的鉛筆加入。</p></div>') + '</div></main>';
 }
@@ -622,8 +649,8 @@ function renderSettings() {
   return bar('設定') + '<main>' + memNote() +
     '<section class="set"><h2>外觀</h2><div class="list">' + setRow('color', '主題與字體', esc(palette().name) + '、' + MODES[S.theme.mode] + '、' + FONTS[S.theme.font][0], 'theme') + setRow('home', 'APP 名稱', esc(S.appName), 'name') + '</div></section>' +
     '<section class="set"><h2>版面</h2><div class="list">' + setRow('edit', '首頁區塊', S.home.length + ' 個區塊', 'home') + setRow('more', '導覽列', S.nav.map(function (k) { return PAGES[k].n; }).join('、'), 'nav') + setRow('library', '材料庫網址', S.libraryUrl ? '已設定' : '尚未設定', 'library') + '</div></section>' +
-    '<section class="set"><h2>作品與計數器</h2><div class="list">' + setRow('works', '作品狀態', S.statuses.length + ' 種狀態', 'statuses') + setRow('counter', '計數器設定', CSTYLES[S.counter.style] + '、' + CSIZES[S.counter.size] + '按鈕', 'cset') + setRow('trash', '已刪除的資料', D.trash.length + D.bin.patterns.length + D.bin.stitches.length ? D.trash.length + D.bin.patterns.length + D.bin.stitches.length + ' 筆' : '', 'trash') + '</div></section>' +
-    '<section class="set"><h2>資料</h2><div class="list">' + setRow('save', '匯出備份檔', S.backupAt ? '上次匯出：' + when(S.backupAt) : '還沒有匯出過', 'export') + setRow('restore', '還原備份檔', '', 'import') + setRow('disk', '儲存狀態', '', 'storage') + setRow('star', '範例資料', hasSample() ? '目前已載入' : '先看看有作品時的首頁', 'sample') + '</div></section>' +
+    '<section class="set"><h2>作品與計數器</h2><div class="list">' + setRow('works', '作品狀態', S.statuses.length + ' 種狀態', 'statuses') + setRow('stitches', '符號顯示方式', '鍵盤：' + S.keyShow.map(function (k) { return KSHOW[k]; }).join('、'), 'show') + setRow('counter', '計數器設定', CSTYLES[S.counter.style] + '、' + CSIZES[S.counter.size] + '按鈕', 'cset') + setRow('trash', '已刪除的資料', binItems().length ? binItems().length + ' 筆' : '', 'trash') + '</div></section>' +
+    '<section class="set"><h2>資料</h2><div class="list"><button class="li" id="clRow" data-act="sheet" data-v="cloud">' + clRow(cloudState()) + '</button>' + setRow('save', '匯出備份檔', S.backupAt ? '上次匯出：' + when(S.backupAt) : '還沒有匯出過', 'export') + setRow('restore', '還原備份檔', '', 'import') + setRow('disk', '儲存狀態', '', 'storage') + setRow('star', '範例資料', hasSample() ? '目前已載入' : '先看看有作品時的首頁', 'sample') + '</div></section>' +
     '<section class="set"><h2>說明</h2><div class="list">' + setRow('book', '使用教學', '', 'help') + setRow('info', '版本與更新紀錄', '版本 ' + VERSION, 'about') + '</div></section></main>';
 }
 function render() {
@@ -674,12 +701,12 @@ var SHEETS = {
   more: ['更多', function () { return '<div class="list">' + S.nav.slice(4).map(function (k) { return '<button class="li" data-act="go" data-v="' + k + '">' + ic(k) + '<span class="grow nm">' + PAGES[k].n + '</span></button>'; }).join('') + '</div>'; }],
   library: ['材料庫網址', function () { return '<label class="f"><span>你平常打開「我的材料庫」的網址</span><input type="url" id="libUrl" inputmode="url" placeholder="https://" value="' + esc(S.libraryUrl) + '"></label><p class="small muted">這裡只用來開啟材料庫，不會讀取或修改裡面的資料。</p><div class="act"><button class="btn pri" data-act="saveLib">儲存</button></div>'; }],
   export: ['匯出備份檔', function () {
-    return '<p>備份檔包含這台裝置上的作品、設定和附件。請存到「檔案」、Google 雲端硬碟或電腦。</p>' +
+    return (missing().length ? '<p class="note warn">有 ' + missing().length + ' 份附件還沒下載到這台，匯出時會先下載。</p>' : '') + '<p>備份檔包含這台裝置上的作品、設定和附件。請存到「檔案」、Google 雲端硬碟或電腦。</p>' +
       (framed ? '<p class="note">預覽版不能下載檔案，可以改用「複製內容」。放到 GitHub 後就能下載。</p>' : '') +
       '<div class="act">' + (framed ? '<button class="btn pri" data-act="copyBackup">複製內容</button>' : '<button class="btn pri" data-act="export">匯出備份檔</button>') + '</div>';
   }],
   import: ['還原備份檔', function () {
-    return '<p>還原後，會用備份檔的內容<b>取代這台裝置目前的資料</b>。還原前會先自動留一份副本。</p><div class="act"><button class="btn pri" data-act="pick">選擇備份檔</button></div>' +
+    return '<p>還原後，會用備份檔的內容<b>取代這台裝置目前的資料</b>' + (CL ? '，其他裝置也會一起更新' : '') + '。還原前會先自動留一份副本。</p><div class="act"><button class="btn pri" data-act="pick">選擇備份檔</button></div>' +
       (SNAP ? '<h3>上次還原前的資料</h3><div class="row"><span class="grow">' + when(SNAP.at) + '</span><button class="btn" data-act="undoRestore">換回這份</button></div>' : '');
   }],
   confirm: ['確認還原', function () {
@@ -688,9 +715,9 @@ var SHEETS = {
   }],
   storage: ['儲存狀態', function () {
     return '<div class="list"><div class="li"><span class="grow">資料存在</span>' + (DB.isMemory() ? '暫時記憶體' : '這台裝置') + '</div><div class="li"><span class="grow">目前網路</span>' + (navigator.onLine ? '已連線' : '離線中') + '</div><div class="li"><span class="grow">離線開啟</span>' + (INFO.sw ? '已準備好' : framed ? '預覽版不支援' : '尚未準備好') + '</div>' +
-      '<div class="li"><span class="grow">雲端同步</span>第三階段開放</div><div class="li"><span class="grow">使用空間</span>' + (INFO.used == null ? '無法取得' : (INFO.used / 1048576).toFixed(1) + ' MB') + '</div><div class="li"><span class="grow">持久儲存</span>' + (INFO.keep ? '已啟用' : '未啟用') + '</div></div>' +
+      '<div class="li"><span class="grow">雲端同步</span>' + cloudState().t + '</div><div class="li"><span class="grow">使用空間</span>' + (INFO.used == null ? '無法取得' : (INFO.used / 1048576).toFixed(1) + ' MB') + '</div><div class="li"><span class="grow">持久儲存</span>' + (INFO.keep ? '已啟用' : '未啟用') + '</div></div>' +
       (INFO.keep ? '' : '<p class="small muted" style="margin-top:10px">持久儲存可以降低瀏覽器自動清除資料的機會。加到主畫面後再啟用，比較容易成功。</p><div class="act"><button class="btn pri" data-act="persist">啟用持久儲存</button></div>') +
-      '<p class="note">雲端同步完成前，資料只在這台裝置上。請定期匯出備份檔。</p>';
+      (CL ? '' : '<p class="note">還沒連上雲端，資料只在這台裝置上。請定期匯出備份檔。</p>');
   }],
   sample: ['範例資料', function () {
     return hasSample() ? '<p>清除後只會移除範例作品。你自己新增的作品，以及編輯儲存過的範例都會保留。</p><div class="act"><button class="btn pri" data-act="sampleOff">清除範例</button></div>' :
@@ -700,11 +727,11 @@ var SHEETS = {
     return '<details open><summary>把 APP 放到手機主畫面</summary><ol>' + (isIOS ? '<li>用 Safari 打開 APP 網址。</li><li>按「分享」按鈕。</li><li>選「加入主畫面」，再按「新增」。</li>' : '<li>用 Chrome 打開 APP 網址。</li><li>按右上角的「⋮」。</li><li>選「加到主畫面」或「安裝應用程式」。</li>') + '</ol></details>' +
       '<details><summary>記錄一件作品</summary><ol><li>在「作品」按右上角的「＋」，輸入名稱後儲存。</li><li>進度選「圈／行」時，按「點符號寫」，點符號就能寫好一圈，再按「下一圈」。也可以整段貼上文字圖解，會自動分成一圈一圈。</li><li>按「計數器」開始鉤。每加一圈，作品的進度會一起更新。</li></ol></details>' +
       '<details><summary>使用計數器</summary><p>點毛線球或「+」都能加一。按「上一步」可以復原，點計數器的名字可以改數字、目標和每次增減的數量。</p></details>' +
-      '<details><summary>符號鍵盤的小技巧</summary><p>連點兩次 X 會變成 2X。先按 6 再按 X 是 6X。按右括號後再按 6，會變成 ×6。針數和上一圈對不起來時會提醒你。</p><p>到「針法」新增自己的針法並填符號，就會出現在鍵盤上。</p></details>' +
+      '<details><summary>符號鍵盤的小技巧</summary><p>連點兩次 X 會變成 2X。先按 6 再按 X 是 6X。按右括號後再按 6，會變成 *6。針數和上一圈對不起來時會提醒你。</p><p>到「針法」新增自己的針法並填符號，就會出現在鍵盤上。</p></details>' +
       '<details><summary>改變首頁的內容</summary><p>在首頁按右上角的鉛筆，可以加入、移除和調整區塊順序。</p></details>' +
       '<details><summary>換顏色和字體</summary><p>到「設定」的「主題與字體」。按「自訂配色卡」可以調出自己的顏色。</p></details>' +
       '<details><summary>沒有網路時使用</summary><p>有網路時先開啟過一次，之後沒有網路也能打開。「設定」的「儲存狀態」會顯示是否已準備好。</p></details>' +
-      '<details><summary>備份資料</summary><p>到「設定」按「匯出備份檔」。換手機時，在新手機選「還原備份檔」。</p></details>';
+      '<details><summary>手機、平板、電腦一起用</summary><p>到「設定」的「雲端同步」連線。之後在已連線的裝置按「加入其他裝置」，把連結傳到另一台打開就可以。首頁右上角的雲朵會顯示同步狀態。</p></details><details><summary>刪除某一圈</summary><p>按那一圈右邊的垃圾桶，後面的圈會自動往前補。刪錯可以馬上按「復原」，或到「設定」的「已刪除的資料」找回。</p></details><details><summary>備份資料</summary><p>連上雲端後，每天會自動備份，可以在「雲端同步」的「雲端備份與還原」換回以前的資料。沒有連雲端時，請到「設定」按「匯出備份檔」。</p></details>';
   }],
   about: ['版本與更新紀錄', function () { return '<p class="small muted">圓體字使用 justfont 的<a href="https://github.com/justfont/Huninn" target="_blank" rel="noopener" style="color:inherit">粉圓體</a>（SIL OFL 1.1 授權，可免費使用）。</p>' + CHANGELOG.map(function (c) { return '<h3>版本 ' + c.v + '（' + c.d + '）</h3><ul style="padding-left:1.3em;margin:0">' + c.items.map(function (i) { return '<li>' + i + '</li>'; }).join('') + '</ul>'; }).join(''); }],
   copy: ['備份內容', function () { return '<p>全選並複製以下內容，貼到記事本存成 .json 檔。</p><textarea id="backupText" readonly>' + esc(draft.text) + '</textarea>'; }]
@@ -718,7 +745,7 @@ function drawSheet(fresh) {
   document.body.style.overflow = sheet ? 'hidden' : '';
   ['#app', '#nav'].forEach(function (s) { $(s).inert = !!sheet; });
   if (!sheet) { box.innerHTML = ''; return; }
-  box.innerHTML = '<div class="ov" data-act="bg"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="sh"><h2 id="shT" tabindex="-1">' + (typeof SHEETS[sheet][0] === 'function' ? SHEETS[sheet][0]() : SHEETS[sheet][0]) + '</h2><button class="ib" data-act="close" aria-label="關閉">' + ic('x') + '</button></div>' + SHEETS[sheet][1]() + '</div></div>';
+  box.innerHTML = '<div class="ov"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="sh"><h2 id="shT" tabindex="-1">' + (typeof SHEETS[sheet][0] === 'function' ? SHEETS[sheet][0]() : SHEETS[sheet][0]) + '</h2><button class="ib" data-act="close" aria-label="關閉">' + ic('x') + '</button></div>' + SHEETS[sheet][1]() + '</div></div>';
   $('.sheet', box).scrollTop = top;
   if (fresh) $('#shT').focus();
 }
@@ -732,7 +759,7 @@ function tryClose() {
   closeSheet(); return false;
 }
 function nav(h) { var s = history.state && history.state.sheet, same = location.hash === '#p-' + h; hideSheet(); if (page === 'works') ui.top = window.scrollY; if (s) location.replace('#p-' + h); else location.hash = 'p-' + h; if (same) route(); }
-function hideSheet() { hideLeave(); edited = false; sheet = null; draft = null; drawSheet(); if (lastFocus && lastFocus.isConnected) lastFocus.focus(); }
+function hideSheet() { if (sheet && SAVERS[sheet]) dropDraft(); hideLeave(); edited = false; sheet = null; draft = null; drawSheet(); if (lastFocus && lastFocus.isConnected) lastFocus.focus(); }
 var tt = 0;
 function toast(msg, act, label) {
   var t = $('#toast'); t.innerHTML = '<span>' + esc(msg) + '</span>' + (act ? '<button data-act="' + act + '">' + label + '</button>' : '');
@@ -761,10 +788,10 @@ function unit(w) { return (w.progress && w.progress.unit) || '圈'; }
 function total(w) { return Number(w.progress && w.progress.total) || 0; }
 function kids(store, w) { return D[store].filter(function (x) { return x.workId === w.id; }); }
 function stepsOf(w) { return kids('steps', w).filter(function (s) { return s.kind === 'step'; }).sort(function (a, b) { return a.no - b.no; }); }
-function rowsOf(w) { var o = {}; kids('steps', w).forEach(function (s) { if (s.kind === 'row') o[s.no] = s; }); return o; }
+function rowsOf(w) { var o = {}; kids('steps', w).forEach(function (s) { if (s.kind === 'row' && !(o[s.no] && (o[s.no].text || !s.text))) o[s.no] = s; }); return o; }
 function rowsDone(w) { var t = total(w); return kids('steps', w).filter(function (s) { return s.kind === 'row' && s.done && (!t || s.no <= t); }); }
 function rowsMax(w) { return rowsDone(w).reduce(function (m, s) { return Math.max(m, s.no); }, 0); }
-function photosOf(w) { return kids('files', w).filter(function (f) { return f.group && f.blob; }).sort(byNew('createdAt')); }
+function photosOf(w) { return kids('files', w).filter(function (f) { return f.group && (f.blob || f.thumb || cloudy(f)); }).sort(byNew('createdAt')); }
 function uniq(k) { var o = {}; D.works.forEach(function (w) { [].concat(w[k] || []).forEach(function (v) { if (v) o[v] = 1; }); }); return Object.keys(o).sort(); }
 function hm(min) { min = Math.round(min); var h = Math.floor(min / 60), m = min % 60; return (h ? h + ' 小時' : '') + (h && m ? ' ' : '') + (m || !h ? m + ' 分' : ''); }
 function workMin(w) { return kids('timeLogs', w).reduce(function (s, t) { return s + (Number(t.minutes) || 0); }, 0); }
@@ -772,7 +799,8 @@ function workMin(w) { return kids('timeLogs', w).reduce(function (s, t) { return
 /* 存一筆：畫面先更新，再排隊寫進裝置；沒寫成功會說明並讀回原本的資料 */
 function saveRec(store, patch) {
   var now = new Date().toISOString(), list = D[store], i = list.findIndex(function (x) { return x.id === patch.id; });
-  var n = Object.assign({ deletedAt: '', createdAt: now }, list[i], patch, { updatedAt: now });
+  var bin = store === 'works' ? D.trash : D.bin[store], n = Object.assign({ deletedAt: '', createdAt: now }, list[i] || bin.find(function (x) { return x.id === patch.id; }), patch, { updatedAt: now });
+  WR++; if (store === 'steps') USED[n.id] = 1;
   if (i >= 0) list.splice(i, 1);
   if (store === 'stitches') VOC = null;
   if (D.bin[store]) { D.bin[store] = D.bin[store].filter(function (x) { return x.id !== n.id; }); if (n.deletedAt) D.bin[store].push(n); }
@@ -782,7 +810,7 @@ function saveRec(store, patch) {
 }
 function softDelete(store, id, msg) {
   saveRec(store, { id: id, deletedAt: new Date().toISOString() }); render(); drawSheet();
-  undoToast(msg, function () { D[store].push(D.trash.find(function (x) { return x.id === id; }) || GONE[id]); saveRec(store, { id: id, deletedAt: '' }); render(); drawSheet(); });
+  undoToast(msg, function () { saveRec(store, { id: id, deletedAt: '' }); render(); drawSheet(); });
 }
 var GONE = {};
 function undoToast(msg, fn) { ACT.undoLast = function () { ACT.undoLast = null; $('#toast').className = ''; fn(); }; toast(msg, 'undoLast', '復原'); }
@@ -790,8 +818,9 @@ function remove(store, id, msg) { GONE[id] = D[store].find(function (x) { return
 
 /* 圖片 */
 var URLS = {};
-function imgUrl(f, big) { var b = (!big && f.thumb) || f.blob, k = f.id + (big ? 'b' : 't'); return URLS[k] || (URLS[k] = URL.createObjectURL(b)); }
-function img(f, big) { return '<img src="' + imgUrl(f, big) + '" alt="' + esc(f.name || '照片') + '" loading="lazy" decoding="async">'; }
+function URLS2() { var live = {}; D.files.concat(D.bin.files).forEach(function (f) { live[f.id] = 1; }); Object.keys(URLS).forEach(function (k) { if (!live[k.slice(0, -1)]) { URL.revokeObjectURL(URLS[k]); delete URLS[k]; } }); }
+function imgUrl(f, big) { var b = (!big && f.thumb) || f.blob || f.thumb, k = f.id + (b === f.blob ? 'b' : 't'); return URLS[k] || (URLS[k] = URL.createObjectURL(b)); }
+function img(f, big) { return !f.blob && !f.thumb ? '<span class="nopic">' + ic('cloud') + '<span class="small">還沒下載</span></span>' : '<img src="' + imgUrl(f, big) + '" alt="' + esc(f.name || '照片') + '" loading="lazy" decoding="async">'; }
 function coverOf(w) { var p = photosOf(w); return p.find(function (f) { return f.id === w.coverId; }) || p[0]; }
 function hash(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; }
 function cover(w) { var f = coverOf(w); return f ? img(f) : ball(hash(w.name || '') % 3, isDone(w) ? 'happy' : ''); }
@@ -854,9 +883,10 @@ function renderWorks() {
 /* 作品內容 */
 function sec(title, body, right) { return '<section class="blk"><div class="hd"><h2>' + title + '</h2>' + (right || '') + '</div>' + body + '</section>'; }
 function tick(act, id, on, label) { return '<button class="tick" data-act="' + act + '" data-v="' + esc(id) + '" aria-pressed="' + !!on + '" aria-label="' + esc(label) + '"><i>' + ic('check') + '</i></button>'; }
-function recBody(r, prev) { var f = r && r.fileId && D.files.find(function (x) { return x.id === r.fileId; }); return (r && r.text ? '<div class="pre">' + esc(r.text) + '</div>' + (r.kind === 'step' ? '' : rowHint(r.text, prev)) : '') + (r && r.note ? '<div class="small muted pre">' + esc(r.note) + '</div>' : '') + (f ? '<button class="mini" data-act="photo" data-v="' + f.id + '" aria-label="看照片">' + img(f) + '</button>' : ''); }
+function recBody(r, prev) { var f = r && r.fileId && D.files.find(function (x) { return x.id === r.fileId; }); return (r && r.text ? (r.kind === 'step' ? '<div class="pre">' + esc(r.text) + '</div>' : rowText(r.text) + rowHint(r.text, prev)) : '') + (r && r.note ? '<div class="small muted pre">' + esc(r.note) + '</div>' : '') + (f ? '<button class="mini" data-act="photo" data-v="' + f.id + '" aria-label="看照片">' + img(f) + '</button>' : ''); }
+var TRB = function (act, v, name) { return '<button class="ib tr" data-act="' + act + '" data-v="' + esc(v) + '" aria-label="刪除' + name + '">' + ic('trash') + '</button>'; };
 function rowLine(w, no, r, cur, prev) {
-  return '<div class="li rw' + (no === cur ? ' now' : '') + '">' + tick('rowTick', no, r && r.done, '第 ' + no + ' ' + unit(w) + '完成') + '<div class="grow"><div class="nm">第 ' + no + ' ' + unit(w) + (no === cur ? '<span class="pill">現在</span>' : '') + '</div>' + recBody(r, prev) + '</div><button class="ib" data-act="rec" data-w="' + esc(w.id) + '" data-n="' + no + '" aria-label="編輯第 ' + no + ' ' + unit(w) + '">' + ic('edit') + '</button></div>';
+  return '<div class="li rw' + (no === cur ? ' now' : '') + '">' + tick('rowTick', no, r && r.done, '第 ' + no + ' ' + unit(w) + '完成') + '<div class="grow"><div class="nm">第 ' + no + ' ' + unit(w) + (no === cur ? '<span class="pill">現在</span>' : '') + '</div>' + recBody(r, prev) + '</div><button class="ib" data-act="rec" data-w="' + esc(w.id) + '" data-n="' + no + '" aria-label="編輯第 ' + no + ' ' + unit(w) + '">' + ic('edit') + '</button>' + (r || total(w) >= no ? TRB('delRow', no, '第 ' + no + ' ' + unit(w)) : '') + '</div>';
 }
 function progressBody(w) {
   var m = mode(w), p = pct(w);
@@ -865,10 +895,10 @@ function progressBody(w) {
   if (m === 'steps') {
     var st = stepsOf(w);
     return '<div class="list">' + (st.length ? '<div class="li"><div class="grow">' + progText(w) + meter(w, p || 0) + '</div><b>' + (p || 0) + '%</b></div>' : '') + st.map(function (s) {
-      return '<div class="li rw">' + tick('stepTick', s.id, s.done, s.text) + '<div class="grow' + (s.done ? ' off' : '') + '">' + recBody(s) + '</div><button class="ib" data-act="rec" data-s="' + esc(s.id) + '" aria-label="編輯步驟">' + ic('edit') + '</button></div>';
+      return '<div class="li rw">' + tick('stepTick', s.id, s.done, s.text || '步驟 ' + s.no) + '<div class="grow' + (s.done ? ' off' : '') + '">' + (s.text ? '' : '<div class="muted">步驟 ' + s.no + '</div>') + recBody(s) + '</div><button class="ib" data-act="rec" data-s="' + esc(s.id) + '" aria-label="編輯步驟">' + ic('edit') + '</button>' + TRB('delStepAt', s.id, '步驟') + '</div>';
     }).join('') + '<div class="li"><button class="btn" data-act="newStep">' + ic('plus') + '加步驟</button><button class="btn" data-act="sheet" data-v="bulk">一次貼上多行</button></div></div>';
   }
-  var t = total(w), cur = rowsMax(w) + 1, rs = rowsOf(w), last = t || Math.max(cur + 1, Object.keys(rs).reduce(function (a, k) { return rs[k].text || rs[k].note || rs[k].fileId ? Math.max(a, +k) : a; }, 0)), all = ui.allRows[w.id], from = all ? 1 : Math.max(1, Math.min(cur - 1, last - 4)), to = all ? last : Math.min(last, from + 4), h = '';
+  var t = total(w), cur = rowsMax(w) + 1, rs = rowsOf(w), last = t || Math.max(cur + 1, Object.keys(rs).reduce(function (a, k) { return rs[k].text || rs[k].note || rs[k].fileId || rs[k].kept ? Math.max(a, +k) : a; }, 0)), all = ui.allRows[w.id], from = all ? 1 : Math.max(1, Math.min(cur - 1, last - 4)), to = all ? last : Math.min(last, from + 4), h = '';
   for (var i = from; i <= to; i++) h += rowLine(w, i, rs[i], cur, (rs[i - 1] || {}).text);
   return '<div class="list"><div class="li"><div class="grow"><b class="mid">' + progText(w) + '</b>' + (p === null ? '' : meter(w, p)) + '</div>' + (p === null ? '' : '<b>' + p + '%</b>') + '</div>' + h +
     '<div class="li wrap">' + (last > 5 || all ? '<button class="btn" data-act="allRows">' + (all ? '只看現在這幾' + unit(w) : '看全部 ' + last + ' ' + unit(w)) + '</button>' : '') + '<button class="btn pri" data-act="pad">' + ic('stitches') + '點符號寫</button><button class="btn" data-act="sheet" data-v="bulk">貼上文字圖解</button></div></div>';
@@ -902,7 +932,7 @@ function renderWork() {
     '<main><div class="top2">' + (f ? '<button class="cov" data-act="photo" data-v="' + f.id + '">' + img(f, true) + '</button>' : '<div class="cov tone' + hash(w.name) % 3 + '">' + cover(w) + '</div>') +
     '<div class="grow"><div class="row"><button class="pill tap" data-act="sheet" data-v="status">' + esc(stOf(w.status).n) + ic('down') + '</button>' + (w.category ? '<span class="pill">' + esc(w.category) + '</span>' : '') + '</div>' +
     '<div class="quick four"><button data-act="count" data-v="' + esc(w.id) + '">' + ic('counter') + '計數器</button>' + (patternsOf(w).length ? '<button data-act="go" data-v="pattern/' + esc(patternsOf(w)[0].id) + '">' + ic('patterns') + '看圖解</button>' : src ? '<a href="' + esc(src) + '" target="_blank" rel="noopener">' + ic('patterns') + '看教學</a>' : '') + '<button data-act="addPhoto">' + ic('camera') + '加照片</button><button data-act="editWork">' + ic('edit') + '編輯</button></div></div></div>' +
-    '<div class="blocks">' + sec('進度', progressBody(w)) + sec('圖解', patternBody(w), '<button class="btn sm" data-act="sheet" data-v="linkPatterns">' + ic('plus') + '連結圖解</button>') + sec('製作時間', timeBody(w)) + sec('照片', photoBody(w), '<button class="btn sm" data-act="addPhoto">' + ic('plus') + '加照片</button>') +
+    '<div class="blocks">' + sec('進度', progressBody(w), mode(w) === 'rows' ? '<button class="btn sm" data-act="sheet" data-v="show">' + ic('eye') + '顯示</button>' : '') + sec('圖解', patternBody(w), '<button class="btn sm" data-act="sheet" data-v="linkPatterns">' + ic('plus') + '連結圖解</button>') + sec('製作時間', timeBody(w)) + sec('照片', photoBody(w), '<button class="btn sm" data-act="addPhoto">' + ic('plus') + '加照片</button>') +
     sec('作品資料', '<div class="panel">' + (info || '<p class="muted">還沒有填其他資料。</p>') + '<p class="small muted" style="margin-top:12px">從材料庫選材料會在第四階段開放。</p></div>') + '</div></main>';
 }
 function fInput(k, label, type, extra) { return '<label class="f"><span>' + label + '</span><input type="' + (type || 'text') + '" data-f="' + k + '" value="' + esc(draft.f[k]) + '" ' + (extra || '') + '></label>'; }
@@ -959,21 +989,21 @@ Object.assign(SHEETS, {
       '<button class="btn sm" data-act="cuAdd">' + ic('plus') + '加欄位</button></div></details><div class="act stick"><button class="btn pri" data-act="saveWork">儲存</button></div>';
   }],
   status: ['作品狀態', function () { var w = work(arg); return '<div class="list">' + S.statuses.map(function (s) { return '<button class="li" data-act="setStatus" data-v="' + esc(s.id) + '"><span class="grow nm">' + esc(s.n) + '</span>' + (w.status === s.id ? ic('check') : '') + '</button>'; }).join('') + '</div>'; }],
-  workMore: ['更多操作', function () { return '<div class="list"><button class="li" data-act="editWork">' + ic('edit') + '<span class="grow nm">編輯</span></button><button class="li" data-act="copyWork">' + ic('copy') + '<span class="grow"><span class="nm">複製成新作品</span><br><span class="small muted">帶走作品資料和每' + unit(work(arg)) + '的說明，進度從頭開始</span></span></button><button class="li" data-act="askDelWork">' + ic('trash') + '<span class="grow nm">刪除作品</span></button></div>'; }],
+  workMore: ['更多操作', function () { return '<div class="list"><button class="li" data-act="editWork">' + ic('edit') + '<span class="grow nm">編輯</span></button><button class="li" data-act="copyWork">' + ic('copy') + '<span class="grow"><span class="nm">複製成新作品</span><br><span class="small muted">帶走作品資料和每' + unit(work(arg)) + '的說明，進度從頭開始</span></span></button><button class="li" data-act="askDelWork">' + ic('trash') + '<span class="grow nm">刪除作品</span></button><button class="li" data-act="hist" data-s="works" data-v="' + esc(arg) + '">' + ic('undo') + '<span class="grow nm">以前的版本</span></button></div>'; }],
   ask: [function () { return ASK.title; }, function () { return '<p>' + ASK.text + '</p><div class="act"><button class="btn" data-act="close">取消</button><button class="btn bad" data-act="askYes">' + ASK.label + '</button></div>'; }],
   ptext: ['文字進度', function () { if (!draft) form({ text: work(arg).progress.text || '' }); return '<textarea data-f="text" aria-label="文字進度" placeholder="例如：身體完成，正在鉤左耳">' + esc(draft.f.text) + '</textarea><div class="act"><button class="btn pri" data-act="savePtext">儲存</button></div>'; }],
   rec: [function () { return draft.title; }, function () {
     var ph = draft.f.fileId && D.files.find(function (x) { return x.id === draft.f.fileId; });
-    return '<label class="f"><span>' + (draft.step ? '步驟' : '做法') + '</span><textarea class="lo" data-f="text" placeholder="例如：(X, V)×6">' + esc(draft.f.text) + '</textarea></label>' + (draft.step || draft.c && draft.c.kind !== 'round' && draft.c.kind !== 'row' ? '' : '<button class="btn sm" data-act="recPad">' + ic('stitches') + '點符號輸入</button>') + '<label class="f"><span>備註</span><textarea class="lo" data-f="note">' + esc(draft.f.note) + '</textarea></label>' +
+    return '<label class="f"><span>' + (draft.step ? '步驟' : '做法') + '</span><textarea class="lo" data-f="text" placeholder="例如：(X, V)*6">' + esc(draft.f.text) + '</textarea></label>' + (draft.step || draft.c && draft.c.kind !== 'round' && draft.c.kind !== 'row' ? '' : '<button class="btn sm" data-act="recPad">' + ic('stitches') + '點符號輸入</button>') + '<label class="f"><span>備註</span><textarea class="lo" data-f="note">' + esc(draft.f.note) + '</textarea></label>' +
       (ph ? '<div class="one">' + img(ph) + '</div>' : '') + '<div class="row"><button class="btn sm" data-act="recPhoto" data-v="1">' + ic('camera') + '拍照</button><button class="btn sm" data-act="recPhoto">' + ic('picture') + '選照片</button>' + (ph ? '<button class="btn sm" data-act="recNoPhoto">移除照片</button>' : '') + '</div>' +
-      '<div class="act">' + (draft.step && draft.id ? '<button class="btn bad" data-act="delStep">刪除</button>' : '') + '<button class="btn pri" data-act="saveRecord">儲存</button></div>';
+      (histId() ? '<p><button class="btn sm" data-act="hist" data-s="' + (draft.c && !draft.w ? 'counterLogs' : 'steps') + '" data-v="' + esc(histId()) + '">' + ic('undo') + '以前的版本</button></p>' : '') + '<div class="act">' + (draft.step && draft.id ? '<button class="btn bad" data-act="delStep">刪除</button>' : '') + '<button class="btn pri" data-act="saveRecord">儲存</button></div>';
   }],
   time: ['製作時間', function () { return fInput('date', '日期', 'date') + '<div class="cols two">' + fInput('h', '小時', 'number', 'min="0" max="99" inputmode="numeric" placeholder="0"') + fInput('m', '分鐘', 'number', 'min="0" max="59" inputmode="numeric" placeholder="0"') + '</div><div class="act">' + (draft.id ? '<button class="btn bad" data-act="delTime">刪除</button>' : '') + '<button class="btn pri" data-act="saveTime">儲存</button></div>'; }],
-  addPhoto: ['加照片', function () { return '<h3>這些照片是</h3>' + fSeg('group', GROUPS) + '<div class="act"><button class="btn" data-act="shoot" data-v="1">' + ic('camera') + '拍照</button><button class="btn pri" data-act="shoot">' + ic('picture') + '從相簿選</button></div><p class="small muted" style="margin-top:12px">照片會先縮小再存到這台裝置，原本的照片不會改變。</p>'; }],
+  addPhoto: ['加照片', function () { return '<h3>這些照片是</h3>' + fSeg('group', GROUPS) + '<div class="act"><button class="btn" data-act="shoot" data-v="1">' + ic('camera') + '拍照</button><button class="btn pri" data-act="shoot">' + ic('picture') + '從相簿選</button></div><p class="small muted" style="margin-top:12px">照片會先縮小再儲存，原本的照片不會改變。</p>'; }],
   photo: ['照片', function () {
     var f = D.files.find(function (x) { return x.id === draft.id; }); if (!f) return '<p>這張照片已經刪除。</p>';
     var w = f.group && work(f.workId);
-    return '<div class="one zm" data-act="zoom">' + img(f, true) + '</div><p class="small muted" style="text-align:center">點圖片可以放大</p>' + (w ? '<h3>分類</h3>' + '<div class="seg">' + Object.keys(GROUPS).map(function (g) { return '<button data-act="regroup" data-v="' + g + '" aria-pressed="' + (f.group === g) + '">' + GROUPS[g] + '</button>'; }).join('') + '</div><div class="act"><button class="btn bad" data-act="delPhoto">刪除</button><button class="btn pri" data-act="setCover"' + (w.coverId === f.id ? ' disabled' : '') + '>' + (w.coverId === f.id ? '目前的封面' : '設為封面') + '</button></div>' : '');
+    return '<div class="one zm" data-act="zoom">' + img(f, true) + '</div>' + (f.blob ? '<p class="small muted" style="text-align:center">點圖片可以放大</p>' : '<p class="note row"><span class="grow">現在顯示的是縮圖，原圖還沒下載到這台。</span><button class="btn" data-act="getPhoto" data-v="' + esc(f.id) + '">下載原圖</button></p>') + (w ? '<h3>分類</h3>' + '<div class="seg">' + Object.keys(GROUPS).map(function (g) { return '<button data-act="regroup" data-v="' + g + '" aria-pressed="' + (f.group === g) + '">' + GROUPS[g] + '</button>'; }).join('') + '</div><div class="act"><button class="btn bad" data-act="delPhoto">刪除</button><button class="btn pri" data-act="setCover"' + (w.coverId === f.id ? ' disabled' : '') + '>' + (w.coverId === f.id ? '目前的封面' : '設為封面') + '</button></div>' : '');
   }],
   filter: ['篩選與排序', function () {
     function pick(k, t, l) { return l.length ? '<h3>' + t + '</h3><div class="chips in">' + l.map(function (v) { return '<button class="chip" data-act="fpick" data-k="' + k + '" data-v="' + esc(v) + '" aria-pressed="' + (ui[k] === v) + '">' + esc(v) + '</button>'; }).join('') + '</div>' : ''; }
@@ -1154,18 +1184,24 @@ function readRow(text) {
   if (!bad && tree.length) {
     var loose = false;
     var sum = function (l) { return l.reduce(function (a, x) { var y; if (x.g) y = sum(x.g); else { if (x.s.makes === '' || x.s.makes == null) loose = true; y = { u: Number(x.s.uses) || 0, m: Number(x.s.makes) || 0 }; } return { u: a.u + y.u * x.n, m: a.m + y.m * x.n }; }, { u: 0, m: 0 }); };
-    var words = function (l) { return l.map(function (x) { return x.g ? '（' + words(x.g) + '）' + (x.n > 1 ? '×' + x.n : '') + '、' : (x.n > 1 ? x.n + ' ' : '') + x.s.nameZh + (x.s.id === 'b-blo' || x.s.id === 'b-flo' ? ' ' : '、'); }).join('').replace(/[、 ]$/, ''); };
-    var t = sum(tree); res = { uses: t.u, makes: t.m, loose: loose, words: words(tree), say: say };
+    var words = function (l) { return l.map(function (x) { return x.g ? '（' + words(x.g) + '）' + (x.n > 1 ? '*' + x.n : '') + '、' : (x.n > 1 ? x.n + ' ' : '') + x.s.nameZh + (x.s.id === 'b-blo' || x.s.id === 'b-flo' ? ' ' : '、'); }).join('').replace(/[、 ]$/, ''); };
+    var icons = function (l) { return l.map(function (x, i) { var sep = i < l.length - 1 && !(x.s && /^b-[bf]lo$/.test(x.s.id)) ? '，' : ''; return (x.g ? '（' + icons(x.g) + '）' + (x.n > 1 ? '*' + x.n : '') : (x.n > 1 ? x.n : '') + sicon(x.s, 'in')) + sep; }).join(''); };
+    var t = sum(tree); res = { uses: t.u, makes: t.m, loose: loose, words: words(tree), icons: icons(tree), say: say };
   }
   return READ[text] = res;
 }
 /* 顯示在一圈下面的小字：中文說明、針數和提醒 */
-function rowHint(text, prev) {
+var KSHOW = { icon: '圖案', abbr: '縮寫', name: '中文名稱' }, RSHOW = { icon: '圖案', abbr: '縮寫', name: '中文名稱', count: '針數' };
+function shows(g, k) { return S[g].indexOf(k) >= 0; }
+/* 一圈的做法：照設定顯示圖案、縮寫、中文；看不懂的文字一律顯示原文 */
+function rowText(text) { var r = readRow(text), h = ''; if (r && shows('rowShow', 'icon')) h += '<div class="syms">' + r.icons + '</div>'; return (!r || shows('rowShow', 'abbr') || !['icon', 'name'].some(function (k) { return shows('rowShow', k); }) ? '<div class="pre">' + esc(star(text)) + '</div>' : '') + h; }
+function rowHint(text, prev, pad) {
   var r = text && readRow(text), p = prev && readRow(prev), w = '';
   if (!r) return '';
   if (r.say !== null && !r.loose && r.makes && r.say !== r.makes) w = '圖解寫 ' + r.say + ' 針，算起來是 ' + r.makes + ' 針';
   else if (p && !p.loose && !r.loose && p.makes && r.uses && p.makes !== r.uses) w = '上一圈有 ' + p.makes + ' 針，這圈用了 ' + r.uses + ' 針';
-  return '<div class="small muted">' + esc(r.words) + (r.makes ? '・共 ' + r.makes + ' 針' : '') + '</div>' + (w ? '<div class="small hint">' + w + '</div>' : '');
+  var bits = [shows('rowShow', 'name') ? esc(r.words) : '', shows('rowShow', 'count') && r.makes ? '共 ' + r.makes + ' 針' : ''].filter(Boolean).join('・');
+  return (pad && shows('rowShow', 'icon') ? '<div class="syms">' + r.icons + '</div>' : '') + (bits ? '<div class="small' + (shows('rowShow', 'abbr') || shows('rowShow', 'icon') ? ' muted' : '') + '">' + bits + '</div>' : '') + (w ? '<div class="small hint">' + w + '</div>' : '');
 }
 /* 把整段文字切成一圈一圈：認得 R1、第 1 圈、1.、R4-6；沒有圈數時，一行就是一圈 */
 function splitPattern(text, from) {
@@ -1199,23 +1235,23 @@ function padGet(n) { return draft.w ? rowsOf(draft.w)[n] : logOf(draft.c, n); }
 function padUnit() { return draft.w ? unit(draft.w) : KINDS[draft.c.kind][1]; }
 function openPad(w, c, n) {
   if (!n) { var rs = rowsOf(w); n = Object.keys(rs).reduce(function (a, k) { return rs[k].text ? Math.max(a, +k) : a; }, 0) + 1; }
-  draft = { pad: true, w: w, c: c, no: Math.min(n, 2000), tab: 'c', kb: false }; draft.t = (padGet(draft.no) || {}).text || ''; openSheet('pad'); padFocus();
+  draft = { pad: true, w: w, c: c, no: Math.min(n, 2000), tab: 'c', kb: false }; draft.t = star((padGet(draft.no) || {}).text); openSheet('pad'); padFocus();
 }
 function padFocus() { var t = $('#pt'); if (t) { t.focus({ preventScroll: true }); t.setSelectionRange(t.value.length, t.value.length); } }
-function padCommit() {
-  var t = draft.t.trim(), old = (padGet(draft.no) || {}).text || '', w = draft.w; if (t === old) return;
+function padCommit(keep) {   // keep＝按了「下一圈」：空白的圈也留著
+  var t = draft.t.trim(), rec = padGet(draft.no), old = star((rec || {}).text), w = draft.w; if (t === old && !(keep && w && !t && !rec)) return;
   if (w) {
-    saveRow(w, draft.no, { text: t });
+    saveRow(w, draft.no, { text: t, kept: true });
     if (total(w) && draft.no > total(w)) draft.w = saveRec('works', { id: w.id, progress: Object.assign({}, w.progress, { total: draft.no }) });
   } else saveRec('counterLogs', { id: draft.c.id + '-' + draft.no, counterId: draft.c.id, workId: draft.c.workId, value: draft.no, text: t });
 }
-function padGo(n) { if (n < 1 || n > 2000) return; padCommit(); draft.no = n; draft.t = (padGet(n) || {}).text || ''; drawSheet(); padFocus(); }
+function padGo(n, keep) { if (n < 1 || n > 2000) return; padCommit(keep); draft.no = n; draft.t = (padGet(n) || {}).text || ''; drawSheet(); padFocus(); }
 function padInfo() {
   var pv = draft.no > 1 ? (padGet(draft.no - 1) || {}).text : '', t = draft.t.trim();
-  return !t ? '<div class="small muted">點下面的符號，寫這一' + padUnit() + '的做法。</div>' : rowHint(t, pv) || '<div class="small muted">這段文字會照原樣保留。</div>';
+  return !t ? '<div class="small muted">點下面的符號，寫這一' + padUnit() + '的做法。</div>' : rowHint(t, pv, true) || (readRow(t) ? '' : '<div class="small muted">這段文字會照原樣保留。</div>');
 }
 function endSym(s) { return voc().sym.find(function (y) { return s.slice(-y.length).toUpperCase() === y.toUpperCase(); }); }
-/* 按下一個鍵：自動補逗號；同一個符號連按會變成 2X、3X；括號後面的數字會變成 ×6 */
+/* 按下一個鍵：自動補逗號；同一個符號連按會變成 2X、3X；括號後面的數字會變成 *6 */
 function padType(b, k, isSym) {
   var y = endSym(b), m, need = b && !/[(,，、×*\s]$/.test(b) && (y || !/\d$/.test(b) || /[)×*]\s*\d+$/.test(b)) ? ', ' : '';
   if (isSym) {
@@ -1223,7 +1259,7 @@ function padType(b, k, isSym) {
     if (y && y.toUpperCase() === k.toUpperCase()) { m = /(^|[^\d×*])(\d*)$/.exec(b.slice(0, -y.length)); if (m && (!m[1] || /[\s(,，、]/.test(m[1]))) return b.slice(0, b.length - y.length - m[2].length) + ((Number(m[2]) || 1) + 1) + k; }
     return b + need + k;
   }
-  if (/\d/.test(k)) return b + (y ? ', ' : /\)$/.test(b) ? '×' : '') + k;
+  if (/\d/.test(k)) return b + (y ? ', ' : /\)$/.test(b) ? '*' : '') + k;
   if (k === '(') return b + need + k;
   if (k === ',') return b && !/[(,\s]$/.test(b) ? b + ', ' : b;
   if (k === 'del') { if (/, $/.test(b)) return b.slice(0, -2); return y ? b.slice(0, -y.length) : b.slice(0, -1); }
@@ -1237,7 +1273,11 @@ function padPress(k, isSym) {
 function padTabs() { return [['c', '常用']].concat(Object.keys(GROUP).map(function (k) { return [k, GROUP[k]]; })).map(function (t) { return chip('padTab', t[0], t[1], draft.tab === t[0]); }).join(''); }
 function padKeys() {   // 常用：基本針法，加上收藏的和自己新增的
   var first = PAD_FIRST.map(stitch).filter(Boolean), l = draft.tab === 'c' ? first.concat(D.stitches.filter(function (s) { return first.indexOf(s) < 0 && (!s.builtin || s.fav); })) : D.stitches.filter(function (s) { return (s.group || 'o') === draft.tab; });
-  return l.map(function (s) { var h = iconOf(s); return '<button data-act="pk" data-s="1" data-v="' + esc(key(s)) + '" aria-label="' + esc(s.nameZh) + '">' + (h ? svgIcon(h) : '') + (s.symbol ? '<b' + (s.symbol.length > 2 ? ' class="lg"' : '') + '>' + esc(s.symbol) + '</b>' : '') + '<span>' + esc(s.nameZh) + '</span></button>'; }).join('') + '<button data-act="padNew" class="mo">' + ic('plus') + '<span>新增符號</span></button>';
+  return l.map(function (s) {
+    var h = shows('keyShow', 'icon') ? iconOf(s) : '', a = shows('keyShow', 'abbr') ? s.symbol : '', n = shows('keyShow', 'name') || !h && !a, f = !shows('keyShow', 'name') && !h && !a && s.symbol;
+    if (f) { a = s.symbol; n = false; }
+    return '<button data-act="pk" data-s="1" data-v="' + esc(key(s)) + '" aria-label="' + esc(s.nameZh) + '">' + (h ? svgIcon(h) : '') + (a ? '<b' + (s.symbol.length > 2 ? ' class="lg"' : '') + '>' + esc(s.symbol) + '</b>' : '') + (n ? '<span>' + esc(s.nameZh) + '</span>' : '') + '</button>';
+  }).join('') + '<button data-act="padNew" class="mo">' + ic('plus') + '<span>新增符號</span></button>';
 }
 
 /* ---------- 7F 針法頁 ---------- */
@@ -1288,6 +1328,9 @@ document.addEventListener('pointermove', function (e) {
 });
 ['pointerup', 'pointercancel'].forEach(function (n) { document.addEventListener(n, function (e) { if (!PEN || PEN.id !== e.pointerId) return; var p = PEN.p; PEN = null; if (!$('#draw')) return; if (n === 'pointerup') setStrokes(strokes().concat(penPath(p)).slice(0, 60)); drawSheet(); }); });
 
+function showChips(g, o) { return '<div class="chips in">' + Object.keys(o).map(function (k) { return '<button class="chip" data-act="show" data-k="' + g + '" data-v="' + k + '" aria-pressed="' + shows(g, k) + '">' + (shows(g, k) ? '✓ ' : '') + o[k] + '</button>'; }).join('') + '</div>'; }
+function padShow() { return draft.show ? '<div class="note" style="margin:0 0 10px"><b>按鍵上要顯示</b>' + showChips('keyShow', KSHOW) + '</div>' : ''; }
+
 /* ---------- 7G 圖解 ---------- */
 function pattern(id) { return D.patterns.find(function (p) { return p.id === id; }); }
 function patternsOf(w) { return D.patterns.filter(function (p) { return (p.workIds || []).indexOf(w.id) >= 0; }); }
@@ -1312,7 +1355,7 @@ function renderPattern() {
   var fs = filesOf(p), pics = fs.filter(function (f) { return !isPdf(f); }), u = webUrl(p.url || ''), ws = (p.workIds || []).map(work).filter(Boolean);
   return bar(esc(p.name), '<button class="ib" data-act="pstar" aria-label="收藏" aria-pressed="' + !!p.fav + '">' + ic(p.fav ? 'heartOn' : 'heart') + '</button><button class="ib" data-act="editPattern" aria-label="編輯">' + ic('edit') + '</button>', 'patterns') + '<main>' +
     (p.category ? '<p><span class="pill">' + esc(p.category) + '</span></p>' : '') +
-    (u || fs.some(isPdf) ? '<div class="row" style="margin-top:14px">' + (u ? '<a class="btn pri" href="' + esc(u) + '" target="_blank" rel="noopener">打開教學網址</a>' : '') + fs.filter(isPdf).map(function (f) { return '<a class="btn" href="' + imgUrl(f, true) + '" target="_blank" rel="noopener">' + ic('patterns') + esc(f.name) + '</a>'; }).join('') + '</div>' : '') +
+    (u || fs.some(isPdf) ? '<div class="row" style="margin-top:14px">' + (u ? '<a class="btn pri" href="' + esc(u) + '" target="_blank" rel="noopener">打開教學網址</a>' : '') + fs.filter(isPdf).map(function (f) { return f.blob ? '<a class="btn" href="' + imgUrl(f, true) + '" target="_blank" rel="noopener">' + ic('patterns') + esc(f.name) + '</a>' : '<button class="btn" data-act="openPdf" data-v="' + esc(f.id) + '">' + ic('cloud') + '下載 ' + esc(f.name) + '</button>'; }).join('') + '</div>' : '') +
     pics.map(function (f) { return '<button class="chart" data-act="photo" data-v="' + f.id + '">' + img(f, true) + '</button>'; }).join('') +
     '<div class="blocks">' + (p.text ? sec('文字圖解', '<div class="panel"><p class="pre">' + esc(p.text) + '</p><p style="margin-top:14px"><button class="btn pri" data-act="sheet" data-v="toWork">' + ic('works') + '放進作品的每一圈</button></p></div>') : '') + (p.note ? sec('備註', '<div class="panel pre">' + esc(p.note) + '</div>') : '') +
     sec('使用這份圖解的作品', (ws.length ? '<div class="list">' + ws.map(function (w) { return workRow(w, false); }).join('') + '</div>' : '<p class="muted">還沒有連結作品。</p>'), '<button class="btn sm" data-act="sheet" data-v="linkWorks">' + ic('plus') + '連結作品</button>') + '</div></main>';
@@ -1378,9 +1421,10 @@ function renderSearch() {
 function blobToUrl(b) { return new Promise(function (ok, no) { var r = new FileReader(); r.onload = function () { ok(r.result); }; r.onerror = function () { no(r.error); }; r.readAsDataURL(b); }); }
 function urlToBlob(u) { var m = /^data:([\w.+\/-]*);base64,(.*)$/.exec(u); if (!m) throw new Error('附件內容不完整'); var s = atob(m[2]), a = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return new Blob([a], { type: m[1] }); }
 function collect() { return Promise.all(DATA.map(DB.all)).then(function (r) { var o = {}; DATA.forEach(function (s, i) { o[s] = r[i]; }); return o; }); }
-function backupText() {
-  return saveQ.then(collect).then(function (o) {
-    return Promise.all(o.files.map(function (f) { return f.blob ? Promise.all([blobToUrl(f.blob), f.thumb ? blobToUrl(f.thumb) : '']).then(function (u) { var n = Object.assign({}, f); delete n.blob; delete n.thumb; n.dataUrl = u[0]; if (u[1]) n.thumbUrl = u[1]; return n; }) : f; }))
+function backupText() {   // 備份檔要包含附件，還沒下載的先下載
+  return (CL && navigator.onLine ? getAll() : Promise.resolve()).then(function () { return saveQ; }).then(collect).then(function (o) {
+    DATA.forEach(function (k) { o[k] = o[k].filter(function (x) { return !x.purged; }); });
+    return Promise.all(o.files.map(function (f) { return f.blob || f.thumb ? Promise.all([f.blob ? blobToUrl(f.blob) : '', f.thumb ? blobToUrl(f.thumb) : '']).then(function (u) { var n = Object.assign({}, f); delete n.blob; delete n.thumb; if (u[0]) n.dataUrl = u[0]; if (u[1]) n.thumbUrl = u[1]; return n; }) : f; }))
       .then(function (fs) { o.files = fs; return JSON.stringify({ app: 'crochet-house', format: 1, version: VERSION, at: new Date().toISOString(), data: o }); });
   });
 }
@@ -1397,7 +1441,15 @@ function parseBackup(text) {
   return { at: j.at, data: out };
 }
 function restore(data) {
-  return saveQ.then(collect).then(function (now) { return DB.replaceAll(data, { id: 'before-restore', at: new Date().toISOString(), data: now }); })
+  return saveQ.then(collect).then(function (now) {
+    var at = new Date().toISOString(); data = Object.assign({}, data);
+    if (CL) LIVE.forEach(function (s) {   // 已連雲端：備份後才新增的資料移到回收桶，不會在兩邊不一致
+      var ids = {}; data[s] = (data[s] || []).slice(); data[s].forEach(function (x) { ids[x.id] = 1; });
+      now[s].forEach(function (x) { if (!ids[x.id]) data[s].push(x.deletedAt ? x : Object.assign({}, x, { deletedAt: at, updatedAt: at, rev: (x.rev || 0) + 1 })); });
+    });
+    var old = {}; now.files.forEach(function (f) { old[f.id] = f; });   // 備份檔缺少的附件，用這台原本有的補上
+    data.files = (data.files || []).map(function (f) { var o = old[f.id]; return o && !f.blob && o.blob ? Object.assign({}, f, { blob: o.blob, thumb: o.thumb }) : f; });
+    return DB.replaceAll(data, { id: 'before-restore', at: new Date().toISOString(), data: now }); })
     .then(function () { URLS = {}; return Promise.all([load(), loadSnap()]); }).then(function () { applyTheme(); render(); closeSheet(); tellOthers(); });
 }
 function loadSnap() { return DB.all('snapshots').then(function (a) { SNAP = a.filter(function (x) { return x.id === 'before-restore'; })[0] || null; }); }
@@ -1409,7 +1461,7 @@ function samples() {
     ['鬱金香花束', '進行中', '花草', { mode: 'steps' }, 3, '', -4], ['雛菊鑰匙圈', '已完成', '小物', { mode: 'percent', percent: 100 }, 40, daysAgo(34), 0], ['聖誕小襪子', '已完成', '節慶', { mode: 'percent', percent: 100 }, 22, daysAgo(2), 0]
   ].forEach(function (x) { o.works.push({ id: 'sample-' + uid(), sample: true, name: x[0], status: x[1], category: x[2], progress: x[3], startDate: daysAgo(x[4]), dueDate: x[6] ? daysAgo(x[6]) : '', doneDate: x[5], tags: [], hooks: [], materials: [], custom: [], note: '' }); });
   var a = o.works[0].id, b = o.works[2].id, i;
-  for (i = 1; i <= 12; i++) o.steps.push({ id: a + '-r' + i, workId: a, kind: 'row', no: i, done: i <= 8, text: ['環形起針，鉤 6 短針（6）', '每針鉤 2 短針（12）', '(1 短針, 加針)×6（18）', '(2 短針, 加針)×6（24）', '(3 短針, 加針)×6（30）', '(4 短針, 加針)×6（36）'][i - 1] || '每針鉤 1 短針（36）', note: '', fileId: '' });
+  for (i = 1; i <= 12; i++) o.steps.push({ id: a + '-r' + i, workId: a, kind: 'row', no: i, done: i <= 8, text: ['環形起針，鉤 6 短針（6）', '每針鉤 2 短針（12）', '(1 短針, 加針)*6（18）', '(2 短針, 加針)*6（24）', '(3 短針, 加針)*6（30）', '(4 短針, 加針)*6（36）'][i - 1] || '每針鉤 1 短針（36）', note: '', fileId: '' });
   ['鉤花瓣', '鉤花蕊', '鉤葉子', '組合花朵', '包裝花束'].forEach(function (t, k) { o.steps.push({ id: uid(), workId: b, kind: 'step', no: k + 1, done: k < 4, text: t, note: '', fileId: '' }); });
   o.counters.push({ id: uid(), workId: a, name: '圈數', kind: 'round', value: 8, inc: 1, dec: 1, target: 0, link: true, undo: [] });
   o.timeLogs.push({ id: uid(), workId: a, date: daysAgo(0), minutes: 95 }, { id: uid(), workId: b, date: daysAgo(0), minutes: 50 });
@@ -1447,7 +1499,7 @@ var ACT = {
   export: function (el) {
     el.disabled = true;
     backupText().then(function (t) {
-      var name = 'crochet-house-backup-' + ymd(new Date()) + '.json', f = null, done = function () { setS('backupAt', new Date().toISOString()); closeSheet(); toast('已匯出備份檔'); };
+      var name = 'crochet-house-backup-' + ymd(new Date()) + '.json', f = null, done = function () { setS('backupAt', new Date().toISOString()); closeSheet(); toast(missing().length ? '已匯出，但有 ' + missing().length + ' 份附件沒有下載成功，不在備份檔裡' : '已匯出備份檔'); };
       try { f = new File([t], name, { type: 'application/json' }); } catch (e) {}
       if (isIOS && f && navigator.canShare && navigator.canShare({ files: [f] })) return navigator.share({ files: [f] }).then(done, function (e) { if (e.name !== 'AbortError') throw e; el.disabled = false; });
       var a = document.createElement('a'), u = URL.createObjectURL(new Blob([t], { type: 'application/json' })); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 30000); done();
@@ -1497,18 +1549,19 @@ Object.assign(ACT, {
   rec: function (el) {
     var r, w = el.dataset.w && work(el.dataset.w), c = el.dataset.c && counter(el.dataset.c), n = +el.dataset.n;
     r = el.dataset.s ? D.steps.find(function (x) { return x.id === el.dataset.s; }) : w ? rowsOf(w)[n] : logOf(c, n);
-    form({ text: (r && r.text) || '', note: (r && r.note) || '', fileId: (r && r.fileId) || '' }, el.dataset.s);
+    form({ text: draftStar(r, !!el.dataset.s), note: (r && r.note) || '', fileId: (r && r.fileId) || '' }, el.dataset.s);
     draft.step = !!el.dataset.s; draft.w = w; draft.c = c; draft.no = n; draft.title = draft.step ? '編輯步驟' : '第 ' + n + ' ' + (w ? unit(w) : KINDS[c.kind][1]); openSheet('rec');
   },
   saveRecord: function (stay) {
     var f = draft.f, p = { text: f.text.trim(), note: f.note.trim(), fileId: f.fileId };
     if (draft.step) {
-      if (!p.text) { toast('請寫下這個步驟'); return; }
       if (draft.id) saveRec('steps', Object.assign({ id: draft.id }, p)); else { var w = work(arg), l = stepsOf(w); saveRec('steps', Object.assign({ id: uid(), workId: w.id, kind: 'step', no: l.length ? l[l.length - 1].no + 1 : 1, done: false }, p)); }
-    } else if (draft.w) saveRow(draft.w, draft.no, p); else saveRec('counterLogs', Object.assign({ id: draft.c.id + '-' + draft.no, counterId: draft.c.id, workId: draft.c.workId, value: draft.no }, p));
+    } else if (draft.w) saveRow(draft.w, draft.no, Object.assign({ kept: true }, p)); else saveRec('counterLogs', Object.assign({ id: draft.c.id + '-' + draft.no, deletedAt: '', purged: false, counterId: draft.c.id, workId: draft.c.workId, value: draft.no }, p));
     if (stay === true) { render(); return; }
     closeSheet(); render(); toast('已儲存');
   },
+  delStepAt: function (el) { var id = el.dataset.v, s = D.steps.find(function (x) { return x.id === id; }); if (!(s.text || s.note || s.fileId)) { remove('steps', id, '已刪除步驟'); return; } ask('刪除這個步驟？', '<b>' + esc(s.text || s.note || '照片') + '</b><br>刪除後可以按「復原」，也能從「已刪除的資料」找回。', '刪除步驟', function () { closeSheet(); remove('steps', id, '已刪除步驟'); }); },
+  delLog: function (el) { remove('counterLogs', el.dataset.v, '已刪除這筆紀錄'); },
   delStep: function () { var id = draft.id; closeSheet(); remove('steps', id, '已刪除步驟'); },
   recPhoto: function (el) { var d = draft; pickPhoto(el.dataset.v, function (a) { var f = saveRec('files', Object.assign(a[0], { workId: d.w ? d.w.id : d.c ? d.c.workId : arg, group: '' })); d.f.fileId = f.id; d.dirty = true; if (draft === d) drawSheet(); }); },
   recNoPhoto: function () { draft.f.fileId = ''; draft.dirty = true; drawSheet(); },
@@ -1542,7 +1595,9 @@ function linked(c) { var w = c.link && c.workId && work(c.workId); return w && m
 function logOf(c, n) { return D.counterLogs.find(function (l) { return l.id === c.id + '-' + n; }); }
 function ctx() { return S.cur.ctx && work(S.cur.ctx) ? S.cur.ctx : ''; }
 function activeCounter() { var l = countersOf(ctx()); return l.find(function (c) { return c.id === S.cur.act[ctx() || '-']; }) || l[0]; }
-function saveRow(w, no, p) { var old = rowsOf(w)[no]; saveRec('steps', Object.assign({ id: w.id + '-r' + no, workId: w.id, kind: 'row', no: no }, old ? {} : { text: '', note: '', fileId: '', done: false }, p)); }
+function histId() { var r = draft.id ? { id: draft.id } : draft.step ? null : draft.w ? rowsOf(draft.w)[draft.no] : draft.c ? logOf(draft.c, draft.no) : null; return r && r.id; }
+function draftStar(r, step) { return r && r.text ? (step ? r.text : star(r.text)) : ''; }
+function saveRow(w, no, p) { var old = rowsOf(w)[no], id = w.id + '-r' + no; saveRec('steps', Object.assign({ id: old ? old.id : USED[id] ? uid() : id, workId: w.id, kind: 'row', no: no }, old ? {} : { text: '', note: '', fileId: '', done: false }, p)); }
 function newCounter(cx, kind) {
   var w = cx && work(cx), can = w && mode(w) === 'rows' && (kind === 'round' || kind === 'row') && !countersOf(cx).some(linked);
   var same = countersOf(cx).filter(function (c) { return c.kind === kind; }).length;
@@ -1631,7 +1686,7 @@ Object.assign(SHEETS, {
   }],
   clogs: ['計數紀錄', function () {
     var c = activeCounter(), l = c ? D.counterLogs.filter(function (x) { return x.counterId === c.id && (x.text || x.note || x.fileId); }).sort(function (a, b) { return b.value - a.value; }) : [];
-    return l.length ? '<div class="list">' + l.map(function (x) { return '<div class="li rw"><div class="grow"><div class="nm">第 ' + x.value + ' ' + KINDS[c.kind][1] + '</div>' + recBody(x) + '</div><button class="ib" data-act="rec" data-c="' + c.id + '" data-n="' + x.value + '" aria-label="編輯">' + ic('edit') + '</button></div>'; }).join('') + '</div>' : '<div class="empty">' + ball(2, 'sleep') + '<p>還沒有紀錄。按「記一筆」可以寫下做法、備註或加照片。</p></div>';
+    return l.length ? '<div class="list">' + l.map(function (x) { return '<div class="li rw"><div class="grow"><div class="nm">第 ' + x.value + ' ' + KINDS[c.kind][1] + '</div>' + recBody(x) + '</div><button class="ib" data-act="rec" data-c="' + c.id + '" data-n="' + x.value + '" aria-label="編輯">' + ic('edit') + '</button>' + TRB('delLog', x.id, '這筆紀錄') + '</div>'; }).join('') + '</div>' : '<div class="empty">' + ball(2, 'sleep') + '<p>還沒有紀錄。按「記一筆」可以寫下做法、備註或加照片。</p></div>';
   }]
 });
 Object.assign(ACT, {
@@ -1660,17 +1715,21 @@ Object.assign(ACT, {
 
 /* 針法、圖解、收藏、搜尋的視窗與操作 */
 Object.assign(SHEETS, {
+  show: ['符號顯示方式', function () {
+    var ex = '(X, V)*6';
+    return '<p class="muted">想看哪些就選哪些，可以只選一種，也可以一起顯示。</p><h3>符號鍵盤的按鍵</h3>' + showChips('keyShow', KSHOW) + '<h3>每一圈的做法</h3>' + showChips('rowShow', RSHOW) + '<div class="panel" style="margin-top:14px"><div class="nm">第 3 圈</div>' + rowText(ex) + rowHint(ex, '') + '</div><p class="small muted" style="margin-top:10px">編輯時仍會用縮寫輸入。看不懂的文字會顯示原文。</p><div class="act"><button class="btn pri" data-act="close">完成</button></div>';
+  }],
   bulk: [function () { return mode(work(arg)) === 'rows' ? '貼上文字圖解' : '貼上多個步驟'; }, function () {
     var w = work(arg), rs = rowsOf(w), rw = mode(w) === 'rows', next = Object.keys(rs).reduce(function (a, k) { return rs[k].text ? Math.max(a, +k) : a; }, 0) + 1;
     if (!draft) form({ text: '', from: next });
-    return '<p class="muted">' + (rw ? '整段貼上就好，會自動認出 R1、第 1 圈、R4-6。沒有寫圈數時，一行就是一' + unit(w) + '。' : '每一行會變成一個步驟，空白行會略過。') + '</p><textarea data-f="text" aria-label="內容" style="margin-top:10px" placeholder="' + (rw ? 'R1：6X&#10;R2：6V（12）&#10;R3：(X, V)×6（18）&#10;R4-6：18X' : '鉤花瓣&#10;鉤葉子&#10;組合') + '">' + esc(draft.f.text) + '</textarea>' +
+    return '<p class="muted">' + (rw ? '整段貼上就好，會自動認出 R1、第 1 圈、R4-6。沒有寫圈數時，一行就是一' + unit(w) + '。' : '每一行會變成一個步驟，空白行會略過。') + '</p><textarea data-f="text" aria-label="內容" style="margin-top:10px" placeholder="' + (rw ? 'R1：6X&#10;R2：6V（12）&#10;R3：(X, V)*6（18）&#10;R4-6：18X' : '鉤花瓣&#10;鉤葉子&#10;組合') + '">' + esc(draft.f.text) + '</textarea>' +
       (rw ? '<div id="bfrom"' + (splitPattern(draft.f.text, 1).marked ? ' hidden' : '') + '>' + fInput('from', '從第幾' + unit(w) + '開始', 'number', 'min="1" max="2000" inputmode="numeric"') + '</div><div id="bprev">' + bulkPreview() + '</div>' : '') + '<div class="act stick"><button class="btn pri" data-act="saveBulk">加入</button></div>';
   }],
   pad: [function () { return '點符號寫做法'; }, function () {
     var n = draft.no, u = padUnit(), p = '', k; for (k = Math.max(1, n - 2); k < n; k++) p += '<button data-act="padAt" data-v="' + k + '"><span class="muted">第 ' + k + ' ' + u + '</span> ' + (esc((padGet(k) || {}).text) || '<span class="muted">空白</span>') + '</button>';
-    return '<div class="pad">' + (p ? '<div class="pprev">' + p + '</div>' : '') + '<div class="pbox"><b>第 ' + n + ' ' + u + '</b><textarea id="pt" rows="2" maxlength="500" enterkeyhint="next" aria-label="第 ' + n + ' ' + u + '的做法"' + (draft.kb ? '' : ' inputmode="none"') + '>' + esc(draft.t) + '</textarea><button class="ib" data-act="padKb" aria-label="' + (draft.kb ? '收起鍵盤' : '用鍵盤打字') + '" aria-pressed="' + draft.kb + '">' + ic('keyboard') + '</button></div><div id="pinfo">' + padInfo() + '</div>' +
-      '<div class="chips ptabs">' + padTabs() + '</div><div class="pk st">' + padKeys() + '</div><div class="pk nu">' + ['1', '2', '3', '4', '5', '(', '6', '7', '8', '9', '0', ')'].map(function (x) { return '<button data-act="pk" data-v="' + x + '">' + x + '</button>'; }).join('') + '</div>' +
-      '<div class="pk fn"><button data-act="pk" data-v="×">×</button><button data-act="pk" data-v=",">，</button><button data-act="padSame"' + (n > 1 ? '' : ' disabled') + '>同上一' + u + '</button><button data-act="pk" data-v="del" aria-label="刪除一個">' + ic('del') + '</button></div>' +
+    return '<div class="pad">' + (p ? '<div class="pprev">' + p + '</div>' : '') + '<div class="pbox"><b>第 ' + n + ' ' + u + '</b><textarea id="pt" rows="2" maxlength="500" enterkeyhint="next" aria-label="第 ' + n + ' ' + u + '的做法"' + (draft.kb ? '' : ' inputmode="none"') + '>' + esc(draft.t) + '</textarea><button class="ib" data-act="padKb" aria-label="' + (draft.kb ? '收起鍵盤' : '用鍵盤打字') + '" aria-pressed="' + draft.kb + '">' + ic('keyboard') + '</button></div><div class="pinf"><div id="pinfo">' + padInfo() + '</div><button class="btn sm" data-act="padShow" aria-expanded="' + !!draft.show + '">' + ic('eye') + '顯示</button></div>' +
+      padShow() + '<div class="chips ptabs">' + padTabs() + '</div><div class="pk st n' + S.keyShow.length + '">' + padKeys() + '</div><div class="pk nu">' + ['1', '2', '3', '4', '5', '(', '6', '7', '8', '9', '0', ')'].map(function (x) { return '<button data-act="pk" data-v="' + x + '">' + x + '</button>'; }).join('') + '</div>' +
+      '<div class="pk fn"><button data-act="pk" data-v="*" aria-label="重複幾次">*</button><button data-act="pk" data-v=",">，</button><button data-act="padSame"' + (n > 1 ? '' : ' disabled') + '>同上一' + u + '</button><button data-act="pk" data-v="del" aria-label="刪除一個">' + ic('del') + '</button></div>' +
       '<div class="act"><button class="btn" data-act="padDone">完成</button><button class="btn pri" style="flex:2" data-act="padNext">下一' + u + ic('next') + '</button></div></div>';
   }],
   stitch: [function () { var s = stitch(draft.id); return s ? esc(s.nameZh) : '針法'; }, function () {
@@ -1693,7 +1752,7 @@ Object.assign(SHEETS, {
   patternForm: [function () { return draft.id ? '編輯圖解' : '新增圖解'; }, function () {
     return fInput('name', '名稱', 'text', 'maxlength="60" autocomplete="off"') + fInput('category', '分類', 'text', 'maxlength="20" placeholder="例如：玩偶、花邊"') + fChips('category', pCats()) + fInput('url', '教學網址', 'url', 'inputmode="url" placeholder="https://"') + fFiles(true) +
       '<label class="f"><span>文字圖解</span><textarea data-f="text" placeholder="R1：6X&#10;R2：6V（12）">' + esc(draft.f.text) + '</textarea></label><label class="f"><span>備註</span><textarea class="lo" data-f="note">' + esc(draft.f.note) + '</textarea></label>' +
-      '<div class="act stick">' + (draft.id ? '<button class="btn bad" data-act="askDelPattern">刪除</button>' : '') + '<button class="btn pri" data-act="savePattern">儲存</button></div>';
+      '<div class="act stick">' + (draft.id ? '<button class="btn bad" data-act="askDelPattern">刪除</button><button class="btn" data-act="hist" data-s="patterns" data-v="' + esc(draft.id) + '">以前的版本</button>' : '') + '<button class="btn pri" data-act="savePattern">儲存</button></div>';
   }],
   linkWorks: ['連結作品', function () { var p = pattern(arg); return D.works.length ? '<div class="list">' + D.works.slice().sort(byNew('updatedAt')).map(function (w) { return '<button class="li" data-act="plink" data-w="' + esc(w.id) + '" data-p="' + esc(p.id) + '"><span class="grow nm">' + esc(w.name) + '</span>' + ((p.workIds || []).indexOf(w.id) >= 0 ? ic('check') : '') + '</button>'; }).join('') + '</div><div class="act"><button class="btn pri" data-act="close">完成</button></div>' : '<p>還沒有作品。</p>'; }],
   linkPatterns: ['連結圖解', function () { return (D.patterns.length ? '<div class="list">' + D.patterns.slice().sort(byNew('updatedAt')).map(function (p) { return '<button class="li" data-act="plink" data-w="' + esc(arg) + '" data-p="' + esc(p.id) + '"><span class="grow nm">' + esc(p.name) + '</span>' + ((p.workIds || []).indexOf(arg) >= 0 ? ic('check') : '') + '</button>'; }).join('') + '</div>' : '') + '<div class="act"><button class="btn" data-act="newPattern" data-w="' + esc(arg) + '">' + ic('plus') + '新增圖解</button>' + (D.patterns.length ? '<button class="btn pri" data-act="close">完成</button>' : '') + '</div>'; }],
@@ -1701,13 +1760,13 @@ Object.assign(SHEETS, {
   favAdd: ['新增收藏', function () { if (!draft) form({ url: '', name: '', folder: '' }); return '<h3>教學網址</h3>' + fInput('url', '網址', 'url', 'inputmode="url" placeholder="https://"') + fInput('name', '名稱', 'text', 'maxlength="60"') + fInput('folder', '收藏分類（可空白）', 'text', 'maxlength="20"') + fChips('folder', favFolders()) + '<div class="act"><button class="btn pri" data-act="saveFavUrl">收藏網址</button></div><h3>配色組合</h3><button class="btn" data-act="saveFavPal">' + ic('color') + '收藏目前的配色「' + esc(palette().name) + '」</button>'; }],
   favMore: ['收藏分類', function () { return fInput('folder', '放在哪個分類', 'text', 'maxlength="20" placeholder="輸入新的，或點選下面的分類"') + fChips('folder', favFolders()) + '<div class="act"><button class="btn bad" data-act="unfav">取消收藏</button><button class="btn pri" data-act="saveFolder">儲存</button></div>'; }],
   trash: ['已刪除的資料', function () {
-    var l = D.trash.map(function (x) { return ['works', x, x.name, '作品']; }).concat(D.bin.patterns.map(function (x) { return ['patterns', x, x.name, '圖解']; }), D.bin.stitches.map(function (x) { return ['stitches', x, x.nameZh, '針法']; })).sort(function (a, b) { return a[1].deletedAt < b[1].deletedAt ? 1 : -1; });
-    return l.length ? '<div class="list">' + l.map(function (r) { return '<div class="li"><span class="grow"><span class="nm">' + esc(r[2]) + '</span><br><span class="small muted">' + r[3] + '，' + when(r[1].deletedAt) + ' 刪除</span></span><button class="btn sm" data-act="untrash" data-s="' + r[0] + '" data-v="' + esc(r[1].id) + '">還原</button></div>'; }).join('') + '</div>' : '<div class="empty">' + ball(1, 'sleep') + '<p>這裡是空的。</p></div>';
+    var l = binItems();
+    return '<h3 style="margin-top:0">保留多久</h3><div class="chips in">' + ['7', '30', '90', '0'].map(function (d) { return '<button class="chip" data-act="tdays" data-v="' + d + '" aria-pressed="' + (String(S.trashDays) === d) + '">' + TD[d] + '</button>'; }).join('') + '</div><p class="small muted">' + (S.trashDays ? '刪除超過 ' + TD[S.trashDays] + '後，會永久刪除。' : '不會自動永久刪除。') + '</p>' + (l.length ? '<div class="list">' + l.map(function (r) { return '<div class="li">' + (r[0] === 'files' ? '<span class="sw">' + img(r[1]) + '</span>' : '') + '<span class="grow"><span class="nm">' + esc(r[2]) + '</span><br><span class="small muted">' + r[3] + '，' + when(r[1].deletedAt) + ' 刪除</span></span><button class="btn sm" data-act="untrash" data-s="' + r[0] + '" data-v="' + esc(r[1].id) + '">還原</button></div>'; }).join('') + '</div><div class="act"><button class="btn bad" data-act="binClear">全部永久刪除</button></div>' : '<div class="empty">' + ball(1, 'sleep') + '<p>這裡是空的。</p></div>');
   }]
 });
 function bulkPreview() {
   var w = work(arg), r = splitPattern(draft.f.text, draft.f.from), u = unit(w), warn = 0, prev = '', h; if (!r.list.length) return '';
-  h = r.list.slice(0, 200).map(function (x, i) { var t = rowHint(x.text, i && r.list[i - 1].no === x.no - 1 ? prev : ''); prev = x.text; if (t.indexOf('hint') > 0) warn++; return '<div class="bl"><b>第 ' + x.no + ' ' + u + '</b><div><div class="pre">' + esc(x.text) + '</div>' + t + '</div></div>'; }).join('');
+  h = r.list.slice(0, 200).map(function (x, i) { var t = rowHint(x.text, i && r.list[i - 1].no === x.no - 1 ? prev : ''); prev = x.text; if (t.indexOf('hint') > 0) warn++; return '<div class="bl"><b>第 ' + x.no + ' ' + u + '</b><div>' + rowText(x.text) + t + '</div></div>'; }).join('');
   return '<h3>會分成 ' + r.list.length + ' ' + u + '</h3>' + (r.again ? '<p class="note">圖解裡的' + u + '數重新從 1 開始，可能是不同部位，後面的會接著往下排。如果要分開記錄，請分成兩件作品。</p>' : '') + (warn ? '<p class="note warn">有 ' + warn + ' ' + u + '的針數對不起來，請看標示的地方。</p>' : '') +
     (r.skipped.length ? '<p class="small muted" style="margin:8px 0">開頭沒有' + u + '數的文字不會加入：' + esc(r.skipped.join('、').slice(0, 80)) + '</p>' : '') + '<div class="bpv">' + h + '</div>';
 }
@@ -1715,7 +1774,7 @@ var PENDING = null;
 Object.assign(ACT, {
   saveBulk: function () {
     var w = work(arg), rw = mode(w) === 'rows', u = unit(w), l = rw ? splitPattern(draft.f.text, draft.f.from).list : draft.f.text.split(/\r?\n/).map(function (x) { return x.trim(); }).filter(Boolean);
-    if (!l.length) { toast('請先貼上內容'); return; }
+    if (!l.length) { closeSheet(); toast('沒有內容，沒有新增'); return; }
     var top = rw ? l[l.length - 1].no : l.length; if (top > 2000 || l.length > 2000) { toast('最多 2000 ' + (rw ? u : '個步驟')); return; }
     function go() {
       if (rw) { l.forEach(function (x) { saveRow(w, x.no, { text: x.text }); }); if (total(w) && top > total(w)) saveRec('works', { id: w.id, progress: Object.assign({}, w.progress, { total: top }) }); }
@@ -1732,7 +1791,13 @@ Object.assign(ACT, {
   padNew: function () { padCommit(); stitchForm(null, { w: draft.w, c: draft.c, n: draft.no }); },
   padKb: function () { draft.kb = !draft.kb; var t = $('#pt'); t.blur(); if (draft.kb) t.removeAttribute('inputmode'); else t.setAttribute('inputmode', 'none'); $('[data-act=padKb]').setAttribute('aria-pressed', draft.kb); padFocus(); },
   padAt: function (el) { padGo(+el.dataset.v); },
-  padNext: function () { padGo(draft.no + 1); },
+  padNext: function () { padGo(draft.no + 1, true); },
+  padShow: function () { draft.show = !draft.show; drawSheet(); padFocus(); },
+  show: function (el) {
+    var g = el.dataset.k, v = el.dataset.v, l = S[g], o = g === 'keyShow' ? KSHOW : RSHOW, n = l.indexOf(v) >= 0 ? l.filter(function (x) { return x !== v; }) : Object.keys(o).filter(function (x) { return x === v || l.indexOf(x) >= 0; });
+    if (!n.some(function (x) { return x !== 'count'; })) { toast('圖案、縮寫、中文至少要留一種'); return; }
+    setS(g, n); if (draft && draft.pad) padFocus();
+  },
   padSame: function () { var p = (padGet(draft.no - 1) || {}).text; if (!p) { toast('上一' + padUnit() + '還是空白'); return; } $('#pt').value = draft.t = p; $('#pinfo').innerHTML = padInfo(); padFocus(); },
   padDone: function () { tryClose(); },
   sfil: function (el) { ui.sf = el.dataset.v; render(); },
@@ -1795,7 +1860,7 @@ Object.assign(ACT, {
   saveFavPal: function () { var p = palette(); if (D.favorites.some(function (f) { return f.kind === 'palette' && f.c.join() === p.c.join(); })) { toast('這組配色已經收藏了'); return; } saveRec('favorites', { id: uid(), kind: 'palette', name: p.name, c: p.c.slice(), folder: draft.f.folder.trim() }); closeSheet(); render(); toast('已收藏配色'); },
   usePal: function (el) { var f = D.favorites.find(function (x) { return x.id === el.dataset.v; }), old = S.theme.id, p = PALS.concat(S.palettes).find(function (x) { return x.c.join() === f.c.join(); }); if (p) setS('theme', Object.assign({}, S.theme, { id: p.id })); else setPalette({ id: uid(), name: f.name, c: f.c.slice() }); undoToast('已套用「' + f.name + '」', function () { setS('theme', Object.assign({}, S.theme, { id: old })); }); },
   gkind: function (el) { ui.gk = el.dataset.v; render(); },
-  untrash: function (el) { var s = el.dataset.s, x = (s === 'works' ? D.trash : D.bin[s]).find(function (r) { return r.id === el.dataset.v; }); D[s].push(x); saveRec(s, { id: x.id, deletedAt: '' }); render(); drawSheet(); toast('已還原「' + (x.name || x.nameZh) + '」'); }
+  untrash: function (el) { var s = el.dataset.s, x = (s === 'works' ? D.trash : D.bin[s]).find(function (r) { return r.id === el.dataset.v; }); if (s === 'steps' && x.kind === 'row') { var ww = work(x.workId); addRow(ww, Math.max(1, x.no), x, total(ww) >= x.no); } else saveRec(s, { id: x.id, deletedAt: '' }); render(); drawSheet(); toast('已還原「' + (x.name || x.nameZh || recName(s, x)) + '」'); }
 });
 var PDFTO = null;
 $('#pickPdf').addEventListener('change', function (e) {
@@ -1835,7 +1900,6 @@ document.addEventListener('input', function (e) { if (/^(palName|appName|libUrl)
 
 document.addEventListener('click', function (e) {
   var el = e.target.closest('[data-act]'); if (!el) return;
-  if (el.dataset.act === 'bg') { if (e.target === el) tryClose(); return; }
   if (ACT[el.dataset.act]) ACT[el.dataset.act](el);
 });
 document.addEventListener('input', function (e) {
@@ -1873,11 +1937,473 @@ window.addEventListener('popstate', function () {
 document.addEventListener('visibilitychange', wake);
 setInterval(function () { var l = document.querySelectorAll('.tclock'); if (l.length && S.timer) l.forEach(function (x) { x.textContent = clock(timerSec()); }); }, 1000);
 function route() {
+  if (takeLink()) { setTimeout(function () { if (CLNEW) openSheet('cloud'); }, 0); }
   var k = location.hash.replace(/^#p-/, ''), i = k.indexOf('/'), id = i < 0 ? '' : k.slice(i + 1); if (i >= 0) k = k.slice(0, i);
   var was = page; arg = id; page = (k === 'work' || k === 'pattern') && id ? k : Object.prototype.hasOwnProperty.call(PAGES, k) ? k : 'home';
   if (sheet) hideSheet(); applyTheme(); render(); window.scrollTo(0, page === 'works' && was === 'work' ? ui.top || 0 : 0); wake();
   if (PENDING) { var fn = PENDING; PENDING = null; fn(); }
 }
+
+/* ---------- 10A 雲端同步 ----------
+   每次修改先存在裝置（IndexedDB）並記在 outbox，再送到使用者自己的 Apps Script 後台。
+   meta 存放只屬於這台裝置的東西：連線資料（cloud）、每筆資料上次和雲端一致時的內容（store:id）、還沒儲存的表單（draft）。
+   meta 不會同步，也不會放進備份檔。 */
+var CL = null, META = {}, STALE = true, SY = { run: false, err: '', wait: 0, sent: 0, note: '' };
+var SYNCSET = { appName: 1, theme: 1, palettes: 1, nav: 1, home: 1, quick: 1, nums: 1, statuses: 1, keyShow: 1, rowShow: 1, worksView: 1, counter: 1, libraryUrl: 1, trashDays: 1 };
+var BIG = 25 * 1048576;   // 超過這個大小的附件不上傳
+var NOCMP = { rev: 1, updatedAt: 1, createdAt: 1, blob: 1, thumb: 1, undo: 1 };
+function stable(x) { return Array.isArray(x) ? x.map(stable) : x && typeof x === 'object' ? Object.keys(x).sort().reduce(function (o, k) { if (x[k] !== undefined) o[k] = stable(x[k]); return o; }, {}) : x; }
+function wire(r) { var o = Object.assign({}, r); delete o.blob; delete o.thumb; return stable(o); }
+function flat(r) { var o = {}; Object.keys(r || {}).forEach(function (k) { if (NOCMP[k]) return; if (k === 'progress' && r[k]) Object.keys(r[k]).forEach(function (j) { o['progress.' + j] = r[k][j]; }); else o[k] = r[k]; }); return o; }
+function unflat(o, like) { var n = {}; Object.keys(like).forEach(function (k) { if (NOCMP[k]) n[k] = like[k]; }); Object.keys(o).forEach(function (k) { if (k.indexOf('progress.') === 0) { n.progress = n.progress || {}; n.progress[k.slice(9)] = o[k]; } else n[k] = o[k]; }); return n; }
+function val(x) { return !x || (Array.isArray(x) && !x.length) ? '' : JSON.stringify(stable(x)); }
+function same(a, b) { var x = flat(a), y = flat(b); return Object.keys(Object.assign({}, x, y)).every(function (k) { return val(x[k]) === val(y[k]); }); }
+function byIds(l, r) { var o = {}; (r || []).concat(l || []).forEach(function (x) { o[x.id] = x; }); return Object.keys(o).map(function (k) { return o[k]; }); }
+
+/* 三方合併：base＝上次兩邊一致的內容。只有一邊改過的欄位直接採用；兩邊改成不同內容的欄位列進 ask，讓使用者選 */
+function merge(store, L, B, R) {
+  if (L.purged || R.purged) { var o = L.purged ? R : L; return { rec: o.purged || !o.deletedAt ? o : L.purged ? L : R, ask: [] }; }
+  if (store === 'settings') {
+    var both = !B || (val(L.value) !== val(B.value) && val(R.value) !== val(B.value));
+    if (!both) return { rec: val(L.value) === val(B.value) ? R : L, ask: [] };
+    if (L.id === 'palettes' || L.id === 'statuses') return { rec: Object.assign({}, L, { value: byIds(L.value, R.value) }), ask: [] };
+    return { rec: B && L.updatedAt > R.updatedAt ? L : R, ask: [] };
+  }
+  var l = flat(L), r = flat(R), b = flat(B), out = {}, ask = [], dl = !!L.deletedAt, dr = !!R.deletedAt;
+  Object.keys(Object.assign({}, r, l)).forEach(function (k) {
+    var x = val(l[k]), y = val(r[k]), z = val(b[k]);
+    if (k === 'deletedAt') return;
+    if (x === y) out[k] = l[k] === undefined ? r[k] : l[k];
+    else if (B && x === z) out[k] = r[k];
+    else if (B && y === z) out[k] = l[k];
+    else if (/^(fileIds|workIds|tags|hooks|alias)$/.test(k)) { var p = b[k] || [], a = l[k] || [], c = r[k] || []; out[k] = c.concat(a).filter(function (i, n, s) { return s.indexOf(i) === n && !(p.indexOf(i) >= 0 && (a.indexOf(i) < 0 || c.indexOf(i) < 0)); }); }
+    else if (k === 'no') out[k] = r[k];
+    else if (k === 'kept' || k === 'done') out[k] = true;
+    else if (k === 'sample') out[k] = false;
+    else if (k === 'value' && store === 'counters' && L.link && L.workId) out[k] = Math.max(Number(l[k]) || 0, Number(r[k]) || 0);
+    else { out[k] = l[k]; ask.push(k); }
+  });
+  if (dl === dr) out.deletedAt = dl ? L.deletedAt : '';
+  else {
+    var bd = !!(B && B.deletedAt), other = dl ? R : L, minor = { no: 1, done: 1, kept: 1, deletedAt: 1 }, f = flat(other);
+    var touched = !B || Object.keys(Object.assign({}, f, b)).some(function (k) { return !minor[k] && val(f[k]) !== val(b[k]); });
+    if (bd) out.deletedAt = '';                                            // 有一邊已經還原
+    else if (B && !touched) out.deletedAt = L.deletedAt || R.deletedAt;    // 另一邊沒有改內容，照刪除處理
+    else { out.deletedAt = ''; ask.unshift('deletedAt'); }                 // 一邊刪除、一邊修改：先保留，再問
+  }
+  var rec = unflat(out, L); rec.updatedAt = L.updatedAt > R.updatedAt ? L.updatedAt : R.updatedAt; rec.createdAt = L.createdAt || R.createdAt;
+  return { rec: rec, ask: ask };
+}
+
+/* 還沒選好的衝突：再比一次，看現在還有哪些要選 */
+function remerge(store, L, m) { var g = merge(store, L, m.base, m.rec); if (m.del && !g.rec.purged && g.ask.indexOf('deletedAt') < 0) { g.rec.deletedAt = ''; g.ask.unshift('deletedAt'); } return g; }
+
+/* ---------- 連線 ---------- */
+function api(action, body, ms) {
+  var ac = window.AbortController ? new AbortController() : null, t = ac && setTimeout(function () { ac.abort(); }, ms || 90000), url = body && body.url || CL.url, q = Object.assign({ action: action, token: CL ? CL.token : '' }, body); delete q.url;
+  return fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(q), signal: ac ? ac.signal : undefined, credentials: 'omit' })
+    .catch(function () { throw new Error(navigator.onLine ? '連不上雲端後台，請稍後再試' : '目前沒有網路'); })
+    .then(function (r) { return r.text(); }).then(function (x) {
+      var j; try { j = JSON.parse(x); } catch (e) { throw new Error('後台沒有正確回應。請確認網址是 /exec 結尾，而且部署的「誰可以存取」選了「所有人」（或「任何人」）'); }
+      if (!j.ok) { var er = new Error(j.error === 'LOGIN' ? '這台裝置已經登出，請重新連線' : j.error === 'BUSY' ? '雲端正在處理其他裝置的資料，請稍後再試' : j.error); er.code = j.error; throw er; }
+      return j.data;
+    }).finally(function () { clearTimeout(t); });
+}
+function mput(rec) { return DB.tx(['meta'], 'readwrite', function (t) { t.objectStore('meta').put(rec); }); }
+function mdel(id) { return DB.tx(['meta'], 'readwrite', function (t) { t.objectStore('meta').delete(id); }); }
+function loadMeta() { return DB.isMemory() ? Promise.resolve() : DB.all('meta').then(function (l) { var o = {}; CL = null; l.forEach(function (x) { if (x.id === 'cloud') CL = x; else if (x.id !== 'draft') o[x.id] = x; }); META = o; STALE = false; }); }
+function deviceName() { var u = navigator.userAgent, k = /iPad/.test(u) || (isIOS && navigator.maxTouchPoints > 1 && !/iPhone/.test(u)) ? 'iPad' : /iPhone/.test(u) ? 'iPhone' : /Android/.test(u) ? (/Mobile/.test(u) ? 'Android 手機' : 'Android 平板') : /Windows/.test(u) ? 'Windows 電腦' : /Mac/.test(u) ? 'Mac 電腦' : '電腦'; return k + '（' + (/Edg\//.test(u) ? 'Edge' : /SamsungBrowser/.test(u) ? '三星瀏覽器' : /Chrome\//.test(u) ? 'Chrome' : /Firefox/.test(u) ? 'Firefox' : 'Safari') + '）'; }
+function gsUrl(u) { u = String(u || '').trim(); return /^https:\/\/script\.google\.com\/(a\/[^\/]+\/)?macros\/s\/[\w-]+\/exec$/.test(u) ? u : ''; }
+
+/* ---------- 同步 ---------- */
+var KT = 0, K0 = 0;
+function kick() { if (!CL || SY.run === 'x') return; var n = Date.now(); if (!K0) K0 = n; clearTimeout(KT); KT = setTimeout(syncNow, Math.max(200, Math.min(4000, K0 + 20000 - n))); cloudPaint(); }
+function syncNow() {
+  clearTimeout(KT); K0 = 0;
+  if (!CL || DB.isMemory() || framed) return Promise.resolve();
+  if (SY.run) { SY.again = true; return SY.p; }
+  if (CL.out) return Promise.resolve();
+  if (!navigator.onLine) { cloudPaint(); return Promise.resolve(); }
+  SY.run = true; SY.err = ''; SY.again = false; cloudPaint();
+  var go = function () { return doSync(); };
+  SY.p = (navigator.locks ? navigator.locks.request('crochet_house_sync', { ifAvailable: true }, function (l) { return l ? go() : 'other'; }) : go())
+    .then(function (r) { SY.fail = 0; SY.run = false; if (r !== 'other') tell(); if (SY.again) kick(); }, function (e) {
+      STALE = true; SY.run = false; SY.err = e.message || String(e); SY.fail = (SY.fail || 0) + 1;
+      if (e.code === 'LOGIN') { CL.out = true; mput(CL); } else setTimeout(syncNow, Math.min(300000, 15000 * Math.pow(2, SY.fail - 1)));
+    }).then(function () { SY.note = ''; return countWait(); }).then(cloudPaint);
+  return SY.p;
+}
+function samplesNow() { var o = {}; D.works.concat(D.trash).forEach(function (w) { if (w.sample) o[w.id] = 1; }); return o; }
+function local(store, rec, sm) { return store === 'settings' ? !SYNCSET[rec.id] : !!sm[store === 'works' ? rec.id : rec.workId]; }
+function countWait() {
+  if (!CL || DB.isMemory()) return Promise.resolve();
+  return DB.all('outbox').then(function (l) { var sm = samplesNow(), all = {}; LIVE.forEach(function (s) { D[s].concat(s === 'works' ? D.trash : D.bin[s]).forEach(function (x) { all[s + ':' + x.id] = x; }); });
+    SY.wait = l.filter(function (o) { var m = META[o.id]; return !(m && m.conf) && !local(o.store, all[o.id] || { id: o.recId }, sm); }).length; SY.files = upList().length; });
+}
+function confs() { return Object.keys(META).filter(function (k) { return META[k].conf; }); }
+function doSync() {
+  var turn = 0;
+  function round() {
+    if (++turn > 200) return Promise.resolve();
+    return saveQ.then(function () { return STALE ? loadMeta() : null; }).then(function () { if (!CL) throw new Error('尚未連線'); return batch(); }).then(function (ch) {
+      return api('sync', { db: CL.db, since: CL.cursor || 0, changes: ch.map(function (c) { return c.send; }) }).then(function (r) {
+        if (r.db !== CL.db) return resetMeta(r.db).then(round);
+        return absorb(ch, r).then(function () { return r.more || ch.more || ch.merged ? round() : null; });
+      });
+    });
+  }
+  return round().then(fixRows).then(function (n) { return n ? round() : null; }).then(upFiles).then(getThumbs).then(function () { CL.at = new Date().toISOString(); return mput(CL); });
+}
+/* 後台換了一份新的試算表：把這台的資料重新送一次，不會刪除任何東西 */
+function resetMeta(db) {
+  return saveQ.then(function () { return DB.tx(DATA.concat('meta', 'outbox'), 'readwrite', function (t) {
+    var m = t.objectStore('meta'), now = new Date().toISOString();
+    m.openCursor().onsuccess = function (e) { var c = e.target.result; if (!c) return; if (c.key !== 'cloud' && c.key !== 'draft') c.delete(); c.continue(); };
+    CL.db = db; CL.cursor = 0; m.put(CL); META = {};
+    DATA.forEach(function (s) { t.objectStore(s).getAllKeys().onsuccess = function (e) { e.target.result.forEach(function (id) { t.objectStore('outbox').put({ id: s + ':' + id, store: s, recId: id, at: now }); }); }; });
+  }); });
+}
+/* 挑出要送的修改。送出前先記下修改編號，沒收到回覆時重送也不會被當成別人的修改 */
+function batch() {
+  var out = [], sm = samplesNow(), size = 0;
+  return DB.tx(DATA.concat('meta', 'outbox'), 'readwrite', function (t) {
+    var ob = t.objectStore('outbox');
+    ob.getAll().onsuccess = function (e) {
+      e.target.result.forEach(function (o) {
+        t.objectStore(o.store).get(o.recId).onsuccess = function (e2) {
+          var rec = e2.target.result, m = META[o.id];
+          if (!rec) { ob.delete(o.id); return; }
+          if (local(o.store, rec, sm)) { if (o.store === 'settings') ob.delete(o.id); return; }
+          if (m && m.conf) {
+            var g = remerge(o.store, rec, m); if (g.ask.length) return;
+            m = META[o.id] = { id: o.id, seq: m.seq, rec: m.rec, up: m.up, th: m.th }; t.objectStore('meta').put(m);
+            rec = Object.assign({}, rec, g.rec); t.objectStore(o.store).put(rec);
+          }
+          var w = wire(rec);
+          if (m && same(w, m.rec)) { ob.delete(o.id); return; }
+          var json = JSON.stringify(w);
+          if (json.length > 1900000) { SY.note = '有一筆內容太長，沒有上傳'; return; }
+          if (out.length >= 150 || (out.length && size + json.length > 1500000)) { out.more = true; return; }
+          size += json.length;
+          var mid = CL.dev + '-' + (rec.rev || 0) + '-' + rec.updatedAt, tries = (o.tries || []).filter(function (x) { return x !== mid; });
+          ob.put(Object.assign({}, o, { tries: tries.concat(mid).slice(-20) }));
+          out.push({ key: o.id, at: o.at, rec: w, send: { k: o.store, id: rec.id, base: m ? m.seq : 0, mid: mid, tries: tries, name: recName(o.store, rec), at: rec.updatedAt, state: rec.purged ? '已永久刪除' : rec.deletedAt ? '已刪除' : '', json: json } });
+        };
+      });
+    };
+  }).then(function () { return out; });
+}
+function recName(store, r) {
+  if (store === 'settings') return r.id;
+  if (store === 'steps') { var w = work(r.workId) || D.trash.find(function (x) { return x.id === r.workId; }); return (w ? w.name + ' ' : '') + (r.kind === 'row' ? '第 ' + r.no + ' ' + (w ? unit(w) : '圈') : '步驟 ' + r.no); }
+  return r.name || r.nameZh || r.date || '';
+}
+/* 收下雲端的結果。全部在同一次交易裡完成，中途斷掉就等於沒發生，下次會重來 */
+function absorb(ch, r) {
+  var sent = {}; ch.forEach(function (c) { sent[c.key] = c; });
+  if (!r.saved.length && !r.list.length && r.seq === CL.cursor) return Promise.resolve();
+  saveQ = saveQ.then(function () {
+    var next = Object.assign({}, CL, { cursor: r.seq }), up = {};
+    return DB.tx(DATA.concat('meta', 'outbox', 'history'), 'readwrite', function (t) {
+      var ms = t.objectStore('meta'), ob = t.objectStore('outbox'); function meta(m) { up[m.id] = m; ms.put(m); }
+      r.saved.forEach(function (s) {
+        var key = s.k + ':' + s.id, c = sent[key], old = META[key] || {}; meta({ id: key, seq: s.seq, rec: c.rec, up: old.up, th: old.th });
+        ob.get(key).onsuccess = function (e) { if (e.target.result && e.target.result.at === c.at) ob.delete(key); };
+      });
+      r.list.forEach(function (s) {
+        var key = s.k + ':' + s.id, m = META[key], st = t.objectStore(s.k); if (!DATA.some(function (d) { return d === s.k; })) return;
+        if (m && m.seq >= s.seq && !(sent[key] && !up[key])) return;
+        var R = JSON.parse(s.json); if (R.id !== s.id) return;
+        st.get(s.id).onsuccess = function (e) {
+          var L = e.target.result;
+          ob.get(key).onsuccess = function (e2) {
+            var o = e2.target.result, base = m && (m.conf ? m.base : m.rec), n = { id: key, seq: s.seq, rec: R, up: s.up, th: s.th }, g;
+            if (L && !same(L, R)) t.objectStore('history').add({ ref: key, at: new Date().toISOString(), rec: s.k === 'files' ? wire(L) : L });
+            if (!L || !o) { st.put(Object.assign({}, L && L.blob && !R.purged ? { blob: L.blob } : {}, L && L.thumb && !R.purged ? { thumb: L.thumb } : {}, R)); if (o) ob.delete(key); meta(n); return; }
+            g = m && m.conf ? remerge(s.k, L, Object.assign({}, m, { rec: R })) : merge(s.k, L, base, R);
+            if (g.rec.purged) g.rec = wire(g.rec); else ['blob', 'thumb'].forEach(function (b) { if (L[b]) g.rec[b] = L[b]; });
+            g.rec.rev = Math.max(L.rev || 0, R.rev || 0) + 1; st.put(g.rec);
+            if (g.ask.length) { n.conf = true; n.base = base; if (g.ask.indexOf('deletedAt') >= 0) n.del = L.deletedAt || R.deletedAt || m.del; } else if (same(g.rec, R)) ob.delete(key); else ch.merged = true;
+            meta(n);
+          };
+        };
+      });
+      ms.put(next);
+    }).then(function () { CL = next; Object.assign(META, up); });
+  });
+  var q = saveQ; saveQ = saveQ.catch(function () { STALE = true; });
+  return q.then(r.list.length ? settle : null);
+}
+/* 重新讀取畫面資料。讀取途中若又有新的修改，就再讀一次，不會蓋掉 */
+function settle() { var n = WR; return saveQ.then(readAll).then(function (r) { if (WR !== n) return settle(); assign(r); URLS2(); applyTheme(); softRender(); }); }
+var LATER = false;
+function softRender() {
+  var a = document.activeElement; if (a && a.closest && a.closest('#page') && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) { LATER = true; return; }
+  LATER = false; var y = window.scrollY; if ((page === 'work' && !work(arg)) || !sheet || draft || !/^(cloud|conf|trash)$/.test(sheet)) render(); else { render(); drawSheet(); } window.scrollTo(0, y);
+}
+document.addEventListener('focusout', function () { if (LATER) setTimeout(softRender, 60); });
+/* 兩台裝置離線時都新增了同一圈：內容一樣就留一筆，不一樣就排在後面，兩筆都保留 */
+function fixRows() {
+  var n = 0;
+  D.works.forEach(function (w) {
+    var l = kids('steps', w).filter(function (s) { return s.kind === 'row'; }).sort(function (a, b) { return a.no - b.no || (a.id < b.id ? -1 : 1); }), last = null;
+    l.forEach(function (s) {
+      if (!last || s.no !== last.no) { last = s; return; }
+      var empty = !(s.text || s.note || s.fileId); n++;
+      if (empty || (s.text === last.text && !s.note && !s.fileId)) { saveRec('steps', { id: s.id, deletedAt: new Date().toISOString() }); return; }
+      if (!(last.text || last.note || last.fileId)) { saveRec('steps', { id: last.id, deletedAt: new Date().toISOString() }); last = s; return; }
+      kids('steps', w).forEach(function (x) { if (x.kind === 'row' && x.no > s.no) saveRec('steps', { id: x.id, no: x.no + 1 }); });
+      last = saveRec('steps', { id: s.id, no: s.no + 1 });
+    });
+    if (n) syncCounter(w);
+  });
+  if (n) softRender();
+  return n;
+}
+
+/* ---------- 照片與 PDF ---------- */
+function b64(b) { return blobToUrl(b).then(function (u) { return u.slice(u.indexOf(',') + 1); }); }
+function upList() { return D.files.filter(function (f) { var m = META['files:' + f.id]; return f.blob && m && !m.up && !m.conf && f.blob.size <= BIG; }); }
+function upFiles() {
+  var l = upList(), i = 0, bad = null; SY.files = l.length;
+  function next() {
+    var f = l[i++]; if (!f || !CL) { SY.note = ''; if (bad) throw bad; return; }
+    SY.note = '正在上傳附件 ' + i + '／' + l.length; cloudPaint();
+    return Promise.all([b64(f.blob), f.thumb ? b64(f.thumb) : '']).then(function (d) { return api('putFile', { id: f.id, name: f.name, type: f.type, data: d[0], thumb: d[1] }, 300000); }).then(function (r) {
+      var m = Object.assign({}, META['files:' + f.id], { up: true, th: !!f.thumb }); if (m.seq === r.was) m.seq = r.seq; META[m.id] = m; return mput(m);
+    }, function (e) { if (e.code === 'LOGIN' || i >= 3 && bad) throw e; bad = e; }).then(next);
+  }
+  return Promise.resolve().then(next);
+}
+function putBlob(id, o) {   // 只存附件內容，不算修改
+  saveQ = saveQ.then(function () { return DB.tx(['files'], 'readwrite', function (t) { var s = t.objectStore('files'); s.get(id).onsuccess = function (e) { if (e.target.result) s.put(Object.assign(e.target.result, o)); }; }); }).catch(fail);
+  var f = D.files.find(function (x) { return x.id === id; }); if (f) Object.assign(f, o); return saveQ;
+}
+function unb64(s, type) { return urlToBlob('data:' + type + ';base64,' + s); }
+function getThumbs() {
+  var l = D.files.filter(function (f) { var m = META['files:' + f.id]; return !f.thumb && !f.blob && m && m.th && !f.nothumb; }).map(function (f) { return f.id; });
+  function next() { var a = l.splice(0, 12); if (!a.length) return; return api('getThumbs', { ids: a }).then(function (r) { r.forEach(function (x) { if (x.data) putBlob(x.id, { thumb: unb64(x.data, 'image/jpeg') }); }); softRender(); }).then(next); }
+  return Promise.resolve().then(next);
+}
+var DL = {};
+function cloudy(f) { return !f.blob && !!META['files:' + f.id]; }
+function needFile(id) {
+  var f = D.files.find(function (x) { return x.id === id; }); if (!f || f.blob) return Promise.resolve(f); if (DL[id]) return DL[id];
+  if (!CL) return Promise.reject(new Error('請先連上雲端，才能下載這份附件')); if (!navigator.onLine) return Promise.reject(new Error('目前沒有網路，這份附件還沒下載到這台裝置'));
+  return DL[id] = api('getFile', { id: id }, 300000).then(function (r) { return putBlob(id, { blob: unb64(r.data, f.type || 'image/jpeg') }); }).then(function () { return f; }).finally(function () { delete DL[id]; });
+}
+function missing() { return D.files.filter(cloudy); }
+function getAll(show) {
+  var l = missing(), i = 0, bad = 0;
+  function next() { var f = l[i++]; if (!f) return bad; if (show) show(i, l.length); return needFile(f.id).catch(function () { bad++; }).then(next); }
+  return Promise.resolve().then(next);
+}
+
+/* ---------- 狀態與畫面 ---------- */
+function cloudState() {
+  var c = confs().length;
+  if (!CL) return { t: '尚未連線', s: '資料只存在這台裝置', i: 'cloudOff', c: '' };
+  if (CL.out) return { t: '這台裝置已登出', s: '請重新連線', i: 'cloudOff', c: 'bad' };
+  if (c) return { t: c + ' 筆資料需要你選擇', s: '兩台裝置改了同一個地方', i: 'cloudAsk', c: 'bad' };
+  if (SY.run) return { t: '同步中', s: SY.note || '請稍候', i: 'cloudUp', c: 'run' };
+  if (!navigator.onLine) return { t: '離線中', s: SY.wait ? SY.wait + ' 筆修改會在連上網路後同步' : '連上網路後會自動同步', i: 'cloudOff', c: '' };
+  if (SY.err) return { t: '同步沒有成功', s: SY.err, i: 'cloudAsk', c: 'bad' };
+  if (SY.wait || SY.files) return { t: '等待同步', s: (SY.wait || SY.files) + ' 筆修改即將上傳', i: 'cloudUp', c: '' };
+  return { t: '已同步', s: CL.at ? '最後同步：' + when(CL.at) : '', i: 'cloud', c: 'ok' };
+}
+function cloudBtn() { if (!CL) return ''; var s = cloudState(); return '<button class="ib cl ' + s.c + '" data-act="sheet" data-v="cloud" aria-label="雲端同步：' + s.t + '">' + ic(s.i) + '</button>'; }
+function cloudPaint() {
+  [].forEach.call(document.querySelectorAll('.ib.cl'), function (b) { b.outerHTML = cloudBtn(); });
+  var s = cloudState(), r = $('#clRow'); if (r) r.innerHTML = clRow(s); if (sheet === 'cloud' && $('#clBox')) $('#clBox').innerHTML = clBox(s);
+  var n = $('#clNote'); if (n) n.outerHTML = cloudNote();
+}
+function clRow(s) { return ic(s.i) + '<span class="grow"><span class="nm">雲端同步</span><br><span class="small muted">' + esc(s.t) + (s.s ? '・' + esc(s.s) : '') + '</span></span>' + ic('next'); }
+function cloudNote() { var s = cloudState(); return '<div id="clNote">' + (CL && s.c === 'bad' ? '<div class="note warn row"><span class="grow"><b>' + esc(s.t) + '</b><br>' + esc(s.s) + '</span><button class="btn" data-act="' + (confs().length && !CL.out ? 'openConf' : 'sheet') + '" data-v="cloud">查看</button></div>' : '') + '</div>'; }
+function clBox(s) { return '<div class="clst ' + s.c + '">' + ic(s.i) + '<div class="grow"><b>' + esc(s.t) + '</b><div class="small">' + esc(s.s) + '</div>' + (CL.at && s.c !== 'ok' ? '<div class="small muted">最後同步：' + when(CL.at) + '</div>' : '') + '</div></div><div class="act">' + (confs().length ? '<button class="btn pri" data-act="openConf">選擇要保留的內容</button>' : '') + '<button class="btn' + (confs().length ? '' : ' pri') + '" data-act="syncNow"' + (SY.run ? ' disabled' : '') + '>' + (SY.err ? '重試' : '立即同步') + '</button></div>'; }
+var FN = { name: '名稱', status: '狀態', category: '分類', folder: '資料夾', tags: '標籤', coverId: '封面照片', hooks: '鉤針', yarn: '線材與顏色', source: '教學來源', startDate: '開始日期', dueDate: '預計完成', doneDate: '實際完成', note: '備註', fav: '收藏', custom: '自訂欄位', materials: '材料', 'progress.mode': '進度的記錄方式', 'progress.percent': '完成百分比', 'progress.total': '總圈（行）數', 'progress.unit': '單位', 'progress.text': '文字進度', text: '做法／文字', fileId: '照片', value: '數字', kind: '種類', inc: '每次加', dec: '每次減', target: '目標', link: '和作品一起記錄', url: '網址', nameZh: '中文名稱', nameEn: '英文名稱', symbol: '符號', icon: '圖案', uses: '用掉幾針', makes: '變成幾針', desc: '說明', steps: '做法', group: '分類', date: '日期', minutes: '分鐘', done: '完成', c: '顏色', fileIds: '照片與 PDF', workIds: '連結的作品', deletedAt: '保留或刪除' };
+var SN = { works: '作品', steps: '每一圈', counters: '計數器', counterLogs: '計數紀錄', timeLogs: '製作時間', patterns: '圖解', stitches: '針法', favorites: '收藏', files: '照片與 PDF', settings: '設定' };
+function showVal(k, v, rec) {
+  if (k === 'deletedAt') return v ? '刪除' : '保留';
+  if (val(v) === '') return '<span class="muted">（空白）</span>';
+  if (k === 'status') return esc(stOf(v).n); if (k === 'progress.mode') return { percent: '百分比', steps: '步驟', rows: '圈／行', text: '文字' }[v] || esc(v);
+  if (k === 'progress.percent') return esc(v) + '%'; if (v === true) return '是';
+  if (k === 'coverId' || k === 'fileId') { var f = D.files.find(function (x) { return x.id === v; }); return f && (f.thumb || f.blob) ? '<span class="cfi">' + img(f) + '</span>' : '另一張照片'; }
+  if (k === 'icon') return '<span style="font-size:2rem">' + sicon(Object.assign({}, rec, { icon: v })) + '</span>';
+  if (k === 'custom') return v.map(function (x) { return esc(x.k + '：' + x.v); }).join('<br>');
+  if (k === 'c' && Array.isArray(v)) return v.map(function (h) { return '<i class="cdot" style="background:' + (hex(h) ? h : '#fff') + '"></i>'; }).join('');
+  return Array.isArray(v) ? esc(v.map(function (x) { return typeof x === 'object' ? x.name || '' : x; }).join('、')) : '<span class="pre">' + esc(typeof v === 'object' ? JSON.stringify(v) : v) + '</span>';
+}
+function findRec(store, id) { return (D[store] || []).concat(store === 'works' ? D.trash : D.bin[store] || []).find(function (x) { return x.id === id; }); }
+function confNow() { var k = confs()[0]; if (!k) return null; var s = k.slice(0, k.indexOf(':')), id = k.slice(s.length + 1), L = findRec(s, id), m = META[k]; if (!L) return null; return { key: k, store: s, L: L, m: m, g: remerge(s, L, m) }; }
+
+Object.assign(SHEETS, {
+  cloud: ['雲端同步', function () {
+    if (framed) return '<p class="note">預覽版不能連接雲端。請在正式網址的 APP 使用。</p>';
+    if (DB.isMemory()) return memNote();
+    if (!CL || CL.out) {
+      var n = CLNEW || {}; return (CL ? '<p class="note warn">這台裝置已經登出。用新的配對碼重新連線，這台還沒上傳的修改會保留。</p>' : '<p>連線後，手機、平板和電腦會看到同一份資料。資料存在你自己的 Google 試算表和雲端硬碟。</p>') +
+        (n.invited ? '<p class="note warn">只接受你自己在另一台裝置產生的連結。連線後，這台的資料會存到那個雲端。</p>' : '') +
+        '<label class="f"><span>後台網址，或另一台裝置給的連結</span><input type="url" id="clUrl" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec" value="' + esc(n.url || (CL && CL.url) || '') + '"></label><label class="f"><span>配對碼</span><input type="text" id="clCode" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" value="' + esc(n.code || '') + '"></label>' +
+        (D.works.some(function (w) { return !w.sample; }) ? '<p class="small muted">這台的 ' + D.works.filter(function (w) { return !w.sample; }).length + ' 件作品會和雲端的資料合併，不會被蓋掉。</p>' : '') +
+        '<div class="act"><button class="btn pri" data-act="pair">連線</button></div><p class="small muted" style="margin-top:12px">第一次使用要先建立自己的後台，請照「雲端同步設定步驟」操作。已經有其他裝置連線時，在那台按「加入其他裝置」，把連結貼到上面的「後台網址」就可以。</p>';
+    }
+    return '<div id="clBox">' + clBox(cloudState()) + '</div><h3>裝置</h3><div class="list"><button class="li" data-act="invite">' + ic('plus') + '<span class="grow"><span class="nm">加入其他裝置</span><br><span class="small muted">產生一個連結，在另一台打開就能連線</span></span>' + ic('next') + '</button><button class="li" data-act="devices">' + ic('counter') + '<span class="grow nm">已連線的裝置</span>' + ic('next') + '</button></div>' +
+      '<h3>附件</h3><p class="small muted">縮圖會自動下載；原圖和 PDF 打開時才下載，省空間也省流量。</p>' + (missing().length ? '<div class="row"><span class="grow">還有 ' + missing().length + ' 份沒下載到這台</span><button class="btn" data-act="getAll">' + ic('restore') + '全部下載</button></div>' : '<p>附件都已經在這台裝置上。</p>') +
+      (D.files.some(function (f) { return f.blob && f.blob.size > BIG; }) ? '<p class="note warn">有附件超過 25 MB，只存在這台裝置，沒有上傳。</p>' : '') +
+      '<h3>其他</h3><div class="list"><button class="li" data-act="cbk">' + ic('save') + '<span class="grow nm">雲端備份與還原</span>' + ic('next') + '</button><button class="li" data-act="cinfo">' + ic('disk') + '<span class="grow nm">雲端空間與試算表</span>' + ic('next') + '</button><button class="li" data-act="unpair">' + ic('x') + '<span class="grow"><span class="nm">這台裝置停止同步</span><br><span class="small muted">兩邊的資料都會保留</span></span></button></div>';
+  }],
+  invite: ['加入其他裝置', function () { return INV.err ? '<p class="note warn">' + esc(INV.err) + '</p>' : !INV.link ? '<p class="muted">正在產生連結…</p>' : '<ol style="padding-left:1.3em;margin:0"><li>按「複製連結」，傳給自己，例如寄電子郵件。</li><li>在另一台裝置打開小屋，到「設定」的「雲端同步」。</li><li>把連結貼到「後台網址」，按「連線」。</li></ol><p class="note warn">不要把連結傳給別人。30 分鐘後會失效。</p><textarea id="invText" readonly class="lo">' + esc(INV.link) + '</textarea><div class="act"><button class="btn" data-act="invCopy">複製連結</button>' + (navigator.share ? '<button class="btn pri" data-act="invShare">分享</button>' : '') + '</div>'; }],
+  devices: ['已連線的裝置', function () { return DEVS.err ? '<p class="note warn">' + esc(DEVS.err) + '</p>' : !DEVS.list ? '<p class="muted">讀取中…</p>' : '<div class="list">' + DEVS.list.map(function (d) { return '<div class="li"><span class="grow"><span class="nm">' + esc(d.name) + (d.me ? '（這台）' : '') + '</span><br><span class="small muted">最近使用：' + when(d.last) + '</span></span>' + (d.me ? '' : '<button class="btn sm bad" data-act="dropDev" data-v="' + esc(d.id) + '">登出</button>') + '</div>'; }).join('') + '</div><p class="small muted" style="margin-top:10px">手機不見時，可以在這裡登出它，之後它就不能再讀取雲端的資料。</p>'; }],
+  cbk: ['雲端備份與還原', function () {
+    return '<p>有修改的日子，每天凌晨會自動備份一次，保留最近 30 份。備份存在你的 Google 雲端硬碟，照片和 PDF 也能一起還原。</p><div class="act"><button class="btn pri" data-act="cbkNow"' + (BKS.busy ? ' disabled' : '') + '>' + (BKS.busy ? '處理中…' : '立即備份') + '</button></div>' + (BKS.err ? '<p class="note warn">' + esc(BKS.err) + '</p>' : '') +
+      '<h3>備份清單</h3>' + (!BKS.list ? '<p class="muted">讀取中…</p>' : BKS.list.length ? '<div class="list">' + BKS.list.map(function (b) { return '<div class="li"><span class="grow"><span class="nm">' + when(b.at) + '</span><br><span class="small muted">' + esc(b.note) + '</span></span><button class="btn sm" data-act="cbkBack" data-v="' + esc(b.id) + '" data-n="' + when(b.at) + '"' + (BKS.busy ? ' disabled' : '') + '>還原</button></div>'; }).join('') + '</div>' : '<p>還沒有備份。</p>');
+  }],
+  cinfo: ['雲端空間與試算表', function () { var i = CINFO; return i.err ? '<p class="note warn">' + esc(i.err) + '</p>' : !i.sheet ? '<p class="muted">讀取中…</p>' : '<div class="list"><div class="li"><span class="grow">Google 帳號已用空間</span>' + (i.used / 1073741824).toFixed(1) + (i.limit > 0 ? '／' + (i.limit / 1073741824).toFixed(0) : '') + ' GB</div><a class="li" target="_blank" rel="noopener" href="' + esc(safeUrl(i.sheet)) + '">' + ic('book') + '<span class="grow nm">打開資料試算表</span>' + ic('next') + '</a><a class="li" target="_blank" rel="noopener" href="' + esc(safeUrl(i.files)) + '">' + ic('picture') + '<span class="grow nm">打開附件資料夾</span>' + ic('next') + '</a></div>' + (i.backupError ? '<p class="note warn">上次自動備份沒有成功：' + esc(i.backupError) + '</p>' : '') + '<p class="note">空間由 Gmail、相簿和雲端硬碟共用，免費帳號是 15 GB。請不要直接修改試算表，修改請在 APP 裡進行。</p>'; }],
+  conf: ['選擇要保留的內容', function () {
+    var c = confNow(); if (!c) return '<p>都處理好了。</p><div class="act"><button class="btn pri" data-act="close">完成</button></div>';
+    if (!draft || draft.conf !== c.key) draft = { conf: c.key, pick: {} };
+    var l = flat(c.L), r = flat(c.m.rec), left = c.g.ask.filter(function (k) { return !draft.pick[k]; }).length;
+    function box(k, s, o, rec) { var v = k === 'deletedAt' ? (s === 'l' ? '' : '1') : o[k]; return '<button class="cfb" data-act="pickConf" data-k="' + k + '" data-v="' + s + '" aria-pressed="' + (draft.pick[k] === s) + '"><span class="small muted">' + (k === 'deletedAt' ? (s === 'l' ? '留下修改過的內容' : '移到已刪除的資料') : s === 'l' ? '這台裝置' : '另一台裝置') + '</span><div>' + showVal(k, v, rec) + '</div></button>'; }
+    return '<p class="muted">' + (confs().length > 1 ? '還有 ' + confs().length + ' 筆。' : '') + '兩台裝置都改了「' + esc(SN[c.store] + '：' + recName(c.store, c.L)) + '」，請選每一項要用哪個。沒選到的內容會留在「以前的版本」。</p>' +
+      (c.g.ask.length > 1 ? '<div class="row" style="margin:10px 0"><button class="btn sm" data-act="pickAll" data-v="l">全部用這台</button><button class="btn sm" data-act="pickAll" data-v="r">全部用另一台</button></div>' : '') +
+      c.g.ask.map(function (k) { return '<h3>' + (FN[k] || k) + '</h3><div class="cols two cfr">' + box(k, 'l', l, c.L) + box(k, 'r', r, c.m.rec) + '</div>'; }).join('') + '<p class="small muted" style="margin-top:12px">這台修改於 ' + when(c.L.updatedAt) + '，另一台修改於 ' + when(c.m.rec.updatedAt) + '。</p><div class="act"><button class="btn" data-act="close">稍後再選</button><button class="btn pri" data-act="doConf"' + (left ? ' disabled' : '') + '>' + (left ? '還有 ' + left + ' 項沒選' : '確定') + '</button></div>';
+  }]
+});
+var CLNEW = null, INV = {}, DEVS = {}, BKS = {}, CINFO = {};
+function fetchTo(o, name, act, put, body) { openSheet(name); return api(act, body || {}).then(put, function (e) { o.err = e.message; }).then(function () { if (sheet === name) drawSheet(); }); }
+Object.assign(ACT, {
+  syncNow: function () { if (CL && CL.out) { openSheet('cloud'); return; } SY.fail = 0; if (!navigator.onLine) toast('目前沒有網路，連上後會自動同步'); return syncNow(); },
+  pair: function (el) {
+    var u = gsUrl($('#clUrl').value), c = $('#clCode').value.trim().toUpperCase(); if (!u) { toast('網址要以 https://script.google.com/ 開頭、/exec 結尾'); return; } if (!c) { toast('請輸入配對碼'); return; }
+    el.disabled = true; el.textContent = '連線中…'; CLNEW = { url: u, code: c, invited: CLNEW && CLNEW.invited };
+    return api('pair', { url: u, code: c, name: deviceName(), token: '' }).then(function (r) {
+      var old = CL; CL = { id: 'cloud', url: u, token: r.token, dev: r.dev, db: r.db, cursor: old && old.db === r.db ? old.cursor : 0, at: '' }; CLNEW = null; SY.err = ''; STALE = false;
+      return (old && old.db === r.db ? mput(CL) : resetMeta(r.db)).then(function () { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {}); render(); drawSheet(); toast('已連線，開始同步'); return syncNow(); }).then(function () { if (sheet === 'cloud') drawSheet(); render(); });
+    }).catch(function (e) { fail(e); el.disabled = false; el.textContent = '連線'; });
+  },
+  invite: function () { INV = {}; return fetchTo(INV, 'invite', 'invite', function (r) { INV.code = r.code; INV.link = location.origin + location.pathname + '#link=' + btoa(JSON.stringify({ u: CL.url, c: r.code })).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }); },
+  invCopy: function () { var t = $('#invText'); t.select(); (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).catch(function () { document.execCommand('copy'); }).then(function () { toast('已複製連結'); }); },
+  invShare: function () { navigator.share({ title: S.appName, url: INV.link }).catch(function () {}); },
+  devices: function () { DEVS = {}; return fetchTo(DEVS, 'devices', 'devices', function (l) { DEVS.list = l; }); },
+  dropDev: function (el) { var id = el.dataset.v; ask('登出這台裝置？', '它之後不能再同步。已經存在那台裝置上的資料不會被清除。', '登出', function () { api('dropDevice', { id: id }).then(function () { toast('已登出'); ACT.devices(); }).catch(fail); }); },
+  cinfo: function () { CINFO = {}; return fetchTo(CINFO, 'cinfo', 'info', function (r) { Object.assign(CINFO, r); }); },
+  cbk: function () { BKS = {}; return fetchTo(BKS, 'cbk', 'backups', function (l) { BKS.list = l; }); },
+  cbkNow: function () { BKS.busy = true; drawSheet(); return syncNow().then(function () { if (SY.err) throw new Error(SY.err); return api('backupNow', {}, 330000); }).then(function () { toast('已備份到雲端硬碟'); return ACT.cbk(); }).catch(function (e) { BKS.busy = false; BKS.err = e.message; if (sheet === 'cbk') drawSheet(); }); },
+  cbkBack: function (el) { var id = el.dataset.v; ask('還原到 ' + el.dataset.n + '？', '所有裝置都會換回這份備份的內容。還原前會先自動備份現在的資料；之後才新增的作品會移到「已刪除的資料」。', '還原', function () {
+    openSheet('cbk'); BKS.busy = true; BKS.err = ''; drawSheet();
+    syncNow().then(function () { if (SY.err) throw new Error(SY.err); if (confs().length) throw new Error('請先處理需要選擇的資料，再還原'); return api('restoreBackup', { id: id }, 330000); }).then(function () { return syncNow(); }).then(function () { if (SY.err) throw new Error(SY.err); toast('已還原備份'); return ACT.cbk(); }).catch(function (e) { BKS.busy = false; BKS.err = e.message; if (sheet === 'cbk') drawSheet(); });
+  }); },
+  getAll: function (el) { el.disabled = true; return getAll(function (i, n) { el.textContent = '下載中 ' + i + '／' + n; }).then(function (bad) { toast(bad ? '有 ' + bad + ' 份沒有下載成功，請稍後再試' : '附件都下載好了'); if (sheet === 'cloud') drawSheet(); render(); }); },
+  unpair: function () { ask('這台裝置停止同步？', '這台和雲端的資料都會保留，之後的修改不會再互相更新。' + (missing().length ? '有 ' + missing().length + ' 份附件還沒下載，停止後在這台看不到原檔。' : ''), '停止同步', function () {
+    var c = CL; clearTimeout(KT); api('dropDevice', {}).catch(function () {}); CL = null; SY.err = ''; saveQ = saveQ.then(function () { return mdel('cloud'); }).catch(fail); if (c) closeSheet(); render(); tell(); toast('已停止同步'); }); },
+  openConf: function () { draft = null; openSheet('conf'); },
+  pickConf: function (el) { draft.pick[el.dataset.k] = el.dataset.v; drawSheet(); },
+  pickAll: function (el) { confNow().g.ask.forEach(function (k) { draft.pick[k] = el.dataset.v; }); drawSheet(); },
+  doConf: function () {
+    var c = confNow(), p = draft.pick, o = flat(c.g.rec), r = flat(c.m.rec); if (!c || c.g.ask.some(function (k) { return !p[k]; })) return;
+    c.g.ask.forEach(function (k) { if (k === 'deletedAt') o.deletedAt = p[k] === 'r' ? c.m.del || new Date().toISOString() : ''; else if (p[k] === 'r') o[k] = r[k] === undefined ? '' : r[k]; });
+    var rec = unflat(o, {}), m = { id: c.key, seq: c.m.seq, rec: c.m.rec, up: c.m.up, th: c.m.th }; META[c.key] = m;
+    // 沒被選到的那份也留在「以前的版本」
+    saveQ = saveQ.then(function () { return DB.tx(['meta', 'history'], 'readwrite', function (t) { t.objectStore('meta').put(m); t.objectStore('history').add({ ref: c.key, at: new Date().toISOString(), rec: c.m.rec }); }); }).catch(fail);
+    saveRec(c.store, Object.assign({ deletedAt: '' }, rec)); draft = null; render(); if (confs().length) drawSheet(true); else { closeSheet(); toast('已處理好，會同步到其他裝置'); }
+  },
+  openPdf: function (el) { var f = D.files.find(function (x) { return x.id === el.dataset.v; }); el.disabled = true; toast('正在下載「' + f.name + '」…'); return needFile(f.id).then(function () { render(); drawSheet(); toast('下載好了，再按一次就能打開'); }).catch(function (e) { el.disabled = false; fail(e); }); },
+  getPhoto: function (el) { var id = el.dataset.v; el.disabled = true; return needFile(id).then(function () { render(); drawSheet(); }).catch(function (e) { el.disabled = false; fail(e); }); }
+});
+SAVERS.conf = undefined;
+function readLink(t) { var m = /#link=([\w-]+)\s*$/.exec(t); if (!m) return null; try { var j = JSON.parse(atob(m[1].replace(/-/g, '+').replace(/_/g, '/'))); return gsUrl(j.u) && /^[A-Z0-9]{8,24}$/.test(j.c) ? { url: j.u, code: j.c, invited: true } : null; } catch (e) { return null; } }
+document.addEventListener('input', function (e) { var l = e.target.id === 'clUrl' && readLink(e.target.value); if (l) { CLNEW = l; drawSheet(); } });
+function takeLink() {
+  if (location.hash.indexOf('#link=') !== 0) return false; CLNEW = readLink(location.hash) || CLNEW;
+  history.replaceState(null, '', location.pathname + '#p-home'); return true;
+}
+function startCloud() {
+  if (DB.isMemory()) return;
+  window.addEventListener('online', function () { cloudPaint(); syncNow(); }); window.addEventListener('offline', cloudPaint);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') syncNow(); else if (SY.wait || K0) syncNow(); });
+  setInterval(function () { if (document.visibilityState === 'visible') syncNow(); }, 120000);
+  countWait().then(cloudPaint).then(purgeOld).then(syncNow).catch(function () {});
+}
+
+/* ---------- 10B 回收桶、以前的版本、還沒儲存的內容 ---------- */
+var TD = { 7: '7 天', 30: '30 天', 90: '90 天', 0: '永久保留' };
+function binItems() {
+  var alive = function (x) { return !x.workId || work(x.workId); }, l = D.trash.map(function (x) { return ['works', x, x.name, '作品']; });
+  function add(s, f, n, t) { D.bin[s].forEach(function (x) { if (f(x)) l.push([s, x, n(x), t]); }); }
+  add('patterns', Boolean, function (x) { return x.name; }, '圖解'); add('stitches', Boolean, function (x) { return x.nameZh; }, '針法');
+  add('steps', function (x) { return work(x.workId) && (x.text || x.note || x.fileId); }, function (x) { return recName('steps', x) + '：' + star(x.text || x.note || '照片').slice(0, 40); }, '每一圈與步驟');
+  add('files', function (x) { return x.group && work(x.workId) && (x.blob || x.thumb); }, function (x) { return work(x.workId).name + '的照片'; }, '照片');
+  add('counters', alive, function (x) { return x.name + '：' + x.value; }, '計數器'); add('timeLogs', alive, function (x) { return x.date + '　' + hm(x.minutes); }, '製作時間');
+  return l.sort(function (a, b) { return a[1].deletedAt < b[1].deletedAt ? 1 : -1; });
+}
+/* 永久刪除：只留下「這筆已刪除」的記號，讓其他裝置也一起刪除 */
+function purge(l) {
+  var kids2 = [], now = new Date().toISOString(); if (!l.length) return Promise.resolve();
+  l.forEach(function (x) { if (x[0] === 'works') LIVE.forEach(function (s) { if (s !== 'works') D[s].concat(D.bin[s]).forEach(function (k) { if (k.workId === x[1].id) kids2.push([s, k]); }); }); else if ((x[1].fileIds || []).length) D.files.concat(D.bin.files).forEach(function (f) { if (x[1].fileIds.indexOf(f.id) >= 0) kids2.push(['files', f]); }); });
+  l = l.concat(kids2).filter(function (x) { return !x[1].builtin; }); WR++;
+  saveQ = saveQ.then(function () { return DB.tx(DATA.concat('history', 'outbox'), 'readwrite', function (t) {
+    l.forEach(function (x) {
+      var key = x[0] + ':' + x[1].id; t.objectStore(x[0]).put({ id: x[1].id, purged: true, deletedAt: x[1].deletedAt || now, workId: x[1].workId || '', rev: (x[1].rev || 0) + 1000, createdAt: x[1].createdAt, updatedAt: now });
+      t.objectStore('outbox').put({ id: key, store: x[0], recId: x[1].id, at: now });
+      t.objectStore('history').index('ref').getAllKeys(key).onsuccess = function (e) { e.target.result.forEach(function (k) { t.objectStore('history').delete(k); }); };
+    });
+  }); }).then(tellOthers).catch(fail);
+  return saveQ.then(settle);
+}
+function purgeOld() {
+  if (!S.trashDays || DB.isMemory()) return; var cut = new Date(Date.now() - S.trashDays * 86400000).toISOString(), l = [];
+  LIVE.forEach(function (s) { (s === 'works' ? D.trash : D.bin[s]).forEach(function (x) { if (x.deletedAt < cut && !(META[s + ':' + x.id] || {}).conf) l.push([s, x]); }); }); return purge(l);
+}
+var HI = {};
+function histList(store, id) { return DB.isMemory() ? Promise.resolve([]) : saveQ.then(function () { return DB.tx(['history'], 'readonly', function (t, out) { t.objectStore('history').index('ref').getAll(store + ':' + id).onsuccess = function (e) { out.v = e.target.result; }; }); }); }
+SHEETS.hist = ['以前的版本', function () {
+  if (!HI.list) return '<p class="muted">讀取中…</p>'; if (!HI.list.length) return '<p>這筆資料還沒有以前的版本。</p>';
+  return '<p>這台裝置會保留最近 20 次修改。換回後，現在的內容也會留在這裡。</p><div class="list" style="margin-top:12px">' + HI.list.map(function (h, i) { return '<div class="li"><span class="grow"><span class="nm">' + when(h.at) + ' 以前</span><br><span class="small muted">' + h.diff + '</span></span><button class="btn sm" data-act="histBack" data-i="' + i + '">換回</button></div>'; }).join('') + '</div>';
+}];
+var DT = 0;
+function keepDraft() { clearTimeout(DT); DT = setTimeout(function () { if (!sheet || !draft || !dirty() || DB.isMemory() || sheet === 'conf') return; mput({ id: 'draft', at: new Date().toISOString(), sheet: sheet, hash: location.hash.replace(/^#p-/, ''), draft: draft }).catch(function () {}); }, 700); }
+function dropDraft() { clearTimeout(DT); LOST = null; if (!DB.isMemory()) mdel('draft').catch(function () {}); }
+var LOST = null, SHN = { work: '作品', rec: '做法與備註', bulk: '貼上的內容', patternForm: '圖解', stitchForm: '針法', ptext: '文字進度', time: '製作時間', cedit: '計數器', favAdd: '收藏', favMore: '收藏分類', stEdit: '狀態', pal: '配色' };
+function lostNote() { return LOST ? '<div class="note row lost"><span class="grow">上次的「' + (SHN[LOST.sheet] || '內容') + '」還沒儲存就離開了（' + when(LOST.at) + '）。</span><button class="btn" data-act="lostNo">不要了</button><button class="btn pri" data-act="lostGo">繼續編輯</button></div>' : ''; }
+function findLost() { return DB.isMemory() ? Promise.resolve() : DB.tx(['meta'], 'readonly', function (t, out) { t.objectStore('meta').get('draft').onsuccess = function (e) { out.v = e.target.result; }; }).then(function (d) { if (d && SHEETS[d.sheet] && Date.now() - Date.parse(d.at) < 7 * 86400000) LOST = d; }).catch(function () {}); }
+document.addEventListener('input', function () { if (sheet) keepDraft(); });
+document.addEventListener('click', function () { if (sheet && draft) keepDraft(); });
+Object.assign(ACT, {
+  hist: function (el) { var s = el.dataset.s, id = el.dataset.v; HI = { store: s, id: id }; draft = null; openSheet('hist'); return histList(s, id).then(function (l) {
+    var next = findRec(s, id); HI.list = l.reverse().map(function (h) { var a = flat(h.rec), b = flat(next), d = Object.keys(Object.assign({}, a, b)).filter(function (k) { return val(a[k]) !== val(b[k]); }).map(function (k) { return k === 'deletedAt' ? '刪除或還原' : FN[k]; }).filter(Boolean); next = h.rec; return { at: h.at, rec: h.rec, diff: d.length ? '之後改了：' + esc(d.join('、')) : '' }; }).filter(function (h) { return h.diff && !h.rec.purged; });
+    if (sheet === 'hist') drawSheet();
+  }); },
+  histBack: function (el) { var h = HI.list[+el.dataset.i].rec, o = Object.assign({}, h); ['rev', 'updatedAt', 'createdAt', 'blob', 'thumb', 'deletedAt', 'no'].forEach(function (k) { delete o[k]; }); saveRec(HI.store, o); closeSheet(); render(); toast('已換回以前的版本'); },
+  tdays: function (el) { setS('trashDays', +el.dataset.v); },
+  binClear: function () { var l = binItems(); ask('清空已刪除的資料？', l.length + ' 筆資料和照片會永久刪除，不能復原。' + (CL ? '其他裝置也會一起刪除。' : ''), '永久刪除', function () { var all = []; LIVE.forEach(function (s) { (s === 'works' ? D.trash : D.bin[s]).forEach(function (x) { all.push([s, x]); }); }); purge(all).then(function () { openSheet('trash'); toast('已清空'); }); }); },
+  lostNo: function () { dropDraft(); render(); },
+  lostGo: function () {
+    var L = LOST, go = function () { var d = L.draft; if (d.w) d.w = work(d.w.id); if (d.c) d.c = counter(d.c.id); draft = d; draft.dirty = true; openSheet(L.sheet); edited = true; }; LOST = null;
+    if (location.hash === '#p-' + L.hash) { render(); go(); } else { PENDING = go; nav(L.hash); }
+  }
+});
+
+/* ---------- 10C 刪除某一圈／行 ----------
+   後面的圈往前補，備註、照片、完成記號都跟著自己的那一圈走；計數器跟著調整。刪掉的那圈會到「已刪除的資料」。 */
+function star(s) { return String(s || '').replace(/([)）\w\u4e00-\u9fff]\s*)[×✕＊](\s*\d)/g, '$1*$2'); }   // 以前用 × 記次數的，畫面上一律顯示 *
+function shiftRows(w, from, d) { kids('steps', w).filter(function (s) { return s.kind === 'row' && s.no >= from; }).forEach(function (s) { saveRec('steps', { id: s.id, no: s.no + d }); }); }
+function rowCounters(w, no, d) { countersOf(w.id).filter(linked).forEach(function (c) { saveRec('counters', { id: c.id, value: rowsMax(w), undo: (c.undo || []).map(function (v) { return v >= no ? Math.max(0, v + d) : v; }) }); }); }
+function delRow(w, no) {
+  var r = rowsOf(w)[no], t = total(w), was = countersOf(w.id).filter(linked).map(function (c) { return { id: c.id, value: c.value, undo: (c.undo || []).slice() }; }), cut = t > 1 && no <= t;
+  if (r) saveRec('steps', { id: r.id, deletedAt: new Date().toISOString() });
+  shiftRows(w, no + 1, -1); if (cut) saveRec('works', { id: w.id, progress: Object.assign({}, w.progress, { total: t - 1 }) });
+  rowCounters(work(w.id), no, -1); render();
+  undoToast('已刪除第 ' + no + ' ' + unit(w), function () { addRow(work(w.id), no, r, cut); was.forEach(function (c) { saveRec('counters', c); }); render(); });
+}
+function addRow(w, no, r, grow) {
+  shiftRows(w, no, 1); if (r) saveRec('steps', { id: r.id, no: no, deletedAt: '' });
+  if (grow) saveRec('works', { id: w.id, progress: Object.assign({}, w.progress, { total: total(w) + 1 }) }); rowCounters(work(w.id), no, 1);
+}
+ACT.delRow = function (el) {
+  var w = work(arg), no = +el.dataset.v, r = rowsOf(w)[no], u = unit(w);
+  if (!r || !(r.text || r.note || r.fileId)) { delRow(w, no); return; }
+  ask('刪除第 ' + no + ' ' + u + '？', '<b>' + esc(star(r.text || r.note || '照片')) + '</b><br>後面的' + u + '會往前補。刪除後可以按「復原」，也能從「已刪除的資料」找回。', '刪除這' + u, function () { closeSheet(); delRow(work(w.id), no); });
+};
 
 /* ---------- 11 啟動 ---------- */
 function startSW() {
@@ -1886,12 +2412,13 @@ function startSW() {
   navigator.serviceWorker.addEventListener('controllerchange', function () { if (had) toast('有新版本可以使用', 'reload', '更新'); had = true; });
   navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(function () {});
 }
-DB.open().catch(function () { DB.useMemory(); }).then(load).then(loadSnap).then(function () {
+DB.open().catch(function () { DB.useMemory(); }).then(load).then(loadSnap).then(loadMeta).then(findLost).then(function () {
+  var link = takeLink();
   window.addEventListener('hashchange', route);
   if (darkMq.addEventListener) darkMq.addEventListener('change', applyTheme);
-  if (channel) channel.onmessage = function () { saveQ.then(function () { return draft ? load() : refresh(); }).catch(function () {}); };
+  if (channel) channel.onmessage = function () { STALE = true; saveQ.then(function () { return STALE ? loadMeta() : null; }).then(function () { return draft ? load() : refresh(); }).catch(function () {}); };
   if (S.look < 2) { DB.put('settings', { id: 'theme', value: clone(S.theme) }); DB.put('settings', { id: 'look', value: 2 }); S.look = 2; }
-  route(); startSW(); readInfo();
+  route(); startSW(); readInfo(); startCloud(); if (link && CLNEW) openSheet('cloud');
 }).catch(function (e) { $('#page').innerHTML = '<main><p class="note warn" style="margin-top:40px">資料讀取失敗，請重新整理。資料沒有被刪除。<br><span class="small">' + esc(e && e.message) + '</span></p></main>'; });
 </script>
 </body>
