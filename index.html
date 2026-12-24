@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>我的鉤織小屋</title>
-<meta name="claude:search" content="鉤織管理 APP 的第一階段版本，可以自訂首頁區塊、導覽列、主題配色與字體，並把資料存在裝置上供離線使用。畫面是柔和的手作風格，首頁有鉤織小屋插圖。">
+<meta name="claude:search" content="鉤織管理 APP，可以記錄作品進度、照片和製作時間，用計數器追蹤圈數，也能自訂首頁與配色，並把資料存在裝置上供離線使用。畫面是圓潤可愛的手作風格，首頁有鉤織小屋插圖。">
 <meta name="theme-color" content="#F6D9D2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -16,7 +16,7 @@
 :root{--bg:#FFF6EE;--card:#FFFDFA;--text:#4B3A36;--primary:#A95363;--accent:#7E9B86;--sky:#F6D9D2;
   --on-primary:#fff;--muted:color-mix(in srgb,var(--text) 78%,var(--bg));--line:color-mix(in srgb,var(--text) 15%,var(--bg));
   --soft:color-mix(in srgb,var(--primary) 12%,var(--card));--soft2:color-mix(in srgb,var(--accent) 18%,var(--card));
-  --danger:#B3403A;--fs:16px;--ff:system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+  --danger:#B3403A;--sh:0 5px 18px color-mix(in srgb,var(--primary) 11%,transparent);--fs:16px;--ff:system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html{font-size:var(--fs);background:var(--bg);-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);font-family:var(--ff);line-height:1.55;overflow-x:clip}
@@ -24,11 +24,11 @@ button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 h1,h2,h3,p{margin:0}
 :focus-visible{outline:3px solid var(--primary);outline-offset:2px}
-.ico{width:1.5em;height:1.5em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ico{width:1.5em;height:1.5em;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .muted{color:var(--muted)}.small{font-size:.875rem}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
-#app{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+#app{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 main{max-width:1080px;margin:0 auto;padding:0 16px 24px}
 .bar{display:flex;align-items:center;gap:8px;padding:calc(14px + env(safe-area-inset-top)) 0 12px}
 .bar h1{font-size:1.5rem;line-height:1.25;flex:1}
@@ -40,16 +40,16 @@ main{max-width:1080px;margin:0 auto;padding:0 16px 24px}
 .hero p{margin-top:4px}
 .hero .t{flex:1}
 
-nav{position:fixed;inset:auto 0 0 0;z-index:20;background:var(--card);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));display:flex;justify-content:center}
-nav button{flex:1;max-width:120px;min-height:54px;border:0;background:none;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:.8125rem;color:var(--muted);padding:4px 2px;white-space:nowrap}
+nav{position:fixed;inset:auto 10px calc(10px + env(safe-area-inset-bottom));z-index:20;background:var(--card);border-radius:32px;box-shadow:0 6px 24px color-mix(in srgb,var(--text) 20%,transparent);padding:6px;display:flex;justify-content:center}
+nav button{flex:1;max-width:120px;min-height:54px;border:0;background:none;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:.8125rem;color:var(--muted);padding:4px 2px;white-space:nowrap}
 nav button[aria-current]{color:var(--primary);background:var(--soft);font-weight:700}
 nav .brand,nav .side{display:none}
 
-.btn{min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:8px 16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:var(--text)}
+.btn{min-height:44px;border:2px solid var(--line);background:var(--card);border-radius:999px;padding:8px 18px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:var(--text)}
 .btn.pri{background:var(--primary);border-color:var(--primary);color:var(--on-primary);font-weight:700}
 .btn.bad{color:var(--danger);border-color:currentColor}
 .btn:disabled{opacity:.4;cursor:default}
-.ib{width:44px;height:44px;border:0;border-radius:14px;background:none;display:inline-flex;align-items:center;justify-content:center;flex:none;color:inherit}
+.ib{width:44px;height:44px;border:0;border-radius:50%;padding:0;background:none;display:inline-flex;align-items:center;justify-content:center;flex:none;color:inherit}
 .ib:disabled{opacity:.25;cursor:default}
 .hero .ib{background:var(--card)}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
@@ -58,27 +58,27 @@ nav .brand,nav .side{display:none}
 .blocks{display:grid;gap:26px;margin-top:20px}
 .blk h2{font-size:1.125rem;margin-bottom:10px}
 .quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(56px,1fr));gap:8px}
-.quick button,.quick a{min-height:84px;border:0;border-radius:18px;background:var(--soft);color:var(--text);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-decoration:none;font-size:.8125rem;padding:8px 0}
+.quick button,.quick a{min-height:84px;border:0;border-radius:28px;background:var(--soft);color:var(--text);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-decoration:none;font-size:.8125rem;padding:8px 0}
 .quick .ico{color:var(--primary)}
-.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));background:var(--soft2);border-radius:20px;padding:16px 8px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));background:var(--soft2);border-radius:30px;padding:18px 10px}
 .nums div{padding:4px 12px}.nums div+div{border-left:1px solid var(--line)}
 .nums b{display:block;font-size:1.75rem;line-height:1.15;font-variant-numeric:tabular-nums}
-.list{background:var(--card);border-radius:20px;border:1px solid var(--line);overflow:hidden}
+.list{background:var(--card);border-radius:28px;box-shadow:var(--sh);overflow:hidden}
 .li{display:flex;align-items:center;gap:12px;padding:12px 14px;width:100%;text-align:left;background:none;border:0;min-height:56px;color:inherit;text-decoration:none}
 .li+.li{border-top:1px solid var(--line)}
 button.li:hover,a.li:hover{background:var(--soft)}
 .li .nm{font-weight:600;overflow-wrap:anywhere}
 .li>.ico{color:var(--primary)}
-.sw{width:52px;height:52px;border-radius:14px;flex:none;display:flex;align-items:center;justify-content:center;color:var(--primary);background:var(--soft)}
-.prog{height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:6px}
+.sw{width:56px;height:56px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;color:var(--primary);background:var(--soft)}
+.prog{height:12px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:6px}
 .prog i{display:block;height:100%;border-radius:9px;background:var(--primary)}
-.pill{font-size:.8125rem;border-radius:9px;padding:2px 9px;background:var(--soft2);white-space:nowrap}
-.empty{background:var(--soft);border-radius:20px;padding:20px;display:flex;gap:14px;align-items:center}
+.pill{font-size:.8125rem;border-radius:99px;padding:3px 12px;background:var(--soft2);white-space:nowrap}
+.empty{background:var(--soft);border-radius:28px;padding:20px;display:flex;gap:14px;align-items:center}
 .empty .ico{width:40px;height:40px;stroke-width:1.4;color:var(--primary)}
-.months{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;align-items:end;height:150px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px}
+.months{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;align-items:end;height:150px;background:var(--card);border-radius:28px;box-shadow:var(--sh);padding:16px}
 .months div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:.8125rem;gap:4px}
-.months i{display:block;width:100%;max-width:40px;border-radius:8px 8px 3px 3px;background:var(--accent);min-height:3px}
-.note{background:var(--soft2);border-radius:16px;padding:12px 14px;margin:14px 0 0}
+.months i{display:block;width:100%;max-width:40px;border-radius:14px;background:var(--accent);min-height:3px}
+.note{background:var(--soft2);border-radius:26px;padding:12px 18px;margin:14px 0 0}
 .note.warn{background:color-mix(in srgb,var(--danger) 14%,var(--card))}
 
 .set{margin-top:22px}.set h2{font-size:1rem;margin:0 4px 8px;color:var(--muted)}
@@ -88,43 +88,112 @@ button.li:hover,a.li:hover{background:var(--soft)}
 .soon h2{font-size:1.375rem;margin:8px 0}
 
 .ov{position:fixed;inset:0;z-index:40;background:rgba(35,22,18,.45);display:flex;align-items:flex-end;justify-content:center}
-.sheet{background:var(--bg);width:100%;max-width:600px;max-height:92dvh;overflow:auto;border-radius:24px 24px 0 0;padding:0 16px calc(20px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+.sheet{background:var(--bg);width:100%;max-width:600px;max-height:92dvh;overflow:auto;border-radius:36px 36px 0 0;padding:0 16px calc(20px + env(safe-area-inset-bottom));overscroll-behavior:contain}
 .sh{position:sticky;top:0;background:var(--bg);display:flex;align-items:center;padding:12px 0 10px;z-index:2}
 .sh h2{flex:1;font-size:1.25rem}
 .sheet h3{font-size:1rem;margin:22px 0 8px}
 .pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
-.pal button{border:2px solid var(--line);border-radius:16px;padding:0;overflow:hidden;background:var(--card);text-align:left}
+.pal button{border:2px solid var(--line);border-radius:26px;padding:0;overflow:hidden;background:var(--card);text-align:left}
 .pal button[aria-pressed=true]{border-color:var(--primary);box-shadow:0 0 0 2px var(--primary)}
 .pal i{display:flex;height:44px}.pal i b{flex:1}
-.pal span{display:block;padding:7px 10px;font-size:.9375rem}
+.pal span{display:block;padding:7px 14px 9px;font-size:.9375rem}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
-.seg button{flex:1;min-width:72px;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:6px 8px}
+.seg button{flex:1;min-width:72px;min-height:44px;border:2px solid var(--line);background:var(--card);border-radius:999px;padding:6px 8px}
 .seg button[aria-pressed=true]{background:var(--primary);border-color:var(--primary);color:var(--on-primary);font-weight:700}
 .f{display:block;margin:14px 0}.f span{display:block;margin-bottom:5px}
-.f input[type=text],.f input[type=url]{width:100%;min-height:48px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 12px;font-size:max(16px,1rem)}
+.f input[type=text],.f input[type=url]{width:100%;min-height:48px;border:2px solid var(--line);background:var(--card);border-radius:20px;padding:8px 16px;font-size:max(16px,1rem)}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.cp{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 10px}
+.cp{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:22px;padding:6px 12px}
 .cp input{width:44px;height:44px;border:0;background:none;padding:0;flex:none}
 .act{display:flex;gap:10px;margin-top:20px}.act .btn{flex:1}
 details{border-bottom:1px solid var(--line)}summary{padding:14px 2px;font-weight:600;cursor:pointer}
 details p,details ol{margin:0 0 14px;padding-left:1.2em}details p{padding-left:2px}
-textarea{width:100%;min-height:150px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:10px;font-size:16px}
+textarea{width:100%;min-height:150px;border:2px solid var(--line);border-radius:22px;background:var(--card);padding:12px 16px;font-size:16px}
 
-#toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;background:var(--text);color:var(--bg);border-radius:14px;padding:11px 18px;width:max-content;max-width:calc(100vw - 32px);display:none;align-items:center;gap:12px}
+#toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;background:var(--text);color:var(--bg);border-radius:999px;padding:12px 22px;width:max-content;max-width:calc(100vw - 32px);display:none;align-items:center;gap:12px}
 #toast.on{display:flex}#toast button{border:0;background:none;color:inherit;text-decoration:underline;font-weight:700;min-height:32px}
 
 @media(min-width:900px){
   #app{padding:0 0 0 216px}
-  nav{inset:0 auto 0 0;width:216px;flex-direction:column;justify-content:flex-start;border:0;border-right:1px solid var(--line);padding:20px 14px;gap:4px;overflow:auto}
+  nav{inset:0 auto 0 0;border-radius:0 36px 36px 0;width:216px;flex-direction:column;justify-content:flex-start;padding:20px 14px;gap:4px;overflow:auto}
   nav button{flex:none;max-width:none;flex-direction:row;justify-content:flex-start;gap:12px;font-size:1rem;padding:8px 14px;min-height:48px}
   nav .brand{display:block;font-size:1.125rem;font-weight:700;padding:4px 14px 16px}
   nav .side{display:flex}nav .more{display:none}
   main,.hero .in{padding-left:28px;padding-right:28px}
   .hero>svg{height:226px}.hero>svg.scene{width:441px;right:max(0px,calc((100% - 1080px)/2))}
   .blocks{grid-template-columns:1fr 1fr;align-items:start}.blk.wide{grid-column:1/-1}
-  .ov{align-items:center}.sheet{border-radius:24px;max-height:88vh}
+  .ov{align-items:center}.sheet{border-radius:36px;max-height:88vh}
   #toast{bottom:28px}
 }
+/* 圓弧可愛的外觀（1.1.0） */
+@font-face{font-family:"Huninn";src:url(huninn.woff2) format("woff2");font-display:swap}
+.top{position:relative;background:var(--sky);margin-bottom:26px;padding-top:env(safe-area-inset-top)}
+.top::after{content:"";position:absolute;left:0;right:0;top:100%;height:12px;margin-top:-1px;background:radial-gradient(circle at 12px 0,var(--sky) 11.5px,transparent 12px) 0 0/24px 12px repeat-x}
+.top .bar{max-width:1080px;margin:0 auto;padding:12px 16px 8px;min-height:66px}
+.bar h1{overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.top .ib{background:var(--card)}.ib.on{background:var(--primary)!important;color:var(--on-primary)}
+.ball{width:100%;height:100%;display:block}
+.soon>.ball{width:140px;height:140px;margin:0 auto 6px}.empty>.ball{width:64px;height:64px;flex:none}
+.sw{overflow:hidden;padding:4px}.sw img{width:calc(100% + 8px);height:calc(100% + 8px);margin:-4px;object-fit:cover;flex:none}
+.tone0{background:var(--soft)}.tone1{background:var(--soft2)}.tone2{background:color-mix(in srgb,var(--sky) 60%,var(--card))}
+.lrow{display:flex;align-items:center;padding-right:10px}.lrow+.lrow{border-top:1px solid var(--line)}.lrow .li{flex:1}
+.li.wrap{flex-wrap:wrap}.li b.mid,b.mid{font-size:1.25rem;font-variant-numeric:tabular-nums}
+.pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.btn.sm{min-height:40px;padding:4px 14px;font-size:.9375rem}
+.hd{display:flex;align-items:center;gap:10px;margin-bottom:10px}.hd h2{flex:1;margin:0!important}
+.panel{background:var(--card);border-radius:28px;padding:18px;box-shadow:var(--sh)}
+.find{flex-wrap:nowrap}.find input{flex:1}
+input[type=search],select{min-height:48px;border:2px solid var(--line);background:var(--card);border-radius:999px;padding:8px 18px;font-size:max(16px,1rem);width:100%;color:inherit}
+select{appearance:none;-webkit-appearance:none;padding-right:38px;text-overflow:ellipsis;background-image:linear-gradient(45deg,transparent 50%,var(--primary) 50%),linear-gradient(-45deg,transparent 50%,var(--primary) 50%);background-size:8px 8px;background-position:calc(100% - 24px) 55%,calc(100% - 17px) 55%;background-repeat:no-repeat}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 16px;margin:0 -16px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips.in{flex-wrap:wrap;padding:0;margin:8px 0 0}
+.chip{min-height:44px;border:2px solid var(--line);background:var(--card);border-radius:999px;padding:4px 16px;white-space:nowrap;flex:none;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.chip[aria-pressed=true]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.card{border:0;background:var(--card);border-radius:30px;padding:10px 10px 16px;text-align:left;box-shadow:var(--sh);display:flex;flex-direction:column;gap:2px}
+.card>span:not(.pic){margin-left:8px;margin-right:8px}.card .nm{font-weight:600;margin-top:8px;overflow-wrap:anywhere}
+.card .prog{margin-top:8px}.prog{display:block}
+.pic{position:relative;aspect-ratio:1;border-radius:24px;overflow:hidden;display:block}.pic .ball{padding:14%}.pic img,.cov img,.photos img,.mini img{width:100%;height:100%;object-fit:cover;display:block}
+.fav{position:absolute;right:8px;top:8px;width:36px;height:36px;border-radius:50%;background:var(--card);color:var(--primary);display:grid;place-items:center}
+.top2{display:grid;gap:16px}.cov{border:0;padding:0;width:100%;aspect-ratio:4/3;max-height:340px;border-radius:32px;overflow:hidden;display:grid;place-items:center}div.cov{aspect-ratio:5/2}.cov .ball{width:auto;height:min(80%,150px);aspect-ratio:1}
+.quick.four{margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(64px,1fr))}
+.pill.tap{border:0;min-height:44px;padding:4px 10px 4px 18px;font-size:1rem;background:var(--primary);color:var(--on-primary);display:inline-flex;align-items:center;gap:4px}
+.big{text-align:center}.big b{font-size:2.5rem;line-height:1.2;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:44px;accent-color:var(--primary);margin:0}
+.rw{align-items:flex-start;padding:8px 8px 8px 6px}.rw .grow{padding:9px 0}.rw.now{background:var(--soft)}.rw .nm .pill{margin-left:8px;background:var(--primary);color:var(--on-primary)}.rw>.grow:first-child{padding-left:12px}
+.off{color:var(--muted);text-decoration:line-through}
+.tick{width:46px;height:44px;border:0;background:none;padding:0;display:grid;place-items:center;flex:none}
+.tick i{width:30px;height:30px;border-radius:50%;border:2.5px solid var(--primary);display:grid;place-items:center;color:transparent;background:var(--card)}.tick .ico{width:20px;height:20px;stroke-width:3}
+.tick[aria-pressed=true] i{background:var(--primary);color:var(--on-primary)}
+.mini{border:0;padding:0;width:76px;height:76px;border-radius:20px;overflow:hidden;margin-top:6px;display:block;background:var(--soft)}
+.timer{display:inline-flex;align-items:center;gap:2px;background:var(--soft);border-radius:999px;padding:2px 4px 2px 16px;flex:none}.timer b{font-variant-numeric:tabular-nums;font-size:1.125rem;min-width:3.2em}.timer.run b{color:var(--primary)}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px}.photos button{border:0;padding:0;aspect-ratio:1;border-radius:24px;overflow:hidden;background:var(--soft)}
+.blk h3{font-size:1rem;margin:14px 4px 8px;color:var(--muted)}
+.kv{display:grid;grid-template-columns:6em 1fr;gap:10px;padding:7px 0}.kv a{color:var(--primary);overflow-wrap:anywhere}
+.one{border-radius:28px;overflow:hidden;margin-bottom:12px;background:var(--soft)}.one img{width:100%;max-height:62dvh;object-fit:contain;display:block}
+.f input[type=date],.f input[type=number],.cu input{width:100%;min-height:48px;border:2px solid var(--line);background:var(--card);border-radius:20px;padding:8px 14px;font-size:max(16px,1rem);color:inherit}
+textarea.lo{min-height:84px}.cols.two{grid-template-columns:1fr 1fr;gap:0 12px}.cols.three{grid-template-columns:repeat(3,1fr);gap:0 10px}.cols .f{margin:7px 0}
+.cu{display:grid;grid-template-columns:2fr 3fr 44px;gap:6px;margin-bottom:8px}.cu .ib{height:48px}
+.act.stick{position:sticky;bottom:calc(-20px - env(safe-area-inset-bottom));background:var(--bg);padding:10px 0 calc(20px + env(safe-area-inset-bottom));margin-bottom:calc(-20px - env(safe-area-inset-bottom))}
+.sws{width:54px;height:32px;border-radius:99px;background:var(--line);position:relative;flex:none;transition:background .15s}.sws::after{content:"";position:absolute;width:24px;height:24px;border-radius:50%;background:var(--card);left:4px;top:4px;transition:left .15s}
+[aria-checked=true] .sws{background:var(--primary)}[aria-checked=true] .sws::after{left:26px}
+.ctx{flex-wrap:nowrap}.count{text-align:center;max-width:460px;margin:14px auto 0}
+.count h2{font-size:1.125rem}.count h2 button,.nmb{border:0;background:none;min-height:44px;display:inline-flex;align-items:center;gap:6px;padding:4px 14px;border-radius:99px}.nmb{text-align:left;padding:4px 0}.count h2 .ico{width:1.1em;height:1.1em;color:var(--primary)}
+.count button,.others button{touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.face{position:relative;border:0;background:none;padding:0;width:min(62vw,250px);aspect-ratio:1;border-radius:50%;display:inline-grid;place-items:center}.face>svg{position:absolute;inset:0;width:100%;height:100%}
+.face b{position:relative;font-size:5.5rem;line-height:1;font-variant-numeric:tabular-nums}.cute .face b{margin-bottom:.12em}.face b.d3{font-size:4.5rem}.face b.d4{font-size:3.6rem}.face b.d5{font-size:3rem}
+.simple .face{width:100%;aspect-ratio:auto;height:min(48vw,190px);border-radius:40px}.simple .face b{font-size:9rem}.simple .face b.d4,.simple .face b.d5{font-size:6rem}
+.cute .face{width:min(66vw,270px)}
+.cinfo{min-height:52px;padding:8px 8px 12px;text-align:center}.cinfo .mini{margin:6px auto 0}.cinfo .pre{max-height:7.5em;overflow:auto}
+.pm{display:grid;grid-template-columns:1fr 2fr;gap:12px}.pm button{border:0;border-radius:40px;height:92px;font-size:2.25rem;background:var(--soft);color:var(--primary);line-height:1}.pm .plus{background:var(--primary);color:var(--on-primary)}
+.zs .pm button{height:68px}.zl .pm button{height:132px;border-radius:52px}.pm button:active,.ib.rd:active{transform:scale(.95)}
+.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}.tools button{border:0;background:none;border-radius:22px;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:.875rem}.tools button:disabled{opacity:.35}.tools .ico{color:var(--primary)}
+.others{margin-top:20px}.others b.mid{min-width:2.2em;text-align:center}.ib.rd{background:var(--soft);font-size:1.5rem;line-height:1}
+@keyframes up{0%{transform:translateY(12px) scale(.92)}60%{transform:translateY(-4px) scale(1.05)}}@keyframes dn{0%{transform:translateY(-10px)}}
+.up{animation:up .2s ease-out}.dn{animation:dn .16s ease-out}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(min-width:700px){.top2{grid-template-columns:300px 1fr;align-items:center}}
+@media(min-width:900px){.top .bar{padding-left:28px;padding-right:28px}.cards{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}}
 </style>
 </head>
 <body>
@@ -133,34 +202,37 @@ textarea{width:100%;min-height:150px;border:1px solid var(--line);border-radius:
 <div id="sheet"></div>
 <div id="toast" role="status"></div>
 <input type="file" id="pickBackup" accept=".json,application/json" hidden>
+<input type="file" id="pickPhoto" accept="image/*" multiple hidden>
+<input type="file" id="pickCamera" accept="image/*" capture="environment" hidden>
 
 <script>
 /* ============================================================
-   我的鉤織小屋　第一階段：基礎架構及介面
-   目錄：1 版本　2 資料庫　3 設定　4 主題　5 圖示　6 首頁　7 其他頁面
+   我的鉤織小屋　第二階段前半：作品與計數器
+   目錄：1 版本　2 資料庫　3 設定　4 主題　5 圖示　6 首頁　7 其他頁面　7A 作品　7B 計數器
         8 設定視窗　9 備份　10 操作　11 啟動
    ============================================================ */
 'use strict';
 
 /* ---------- 1 版本與更新紀錄 ---------- */
-var VERSION = '1.0.0';
+var VERSION = '1.1.0';
 var CHANGELOG = [
+  { v: '1.1.0', d: '2026-12-24', items: ['整體外觀改得更圓弧可愛，加入圓體字、貝殼花邊和毛線球', '新增作品管理：進度、照片、製作時間、分類、標籤、資料夾、自訂欄位和複製', '新增計數器：可以同時使用多個，也能和作品的圈數一起記錄', '新增每一圈的做法、備註和照片，可以一次貼上文字圖解', '刪除的作品可以從設定找回', '修正手機按「返回」會離開畫面，而不是關閉視窗的問題'] },
   { v: '1.0.0', d: '2026-12-24', items: ['建立首頁、導覽列、主題與設定', '資料存在裝置上，沒有網路也能開啟', '可以匯出及還原備份檔'] }
 ];
 
 /* ---------- 2 資料庫（IndexedDB） ----------
    每筆資料共同欄位：id、rev（修改次數）、createdAt、updatedAt、deletedAt（有值＝在回收桶）
-   works     作品　　name, status, category, tags[], coverId, hooks[], startDate, dueDate, doneDate, note, fav,
-                    progress{mode: percent|steps|rows|text, percent, done, total, text},
-                    materials[{materialId, variantId, name, unit, planned, actual}]（只記材料庫的識別碼與用量，不存庫存）, custom{}
-   steps     行數與步驟　workId, no, text, done, note, fileId
-   counters  計數器　workId, name, kind, value, step
-   counterLogs 計數紀錄　counterId, value, note
+   works     作品　　name, status（狀態 id）, category, folder, tags[], coverId, hooks[], yarn, source, startDate, dueDate, doneDate, note, fav,
+                    progress{mode: percent|steps|rows|text, percent, total, unit, text},
+                    materials[{materialId, variantId, name, unit, planned, actual}]（只記材料庫的識別碼與用量，不存庫存）, custom[{k, v}]
+   steps     行數與步驟　workId, kind: row|step, no, text, done, note, fileId（row 的 id＝作品 id-r圈數）
+   counters  計數器　workId（空白＝不屬於作品）, name, kind: round|row|stitch|custom, value, inc, dec, target, link, undo[]
+   counterLogs 計數紀錄　counterId, workId, value, text, note, fileId
    timeLogs  製作時間　workId, date, minutes
    patterns  圖解　　name, category, url, text, fileIds[], workIds[], fav
    stitches  針法　　nameZh, nameEn, symbol, desc, steps, note, fileIds[], builtin, fav
    favorites 收藏　　kind, refId, folder, data
-   files     附件　　name, type, blob, group
+   files     附件　　name, type, blob, thumb（縮圖）, workId, group: process|done|detail（空白＝某一圈的照片）
    settings  設定　　id＝設定名稱, value
    history   舊版本（每筆資料保留最近 20 版）
    outbox    等待同步到雲端的資料（第三階段使用，同一筆只記一次）
@@ -254,16 +326,22 @@ var DB = (function () {
 /* ---------- 3 設定 ---------- */
 var DEFAULTS = {
   appName: '我的鉤織小屋',
-  theme: { id: 'house', mode: 'light', size: 16, font: 'system' },
+  theme: { id: 'house', mode: 'light', size: 16, font: 'huninn' },
   palettes: [],
   nav: ['home', 'works', 'counter', 'patterns', 'settings'],
   home: ['quick', 'nums', 'doing', 'progress', 'recent'],
   quick: ['works', 'counter', 'patterns', 'stitches', 'library'],
   nums: ['doing', 'done', 'rate'],
+  statuses: [{ id: '尚未開始', n: '尚未開始', t: 'other' }, { id: '準備材料中', n: '準備材料中', t: 'other' }, { id: '進行中', n: '進行中', t: 'doing' }, { id: '暫停中', n: '暫停中', t: 'other' }, { id: '已完成', n: '已完成', t: 'done' }, { id: '已放棄', n: '已放棄', t: 'other' }],
+  worksView: 'card',
+  counter: { style: 'cute', size: 'm', sound: false, vibrate: true, wake: true },
+  cur: { ctx: '', act: {} },
+  timer: null,
+  look: 0,
   libraryUrl: '',
   backupAt: ''
 };
-var S = {}, D = { works: [], timeLogs: [] }, page = 'home', saveQ = Promise.resolve();
+var S = {}, LIVE = ['works', 'timeLogs', 'steps', 'counters', 'counterLogs', 'files'], D = { works: [], timeLogs: [], steps: [], counters: [], counterLogs: [], files: [], trash: [] }, page = 'home', arg = '', saveQ = Promise.resolve();
 function clone(x) { return JSON.parse(JSON.stringify(x)); }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function uid() { return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2, 12); }
@@ -291,6 +369,19 @@ function cleanSettings(raw) {
   if (raw.quick) o.quick = only(raw.quick, PAGES);
   if (raw.nums) o.nums = only(raw.nums, NUMS);
   if (!o.nav.length) o.nav = ['home'];
+  if (!raw.look && o.theme.font === 'system') o.theme.font = 'huninn';   // 1.1.0 起預設用圓體，之後可以自己換
+  if (Array.isArray(raw.statuses)) {
+    var st = raw.statuses.filter(function (x) { return x && x.id && x.n && ['doing', 'done', 'other'].indexOf(x.t) >= 0; }).map(function (x) { return { id: String(x.id), n: String(x.n).slice(0, 10), t: x.t }; });
+    if (['進行中', '已完成'].every(function (k) { return st.some(function (x) { return x.id === k; }); })) o.statuses = st;
+  }
+  if (raw.worksView === 'list') o.worksView = 'list';
+  var c = raw.counter || {};
+  if (CSTYLES[c.style]) o.counter.style = c.style;
+  if (CSIZES[c.size]) o.counter.size = c.size;
+  ['sound', 'vibrate', 'wake'].forEach(function (k) { if (typeof c[k] === 'boolean') o.counter[k] = c[k]; });
+  if (raw.cur && typeof raw.cur.ctx === 'string' && raw.cur.act && typeof raw.cur.act === 'object') o.cur = { ctx: raw.cur.ctx, act: Object.assign({}, raw.cur.act) };
+  var tm = raw.timer; if (tm && typeof tm.workId === 'string' && tm.acc >= 0 && (!tm.at || !isNaN(Date.parse(tm.at)))) o.timer = { workId: tm.workId, at: tm.at || '', acc: Number(tm.acc) };
+  o.look = raw.look || 0;
   o.libraryUrl = safeUrl(raw.libraryUrl || '');
   o.backupAt = typeof raw.backupAt === 'string' ? raw.backupAt : '';
   return o;
@@ -302,11 +393,13 @@ function setS(key, value) {
   return saveQ;
 }
 function load() {
-  return Promise.all([DB.all('settings'), DB.all('works'), DB.all('timeLogs')]).then(function (r) {
+  return Promise.all([DB.all('settings')].concat(LIVE.map(DB.all))).then(function (r) {
     var raw = {}; r[0].forEach(function (x) { raw[x.id] = x.value; });
     S = cleanSettings(raw);
-    D.works = r[1].filter(function (w) { return !w.deletedAt; });
-    D.timeLogs = r[2].filter(function (w) { return !w.deletedAt; });
+    LIVE.forEach(function (k, i) { D[k] = r[i + 1].filter(function (x) { return !x.deletedAt; }); });
+    D.trash = r[1].filter(function (w) { return w.deletedAt; });
+    if (S.timer && !work(S.timer.workId)) S.timer = null;
+    if (D.works.some(function (w) { return w.sample && w.id.length < 10; })) return dropSamples().then(putSamples).then(load);   // 1.0.0 的範例換成新版範例
   });
 }
 var channel = null; try { channel = new BroadcastChannel('crochet_house'); } catch (e) {}
@@ -325,6 +418,7 @@ var CNAMES = ['背景', '卡片', '文字', '主色', '輔色', '首頁天空'];
 var MODES = { light: '淺色', dark: '深色', auto: '跟隨裝置' };
 var SIZES = { 14: '小', 16: '標準', 18: '大', 20: '特大' };
 var FONTS = {
+  huninn: ['粉圓', '"Huninn","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif'],
   system: ['系統', 'system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif'],
   round: ['圓體', '"Yuanti TC","Yuanti SC","GenJyuuGothic","jf-openhuninn-2.0",ui-rounded,"PingFang TC","Noto Sans TC",sans-serif'],
   serif: ['明體', '"Songti TC","Noto Serif TC","PMingLiU",ui-serif,serif'],
@@ -346,29 +440,36 @@ function applyTheme() {
   st.setProperty('--danger', dark ? '#F09A92' : '#B3403A');
   st.setProperty('--fs', S.theme.size + 'px'); st.setProperty('--ff', FONTS[S.theme.font][1]);
   st.colorScheme = dark ? 'dark' : 'light';
-  $('meta[name=theme-color]').content = page === 'home' ? c[5] : c[0];
+  $('meta[name=theme-color]').content = c[5];
   document.title = S.appName;
 }
 
 /* ---------- 5 圖示與插圖 ---------- */
 var IC = {
+  back: '<path d="M14.500 6.5 9 12l5.500 5.5"/>', check: '<path d="m6 12.5 4 4 8-9"/>', heart: '<path d="M12 19.5S4.500 15 4.5 9.6A4 4 0 0 1 12 7.8a4 4 0 0 1 7.5 1.8C19.500 15 12 19.5 12 19.5z"/>',
+  heartOn: '<path fill="currentColor" d="M12 19.5S4.500 15 4.5 9.6A4 4 0 0 1 12 7.8a4 4 0 0 1 7.5 1.8C19.500 15 12 19.5 12 19.5z"/>',
+  play: '<path fill="currentColor" d="M8.500 6.5v11l9-5.5z"/>', pause: '<path d="M9 7v10M15 7v10" stroke-width="3.5"/>', stop: '<rect x="7" y="7" width="10" height="10" rx="3" fill="currentColor"/>',
+  camera: '<rect x="3.5" y="7" width="17" height="12.5" rx="4.5"/><path d="M9 7l1.200-2.5h3.600L15 7"/><circle cx="12" cy="13" r="3.2"/>', picture: '<rect x="4" y="4.5" width="16" height="15" rx="4.5"/><circle cx="9" cy="9.5" r="1.5"/><path d="m5 17 4.5-4 3 2.5 3-3.5 4 4"/>',
+  copy: '<rect x="8.5" y="8.5" width="11" height="11" rx="3.5"/><path d="M15.500 8.5V8A3.500 3.5 0 0 0 12 4.5H8A3.500 3.5 0 0 0 4.5 8v4A3.500 3.5 0 0 0 8 15.5h.5"/>', trash: '<path d="M5 7.5h14M10 7.5V5h4v2.500M7 7.5l.8 10a2 2 0 0 0 2 2h4.400a2 2 0 0 0 2-2l.8-10"/>',
+  undo: '<path d="M8 5 4.5 8.5 8 12"/><path d="M5 8.5h8.500a5 5 0 0 1 0 10H9"/>', reset: '<path d="M18.500 12A6.500 6.5 0 1 1 16 6.9"/><path d="M16.500 3.5V7.500h-4"/>', note: '<path d="M7.500 4.5h9a3 3 0 0 1 3 3v6l-6 6h-6a3 3 0 0 1-3-3v-9a3 3 0 0 1 3-3z"/><path d="M8.500 9.5h7M8.500 13h4"/>',
+  filter: '<path d="M5 7.5h14M8 12h8M10.500 16.5h3"/>', grid: '<rect x="4.5" y="4.5" width="6" height="6" rx="2"/><rect x="13.5" y="4.5" width="6" height="6" rx="2"/><rect x="4.5" y="13.5" width="6" height="6" rx="2"/><rect x="13.5" y="13.5" width="6" height="6" rx="2"/>', rows: '<path d="M9 7h10.500M9 12h10.500M9 17h10.500M5 7h.1M5 12h.1M5 17h.1"/>', round: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/>',
   home: '<path d="M3.5 11.5 12 4l8.5 7.5M6 10v9.5h12V10"/><path d="M10 19.5V15a2 2 0 0 1 4 0v4.5"/>',
   works: '<path d="M5 8.5h14l-1.2 11H6.2z"/><path d="M9 11V7a3 3 0 0 1 6 0v4"/>',
   counter: '<rect x="4" y="5" width="16" height="14" rx="4"/><path d="M8 10v4M6.5 11.2 8 10M12 12h5M14.5 9.5v5"/>',
   patterns: '<path d="M6 3.5h8.5L18.5 8v12.5H6z"/><path d="M14 3.5V8h4.5M9 12h6M9 15.5h6"/>',
   stitches: '<path d="M8 20 17 7.5c1.6-2.6-1.8-4.8-3.4-2.4-.8 1.3.2 2.7 1.5 2.4"/><path d="M4.5 14c2-2 4 2 6 0"/>',
   stats: '<path d="M5 19.5v-6M12 19.5v-14M19 19.5V10M3 19.5h18"/>',
-  favorites: '<path d="M12 19.5S4.5 15 4.5 9.6A4 4 0 0 1 12 7.8a4 4 0 0 1 7.5 1.8C19.500 15 12 19.500 12 19.500z"/>',
-  library: '<circle cx="11.500" cy="11" r="7"/><path d="M5.200 8.500c4-1 8.500.5 11.500 4.500M5 13c4-.7 7.500.8 10 4M9 4.500c3 1.700 5.500 5 6 10M12 18c.5 2.500 4 2.500 7 1.500"/>',
+  favorites: '<path d="M12 19.5S4.5 15 4.5 9.6A4 4 0 0 1 12 7.8a4 4 0 0 1 7.5 1.8C19.500 15 12 19.5 12 19.5z"/>',
+  library: '<circle cx="11.5" cy="11" r="7"/><path d="M5.200 8.5c4-1 8.5.5 11.5 4.5M5 13c4-.7 7.5.8 10 4M9 4.5c3 1.7 5.5 5 6 10M12 18c.5 2.5 4 2.5 7 1.5"/>',
   settings: '<path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/>',
-  more: '<circle cx="5" cy="12" r="1.300"/><circle cx="12" cy="12" r="1.300"/><circle cx="19" cy="12" r="1.300"/>',
-  up: '<path d="m6.500 14.500 5.500-5.500 5.500 5.500"/>', down: '<path d="m6.500 9.500 5.500 5.500 5.500-5.500"/>', next: '<path d="m9.500 6.500 5.500 5.500-5.500 5.500"/>',
-  x: '<path d="m6.500 6.500 11 11M17.500 6.500l-11 11"/>', plus: '<path d="M12 5v14M5 12h14"/>', edit: '<path d="M4.500 19.500h4L19 9l-4-4L4.500 15.500z"/>',
-  color: '<path d="M12 3.500S6 10 6 14.500a6 6 0 0 0 12 0C18 10 12 3.500 12 3.500z"/><path d="M9 14.500a3 3 0 0 0 3 3"/>',
-  save: '<path d="M12 4v11M7.500 10.500 12 15l4.500-4.500M5 19.500h14"/>', restore: '<path d="M12 15V4M7.500 8.500 12 4l4.500 4.500M5 19.500h14"/>',
-  book: '<path d="M12 6.500C10 5 7 4.500 4 5v13c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500v13"/>',
-  info: '<circle cx="12" cy="12" r="8.500"/><path d="M12 11v5M12 8v.2"/>', disk: '<rect x="4" y="5" width="16" height="6" rx="2"/><rect x="4" y="13" width="16" height="6" rx="2"/><path d="M7.500 8h.1M7.500 16h.1"/>',
-  star: '<path d="m12 4 2.400 5 5.600.7-4.100 3.800 1.100 5.500-5-2.800L7 19l1.100-5.500L4 9.700 9.600 9z"/>'
+  more: '<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>',
+  up: '<path d="m6.500 14.5 5.5-5.5 5.5 5.5"/>', down: '<path d="m6.500 9.5 5.5 5.5 5.5-5.5"/>', next: '<path d="m9.500 6.5 5.5 5.5-5.5 5.5"/>',
+  x: '<path d="m6.500 6.5 11 11M17.500 6.5l-11 11"/>', plus: '<path d="M12 5v14M5 12h14"/>', edit: '<path d="M4.500 19.5h4L19 9l-4-4L4.500 15.5z"/>',
+  color: '<path d="M12 3.5S6 10 6 14.5a6 6 0 0 0 12 0C18 10 12 3.5 12 3.5z"/><path d="M9 14.5a3 3 0 0 0 3 3"/>',
+  save: '<path d="M12 4v11M7.500 10.5 12 15l4.500-4.5M5 19.5h14"/>', restore: '<path d="M12 15V4M7.500 8.5 12 4l4.500 4.5M5 19.5h14"/>',
+  book: '<path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5v13"/>',
+  info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.2"/>', disk: '<rect x="4" y="5" width="16" height="6" rx="2"/><rect x="4" y="13" width="16" height="6" rx="2"/><path d="M7.500 8h.1M7.500 16h.1"/>',
+  star: '<path d="m12 4 2.4 5 5.6.7-4.1 3.8 1.1 5.5-5-2.8L7 19l1.100-5.5L4 9.7 9.6 9z"/>'
 };
 function ic(n) { return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">' + IC[n] + '</svg>'; }
 function $(s, el) { return (el || document).querySelector(s); }
@@ -380,20 +481,29 @@ function scene() {
   return '<svg class="hill" viewBox="0 0 900 236" preserveAspectRatio="none" aria-hidden="true">' +
     '<path d="M0 196Q160 134 340 180T660 166T900 150V236H0z" fill="var(--accent)" opacity=".45"/><path d="M0 218Q220 200 450 214T900 210V236H0z" fill="var(--bg)"/></svg>' +
     '<svg class="scene" viewBox="440 0 460 236" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><circle cx="752" cy="66" r="22" fill="var(--card)" opacity=".75"/>' +
-    '<path d="M655 34h20v36h-20z" fill="var(--accent)"/>' +
-    '<rect x="498" y="140" width="204" height="78" rx="6" fill="var(--card)"/>' + scallop +
-    '<path d="M578 218v-34a22 22 0 0 1 44 0v34z" fill="var(--accent)"/><circle cx="613" cy="198" r="2.500" fill="var(--card)"/>' +
+    '<rect x="652" y="32" width="26" height="48" rx="11" fill="var(--accent)"/><g fill="var(--card)" opacity=".8"><circle cx="668" cy="20" r="7"/><circle cx="682" cy="8" r="5"/></g>' +
+    '<rect x="498" y="140" width="204" height="78" rx="30" fill="var(--card)"/>' + scallop +
+    '<path d="M578 218v-34a22 22 0 0 1 44 0v34z" fill="var(--accent)"/><path d="M600 203s-8-5-8-10a4.300 4.3 0 0 1 8-2 4.3 4.3 0 0 1 8 2c0 5-8 10-8 10z" fill="var(--card)"/>' +
     '<g fill="var(--sky)" stroke="var(--primary)" stroke-width="3"><circle cx="538" cy="182" r="14"/><circle cx="662" cy="182" r="14"/><path d="M538 168v28M524 182h28M662 168v28M648 182h28" fill="none"/></g>' +
-    '<g transform="translate(790 184)"><circle r="34" fill="var(--primary)"/><g fill="none" stroke="var(--card)" stroke-width="2.500" opacity=".75"><path d="M-31-13Q0-20 30 14M-33 1Q-4-4 19 27M-14-31Q18-12 24 23M2-34Q31-14 32 10"/></g>' +
-    '<path d="M-52 30 20-46" stroke="var(--text)" stroke-width="5" stroke-linecap="round"/><path d="M20-46q8-9 14-3" fill="none" stroke="var(--text)" stroke-width="5" stroke-linecap="round"/></g>' +
+    '<g transform="translate(790 184)"><circle r="34" fill="var(--primary)"/><g fill="none" stroke="var(--card)" stroke-width="2.5" opacity=".75"><path d="M-31-13Q-14-28 8-26M-33-1Q-24-16-8-18M10-32Q28-18 32 2M-28 18Q-8 30 14 26"/></g>' +
+    '<path d="M-52 30 20-46" stroke="var(--text)" stroke-width="5" stroke-linecap="round"/><path d="M20-46q8-9 14-3" fill="none" stroke="var(--text)" stroke-width="5" stroke-linecap="round"/><g transform="translate(2 4)"><circle cx="-10" cy="0" r="3.4" fill="var(--card)"/><circle cx="12" cy="0" r="3.4" fill="var(--card)"/><path d="M-4 5q5 5 10 0" fill="none" stroke="var(--card)" stroke-width="3" stroke-linecap="round"/></g></g>' +
     '<path d="M766 210c-30 18-60 8-84 10s-50 12-80 4-70 2-100 2" fill="none" stroke="var(--primary)" stroke-width="3" stroke-linecap="round"/></svg>';
+}
+
+/* 毛線球：k＝顏色，mood＝''、happy、sleep */
+function ball(k, mood) {
+  var c = ['var(--primary)', 'var(--accent)', 'color-mix(in srgb,var(--primary) 35%,#F0AE62)'][k];
+  var eye = mood === 'sleep' ? '<path d="M33 56q5 4 10 0M57 56q5 4 10 0"/>' : mood === 'happy' ? '<path d="M33 57q5-6 10 0M57 57q5-6 10 0"/>' : '<path d="M38 55v.1M62 55v.1" stroke-width="7"/>';
+  return '<svg class="ball" viewBox="0 0 100 100" aria-hidden="true"><path d="M76 84q10 9 20 3" fill="none" stroke="' + c + '" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="50" r="41" fill="color-mix(in srgb,' + c + ' 38%,var(--card))"/>' +
+    '<g fill="none" stroke="' + c + '" stroke-width="2.6" stroke-linecap="round" opacity=".75"><path d="M14 38Q34 14 64 15M11 48Q28 24 72 20M34 14Q22 22 16 32M89 58Q78 82 50 89M88 48Q80 74 40 88"/></g>' +
+    '<g fill="none" stroke="var(--text)" stroke-width="3" stroke-linecap="round">' + eye + '<path d="M46 62q4 4 8 0"/></g><g fill="var(--primary)" opacity=".4"><ellipse cx="29" cy="63" rx="5" ry="3.5"/><ellipse cx="71" cy="63" rx="5" ry="3.5"/></g></svg>';
 }
 
 /* ---------- 6 首頁 ---------- */
 var PAGES = {
   home: { n: '首頁' },
-  works: { n: '作品', soon: ['新增、編輯和複製作品', '照片、鉤針尺寸、日期和標籤', '用百分比、步驟、圈數或文字記錄進度', '計時或手動記錄製作時間'] },
-  counter: { n: '計數器', soon: ['圈數、行數、針數和自訂計數器', '每次增減的數字可以調整，也能復原', '計數時保持螢幕亮著', '和作品的行數一起記錄'] },
+  works: { n: '作品' },
+  counter: { n: '計數器' },
   patterns: { n: '圖解', soon: ['收藏教學網址、圖片、PDF 和文字圖解', '從作品直接打開圖解', '加上自己的備註'] },
   stitches: { n: '針法', soon: ['內建常用針法的中英文名稱和符號', '新增自己的針法和技巧', '收藏常用針法'] },
   favorites: { n: '收藏', soon: ['集中放作品、圖解、針法、配色和網址', '自己建立收藏分類'] },
@@ -401,17 +511,18 @@ var PAGES = {
   library: { n: '材料庫' },
   settings: { n: '設定' }
 };
-function isDone(w) { return w.status === '已完成'; }
-function isDoing(w) { return w.status === '進行中'; }
+function isDone(w) { return stOf(w.status).t === 'done'; }
+function isDoing(w) { return stOf(w.status).t === 'doing'; }
 function pct(w) {
-  var p = w.progress || {}, n = p.mode === 'percent' ? Number(p.percent) : (p.mode === 'steps' || p.mode === 'rows') && Number(p.total) > 0 ? Number(p.done) / Number(p.total) * 100 : NaN;
+  var m = mode(w), t = m === 'rows' ? total(w) : 0, l = m === 'steps' ? stepsOf(w) : null;
+  var n = m === 'percent' ? Number((w.progress || {}).percent) || 0 : m === 'steps' && l.length ? l.filter(function (s) { return s.done; }).length / l.length * 100 : m === 'rows' && t ? rowsDone(w).length / t * 100 : NaN;
   return isNaN(n) ? null : Math.max(0, Math.min(100, Math.round(n)));
 }
 function progText(w) {
-  var p = w.progress || {};
-  if (p.mode === 'rows') return '第 ' + (Number(p.done) || 0) + '／' + (Number(p.total) || 0) + ' 圈';
-  if (p.mode === 'steps') return (Number(p.done) || 0) + '／' + (Number(p.total) || 0) + ' 個步驟';
-  return p.mode === 'text' ? p.text || '' : '';
+  var m = mode(w), l;
+  if (m === 'rows') return total(w) ? rowsMax(w) + '／' + total(w) + ' ' + unit(w) : '做到第 ' + rowsMax(w) + ' ' + unit(w);
+  if (m === 'steps') { l = stepsOf(w); return l.length ? l.filter(function (s) { return s.done; }).length + '／' + l.length + ' 個步驟' : ''; }
+  return m === 'text' ? String((w.progress || {}).text || '').split('\n')[0].slice(0, 30) : '';
 }
 function byNew(f) { return function (a, b) { return String(b[f] || '') < String(a[f] || '') ? -1 : 1; }; }
 function minutes(month) { return D.timeLogs.reduce(function (s, t) { return s + (!month || String(t.date).slice(0, 7) === month ? Number(t.minutes) || 0 : 0); }, 0); }
@@ -425,15 +536,14 @@ var NUMS = {
 };
 function workRow(w, showBar) {
   var p = pct(w), t = progText(w);
-  return '<div class="li"><span class="sw">' + ic('library') + '</span><div class="grow"><div class="nm">' + esc(w.name) + '</div>' +
-    '<div class="small muted">' + esc([w.category, t, showBar ? '' : isDone(w) ? '完成於 ' + w.doneDate : ''].filter(Boolean).join('　')) + '</div>' +
-    (showBar && p !== null ? '<div class="prog" role="progressbar" aria-label="' + esc(w.name) + '進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + p + '"><i style="width:' + p + '%"></i></div>' : '') + '</div>' +
-    (showBar ? (p !== null ? '<b>' + p + '%</b>' : '') : '<span class="pill">' + esc(w.status) + '</span>') + '</div>';
+  return '<div class="lrow"><button class="li" data-act="go" data-v="work/' + esc(w.id) + '"><span class="sw tone' + hash(w.name || '') % 3 + '">' + cover(w) + '</span><span class="grow"><span class="nm">' + esc(w.name) + '</span>' +
+    '<br><span class="small muted">' + esc([showBar ? '' : stOf(w.status).n, w.category, t, !showBar && isDone(w) ? w.doneDate : ''].filter(Boolean).join('・')) + '</span>' + (showBar && p !== null ? meter(w, p) : '') + '</span>' + (showBar && p !== null ? '<b>' + p + '%</b>' : '') + '</button>' +
+    (!showBar && isDoing(w) ? '<button class="ib rd" data-act="count" data-v="' + esc(w.id) + '" aria-label="' + esc(w.name) + '的計數器">' + ic('counter') + '</button>' : '') + '</div>';
 }
-function rows(list, bar, empty) { return list.length ? '<div class="list">' + list.map(function (w) { return workRow(w, bar); }).join('') + '</div>' : '<div class="empty">' + ic('library') + '<p>' + empty + '</p></div>'; }
+function rows(list, bar, empty) { return list.length ? '<div class="list">' + list.map(function (w) { return workRow(w, bar); }).join('') + '</div>' : '<div class="empty">' + ball(0, 'sleep') + '<p>' + empty + '</p></div>'; }
 function quickItem(k) {
   if (k === 'library' && S.libraryUrl) return '<a href="' + esc(S.libraryUrl) + '" target="_blank" rel="noopener">' + ic(k) + '材料庫</a>';
-  return '<button data-act="go" data-v="' + k + '">' + ic(k) + (k === 'works' ? '新增作品' : PAGES[k].n) + '</button>';
+  return '<button data-act="' + (k === 'works' ? 'newWork' : 'go') + '" data-v="' + k + '">' + ic(k) + (k === 'works' ? '新增作品' : PAGES[k].n) + '</button>';
 }
 var BLOCKS = {
   quick: { n: '快速入口', wide: 1, h: function () { return '<div class="quick">' + S.quick.map(quickItem).join('') + '</div>'; } },
@@ -443,7 +553,7 @@ var BLOCKS = {
   recent: { n: '最近新增的作品', h: function () { return rows(D.works.slice().sort(byNew('createdAt')).slice(0, 5), false, '新增的作品會出現在這裡。'); } },
   due: { n: '快到期的作品', h: function () {
     var l = D.works.filter(function (w) { return w.dueDate && !isDone(w) && w.status !== '已放棄'; }).sort(function (a, b) { return a.dueDate < b.dueDate ? -1 : 1; }).slice(0, 5);
-    return l.length ? '<div class="list">' + l.map(function (w) { return '<div class="li"><div class="grow nm">' + esc(w.name) + '</div><span>' + esc(w.dueDate) + '</span></div>'; }).join('') + '</div>' : '<div class="empty">' + ic('library') + '<p>目前沒有設定完成日期的作品。</p></div>';
+    return l.length ? '<div class="list">' + l.map(function (w) { return '<button class="li" data-act="go" data-v="work/' + esc(w.id) + '"><span class="grow nm">' + esc(w.name) + '</span><span>' + esc(w.dueDate) + '</span></button>'; }).join('') + '</div>' : '<div class="empty">' + ball(1, 'sleep') + '<p>目前沒有設定完成日期的作品。</p></div>';
   } },
   months: { n: '每月完成作品', h: function () {
     var now = new Date(), a = [5, 4, 3, 2, 1, 0].map(function (i) { var d = new Date(now.getFullYear(), now.getMonth() - i, 1), k = ymd(d).slice(0, 7); return [d.getMonth() + 1 + '月', D.works.filter(function (w) { return isDone(w) && String(w.doneDate).slice(0, 7) === k; }).length]; });
@@ -463,31 +573,35 @@ function memNote() { return DB.isMemory() ? '<div class="note warn">這個瀏覽
 function hasSample() { return D.works.some(function (w) { return w.sample; }); }
 
 /* ---------- 7 其他頁面 ---------- */
-function bar(t) { return '<div class="bar"><h1>' + t + '</h1></div>'; }
+function bar(t, right, back) { return '<header class="top"><div class="bar">' + (back ? '<button class="ib" data-act="go" data-v="' + back + '" aria-label="返回">' + ic('back') + '</button>' : '') + '<h1>' + t + '</h1>' + (right || '') + '</div></header>'; }
 function renderSoon(k) {
   var p = PAGES[k];
-  return '<main>' + bar(p.n) + '<div class="soon">' + ic(k) + '<h2>' + p.n + '會在' + (p.stage || '第二階段') + '開放</h2><p class="muted">到時候可以：</p><ul>' + p.soon.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div></main>';
+  return bar(p.n) + '<main><div class="soon">' + ball(k === 'stitches' ? 1 : 0, 'sleep') + '<h2>' + p.n + '會在' + (p.stage || '下一次更新') + '開放</h2><p class="muted">到時候可以：</p><ul>' + p.soon.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div></main>';
 }
 function renderLibrary() {
-  return '<main>' + bar('材料庫') + '<div class="soon">' + ic('library') + (S.libraryUrl ?
+  return bar('材料庫') + '<main><div class="soon">' + ball(1) + (S.libraryUrl ?
     '<h2>到材料庫查看材料</h2><p class="muted">直接在作品裡選材料，會在第四階段開放。</p><p style="margin-top:18px"><a class="btn pri" href="' + esc(S.libraryUrl) + '" target="_blank" rel="noopener">打開我的材料庫</a></p>' :
     '<h2>先放上材料庫的網址</h2><p class="muted">之後就能從這裡打開「我的材料庫」。</p>') +
     '<p style="margin-top:12px"><button class="btn' + (S.libraryUrl ? '' : ' pri') + '" data-act="sheet" data-v="library">' + (S.libraryUrl ? '修改網址' : '設定網址') + '</button></p></div></main>';
 }
 function setRow(icon, name, sub, sheet) { return '<button class="li" data-act="sheet" data-v="' + sheet + '">' + ic(icon) + '<span class="grow"><span class="nm">' + name + '</span>' + (sub ? '<br><span class="small muted">' + sub + '</span>' : '') + '</span>' + ic('next') + '</button>'; }
 function renderSettings() {
-  return '<main>' + bar('設定') + memNote() +
+  return bar('設定') + '<main>' + memNote() +
     '<section class="set"><h2>外觀</h2><div class="list">' + setRow('color', '主題與字體', esc(palette().name) + '、' + MODES[S.theme.mode] + '、' + FONTS[S.theme.font][0], 'theme') + setRow('home', 'APP 名稱', esc(S.appName), 'name') + '</div></section>' +
     '<section class="set"><h2>版面</h2><div class="list">' + setRow('edit', '首頁區塊', S.home.length + ' 個區塊', 'home') + setRow('more', '導覽列', S.nav.map(function (k) { return PAGES[k].n; }).join('、'), 'nav') + setRow('library', '材料庫網址', S.libraryUrl ? '已設定' : '尚未設定', 'library') + '</div></section>' +
+    '<section class="set"><h2>作品與計數器</h2><div class="list">' + setRow('works', '作品狀態', S.statuses.length + ' 種狀態', 'statuses') + setRow('counter', '計數器設定', CSTYLES[S.counter.style] + '、' + CSIZES[S.counter.size] + '按鈕', 'cset') + setRow('trash', '已刪除的作品', D.trash.length ? D.trash.length + ' 件' : '', 'trash') + '</div></section>' +
     '<section class="set"><h2>資料</h2><div class="list">' + setRow('save', '匯出備份檔', S.backupAt ? '上次匯出：' + when(S.backupAt) : '還沒有匯出過', 'export') + setRow('restore', '還原備份檔', '', 'import') + setRow('disk', '儲存狀態', '', 'storage') + setRow('star', '範例資料', hasSample() ? '目前已載入' : '先看看有作品時的首頁', 'sample') + '</div></section>' +
     '<section class="set"><h2>說明</h2><div class="list">' + setRow('book', '使用教學', '', 'help') + setRow('info', '版本與更新紀錄', '版本 ' + VERSION, 'about') + '</div></section></main>';
 }
 function render() {
-  $('#page').innerHTML = page === 'home' ? renderHome() : page === 'settings' ? renderSettings() : page === 'library' ? renderLibrary() : renderSoon(page);
-  function nb(k, cls) { return '<button class="' + (cls || '') + '" data-act="go" data-v="' + k + '"' + (k === page ? ' aria-current="page"' : '') + '>' + ic(k) + PAGES[k].n + '</button>'; }
+  var sc = [].map.call(document.querySelectorAll('#page .chips'), function (x) { return x.scrollLeft; });
+  $('#page').innerHTML = page === 'works' ? renderWorks() : page === 'work' ? renderWork() : page === 'counter' ? renderCounter() : page === 'home' ? renderHome() : page === 'settings' ? renderSettings() : page === 'library' ? renderLibrary() : renderSoon(page);
+  [].forEach.call(document.querySelectorAll('#page .chips'), function (x, i) { x.scrollLeft = sc[i] || 0; });
+  var here = page === 'work' ? 'works' : page;
+  function nb(k, cls) { return '<button class="' + (cls || '') + '" data-act="go" data-v="' + k + '"' + (k === here ? ' aria-current="page"' : '') + '>' + ic(k) + PAGES[k].n + '</button>'; }
   var fold = S.nav.length > 5, rest = S.nav.slice(4);
   $('#nav').innerHTML = '<div class="brand">' + esc(S.appName) + '</div>' + S.nav.map(function (k, i) { return nb(k, fold && i > 3 ? 'side' : ''); }).join('') +
-    (fold ? '<button class="more" data-act="sheet" data-v="more"' + (rest.indexOf(page) >= 0 ? ' aria-current="page"' : '') + '>' + ic('more') + '更多</button>' : '');
+    (fold ? '<button class="more" data-act="sheet" data-v="more"' + (rest.indexOf(here) >= 0 ? ' aria-current="page"' : '') + '>' + ic('more') + '更多</button>' : '');
 }
 
 /* ---------- 8 設定視窗 ---------- */
@@ -536,7 +650,7 @@ var SHEETS = {
       (SNAP ? '<h3>上次還原前的資料</h3><div class="row"><span class="grow">' + when(SNAP.at) + '</span><button class="btn" data-act="undoRestore">換回這份</button></div>' : '');
   }],
   confirm: ['確認還原', function () {
-    var c = draft.data; return '<div class="list"><div class="li"><span class="grow">備份時間</span>' + esc(when(draft.at) || '沒有記錄') + '</div><div class="li"><span class="grow">作品</span>' + c.works.length + ' 件</div><div class="li"><span class="grow">附件</span>' + c.files.length + ' 個</div></div>' +
+    var c = draft.data; return '<div class="list"><div class="li"><span class="grow">備份時間</span>' + esc(when(draft.at) || '沒有記錄') + '</div><div class="li"><span class="grow">作品</span>' + c.works.filter(function (w) { return !w.deletedAt; }).length + ' 件</div><div class="li"><span class="grow">附件</span>' + c.files.filter(function (f) { return !f.deletedAt; }).length + ' 個</div></div>' +
       '<p class="note warn">目前這台裝置有 ' + D.works.length + ' 件作品，會被備份檔的內容取代。</p><div class="act"><button class="btn" data-act="close">取消</button><button class="btn bad" data-act="doRestore">確定還原</button></div>';
   }],
   storage: ['儲存狀態', function () {
@@ -546,35 +660,47 @@ var SHEETS = {
       '<p class="note">雲端同步完成前，資料只在這台裝置上。請定期匯出備份檔。</p>';
   }],
   sample: ['範例資料', function () {
-    return hasSample() ? '<p>清除後只會移除範例作品，不影響你的設定。</p><div class="act"><button class="btn pri" data-act="sampleOff">清除範例</button></div>' :
-      '<p>會加入 5 件範例作品，讓你看看首頁有資料時的樣子，之後可以一次清除。</p><div class="act"><button class="btn pri" data-act="sampleOn">載入範例</button></div>';
+    return hasSample() ? '<p>清除後只會移除範例作品。你自己新增的作品，以及編輯儲存過的範例都會保留。</p><div class="act"><button class="btn pri" data-act="sampleOff">清除範例</button></div>' :
+      '<p>會加入 5 件範例作品和一個計數器，讓你試試各種功能，之後可以一次清除。</p><div class="act"><button class="btn pri" data-act="sampleOn">載入範例</button></div>';
   }],
   help: ['使用教學', function () {
     return '<details open><summary>把 APP 放到手機主畫面</summary><ol>' + (isIOS ? '<li>用 Safari 打開 APP 網址。</li><li>按「分享」按鈕。</li><li>選「加入主畫面」，再按「新增」。</li>' : '<li>用 Chrome 打開 APP 網址。</li><li>按右上角的「⋮」。</li><li>選「加到主畫面」或「安裝應用程式」。</li>') + '</ol></details>' +
+      '<details><summary>記錄一件作品</summary><ol><li>在「作品」按右上角的「＋」，輸入名稱後儲存。</li><li>進度選「圈／行」時，可以貼上文字圖解，每一行會變成一圈的做法。</li><li>按「計數器」開始鉤。每加一圈，作品的進度會一起更新。</li></ol></details>' +
+      '<details><summary>使用計數器</summary><p>點毛線球或「+」都能加一。按「上一步」可以復原，點計數器的名字可以改數字、目標和每次增減的數量。</p></details>' +
       '<details><summary>改變首頁的內容</summary><p>在首頁按右上角的鉛筆，可以加入、移除和調整區塊順序。</p></details>' +
       '<details><summary>換顏色和字體</summary><p>到「設定」的「主題與字體」。按「自訂配色卡」可以調出自己的顏色。</p></details>' +
       '<details><summary>沒有網路時使用</summary><p>有網路時先開啟過一次，之後沒有網路也能打開。「設定」的「儲存狀態」會顯示是否已準備好。</p></details>' +
       '<details><summary>備份資料</summary><p>到「設定」按「匯出備份檔」。換手機時，在新手機選「還原備份檔」。</p></details>';
   }],
-  about: ['版本與更新紀錄', function () { return CHANGELOG.map(function (c) { return '<h3>版本 ' + c.v + '（' + c.d + '）</h3><ul style="padding-left:1.3em;margin:0">' + c.items.map(function (i) { return '<li>' + i + '</li>'; }).join('') + '</ul>'; }).join(''); }],
+  about: ['版本與更新紀錄', function () { return '<p class="small muted">圓體字使用 justfont 的<a href="https://github.com/justfont/Huninn" target="_blank" rel="noopener" style="color:inherit">粉圓體</a>（SIL OFL 1.1 授權，可免費使用）。</p>' + CHANGELOG.map(function (c) { return '<h3>版本 ' + c.v + '（' + c.d + '）</h3><ul style="padding-left:1.3em;margin:0">' + c.items.map(function (i) { return '<li>' + i + '</li>'; }).join('') + '</ul>'; }).join(''); }],
   copy: ['備份內容', function () { return '<p>全選並複製以下內容，貼到記事本存成 .json 檔。</p><textarea id="backupText" readonly>' + esc(draft.text) + '</textarea>'; }]
 };
 function palView() { var c = draft.c, on = contrast(c[3], '#FFFFFF') >= contrast(c[3], '#241A18') ? '#FFFFFF' : '#241A18'; return '<div style="border-radius:18px;overflow:hidden;background:' + c[0] + ';color:' + c[2] + '"><div style="background:' + c[5] + ';padding:14px;font-weight:700">首頁天空</div><div style="padding:14px"><div style="background:' + c[1] + ';border-radius:12px;padding:12px">卡片上的文字<div class="prog"><i style="width:60%;background:' + c[4] + '"></i></div></div><span style="display:inline-block;margin-top:10px;background:' + c[3] + ';color:' + on + ';border-radius:12px;padding:8px 16px">按鈕</span></div></div>'; }
-function openSheet(k) { if (!sheet) lastFocus = document.activeElement; sheet = k; $('#toast').className = ''; drawSheet(true); if (k === 'storage') readInfo().then(function () { if (sheet === 'storage') drawSheet(); }); }
+var backing = false;
+function pushSheet() { try { if (!(history.state && history.state.sheet)) history.pushState({ sheet: 1 }, ''); } catch (e) {} }
+function openSheet(k) { if (!sheet) { lastFocus = document.activeElement; pushSheet(); } if (k === 'ask') ASK.back = sheet; if (!sheet) lastFocus = document.activeElement; sheet = k; $('#toast').className = ''; drawSheet(true); if (k === 'storage') readInfo().then(function () { if (sheet === 'storage') drawSheet(); }); }
 function drawSheet(fresh) {
   var box = $('#sheet'), old = $('.sheet', box), top = old && !fresh ? old.scrollTop : 0;
   document.body.style.overflow = sheet ? 'hidden' : '';
   ['#app', '#nav'].forEach(function (s) { $(s).inert = !!sheet; });
   if (!sheet) { box.innerHTML = ''; return; }
-  box.innerHTML = '<div class="ov" data-act="bg"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="sh"><h2 id="shT" tabindex="-1">' + SHEETS[sheet][0] + '</h2><button class="ib" data-act="close" aria-label="關閉">' + ic('x') + '</button></div>' + SHEETS[sheet][1]() + '</div></div>';
+  box.innerHTML = '<div class="ov" data-act="bg"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="sh"><h2 id="shT" tabindex="-1">' + (typeof SHEETS[sheet][0] === 'function' ? SHEETS[sheet][0]() : SHEETS[sheet][0]) + '</h2><button class="ib" data-act="close" aria-label="關閉">' + ic('x') + '</button></div>' + SHEETS[sheet][1]() + '</div></div>';
   $('.sheet', box).scrollTop = top;
   if (fresh) $('#shT').focus();
 }
-function closeSheet() { sheet = null; draft = null; drawSheet(); if (lastFocus && lastFocus.isConnected) lastFocus.focus(); }
+/* 手機的「返回」會先關閉視窗；內容還沒儲存時先問一聲 */
+function closeSheet() { var s = history.state && history.state.sheet; hideSheet(); if (s) { backing = true; history.back(); } }
+function tryClose() {
+  if (sheet === 'ask' && ASK.back) { openSheet(ASK.back); return true; }
+  if (draft && draft.dirty) { ACT.discard = function () { $('#toast').className = ''; closeSheet(); }; toast('內容還沒儲存', 'discard', '不存了'); return true; }
+  closeSheet(); return false;
+}
+function nav(h) { var s = history.state && history.state.sheet, same = location.hash === '#p-' + h; hideSheet(); if (page === 'works') ui.top = window.scrollY; if (s) location.replace('#p-' + h); else location.hash = 'p-' + h; if (same) route(); }
+function hideSheet() { sheet = null; draft = null; drawSheet(); if (lastFocus && lastFocus.isConnected) lastFocus.focus(); }
 var tt = 0;
 function toast(msg, act, label) {
   var t = $('#toast'); t.innerHTML = '<span>' + esc(msg) + '</span>' + (act ? '<button data-act="' + act + '">' + label + '</button>' : '');
-  t.className = 'on'; clearTimeout(tt); if (act !== 'reload') tt = setTimeout(function () { t.className = ''; }, 3200);
+  t.className = 'on'; clearTimeout(tt); if (act !== 'reload') tt = setTimeout(function () { t.className = ''; }, act ? 7000 : 3200);
 }
 var INFO = { sw: false, keep: false, used: null }, SNAP = null;
 function readInfo() {
@@ -586,13 +712,265 @@ function readInfo() {
   ]).then(function (r) { INFO = { keep: !!r[0], used: r[1].usage == null ? null : r[1].usage, sw: !!r[2] }; }).catch(function () {});
 }
 
+/* ---------- 7A 作品 ---------- */
+var ui = { q: '', st: '', cat: '', folder: '', tag: '', month: '', fav: false, sort: 'updatedAt', allRows: {}, allLogs: {} };
+var ST_TYPES = { doing: '製作中', done: '完成', other: '其他' };
+var MODE_N = { percent: '百分比', steps: '步驟', rows: '圈／行', text: '文字' };
+var GROUPS = { process: '製作過程', done: '完成作品', detail: '細節' };
+var SORTS = { updatedAt: '最近修改', createdAt: '最近新增', dueDate: '預計完成日', startDate: '開始日期', name: '名稱' };
+function work(id) { return D.works.find(function (w) { return w.id === id; }); }
+function stOf(id) { return S.statuses.find(function (s) { return s.id === id; }) || { id: id, n: id || '沒有狀態', t: 'other' }; }
+function mode(w) { return (w.progress && w.progress.mode) || 'percent'; }
+function unit(w) { return (w.progress && w.progress.unit) || '圈'; }
+function total(w) { return Number(w.progress && w.progress.total) || 0; }
+function kids(store, w) { return D[store].filter(function (x) { return x.workId === w.id; }); }
+function stepsOf(w) { return kids('steps', w).filter(function (s) { return s.kind === 'step'; }).sort(function (a, b) { return a.no - b.no; }); }
+function rowsOf(w) { var o = {}; kids('steps', w).forEach(function (s) { if (s.kind === 'row') o[s.no] = s; }); return o; }
+function rowsDone(w) { var t = total(w); return kids('steps', w).filter(function (s) { return s.kind === 'row' && s.done && (!t || s.no <= t); }); }
+function rowsMax(w) { return rowsDone(w).reduce(function (m, s) { return Math.max(m, s.no); }, 0); }
+function photosOf(w) { return kids('files', w).filter(function (f) { return f.group && f.blob; }).sort(byNew('createdAt')); }
+function uniq(k) { var o = {}; D.works.forEach(function (w) { [].concat(w[k] || []).forEach(function (v) { if (v) o[v] = 1; }); }); return Object.keys(o).sort(); }
+function hm(min) { min = Math.round(min); var h = Math.floor(min / 60), m = min % 60; return (h ? h + ' 小時' : '') + (h && m ? ' ' : '') + (m || !h ? m + ' 分' : ''); }
+function workMin(w) { return kids('timeLogs', w).reduce(function (s, t) { return s + (Number(t.minutes) || 0); }, 0); }
+
+/* 存一筆：畫面先更新，再排隊寫進裝置；沒寫成功會說明並讀回原本的資料 */
+function saveRec(store, patch) {
+  var now = new Date().toISOString(), list = D[store], i = list.findIndex(function (x) { return x.id === patch.id; });
+  var n = Object.assign({ deletedAt: '', createdAt: now }, list[i], patch, { updatedAt: now });
+  if (i >= 0) list.splice(i, 1);
+  if (n.deletedAt) { if (store === 'works') D.trash.push(n); } else { list.push(n); if (store === 'works') D.trash = D.trash.filter(function (x) { return x.id !== n.id; }); }
+  saveQ = saveQ.then(function () { return DB.put(store, patch); }).then(tellOthers).catch(function (e) { toast('沒有存成功：' + (e.message || e)); return load().then(render); });
+  return n;
+}
+function softDelete(store, id, msg) {
+  saveRec(store, { id: id, deletedAt: new Date().toISOString() }); render(); drawSheet();
+  undoToast(msg, function () { D[store].push(D.trash.find(function (x) { return x.id === id; }) || GONE[id]); saveRec(store, { id: id, deletedAt: '' }); render(); drawSheet(); });
+}
+var GONE = {};
+function undoToast(msg, fn) { ACT.undoLast = function () { ACT.undoLast = null; $('#toast').className = ''; fn(); }; toast(msg, 'undoLast', '復原'); }
+function remove(store, id, msg) { GONE[id] = D[store].find(function (x) { return x.id === id; }); softDelete(store, id, msg); }
+
+/* 圖片 */
+var URLS = {};
+function imgUrl(f, big) { var b = (!big && f.thumb) || f.blob, k = f.id + (big ? 'b' : 't'); return URLS[k] || (URLS[k] = URL.createObjectURL(b)); }
+function img(f, big) { return '<img src="' + imgUrl(f, big) + '" alt="' + esc(f.name || '照片') + '" loading="lazy" decoding="async">'; }
+function coverOf(w) { var p = photosOf(w); return p.find(function (f) { return f.id === w.coverId; }) || p[0]; }
+function hash(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; }
+function cover(w) { var f = coverOf(w); return f ? img(f) : ball(hash(w.name || '') % 3, isDone(w) ? 'happy' : ''); }
+function shrink(file) {   // 照片存進裝置前先縮小，約 0.3 MB 一張
+  return new Promise(function (ok, no) {
+    var u = URL.createObjectURL(file), im = new Image();
+    im.onerror = function () { URL.revokeObjectURL(u); no(new Error('這張照片的格式無法讀取，請改用 JPG 或 PNG')); };
+    im.onload = function () {
+      function to(max, q) {
+        return new Promise(function (r, n) {
+          var k = Math.min(1, max / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas');
+          c.width = Math.max(1, Math.round(im.naturalWidth * k)); c.height = Math.max(1, Math.round(im.naturalHeight * k));
+          var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+          c.toBlob(function (b) { if (b) r(b); else n(new Error('照片處理失敗，請再試一次')); }, 'image/jpeg', q);
+        });
+      }
+      to(1600, .82).then(function (b) { return to(480, .8).then(function (t) { URL.revokeObjectURL(u); ok({ blob: b, thumb: t, type: 'image/jpeg' }); }); }).catch(no);
+    };
+    im.src = u;
+  });
+}
+var PICK = null;
+function pickPhoto(camera, fn) { PICK = fn; var el = $(camera ? '#pickCamera' : '#pickPhoto'); el.value = ''; el.click(); }
+function gotPhotos(e) {
+  var fs = [].slice.call(e.target.files), fn = PICK; if (!fs.length || !fn) return;
+  toast('照片處理中…');
+  fs.reduce(function (p, f) { return p.then(function (a) { return shrink(f).then(function (o) { a.push(Object.assign({ id: uid(), name: f.name || '照片' }, o)); return a; }, function (er) { a.err = er; return a; }); }); }, Promise.resolve([]))
+    .then(function (a) { if (a.length) fn(a); if (a.err) fail(a.err); else $('#toast').className = ''; });
+}
+
+/* 作品列表 */
+function listed() {
+  var q = ui.q.trim().toLowerCase();
+  return D.works.filter(function (w) {
+    return (!ui.st || w.status === ui.st) && (!ui.fav || w.fav) && (!ui.cat || w.category === ui.cat) && (!ui.folder || w.folder === ui.folder) && (!ui.tag || (w.tags || []).indexOf(ui.tag) >= 0) &&
+      (!ui.month || String(w.startDate).slice(0, 7) === ui.month) && (!q || [w.name, w.category, w.folder, w.note, w.yarn].concat(w.tags || []).join(' ').toLowerCase().indexOf(q) >= 0);
+  }).sort(ui.sort === 'name' ? function (a, b) { return a.name.localeCompare(b.name, 'zh-Hant'); } : ui.sort === 'dueDate' ? function (a, b) { return (a.dueDate || '9') < (b.dueDate || '9') ? -1 : 1; } : byNew(ui.sort));
+}
+function chip(act, v, label, on) { return '<button class="chip" data-act="' + act + '" data-v="' + esc(v) + '" aria-pressed="' + !!on + '">' + esc(label) + '</button>'; }
+function filters() { return [ui.cat, ui.folder, ui.tag, ui.month].filter(Boolean).length; }
+function workCards() {
+  var l = listed();
+  if (!l.length) return '<div class="soon">' + ball(0, D.works.length ? '' : 'sleep') + '<h2>' + (D.works.length ? '沒有符合的作品' : '從第一件作品開始吧') + '</h2><p class="muted">' + (D.works.length ? '換個條件再找找看。' : '記下名稱就能開始，其他資料之後再補。') + '</p><p style="margin-top:18px">' +
+    (D.works.length ? '<button class="btn" data-act="clearFilter">清除條件</button>' : '<button class="btn pri" data-act="newWork">' + ic('plus') + '新增作品</button>') + '</p></div>';
+  if (S.worksView === 'list') return '<div class="list">' + l.map(function (w) { return workRow(w, false); }).join('') + '</div>';
+  return '<div class="cards">' + l.map(function (w) {
+    var p = pct(w);
+    return '<button class="card" data-act="go" data-v="work/' + esc(w.id) + '"><span class="pic tone' + hash(w.name || '') % 3 + '">' + cover(w) + (w.fav ? '<span class="fav">' + ic('heartOn') + '</span>' : '') + '</span><span class="nm">' + esc(w.name) + '</span><span class="small muted">' + esc([stOf(w.status).n, progText(w)].filter(Boolean).join('・')) + '</span>' + (p === null ? '' : meter(w, p)) + '</button>';
+  }).join('') + '</div>';
+}
+function meter(w, p) { return '<span class="prog" role="progressbar" aria-label="' + esc(w.name) + '進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + p + '"><i style="width:' + p + '%"></i></span>'; }
+function renderWorks() {
+  var n = filters();
+  return bar('作品', '<button class="ib" data-act="view" aria-label="切換成' + (S.worksView === 'list' ? '卡片' : '清單') + '">' + ic(S.worksView === 'list' ? 'grid' : 'rows') + '</button><button class="ib on" data-act="newWork" aria-label="新增作品">' + ic('plus') + '</button>') +
+    '<main>' + memNote() + '<div class="row find"><input type="search" id="q" placeholder="找作品、標籤或備註" aria-label="找作品" value="' + esc(ui.q) + '"><button class="btn" data-act="sheet" data-v="filter">' + ic('filter') + '篩選' + (n ? '（' + n + '）' : '') + '</button></div>' +
+    '<div class="chips">' + chip('fst', '', '全部', !ui.st && !ui.fav) + S.statuses.filter(function (s) { return ui.st === s.id || D.works.some(function (w) { return w.status === s.id; }); }).map(function (s) { return chip('fst', s.id, s.n + ' ' + D.works.filter(function (w) { return w.status === s.id; }).length, ui.st === s.id); }).join('') + chip('ffav', '', '收藏', ui.fav) + '</div>' +
+    '<div id="found">' + workCards() + '</div></main>';
+}
+
+/* 作品內容 */
+function sec(title, body, right) { return '<section class="blk"><div class="hd"><h2>' + title + '</h2>' + (right || '') + '</div>' + body + '</section>'; }
+function tick(act, id, on, label) { return '<button class="tick" data-act="' + act + '" data-v="' + esc(id) + '" aria-pressed="' + !!on + '" aria-label="' + esc(label) + '"><i>' + ic('check') + '</i></button>'; }
+function recBody(r) { var f = r && r.fileId && D.files.find(function (x) { return x.id === r.fileId; }); return (r && r.text ? '<div class="pre">' + esc(r.text) + '</div>' : '') + (r && r.note ? '<div class="small muted pre">' + esc(r.note) + '</div>' : '') + (f ? '<button class="mini" data-act="photo" data-v="' + f.id + '" aria-label="看照片">' + img(f) + '</button>' : ''); }
+function rowLine(w, no, r, cur) {
+  return '<div class="li rw' + (no === cur ? ' now' : '') + '">' + tick('rowTick', no, r && r.done, '第 ' + no + ' ' + unit(w) + '完成') + '<div class="grow"><div class="nm">第 ' + no + ' ' + unit(w) + (no === cur ? '<span class="pill">現在</span>' : '') + '</div>' + recBody(r) + '</div><button class="ib" data-act="rec" data-w="' + esc(w.id) + '" data-n="' + no + '" aria-label="編輯第 ' + no + ' ' + unit(w) + '">' + ic('edit') + '</button></div>';
+}
+function progressBody(w) {
+  var m = mode(w), p = pct(w);
+  if (m === 'text') return '<div class="panel"><p class="pre">' + (esc(w.progress.text) || '<span class="muted">還沒有寫進度。</span>') + '</p><p style="margin-top:12px"><button class="btn" data-act="sheet" data-v="ptext">' + ic('edit') + '更新進度</button></p></div>';
+  if (m === 'percent') return '<div class="panel"><div class="big"><b id="pv">' + (p || 0) + '%</b></div><input type="range" id="pct" min="0" max="100" step="1" value="' + (p || 0) + '" aria-label="完成百分比"></div>';
+  if (m === 'steps') {
+    var st = stepsOf(w);
+    return '<div class="list">' + (st.length ? '<div class="li"><div class="grow">' + progText(w) + meter(w, p || 0) + '</div><b>' + (p || 0) + '%</b></div>' : '') + st.map(function (s) {
+      return '<div class="li rw">' + tick('stepTick', s.id, s.done, s.text) + '<div class="grow' + (s.done ? ' off' : '') + '">' + recBody(s) + '</div><button class="ib" data-act="rec" data-s="' + esc(s.id) + '" aria-label="編輯步驟">' + ic('edit') + '</button></div>';
+    }).join('') + '<div class="li"><button class="btn" data-act="newStep">' + ic('plus') + '加步驟</button><button class="btn" data-act="sheet" data-v="bulk">一次貼上多行</button></div></div>';
+  }
+  var t = total(w), cur = rowsMax(w) + 1, rs = rowsOf(w), last = t || Math.max(cur + 1, Object.keys(rs).reduce(function (a, k) { return rs[k].text || rs[k].note || rs[k].fileId ? Math.max(a, +k) : a; }, 0)), all = ui.allRows[w.id], from = all ? 1 : Math.max(1, Math.min(cur - 1, last - 4)), to = all ? last : Math.min(last, from + 4), h = '';
+  for (var i = from; i <= to; i++) h += rowLine(w, i, rs[i], cur);
+  return '<div class="list"><div class="li"><div class="grow"><b class="mid">' + progText(w) + '</b>' + (p === null ? '' : meter(w, p)) + '</div>' + (p === null ? '' : '<b>' + p + '%</b>') + '</div>' + h +
+    '<div class="li wrap">' + (last > 5 || all ? '<button class="btn" data-act="allRows">' + (all ? '只看現在這幾' + unit(w) : '看全部 ' + last + ' ' + unit(w)) + '</button>' : '') + '<button class="btn" data-act="sheet" data-v="bulk">貼上文字圖解</button></div></div>';
+}
+function timerSec() { var t = S.timer; return t ? t.acc + (t.at ? Math.max(0, (Date.now() - Date.parse(t.at)) / 1000) : 0) : 0; }
+function clock(s) { s = Math.floor(s); return (s >= 3600 ? Math.floor(s / 3600) + ':' : '') + pad(Math.floor(s / 60) % 60) + ':' + pad(s % 60); }
+function timerBar(w, small) {
+  var t = S.timer && S.timer.workId === w.id ? S.timer : null;
+  if (!t) return '<button class="btn' + (small ? '' : ' pri') + '" data-act="tStart" data-v="' + esc(w.id) + '">' + ic('play') + '開始計時</button>';
+  return '<span class="timer' + (t.at ? ' run' : '') + '"><b class="tclock">' + clock(timerSec()) + '</b><button class="ib" data-act="' + (t.at ? 'tPause' : 'tResume') + '" aria-label="' + (t.at ? '暫停' : '繼續') + '計時">' + ic(t.at ? 'pause' : 'play') + '</button><button class="ib" data-act="tStop" aria-label="結束計時">' + ic('stop') + '</button></span>';
+}
+function timeBody(w) {
+  var l = kids('timeLogs', w).sort(function (a, b) { return a.date === b.date ? byNew('createdAt')(a, b) : a.date < b.date ? 1 : -1; }), all = ui.allLogs[w.id];
+  return '<div class="list"><div class="li wrap"><div class="grow"><b class="mid">' + hm(workMin(w)) + '</b><div class="small muted">累計製作時間</div></div>' + timerBar(w) + '</div>' +
+    l.slice(0, all ? undefined : 3).map(function (t) { return '<button class="li" data-act="editTime" data-v="' + esc(t.id) + '"><span class="grow">' + esc(t.date) + '</span>' + hm(t.minutes) + ic('next') + '</button>'; }).join('') +
+    '<div class="li wrap"><button class="btn" data-act="editTime" data-v="">' + ic('plus') + '自己填時間</button>' + (l.length > 3 ? '<button class="btn" data-act="allLogs">' + (all ? '收起' : '看全部 ' + l.length + ' 筆') + '</button>' : '') + '</div></div>';
+}
+function photoBody(w) {
+  var ps = photosOf(w), has = Object.keys(GROUPS).filter(function (g) { return ps.some(function (p) { return p.group === g; }); });
+  return has.length ? has.map(function (g) { return '<h3>' + GROUPS[g] + '</h3><div class="photos">' + ps.filter(function (p) { return p.group === g; }).map(function (p) { return '<button data-act="photo" data-v="' + p.id + '">' + img(p) + '</button>'; }).join('') + '</div>'; }).join('') :
+    '<div class="empty">' + ball(1, 'sleep') + '<p>還沒有照片。</p></div>';
+}
+function infoRow(n, v) { return v ? '<div class="kv"><span class="muted">' + esc(n) + '</span><span class="pre">' + v + '</span></div>' : ''; }
+function renderWork() {
+  var w = work(arg);
+  if (!w) return bar('作品', '', 'works') + '<main><div class="soon">' + ball(2, 'sleep') + '<h2>找不到這件作品</h2><p class="muted">可能已經刪除，可以到「設定」的「已刪除的作品」找回。</p><p style="margin-top:18px"><button class="btn pri" data-act="go" data-v="works">回到作品</button></p></div></main>';
+  var f = coverOf(w), src = safeUrl(w.source || '');
+  var info = infoRow('鉤針', esc((w.hooks || []).join('、'))) + infoRow('線材與顏色', esc(w.yarn)) + infoRow('教學來源', src ? '<a href="' + esc(src) + '" target="_blank" rel="noopener">' + esc(src) + '</a>' : esc(w.source)) + infoRow('開始', esc(w.startDate)) + infoRow('預計完成', esc(w.dueDate)) + infoRow('實際完成', esc(w.doneDate)) +
+    infoRow('資料夾', esc(w.folder)) + infoRow('標籤', esc((w.tags || []).join('、'))) + (w.custom || []).map(function (c) { return infoRow(c.k, esc(c.v)); }).join('') + infoRow('備註', esc(w.note));
+  return bar(esc(w.name), '<button class="ib" data-act="fav" aria-label="收藏" aria-pressed="' + !!w.fav + '">' + ic(w.fav ? 'heartOn' : 'heart') + '</button><button class="ib" data-act="sheet" data-v="workMore" aria-label="更多操作">' + ic('more') + '</button>', 'works') +
+    '<main><div class="top2">' + (f ? '<button class="cov" data-act="photo" data-v="' + f.id + '">' + img(f, true) + '</button>' : '<div class="cov tone' + hash(w.name) % 3 + '">' + cover(w) + '</div>') +
+    '<div class="grow"><div class="row"><button class="pill tap" data-act="sheet" data-v="status">' + esc(stOf(w.status).n) + ic('down') + '</button>' + (w.category ? '<span class="pill">' + esc(w.category) + '</span>' : '') + '</div>' +
+    '<div class="quick four"><button data-act="count" data-v="' + esc(w.id) + '">' + ic('counter') + '計數器</button>' + (src ? '<a href="' + esc(src) + '" target="_blank" rel="noopener">' + ic('patterns') + '看教學</a>' : '') + '<button data-act="addPhoto">' + ic('camera') + '加照片</button><button data-act="editWork">' + ic('edit') + '編輯</button></div></div></div>' +
+    '<div class="blocks">' + sec('進度', progressBody(w)) + sec('製作時間', timeBody(w)) + sec('照片', photoBody(w), '<button class="btn sm" data-act="addPhoto">' + ic('plus') + '加照片</button>') +
+    sec('作品資料', '<div class="panel">' + (info || '<p class="muted">還沒有填其他資料。</p>') + '<p class="small muted" style="margin-top:12px">從材料庫選材料會在第四階段開放。</p></div>') + '</div></main>';
+}
+function fInput(k, label, type, extra) { return '<label class="f"><span>' + label + '</span><input type="' + (type || 'text') + '" data-f="' + k + '" value="' + esc(draft.f[k]) + '" ' + (extra || '') + '></label>'; }
+function fChips(k, list, multi) {
+  var cur = multi ? split(draft.f[k]) : [draft.f[k]];
+  return list.length ? '<div class="chips in">' + list.map(function (v) { return '<button class="chip" data-act="fchip" data-k="' + k + '" data-v="' + esc(v) + '"' + (multi ? ' data-m="1"' : '') + ' aria-pressed="' + (cur.indexOf(v) >= 0) + '">' + esc(v) + '</button>'; }).join('') + '</div>' : '';
+}
+function fSeg(k, opts) { return '<div class="seg">' + Object.keys(opts).map(function (v) { return '<button data-act="fset" data-k="' + k + '" data-v="' + v + '" aria-pressed="' + (String(draft.f[k]) === v) + '">' + opts[v] + '</button>'; }).join('') + '</div>'; }
+function split(s) { return String(s || '').split(/[,，、]/).map(function (x) { return x.trim(); }).filter(function (x, i, a) { return x && a.indexOf(x) === i; }); }
+function form(f, id) { draft = { f: f, id: id || '', dirty: false }; }
+function workForm(w) {
+  var p = (w && w.progress) || { mode: 'rows' };
+  form({ name: w ? w.name : '', status: w ? w.status : '進行中', category: w ? w.category || '' : '', folder: w ? w.folder || '' : '', tags: w ? (w.tags || []).join('、') : '', hooks: w ? (w.hooks || []).join('、') : '', yarn: w ? w.yarn || '' : '', source: w ? w.source || '' : '',
+    startDate: w ? w.startDate || '' : ymd(new Date()), dueDate: w ? w.dueDate || '' : '', doneDate: w ? w.doneDate || '' : '', note: w ? w.note || '' : '', mode: p.mode || 'percent', total: p.total || '', unit: p.unit || '圈', custom: clone((w && w.custom) || []) }, w && w.id);
+  openSheet('work'); if (!w) $('[data-f=name]').focus();
+}
+function saveWork() {
+  var f = draft.f, old = draft.id ? work(draft.id) : null, name = f.name.trim();
+  if (!name) { toast('請先輸入作品名稱'); $('[data-f=name]').focus(); return; }
+  if (f.startDate && f.dueDate && f.dueDate < f.startDate) { toast('預計完成日比開始日早，請再看一下'); return; }
+  var done = stOf(f.status).t === 'done', prog = Object.assign({}, old && old.progress, { mode: f.mode, total: Math.max(0, Math.min(2000, Math.floor(Number(f.total) || 0))), unit: f.unit });
+  var rec = { id: draft.id || uid(), sample: false, name: name, status: f.status, category: f.category.trim(), folder: f.folder.trim(), tags: split(f.tags), hooks: split(f.hooks), yarn: f.yarn.trim(), source: f.source.trim(), startDate: f.startDate, dueDate: f.dueDate, doneDate: done ? f.doneDate || ymd(new Date()) : f.doneDate, note: f.note.trim(), progress: prog,
+    custom: f.custom.filter(function (c) { return c.k.trim() || c.v.trim(); }) };
+  if (!old) Object.assign(rec, { materials: [], coverId: '', fav: false });
+  saveRec('works', rec);
+  if (old) { closeSheet(); render(); } else nav('work/' + rec.id);
+  toast(old ? '已儲存' : '新作品加入小屋了');
+}
+function setStatus(w, id) { var p = { id: w.id, status: id }; if (stOf(id).t === 'done' && !w.doneDate) p.doneDate = ymd(new Date()); saveRec('works', p); }
+
+/* 製作時間 */
+function stopTimer(quiet) {
+  var t = S.timer, s = timerSec(); if (!t) return;
+  setS('timer', null);
+  if (s < 30) { if (!quiet) toast('不到半分鐘，這次沒有記錄'); return; }
+  var min = Math.max(1, Math.round(s / 60)), rec = { id: uid(), workId: t.workId, date: ymd(new Date(Date.now() - s * 1000)), minutes: min };
+  saveRec('timeLogs', rec); render();
+  if (s > 6 * 3600 && !quiet) { timeForm(rec); toast('計時超過 6 小時，請看看時間對不對'); } else toast('已記錄 ' + hm(min));
+}
+function timeForm(t) { form({ date: t ? t.date : ymd(new Date()), h: t ? Math.floor(t.minutes / 60) : '', m: t ? t.minutes % 60 : '' }, t && t.id); openSheet('time'); }
+
+Object.assign(SHEETS, {
+  work: [function () { return draft.id ? '編輯作品' : '新增作品'; }, function () {
+    var f = draft.f;
+    return fInput('name', '作品名稱', 'text', 'maxlength="60" autocomplete="off"') +
+      '<div class="f"><span>狀態</span><div class="chips in">' + S.statuses.map(function (s) { return '<button class="chip" data-act="fset" data-k="status" data-v="' + esc(s.id) + '" aria-pressed="' + (f.status === s.id) + '">' + esc(s.n) + '</button>'; }).join('') + '</div></div>' +
+      '<div class="f"><span>進度怎麼記</span>' + fSeg('mode', MODE_N) + '</div>' + (f.mode === 'rows' ? '<div class="cols two">' + fInput('total', '總共幾' + f.unit, 'number', 'placeholder="可空白" min="0" max="2000" inputmode="numeric"') + '<div class="f"><span>單位</span>' + fSeg('unit', { 圈: '圈', 行: '行' }) + '</div></div>' : '') +
+      '<div class="cols two">' + fInput('startDate', '開始日期', 'date') + fInput('dueDate', '預計完成', 'date') + (stOf(f.status).t === 'done' ? fInput('doneDate', '實際完成', 'date') : '') + '</div>' +
+      fInput('category', '分類', 'text', 'maxlength="20" placeholder="例如：玩偶、包包"') + fChips('category', uniq('category')) +
+      '<details' + (draft.open || (draft.id && (f.hooks || f.yarn || f.source || f.tags || f.folder || f.note || f.custom.length)) ? ' open' : '') + '><summary>更多資料</summary>' +
+      fInput('hooks', '鉤針尺寸', 'text', 'placeholder="例如：5/0、3.0mm"') + '<label class="f"><span>線材與顏色</span><textarea class="lo" data-f="yarn" placeholder="先用文字記下來">' + esc(f.yarn) + '</textarea></label>' + fInput('source', '教學來源（網址或書名）') +
+      fInput('tags', '標籤（用頓號或逗號分開）') + fChips('tags', uniq('tags'), true) + fInput('folder', '資料夾', 'text', 'maxlength="20"') + fChips('folder', uniq('folder')) +
+      '<label class="f"><span>備註</span><textarea class="lo" data-f="note">' + esc(f.note) + '</textarea></label><div class="f"><span>自訂欄位</span>' + f.custom.map(function (c, i) { return '<div class="cu"><input type="text" data-cu="' + i + ':k" placeholder="名稱" aria-label="欄位名稱" value="' + esc(c.k) + '"><input type="text" data-cu="' + i + ':v" placeholder="內容" aria-label="欄位內容" value="' + esc(c.v) + '"><button class="ib" data-act="cuDel" data-i="' + i + '" aria-label="移除欄位">' + ic('x') + '</button></div>'; }).join('') +
+      '<button class="btn sm" data-act="cuAdd">' + ic('plus') + '加欄位</button></div></details><div class="act stick"><button class="btn pri" data-act="saveWork">儲存</button></div>';
+  }],
+  status: ['作品狀態', function () { var w = work(arg); return '<div class="list">' + S.statuses.map(function (s) { return '<button class="li" data-act="setStatus" data-v="' + esc(s.id) + '"><span class="grow nm">' + esc(s.n) + '</span>' + (w.status === s.id ? ic('check') : '') + '</button>'; }).join('') + '</div>'; }],
+  workMore: ['更多操作', function () { return '<div class="list"><button class="li" data-act="editWork">' + ic('edit') + '<span class="grow nm">編輯</span></button><button class="li" data-act="copyWork">' + ic('copy') + '<span class="grow"><span class="nm">複製成新作品</span><br><span class="small muted">帶走作品資料和每' + unit(work(arg)) + '的說明，進度從頭開始</span></span></button><button class="li" data-act="askDelWork">' + ic('trash') + '<span class="grow nm">刪除作品</span></button></div>'; }],
+  ask: [function () { return ASK.title; }, function () { return '<p>' + ASK.text + '</p><div class="act"><button class="btn" data-act="close">取消</button><button class="btn bad" data-act="askYes">' + ASK.label + '</button></div>'; }],
+  ptext: ['文字進度', function () { if (!draft) form({ text: work(arg).progress.text || '' }); return '<textarea data-f="text" aria-label="文字進度" placeholder="例如：身體完成，正在鉤左耳">' + esc(draft.f.text) + '</textarea><div class="act"><button class="btn pri" data-act="savePtext">儲存</button></div>'; }],
+  bulk: ['貼上多行內容', function () {
+    var w = work(arg), rs = rowsOf(w), next = Object.keys(rs).reduce(function (a, k) { return rs[k].text ? Math.max(a, +k) : a; }, 0) + 1;
+    if (!draft) form({ text: '', from: next });
+    return '<p>每一行會變成' + (mode(w) === 'rows' ? '一' + unit(w) : '一個步驟') + '，空白行會略過。</p>' + (mode(w) === 'rows' ? fInput('from', '從第幾' + unit(w) + '開始', 'number', 'min="1" max="2000" inputmode="numeric"') : '') + '<textarea data-f="text" aria-label="內容" style="margin-top:10px" placeholder="環形起針 6X（6）&#10;6V（12）&#10;(X, V)×6（18）">' + esc(draft.f.text) + '</textarea><div class="act"><button class="btn pri" data-act="saveBulk">加入</button></div>';
+  }],
+  rec: [function () { return draft.title; }, function () {
+    var ph = draft.f.fileId && D.files.find(function (x) { return x.id === draft.f.fileId; });
+    return '<label class="f"><span>' + (draft.step ? '步驟' : '做法') + '</span><textarea class="lo" data-f="text" placeholder="例如：(X, V)×6">' + esc(draft.f.text) + '</textarea></label><label class="f"><span>備註</span><textarea class="lo" data-f="note">' + esc(draft.f.note) + '</textarea></label>' +
+      (ph ? '<div class="one">' + img(ph) + '</div>' : '') + '<div class="row"><button class="btn sm" data-act="recPhoto" data-v="1">' + ic('camera') + '拍照</button><button class="btn sm" data-act="recPhoto">' + ic('picture') + '選照片</button>' + (ph ? '<button class="btn sm" data-act="recNoPhoto">移除照片</button>' : '') + '</div>' +
+      '<div class="act">' + (draft.step && draft.id ? '<button class="btn bad" data-act="delStep">刪除</button>' : '') + '<button class="btn pri" data-act="saveRecord">儲存</button></div>';
+  }],
+  time: ['製作時間', function () { return fInput('date', '日期', 'date') + '<div class="cols two">' + fInput('h', '小時', 'number', 'min="0" max="99" inputmode="numeric" placeholder="0"') + fInput('m', '分鐘', 'number', 'min="0" max="59" inputmode="numeric" placeholder="0"') + '</div><div class="act">' + (draft.id ? '<button class="btn bad" data-act="delTime">刪除</button>' : '') + '<button class="btn pri" data-act="saveTime">儲存</button></div>'; }],
+  addPhoto: ['加照片', function () { return '<h3>這些照片是</h3>' + fSeg('group', GROUPS) + '<div class="act"><button class="btn" data-act="shoot" data-v="1">' + ic('camera') + '拍照</button><button class="btn pri" data-act="shoot">' + ic('picture') + '從相簿選</button></div><p class="small muted" style="margin-top:12px">照片會先縮小再存到這台裝置，原本的照片不會改變。</p>'; }],
+  photo: ['照片', function () {
+    var f = D.files.find(function (x) { return x.id === draft.id; }); if (!f) return '<p>這張照片已經刪除。</p>';
+    var w = f.group && work(f.workId);
+    return '<div class="one">' + img(f, true) + '</div>' + (w ? '<h3>分類</h3>' + '<div class="seg">' + Object.keys(GROUPS).map(function (g) { return '<button data-act="regroup" data-v="' + g + '" aria-pressed="' + (f.group === g) + '">' + GROUPS[g] + '</button>'; }).join('') + '</div><div class="act"><button class="btn bad" data-act="delPhoto">刪除</button><button class="btn pri" data-act="setCover"' + (w.coverId === f.id ? ' disabled' : '') + '>' + (w.coverId === f.id ? '目前的封面' : '設為封面') + '</button></div>' : '');
+  }],
+  filter: ['篩選與排序', function () {
+    function pick(k, t, l) { return l.length ? '<h3>' + t + '</h3><div class="chips in">' + l.map(function (v) { return '<button class="chip" data-act="fpick" data-k="' + k + '" data-v="' + esc(v) + '" aria-pressed="' + (ui[k] === v) + '">' + esc(v) + '</button>'; }).join('') + '</div>' : ''; }
+    var ms = {}; D.works.forEach(function (w) { if (w.startDate) ms[w.startDate.slice(0, 7)] = 1; });
+    return '<h3>排序</h3><div class="chips in">' + Object.keys(SORTS).map(function (k) { return '<button class="chip" data-act="fsort" data-v="' + k + '" aria-pressed="' + (ui.sort === k) + '">' + SORTS[k] + '</button>'; }).join('') + '</div>' + pick('cat', '分類', uniq('category')) + pick('folder', '資料夾', uniq('folder')) + pick('tag', '標籤', uniq('tags')) + pick('month', '開始月份', Object.keys(ms).sort().reverse()) +
+      '<div class="act"><button class="btn" data-act="clearFilter">清除條件</button><button class="btn pri" data-act="close">看 ' + listed().length + ' 件作品</button></div>';
+  }],
+  statuses: ['作品狀態', function () {
+    return '<p>點鉛筆可以改名。「進行中」和「已完成」會影響首頁的數字，所以不能移除。</p><div class="list" style="margin-top:14px">' + S.statuses.map(function (s, i) {
+      return '<div class="li"><span class="grow"><span class="nm">' + esc(s.n) + '</span><br><span class="small muted">' + ST_TYPES[s.t] + '</span></span><button class="ib" data-act="stMove" data-i="' + i + '" aria-label="' + esc(s.n) + '往前移"' + (i ? '' : ' disabled') + '>' + ic('up') + '</button><button class="ib" data-act="stEdit" data-i="' + i + '" aria-label="修改' + esc(s.n) + '">' + ic('edit') + '</button></div>';
+    }).join('') + '</div><div class="act"><button class="btn pri" data-act="stEdit" data-i="-1">' + ic('plus') + '新增狀態</button></div>';
+  }],
+  stEdit: [function () { return draft.id ? '修改狀態' : '新增狀態'; }, function () {
+    var fix = draft.id === '進行中' || draft.id === '已完成';
+    return fInput('n', '名稱', 'text', 'maxlength="10"') + (fix ? '' : '<div class="f"><span>算在哪一類</span>' + fSeg('t', ST_TYPES) + '</div>') + '<div class="act">' + (draft.id && !fix ? '<button class="btn bad" data-act="stDel">移除</button>' : '') + '<button class="btn pri" data-act="stSave">儲存</button></div>';
+  }],
+  trash: ['已刪除的作品', function () { return D.trash.length ? '<div class="list">' + D.trash.slice().sort(byNew('deletedAt')).map(function (w) { return '<div class="li"><span class="grow"><span class="nm">' + esc(w.name) + '</span><br><span class="small muted">' + when(w.deletedAt) + ' 刪除</span></span><button class="btn sm" data-act="untrash" data-v="' + esc(w.id) + '">還原</button></div>'; }).join('') + '</div>' : '<div class="empty">' + ball(1, 'sleep') + '<p>這裡是空的。</p></div>'; }]
+});
+var ASK = {};
+function ask(title, text, label, fn) { ASK = { title: title, text: text, label: label, fn: fn }; openSheet('ask'); }
+
+function keepOpen() { var d = $('.sheet details'); if (d) draft.open = d.open; }
+
 /* ---------- 9 備份與還原 ---------- */
 function blobToUrl(b) { return new Promise(function (ok, no) { var r = new FileReader(); r.onload = function () { ok(r.result); }; r.onerror = function () { no(r.error); }; r.readAsDataURL(b); }); }
 function urlToBlob(u) { var m = /^data:([\w.+\/-]*);base64,(.*)$/.exec(u); if (!m) throw new Error('附件內容不完整'); var s = atob(m[2]), a = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return new Blob([a], { type: m[1] }); }
 function collect() { return Promise.all(DATA.map(DB.all)).then(function (r) { var o = {}; DATA.forEach(function (s, i) { o[s] = r[i]; }); return o; }); }
 function backupText() {
   return saveQ.then(collect).then(function (o) {
-    return Promise.all(o.files.map(function (f) { return f.blob ? blobToUrl(f.blob).then(function (u) { var n = Object.assign({}, f); delete n.blob; n.dataUrl = u; return n; }) : f; }))
+    return Promise.all(o.files.map(function (f) { return f.blob ? Promise.all([blobToUrl(f.blob), f.thumb ? blobToUrl(f.thumb) : '']).then(function (u) { var n = Object.assign({}, f); delete n.blob; delete n.thumb; n.dataUrl = u[0]; if (u[1]) n.thumbUrl = u[1]; return n; }) : f; }))
       .then(function (fs) { o.files = fs; return JSON.stringify({ app: 'crochet-house', format: 1, version: VERSION, at: new Date().toISOString(), data: o }); });
   });
 }
@@ -604,23 +982,33 @@ function parseBackup(text) {
   DATA.forEach(function (s) {
     var a = j.data[s] === undefined ? [] : j.data[s];
     if (!Array.isArray(a) || a.some(function (r) { return !r || typeof r !== 'object' || typeof r.id !== 'string' || !r.id; })) throw new Error('備份檔內容不完整，沒有進行還原');
-    out[s] = s === 'files' ? a.map(function (f) { var n = Object.assign({}, f); if (n.dataUrl) { n.blob = urlToBlob(n.dataUrl); delete n.dataUrl; } return n; }) : a;
+    out[s] = s === 'files' ? a.map(function (f) { var n = Object.assign({}, f); if (n.dataUrl) { n.blob = urlToBlob(n.dataUrl); delete n.dataUrl; } if (n.thumbUrl) { n.thumb = urlToBlob(n.thumbUrl); delete n.thumbUrl; } return n; }) : a;
   });
   return { at: j.at, data: out };
 }
 function restore(data) {
   return saveQ.then(collect).then(function (now) { return DB.replaceAll(data, { id: 'before-restore', at: new Date().toISOString(), data: now }); })
-    .then(function () { return Promise.all([load(), loadSnap()]); }).then(function () { applyTheme(); render(); closeSheet(); tellOthers(); });
+    .then(function () { URLS = {}; return Promise.all([load(), loadSnap()]); }).then(function () { applyTheme(); render(); closeSheet(); tellOthers(); });
 }
 function loadSnap() { return DB.all('snapshots').then(function (a) { SNAP = a.filter(function (x) { return x.id === 'before-restore'; })[0] || null; }); }
 
 /* ---------- 10 操作 ---------- */
 function samples() {
-  var w = [
-    ['小熊杯墊', '進行中', '居家', { mode: 'rows', done: 8, total: 12 }, 6, '', -9], ['奶油色針織帽', '進行中', '穿戴', { mode: 'percent', percent: 35 }, 12, '', -20],
-    ['鬱金香花束', '進行中', '花草', { mode: 'steps', done: 4, total: 5 }, 3, '', -4], ['雛菊鑰匙圈', '已完成', '小物', { mode: 'percent', percent: 100 }, 40, daysAgo(34), 0], ['聖誕小襪子', '已完成', '節慶', { mode: 'percent', percent: 100 }, 22, daysAgo(2), 0]
-  ].map(function (x, i) { return { id: 'sample-' + (i + 1), sample: true, name: x[0], status: x[1], category: x[2], progress: x[3], startDate: daysAgo(x[4]), dueDate: x[6] ? daysAgo(x[6]) : '', doneDate: x[5], tags: [], materials: [], note: '' }; });
-  return { works: w, timeLogs: [{ id: 'sample-t1', sample: true, workId: 'sample-1', date: daysAgo(0), minutes: 95 }, { id: 'sample-t2', sample: true, workId: 'sample-3', date: daysAgo(0), minutes: 50 }] };
+  var o = { works: [], timeLogs: [], steps: [], counters: [] };
+  [['小熊杯墊', '進行中', '居家', { mode: 'rows', total: 12, unit: '圈' }, 6, '', -9], ['奶油色針織帽', '進行中', '穿戴', { mode: 'percent', percent: 35 }, 12, '', -20],
+    ['鬱金香花束', '進行中', '花草', { mode: 'steps' }, 3, '', -4], ['雛菊鑰匙圈', '已完成', '小物', { mode: 'percent', percent: 100 }, 40, daysAgo(34), 0], ['聖誕小襪子', '已完成', '節慶', { mode: 'percent', percent: 100 }, 22, daysAgo(2), 0]
+  ].forEach(function (x) { o.works.push({ id: 'sample-' + uid(), sample: true, name: x[0], status: x[1], category: x[2], progress: x[3], startDate: daysAgo(x[4]), dueDate: x[6] ? daysAgo(x[6]) : '', doneDate: x[5], tags: [], hooks: [], materials: [], custom: [], note: '' }); });
+  var a = o.works[0].id, b = o.works[2].id, i;
+  for (i = 1; i <= 12; i++) o.steps.push({ id: a + '-r' + i, workId: a, kind: 'row', no: i, done: i <= 8, text: ['環形起針，鉤 6 短針（6）', '每針鉤 2 短針（12）', '(1 短針, 加針)×6（18）', '(2 短針, 加針)×6（24）', '(3 短針, 加針)×6（30）', '(4 短針, 加針)×6（36）'][i - 1] || '每針鉤 1 短針（36）', note: '', fileId: '' });
+  ['鉤花瓣', '鉤花蕊', '鉤葉子', '組合花朵', '包裝花束'].forEach(function (t, k) { o.steps.push({ id: uid(), workId: b, kind: 'step', no: k + 1, done: k < 4, text: t, note: '', fileId: '' }); });
+  o.counters.push({ id: uid(), workId: a, name: '圈數', kind: 'round', value: 8, inc: 1, dec: 1, target: 0, link: true, undo: [] });
+  o.timeLogs.push({ id: uid(), workId: a, date: daysAgo(0), minutes: 95 }, { id: uid(), workId: b, date: daysAgo(0), minutes: 50 });
+  return o;
+}
+function putSamples() { var s = samples(); return Promise.all(Object.keys(s).map(function (k) { return Promise.all(s[k].map(function (r) { return DB.put(k, r); })); })); }
+function dropSamples() {
+  var ids = D.works.concat(D.trash).filter(function (w) { return w.sample; }).map(function (w) { return w.id; });
+  return saveQ.then(function () { return Promise.all(LIVE.map(function (k) { return DB.all(k).then(function (l) { return DB.drop(k, l.filter(function (x) { return ids.indexOf(k === 'works' ? x.id : x.workId) >= 0; }).map(function (x) { return x.id; })); }); })); });
 }
 function refresh() { return load().then(function () { applyTheme(); render(); drawSheet(); }); }
 function fail(e) { toast((e && e.message) || '沒有成功，請再試一次'); }
@@ -629,9 +1017,9 @@ function setPalette(p) {
   setS('palettes', l); setS('theme', Object.assign({}, S.theme, { id: p.id }));
 }
 var ACT = {
-  go: function (el) { if (sheet) closeSheet(); location.hash = 'p-' + el.dataset.v; },
+  go: function (el) { nav(el.dataset.v); },
   sheet: function (el) { openSheet(el.dataset.v); },
-  close: closeSheet,
+  close: tryClose,
   mv: function (el) { var k = el.dataset.k, i = +el.dataset.i, d = +el.dataset.d, a = S[k].slice(), x = a.splice(i, 1)[0]; a.splice(i + d, 0, x); setS(k, a); var b = $('[data-act=mv][data-k="' + k + '"][data-i="' + (i + d) + '"][data-d="' + d + '"]'); if (b && !b.disabled) b.focus(); },
   rm: function (el) { var a = S[el.dataset.k].slice(); a.splice(+el.dataset.i, 1); setS(el.dataset.k, a); },
   add: function (el) { setS(el.dataset.k, S[el.dataset.k].concat(el.dataset.v)); },
@@ -660,13 +1048,221 @@ var ACT = {
   doRestore: function (el) { el.disabled = true; restore(draft.data).then(function () { toast('已還原備份'); }).catch(function (e) { el.disabled = false; fail(e); }); },
   undoRestore: function (el) { el.disabled = true; restore(SNAP.data).then(function () { toast('已換回還原前的資料'); }).catch(function (e) { el.disabled = false; fail(e); }); },
   persist: function () { var st = navigator.storage; (st && st.persist ? st.persist() : Promise.resolve(false)).catch(function () { return false; }).then(function (ok) { toast(ok ? '已啟用持久儲存' : '瀏覽器暫時沒有同意，請加到主畫面後再試'); return readInfo(); }).then(function () { drawSheet(); }); },
-  sampleOn: function (el) { el.disabled = true; var s = samples(); Promise.all(s.works.map(function (w) { return DB.put('works', w); }).concat(s.timeLogs.map(function (t) { return DB.put('timeLogs', t); }))).then(load).then(function () { closeSheet(); tellOthers(); if (page === 'home') render(); else location.hash = 'p-home'; toast('已載入範例作品'); }).catch(function (e) { el.disabled = false; fail(e); }); },
-  sampleOff: function () { function ids(a) { return a.filter(function (x) { return x.sample; }).map(function (x) { return x.id; }); } DB.drop('works', ids(D.works)).then(function () { return DB.drop('timeLogs', ids(D.timeLogs)); }).then(refresh).then(function () { if (sheet) closeSheet(); tellOthers(); toast('已清除範例作品'); }).catch(fail); },
+  sampleOn: function (el) { el.disabled = true; putSamples().then(load).then(function () { tellOthers(); nav('home'); toast('已載入範例作品'); }).catch(function (e) { el.disabled = false; fail(e); }); },
+  sampleOff: function () { dropSamples().then(refresh).then(function () { if (sheet) closeSheet(); tellOthers(); toast('已清除範例作品'); }).catch(fail); },
   reload: function () { location.reload(); }
 };
+
+/* 作品的操作 */
+Object.assign(ACT, {
+  newWork: function () { workForm(null); },
+  editWork: function () { workForm(work(arg)); },
+  saveWork: saveWork,
+  view: function () { setS('worksView', S.worksView === 'list' ? 'card' : 'list'); },
+  fst: function (el) { ui.st = el.dataset.v; if (!ui.st) ui.fav = false; render(); },
+  ffav: function () { ui.fav = !ui.fav; render(); },
+  fpick: function (el) { var k = el.dataset.k; ui[k] = ui[k] === el.dataset.v ? '' : el.dataset.v; render(); drawSheet(); },
+  fsort: function (el) { ui.sort = el.dataset.v; render(); drawSheet(); },
+  clearFilter: function () { ui.q = ui.st = ui.cat = ui.folder = ui.tag = ui.month = ''; ui.fav = false; render(); drawSheet(); },
+  fset: function (el) { draft.f[el.dataset.k] = el.dataset.v; draft.dirty = true; keepOpen(); drawSheet(); },
+  fchip: function (el) { var k = el.dataset.k, v = el.dataset.v, l; if (el.dataset.m) { l = split(draft.f[k]); draft.f[k] = (l.indexOf(v) >= 0 ? l.filter(function (x) { return x !== v; }) : l.concat(v)).join('、'); } else draft.f[k] = draft.f[k] === v ? '' : v; draft.dirty = true; keepOpen(); drawSheet(); },
+  cuAdd: function () { draft.f.custom.push({ k: '', v: '' }); draft.open = true; drawSheet(); $('[data-cu="' + (draft.f.custom.length - 1) + ':k"]').focus(); },
+  cuDel: function (el) { draft.f.custom.splice(+el.dataset.i, 1); draft.open = draft.dirty = true; drawSheet(); },
+  setStatus: function (el) { setStatus(work(arg), el.dataset.v); closeSheet(); render(); },
+  fav: function () { var w = work(arg); saveRec('works', { id: w.id, fav: !w.fav }); render(); },
+  copyWork: function () {
+    var w = work(arg), id = uid(), p = Object.assign({}, w.progress, { percent: 0, done: 0, text: '' });
+    saveRec('works', { id: id, sample: false, name: w.name + '（複製）', status: S.statuses[0].id, category: w.category || '', folder: w.folder || '', tags: clone(w.tags || []), hooks: clone(w.hooks || []), yarn: w.yarn || '', source: w.source || '', startDate: '', dueDate: '', doneDate: '', note: w.note || '', progress: p, custom: clone(w.custom || []), materials: [], coverId: '', fav: false });
+    kids('steps', w).forEach(function (s) { if (s.text || s.note) saveRec('steps', { id: s.kind === 'row' ? id + '-r' + s.no : uid(), workId: id, kind: s.kind, no: s.no, text: s.text || '', note: s.note || '', fileId: '', done: false }); });
+    nav('work/' + id); toast('已複製成新作品');
+  },
+  askDelWork: function () { var w = work(arg); ask('刪除「' + esc(w.name) + '」？', '作品會移到「已刪除的作品」，之後可以從設定找回。', '刪除作品', function () { hideSheet(); if (S.timer && S.timer.workId === w.id) stopTimer(true); nav('works'); remove('works', w.id, '已刪除作品'); }); },
+  askYes: function () { ASK.fn(); },
+  untrash: function (el) { var w = D.trash.find(function (x) { return x.id === el.dataset.v; }); D.works.push(w); saveRec('works', { id: w.id, deletedAt: '' }); render(); drawSheet(); toast('已還原「' + w.name + '」'); },
+  savePtext: function () { var w = work(arg); saveRec('works', { id: w.id, progress: Object.assign({}, w.progress, { text: draft.f.text.trim() }) }); closeSheet(); render(); toast('已更新進度'); },
+  allRows: function () { ui.allRows[arg] = !ui.allRows[arg]; render(); },
+  allLogs: function () { ui.allLogs[arg] = !ui.allLogs[arg]; render(); },
+  stepTick: function (el) { var s = D.steps.find(function (x) { return x.id === el.dataset.v; }); saveRec('steps', { id: s.id, done: !s.done }); render(); },
+  rowTick: function (el) { var w = work(arg), no = +el.dataset.v, r = rowsOf(w)[no]; saveRow(w, no, { done: !(r && r.done) }); syncCounter(w); render(); },
+  newStep: function () { form({ text: '', note: '', fileId: '' }); draft.step = true; draft.title = '新步驟'; openSheet('rec'); $('[data-f=text]').focus(); },
+  rec: function (el) {
+    var r, w = el.dataset.w && work(el.dataset.w), c = el.dataset.c && counter(el.dataset.c), n = +el.dataset.n;
+    r = el.dataset.s ? D.steps.find(function (x) { return x.id === el.dataset.s; }) : w ? rowsOf(w)[n] : logOf(c, n);
+    form({ text: (r && r.text) || '', note: (r && r.note) || '', fileId: (r && r.fileId) || '' }, el.dataset.s);
+    draft.step = !!el.dataset.s; draft.w = w; draft.c = c; draft.no = n; draft.title = draft.step ? '編輯步驟' : '第 ' + n + ' ' + (w ? unit(w) : KINDS[c.kind][1]); openSheet('rec');
+  },
+  saveRecord: function () {
+    var f = draft.f, p = { text: f.text.trim(), note: f.note.trim(), fileId: f.fileId };
+    if (draft.step) {
+      if (!p.text) { toast('請寫下這個步驟'); return; }
+      if (draft.id) saveRec('steps', Object.assign({ id: draft.id }, p)); else { var w = work(arg), l = stepsOf(w); saveRec('steps', Object.assign({ id: uid(), workId: w.id, kind: 'step', no: l.length ? l[l.length - 1].no + 1 : 1, done: false }, p)); }
+    } else if (draft.w) saveRow(draft.w, draft.no, p); else saveRec('counterLogs', Object.assign({ id: draft.c.id + '-' + draft.no, counterId: draft.c.id, workId: draft.c.workId, value: draft.no }, p));
+    closeSheet(); render(); toast('已儲存');
+  },
+  delStep: function () { var id = draft.id; closeSheet(); remove('steps', id, '已刪除步驟'); },
+  recPhoto: function (el) { var d = draft; pickPhoto(el.dataset.v, function (a) { var f = saveRec('files', Object.assign(a[0], { workId: d.w ? d.w.id : d.c ? d.c.workId : arg, group: '' })); d.f.fileId = f.id; d.dirty = true; if (draft === d) drawSheet(); }); },
+  recNoPhoto: function () { draft.f.fileId = ''; draft.dirty = true; drawSheet(); },
+  saveBulk: function () {
+    var w = work(arg), l = draft.f.text.split(/\r?\n/).map(function (x) { return x.trim(); }).filter(Boolean), from = Math.max(1, Math.floor(Number(draft.f.from) || 1));
+    if (!l.length) { toast('請先貼上內容'); return; }
+    if (from + l.length > 2001) { toast('最多 2000 ' + unit(w)); return; }
+    function go() {
+      if (mode(w) === 'rows') { l.forEach(function (t, i) { saveRow(w, from + i, { text: t }); }); if (total(w) && from + l.length - 1 > total(w)) saveRec('works', { id: w.id, progress: Object.assign({}, w.progress, { total: from + l.length - 1 }) }); }
+      else { var st = stepsOf(w), n = st.length ? st[st.length - 1].no : 0; l.forEach(function (t, i) { saveRec('steps', { id: uid(), workId: w.id, kind: 'step', no: n + i + 1, text: t, note: '', fileId: '', done: false }); }); }
+      closeSheet(); render(); toast('已加入 ' + l.length + ' ' + (mode(w) === 'rows' ? unit(w) : '個步驟'));
+    }
+    var rs = rowsOf(w), hit = mode(w) === 'rows' ? l.filter(function (t, i) { var r = rs[from + i]; return r && r.text && r.text !== t; }).length : 0;
+    if (hit) ask('取代原本的內容？', '有 ' + hit + ' ' + unit(w) + '已經寫過做法，會換成新貼上的內容。備註、照片和完成記號會保留。', '取代', go); else go();
+  },
+  tStart: function (el) { if (S.timer) stopTimer(true); setS('timer', { workId: el.dataset.v, at: new Date().toISOString(), acc: 0 }); },
+  tPause: function () { setS('timer', { workId: S.timer.workId, at: '', acc: timerSec() }); },
+  tResume: function () { setS('timer', { workId: S.timer.workId, at: new Date().toISOString(), acc: S.timer.acc }); },
+  tStop: function () { stopTimer(); },
+  editTime: function (el) { timeForm(D.timeLogs.find(function (t) { return t.id === el.dataset.v; })); },
+  saveTime: function () { var f = draft.f, m = Math.round((Number(f.h) || 0) * 60 + (Number(f.m) || 0)); if (!f.date || !(m > 0) || m > 5999) { toast('請填日期和時間'); return; } saveRec('timeLogs', draft.id ? { id: draft.id, date: f.date, minutes: m } : { id: uid(), workId: arg, date: f.date, minutes: m }); closeSheet(); render(); toast('已儲存'); },
+  delTime: function () { var id = draft.id; closeSheet(); remove('timeLogs', id, '已刪除這筆時間'); },
+  addPhoto: function () { form({ group: isDone(work(arg)) ? 'done' : 'process' }); openSheet('addPhoto'); },
+  shoot: function (el) { var id = arg, g = draft.f.group; pickPhoto(el.dataset.v, function (a) { a.forEach(function (f) { saveRec('files', Object.assign(f, { workId: id, group: g })); }); if (sheet === 'addPhoto') closeSheet(); render(); toast('已加入 ' + a.length + ' 張照片'); }); },
+  photo: function (el) { form({}, el.dataset.v); openSheet('photo'); },
+  regroup: function (el) { saveRec('files', { id: draft.id, group: el.dataset.v }); render(); drawSheet(); },
+  setCover: function () { var f = D.files.find(function (x) { return x.id === draft.id; }); saveRec('works', { id: f.workId, coverId: f.id }); closeSheet(); render(); toast('已換封面'); },
+  delPhoto: function () { var id = draft.id; ask('刪除這張照片？', '刪除後，畫面下方會出現「復原」，可以馬上找回。', '刪除照片', function () { closeSheet(); remove('files', id, '已刪除照片'); }); },
+  stMove: function (el) { var a = clone(S.statuses), i = +el.dataset.i, x = a.splice(i, 1)[0]; a.splice(i - 1, 0, x); setS('statuses', a); },
+  stEdit: function (el) { var s = S.statuses[+el.dataset.i]; form(s ? { n: s.n, t: s.t } : { n: '', t: 'other' }, s && s.id); openSheet('stEdit'); },
+  stSave: function () { var n = draft.f.n.trim(), a = clone(S.statuses), id = draft.id; if (!n) { toast('請輸入名稱'); return; } if (a.some(function (s) { return s.n === n && s.id !== id; })) { toast('已經有這個狀態了'); return; } var s = a.find(function (x) { return x.id === id; }); if (s) { s.n = n; s.t = draft.f.t; } else a.push({ id: uid(), n: n, t: draft.f.t }); draft = null; openSheet('statuses'); setS('statuses', a); },
+  stDel: function () { var id = draft.id, c = D.works.concat(D.trash).filter(function (w) { return w.status === id; }).length; if (c) { toast('還有 ' + c + ' 件作品使用這個狀態，請先改成別的'); return; } draft = null; openSheet('statuses'); setS('statuses', S.statuses.filter(function (s) { return s.id !== id; })); }
+});
+
+/* ---------- 7B 計數器與行數追蹤 ----------
+   作品用「圈數／行數」記進度時，連動的計數器和每一圈的完成記號會一起變動。 */
+var KINDS = { round: ['圈數', '圈'], row: ['行數', '行'], stitch: ['針數', '針'], custom: ['自訂', '次'] };
+var CSTYLES = { cute: '毛線球', nature: '花草', simple: '大數字' };
+var CSIZES = { s: '小', m: '中', l: '大' };
+function counter(id) { return D.counters.find(function (c) { return c.id === id; }); }
+function countersOf(ctx) { return D.counters.filter(function (c) { return (c.workId || '') === ctx; }).sort(function (a, b) { return a.createdAt < b.createdAt ? -1 : 1; }); }
+function linked(c) { var w = c.link && c.workId && work(c.workId); return w && mode(w) === 'rows' ? w : null; }
+function logOf(c, n) { return D.counterLogs.find(function (l) { return l.id === c.id + '-' + n; }); }
+function ctx() { return S.cur.ctx && work(S.cur.ctx) ? S.cur.ctx : ''; }
+function activeCounter() { var l = countersOf(ctx()); return l.find(function (c) { return c.id === S.cur.act[ctx() || '-']; }) || l[0]; }
+function saveRow(w, no, p) { var old = rowsOf(w)[no]; saveRec('steps', Object.assign({ id: w.id + '-r' + no, workId: w.id, kind: 'row', no: no }, old ? {} : { text: '', note: '', fileId: '', done: false }, p)); }
+function newCounter(cx, kind) {
+  var w = cx && work(cx), can = w && mode(w) === 'rows' && (kind === 'round' || kind === 'row') && !countersOf(cx).some(linked);
+  var same = countersOf(cx).filter(function (c) { return c.kind === kind; }).length;
+  return saveRec('counters', { id: uid(), workId: cx, name: KINDS[kind][0] + (same ? ' ' + (same + 1) : ''), kind: kind, value: can ? rowsMax(w) : 0, inc: 1, dec: 1, target: 0, link: !!can, undo: [] });
+}
+function setCur(cx, id) { var a = Object.assign({}, S.cur.act); if (id) a[cx || '-'] = id; setS('cur', { ctx: cx, act: a }); }
+function syncCounter(w) { countersOf(w.id).filter(linked).forEach(function (c) { var v = rowsMax(w); if (v !== c.value) saveRec('counters', { id: c.id, value: v, undo: (c.undo || []).concat(c.value).slice(-50) }); }); }
+function setVal(c, n, isUndo) {
+  n = Math.max(0, Math.min(99999, Math.floor(n))); var old = c.value, w = linked(c); if (n === old) return;
+  var u = (c.undo || []).slice(); if (isUndo) u.pop(); else u = u.concat(old).slice(-50);
+  saveRec('counters', { id: c.id, value: n, undo: u });
+  if (w) {
+    var rs = rowsOf(w), t = total(w) || 2000, i;
+    for (i = old + 1; i <= Math.min(n, t); i++) if (!(rs[i] && rs[i].done)) saveRow(w, i, { done: true });
+    Object.keys(rs).forEach(function (k) { if (+k > n && rs[k].done) saveRow(w, +k, { done: false }); });
+  }
+  var goal = goalOf(c); if (n > old && goal && old < goal && n >= goal) setTimeout(function () { toast('到 ' + goal + ' ' + KINDS[c.kind][1] + '了，好棒！'); }, 60);
+}
+function goalOf(c) { var w = linked(c); return w ? total(w) : Number(c.target) || 0; }
+function bump(id, dir) { var c = counter(id); if (!c) return; setVal(c, c.value + (dir > 0 ? c.inc || 1 : -(c.dec || 1))); feel(dir); paint(id, dir); }
+
+/* 音效、震動、螢幕常亮 */
+var AC = null, WL = null;
+function feel(dir) {
+  if (S.counter.vibrate && navigator.vibrate) navigator.vibrate(dir > 0 ? 18 : [10, 30, 10]);
+  if (S.counter.sound) try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume();
+    var o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime; o.type = 'sine'; o.frequency.setValueAtTime(dir > 0 ? 660 : 440, t); o.frequency.exponentialRampToValueAtTime(dir > 0 ? 990 : 330, t + .07);
+    g.gain.setValueAtTime(.16, t); g.gain.exponentialRampToValueAtTime(.001, t + .16); o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + .17);
+  } catch (e) {}
+}
+function wake() {
+  var want = page === 'counter' && S.counter.wake && document.visibilityState === 'visible' && navigator.wakeLock;
+  if (want && !WL) { WL = 'wait'; navigator.wakeLock.request('screen').then(function (l) { WL = l; l.addEventListener('release', function () { if (WL === l) WL = null; }); if (page !== 'counter' || !S.counter.wake) { WL = null; l.release(); } }).catch(function () { WL = null; }); }
+  if (!want && WL && WL !== 'wait') { var l = WL; WL = null; l.release().catch(function () {}); }
+}
+
+/* 畫面 */
+function digits(n) { return 'd' + Math.min(5, String(n).length); }
+function cInfo(c) {
+  if (c.kind !== 'round' && c.kind !== 'row') { var g0 = goalOf(c), l0 = c.value ? logOf(c, c.value) : null; return (g0 ? '<div class="muted">目標 ' + g0 + ' ' + KINDS[c.kind][1] + '</div>' : '') + recBody(l0); }
+  var w = linked(c), g = goalOf(c), n = c.value + 1, u = w ? unit(w) : KINDS[c.kind][1], r = w ? rowsOf(w)[n] : logOf(c, n);
+  if (g && c.value >= g) return '<div class="nm">' + g + ' ' + u + '都完成了</div>';
+  return '<div class="nm">接著鉤第 ' + n + ' ' + u + (g ? '<span class="muted">（共 ' + g + ' ' + u + '）</span>' : '') + '</div>' + recBody(r);
+}
+function wreath() { var s = '', i; for (i = 0; i < 20; i++) s += '<g transform="rotate(' + i * 18 + ' 100 100)">' + (i % 5 ? '<path d="M100 6q10 9 0 24q-10-15 0-24z" fill="var(--accent)" opacity="' + (i % 2 ? .95 : .65) + '" transform="rotate(' + (i % 2 ? 32 : -26) + ' 100 18)"/>' : '<g fill="var(--primary)"><circle cx="100" cy="10" r="6"/><circle cx="107" cy="15" r="6"/><circle cx="104" cy="23" r="6"/><circle cx="96" cy="23" r="6"/><circle cx="93" cy="15" r="6"/></g><circle cx="100" cy="17" r="4.5" fill="var(--sky)"/>') + '</g>'; return '<svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="78" fill="var(--card)"/>' + s + '</svg>'; }
+function face() {
+  if (S.counter.style === 'simple') return '';
+  if (S.counter.style === 'nature') return wreath();
+  return '<svg viewBox="0 0 200 200" aria-hidden="true"><path d="M150 168q24 22 44 8" fill="none" stroke="var(--primary)" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="100" r="88" fill="color-mix(in srgb,var(--primary) 30%,var(--card))"/><g fill="none" stroke="var(--primary)" stroke-width="4" stroke-linecap="round" opacity=".55"><path d="M22 70Q58 22 116 16M16 92Q52 34 138 24M58 24Q36 40 24 58M184 120Q160 170 104 184M186 100Q166 152 84 184M150 170Q168 156 178 138"/></g>' +
+    '<g fill="var(--text)"><circle cx="78" cy="142" r="5"/><circle cx="122" cy="142" r="5"/></g><path d="M91 147q9 9 18 0" fill="none" stroke="var(--text)" stroke-width="4" stroke-linecap="round"/><g fill="var(--primary)" opacity=".45"><ellipse cx="62" cy="151" rx="9" ry="6"/><ellipse cx="138" cy="151" rx="9" ry="6"/></g></svg>';
+}
+function renderCounter() {
+  var cx = ctx(), w = cx && work(cx), l = countersOf(cx), c = activeCounter();
+  var ws = D.works.filter(function (x) { return x.id === cx || (!isDone(x) && x.status !== '已放棄'); }).sort(byNew('updatedAt'));
+  var head = bar('計數器', '<button class="ib" data-act="sheet" data-v="cset" aria-label="計數器設定">' + ic('settings') + '</button><button class="ib on" data-act="sheet" data-v="cnew" aria-label="新增計數器">' + ic('plus') + '</button>') +
+    '<main class="cp1">' + memNote() + '<div class="row ctx"><select data-ch="ctx" aria-label="選擇作品" class="grow"><option value="">不屬於作品</option>' + ws.map(function (x) { return '<option value="' + esc(x.id) + '"' + (x.id === cx ? ' selected' : '') + '>' + esc(x.name) + '</option>'; }).join('') + '</select>' + (w ? timerBar(w, true) : '') + '</div>';
+  if (!c) return head + '<div class="soon">' + ball(0) + '<h2>要數什麼呢？</h2><div class="quick four" style="margin-top:18px">' + kindBtns() + '</div></div></main>';
+  return head + '<section class="count ' + S.counter.style + ' z' + S.counter.size + '"><h2><button data-act="cedit" data-v="' + c.id + '">' + esc(c.name) + ic('edit') + '</button></h2>' +
+    '<button class="face" data-act="inc" data-v="' + c.id + '" aria-label="加 ' + (c.inc || 1) + '">' + face() + '<b id="cv" class="' + digits(c.value) + '" aria-live="polite">' + c.value + '</b></button>' +
+    '<div class="cinfo" id="cinfo">' + cInfo(c) + '</div>' +
+    '<div class="pm"><button data-act="dec" data-v="' + c.id + '" aria-label="減 ' + (c.dec || 1) + '">−' + (c.dec > 1 ? c.dec : '') + '</button><button class="plus" data-act="inc" data-v="' + c.id + '" aria-label="加 ' + (c.inc || 1) + '">+' + (c.inc || 1) + '</button></div>' +
+    '<div class="tools"><button id="cundo" data-act="cundo"' + ((c.undo || []).length ? '' : ' disabled') + '>' + ic('undo') + '上一步</button><button data-act="creset">' + ic('reset') + '歸零</button><button data-act="cnote">' + ic('note') + '記一筆</button>' + (w ? '<button data-act="go" data-v="work/' + esc(w.id) + '">' + ic('works') + '看作品</button>' : '<button data-act="sheet" data-v="clogs">' + ic('rows') + '看紀錄</button>') + '</div></section>' +
+    (l.length > 1 ? '<div class="blk others"><h2>其他計數器</h2><div class="list">' + l.filter(function (x) { return x !== c; }).map(function (x) {
+      return '<div class="li"><button class="nmb grow" data-act="cmain" data-v="' + x.id + '"><span class="nm">' + esc(x.name) + '</span></button><button class="ib rd" data-act="dec" data-v="' + x.id + '" aria-label="' + esc(x.name) + '減 ' + (x.dec || 1) + '">−</button><b class="mid" data-cv="' + x.id + '">' + x.value + '</b><button class="ib rd on" data-act="inc" data-v="' + x.id + '" aria-label="' + esc(x.name) + '加 ' + (x.inc || 1) + '">+</button></div>';
+    }).join('') + '</div></div>' : '') + '</main>';
+}
+function kindBtns() { return Object.keys(KINDS).map(function (k) { return '<button data-act="cadd" data-v="' + k + '">' + ic({ round: 'round', row: 'rows', stitch: 'stitches', custom: 'star' }[k]) + KINDS[k][0] + '</button>'; }).join(''); }
+function paint(id, dir) {   // 只更新數字，連續點擊時按鈕不會重畫
+  var c = counter(id), a = activeCounter(), o = $('[data-cv="' + id + '"]'); if (o) o.textContent = c.value;
+  if (!a || !$('#cv')) return; var v = $('#cv'), x = String(a.value);
+  if (v.textContent !== x) { v.textContent = x; v.className = digits(a.value); void v.offsetWidth; v.classList.add(dir < 0 ? 'dn' : 'up'); }
+  $('#cinfo').innerHTML = cInfo(a); $('#cundo').disabled = !(a.undo || []).length;
+}
+function onoff(k, name, sub) { return '<button class="li" data-act="cswitch" data-v="' + k + '" role="switch" aria-checked="' + S.counter[k] + '"><span class="grow"><span class="nm">' + name + '</span>' + (sub ? '<br><span class="small muted">' + sub + '</span>' : '') + '</span><i class="sws"></i></button>'; }
+function cseg(k, o) { return '<div class="seg">' + Object.keys(o).map(function (v) { return '<button data-act="cpref" data-k="' + k + '" data-v="' + v + '" aria-pressed="' + (S.counter[k] === v) + '">' + o[v] + '</button>'; }).join('') + '</div>'; }
+
+Object.assign(SHEETS, {
+  cset: ['計數器設定', function () { return '<h3>樣式</h3>' + cseg('style', CSTYLES) + '<h3>按鈕大小</h3>' + cseg('size', CSIZES) + '<h3>操作</h3><div class="list">' + onoff('sound', '音效') + onoff('vibrate', '震動', navigator.vibrate ? '' : '這台裝置不支援') + onoff('wake', '計數時保持螢幕亮著', navigator.wakeLock ? '' : '這個瀏覽器不支援') + '</div>'; }],
+  cnew: ['新增計數器', function () { return '<p class="muted">' + (ctx() ? '會加到「' + esc(work(ctx()).name) + '」。' : '這個計數器不屬於任何作品。') + '</p><div class="quick four" style="margin-top:14px">' + kindBtns() + '</div>'; }],
+  cedit: ['調整計數器', function () {
+    var c = counter(draft.id), w = c.workId && work(c.workId), can = w && mode(w) === 'rows';
+    return fInput('name', '名稱', 'text', 'maxlength="20"') + '<div class="f"><span>種類</span>' + fSeg('kind', { round: '圈數', row: '行數', stitch: '針數', custom: '自訂' }) + '</div><div class="cols three">' + fInput('value', '目前數字', 'number', 'min="0" max="99999" inputmode="numeric"') + fInput('inc', '每次加', 'number', 'min="1" max="999" inputmode="numeric"') + fInput('dec', '每次減', 'number', 'min="1" max="999" inputmode="numeric"') + '</div>' +
+      (can ? '<div class="list"><button class="li" data-act="flink" role="switch" aria-checked="' + !!draft.f.link + '"><span class="grow"><span class="nm">和作品的' + unit(w) + '數一起記錄</span><br><span class="small muted">加一就會勾選完成一' + unit(w) + '</span></span><i class="sws"></i></button></div>' : '') +
+      (can && draft.f.link ? '' : fInput('target', '目標（可空白）', 'number', 'min="0" max="99999" inputmode="numeric"')) + '<div class="act"><button class="btn bad" data-act="cdel">刪除</button><button class="btn pri" data-act="csave">儲存</button></div>';
+  }],
+  clogs: ['計數紀錄', function () {
+    var c = activeCounter(), l = c ? D.counterLogs.filter(function (x) { return x.counterId === c.id && (x.text || x.note || x.fileId); }).sort(function (a, b) { return b.value - a.value; }) : [];
+    return l.length ? '<div class="list">' + l.map(function (x) { return '<div class="li rw"><div class="grow"><div class="nm">第 ' + x.value + ' ' + KINDS[c.kind][1] + '</div>' + recBody(x) + '</div><button class="ib" data-act="rec" data-c="' + c.id + '" data-n="' + x.value + '" aria-label="編輯">' + ic('edit') + '</button></div>'; }).join('') + '</div>' : '<div class="empty">' + ball(2, 'sleep') + '<p>還沒有紀錄。按「記一筆」可以寫下做法、備註或加照片。</p></div>';
+  }]
+});
+Object.assign(ACT, {
+  inc: function (el) { bump(el.dataset.v, 1); },
+  dec: function (el) { bump(el.dataset.v, -1); },
+  cundo: function () { var c = activeCounter(), u = c.undo || []; if (!u.length) return; setVal(c, u[u.length - 1], true); paint(c.id, -1); },
+  creset: function () { var c = activeCounter(); if (!c.value) return; ask('把「' + esc(c.name) + '」歸零？', linked(c) ? '作品裡已勾選的' + unit(linked(c)) + '數也會一起取消。每' + unit(linked(c)) + '的做法和備註會保留。' : '紀錄會保留，只有數字變回 0。', '歸零', function () { setVal(c, 0); closeSheet(); render(); toast('已歸零，按「上一步」可以復原'); }); },
+  cnote: function () { var c = activeCounter(), w = linked(c), n = c.kind === 'round' || c.kind === 'row' ? c.value + 1 : Math.max(1, c.value), g = w && total(w); if (g && n > g) n = g; ACT.rec({ dataset: w ? { w: w.id, n: n } : { c: c.id, n: n } }); },
+  cadd: function (el) { var cx = ctx(), c = newCounter(cx, el.dataset.v); if (sheet) closeSheet(); setCur(cx, c.id); },
+  cmain: function (el) { setCur(ctx(), el.dataset.v); },
+  count: function (el) { var id = el.dataset.v, w = work(id), l = countersOf(id), c = l.find(linked) || l[0] || newCounter(id, unit(w) === '行' ? 'row' : 'round'); setCur(id, S.cur.act[id] || c.id); nav('counter'); },
+  cedit: function (el) { var c = counter(el.dataset.v); form({ name: c.name, kind: c.kind, value: c.value, inc: c.inc || 1, dec: c.dec || 1, target: c.target || '', link: !!linked(c) }, c.id); openSheet('cedit'); },
+  flink: function () { draft.f.link = !draft.f.link; draft.dirty = true; drawSheet(); },
+  csave: function () {
+    var c = counter(draft.id), f = draft.f, was = !!linked(c); function num(v, lo) { return Math.max(lo, Math.min(99999, Math.floor(Number(v) || 0))); }
+    if (!f.name.trim()) { toast('請輸入名稱'); return; }
+    if (f.link && !was) countersOf(c.workId).forEach(function (x) { if (x.link) saveRec('counters', { id: x.id, link: false }); });
+    c = saveRec('counters', { id: c.id, name: f.name.trim(), kind: f.kind, inc: num(f.inc, 1), dec: num(f.dec, 1), target: num(f.target, 0), link: f.link });
+    if (f.link && !was) syncCounter(work(c.workId)); else setVal(c, num(f.value, 0));
+    closeSheet(); render();
+  },
+  cdel: function () { var c = counter(draft.id); ask('刪除「' + esc(c.name) + '」？', '目前數到 ' + c.value + '。作品裡的完成記號不會改變。', '刪除計數器', function () { closeSheet(); remove('counters', c.id, '已刪除計數器'); }); },
+  cswitch: function (el) { var o = {}; o[el.dataset.v] = !S.counter[el.dataset.v]; setS('counter', Object.assign({}, S.counter, o)); if (S.counter[el.dataset.v]) feel(1); wake(); },
+  cpref: function (el) { var o = {}; o[el.dataset.k] = el.dataset.v; setS('counter', Object.assign({}, S.counter, o)); }
+});
+
 document.addEventListener('click', function (e) {
   var el = e.target.closest('[data-act]'); if (!el) return;
-  if (el.dataset.act === 'bg') { if (e.target === el && sheet !== 'pal') closeSheet(); return; }
+  if (el.dataset.act === 'bg') { if (e.target === el && sheet !== 'pal') tryClose(); return; }
   if (ACT[el.dataset.act]) ACT[el.dataset.act](el);
 });
 document.addEventListener('input', function (e) {
@@ -675,14 +1271,39 @@ document.addEventListener('input', function (e) {
   if (e.target.dataset.c && hex(e.target.value)) { draft.c[+e.target.dataset.c] = e.target.value; $('#palView').innerHTML = palView(); $('#palLow').hidden = contrast(draft.c[2], draft.c[0]) >= 4.5 && contrast(draft.c[2], draft.c[1]) >= 4.5; }
 });
 document.addEventListener('keydown', function (e) {
-  if (e.key === 'Escape' && sheet) closeSheet();
+  if (e.key === 'Escape' && sheet) tryClose();
+  if (page === 'counter' && !sheet && (e.key === 'ArrowUp' || e.key === 'ArrowDown') && !/INPUT|SELECT|TEXTAREA/.test(e.target.tagName) && activeCounter()) { e.preventDefault(); bump(activeCounter().id, e.key === 'ArrowUp' ? 1 : -1); }
   if (e.key === 'Enter' && !e.isComposing && e.target.matches && e.target.matches('#appName,#libUrl')) $('#sheet .act .pri').click();
 });
 $('#pickBackup').addEventListener('change', function (e) {
   var f = e.target.files[0]; if (!f) return; e.target.value = '';
   f.text().then(function (t) { draft = parseBackup(t); openSheet('confirm'); }).catch(fail);
 });
-function route() { var k = location.hash.replace(/^#p-/, ''); page = Object.prototype.hasOwnProperty.call(PAGES, k) ? k : 'home'; if (sheet) closeSheet(); applyTheme(); render(); window.scrollTo(0, 0); }
+document.addEventListener('input', function (e) {
+  var t = e.target, d = t.dataset, m;
+  if (t.id === 'q') { ui.q = t.value; $('#found').innerHTML = workCards(); return; }
+  if (t.id === 'pct') { $('#pv').textContent = t.value + '%'; return; }
+  if (!draft || !draft.f) return;
+  if (d.f) { draft.f[d.f] = t.value; draft.dirty = true; }
+  if (d.cu) { m = d.cu.split(':'); draft.f.custom[+m[0]][m[1]] = t.value; draft.dirty = true; }
+});
+document.addEventListener('change', function (e) {
+  var t = e.target;
+  if (t.id === 'pct') { var w = work(arg); saveRec('works', { id: w.id, progress: Object.assign({}, w.progress, { percent: Number(t.value) }) }); }
+  if (t.dataset.ch === 'ctx') setCur(t.value);
+});
+['#pickPhoto', '#pickCamera'].forEach(function (k) { $(k).addEventListener('change', gotPhotos); });
+window.addEventListener('popstate', function () {
+  if (backing) { backing = false; if (sheet) pushSheet(); return; }
+  if (sheet && !(history.state && history.state.sheet) && tryClose()) pushSheet();
+});
+document.addEventListener('visibilitychange', wake);
+setInterval(function () { var l = document.querySelectorAll('.tclock'); if (l.length && S.timer) l.forEach(function (x) { x.textContent = clock(timerSec()); }); }, 1000);
+function route() {
+  var k = location.hash.replace(/^#p-/, ''), i = k.indexOf('/'), id = i < 0 ? '' : k.slice(i + 1); if (i >= 0) k = k.slice(0, i);
+  var was = page; arg = id; page = k === 'work' && id ? 'work' : Object.prototype.hasOwnProperty.call(PAGES, k) ? k : 'home';
+  if (sheet) hideSheet(); applyTheme(); render(); window.scrollTo(0, page === 'works' && was === 'work' ? ui.top || 0 : 0); wake();
+}
 
 /* ---------- 11 啟動 ---------- */
 function startSW() {
@@ -694,7 +1315,8 @@ function startSW() {
 DB.open().catch(function () { DB.useMemory(); }).then(load).then(loadSnap).then(function () {
   window.addEventListener('hashchange', route);
   if (darkMq.addEventListener) darkMq.addEventListener('change', applyTheme);
-  if (channel) channel.onmessage = function () { if (sheet !== 'pal') refresh(); };
+  if (channel) channel.onmessage = function () { saveQ.then(function () { return draft ? load() : refresh(); }).catch(function () {}); };
+  if (S.look < 2) { DB.put('settings', { id: 'theme', value: clone(S.theme) }); DB.put('settings', { id: 'look', value: 2 }); S.look = 2; }
   route(); startSW(); readInfo();
 }).catch(function (e) { $('#page').innerHTML = '<main><p class="note warn" style="margin-top:40px">資料讀取失敗，請重新整理。資料沒有被刪除。<br><span class="small">' + esc(e && e.message) + '</span></p></main>'; });
 </script>
