@@ -1,64 +1,70 @@
-// 我的鉤織小屋：離線用的快取
-// - 有網路時拿最新版畫面，並存一份；沒網路（或 4 秒內連不上）時用存下來的那份。
-// - 只清理自己的舊快取（名稱以 ch- 開頭），不會動到「我的材料庫」或其他 APP。
-// - 作品資料不在這裡，資料存在 IndexedDB。
-var CACHE = 'ch-shell-v1.4.0';
-var FILES = ['./index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
-var FONTS = 'ch-font-v1', FONT = './huninn.woff2';   // 圓體字比較大，另外存一份，更新 APP 時不用重新下載
-
+// 我的材料庫：離線用的快取
+// - APP 畫面：有網路時永遠拿最新版（順便存一份），沒網路時用存下來的那份。
+// - 照片縮圖：看過的照片（APP 也會在背景先存好）會存起來，離線時也看得到（最多 1000 張，舊的會自動清掉）。
+//   離線時如果沒有同樣大小的縮圖，就拿同一張照片其他大小的來用。
+// - 檢查新版本（index.html?v=…）一律走網路。
+// - 只清掉材料庫自己的舊快取，同一個網站上的「我的鉤織小屋」不受影響。
+// - 資料不經過這裡：資料由 APP 自己存在裝置上，送到後台的請求（POST）不快取。
+var SHELL = 'ml-shell-v4', PHOTOS = 'ml-photos-v1', MAX_PHOTOS = 1000;
+var FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', function (e) {
-  e.waitUntil(caches.open(CACHE).then(function (c) {
-    return c.addAll(FILES.map(function (f) { return new Request(f, { cache: 'reload' }); }));
-  }).then(function () {
-    return caches.open(FONTS).then(function (c) { return c.match(FONT).then(function (r) { return r || c.add(FONT); }); }).catch(function () {});   // 字體沒下載成功也能使用
+  e.waitUntil(caches.open(SHELL).then(function (c) {
+    return Promise.all(FILES.map(function (f) { return c.add(new Request(f, { cache: 'reload' })).catch(function () {}); }));
   }).then(function () { return self.skipWaiting(); }));
 });
-
 self.addEventListener('activate', function (e) {
-  e.waitUntil(caches.keys().then(function (names) {
-    return Promise.all(names.filter(function (n) { return n.indexOf('ch-') === 0 && n !== CACHE && n !== FONTS; })
-      .map(function (n) { return caches.delete(n); }));
+  e.waitUntil(caches.keys().then(function (ks) {
+    return Promise.all(ks.filter(function (k) { return /^ml-/.test(k) && k !== SHELL && k !== PHOTOS; }).map(function (k) { return caches.delete(k); }));
   }).then(function () { return self.clients.claim(); }));
 });
-
-function cached(key) { return caches.open(CACHE).then(function (c) { return c.match(key, { ignoreSearch: true }); }); }
-function save(key, res) {
-  if (!res || !res.ok) return Promise.resolve();
-  var copy = res.clone();
-  return caches.open(CACHE).then(function (c) { return c.put(key, copy); }).catch(function () {});
+function trim() {
+  return caches.open(PHOTOS).then(function (c) {
+    return c.keys().then(function (ks) { return Promise.all(ks.slice(0, Math.max(0, ks.length - MAX_PHOTOS)).map(function (k) { return c.delete(k); })); });
+  });
 }
-
 self.addEventListener('fetch', function (e) {
-  var req = e.request, url = new URL(req.url), base = new URL('./', self.location.href);
-  if (req.method !== 'GET' || url.origin !== base.origin || url.pathname.indexOf(base.pathname) !== 0) return;
-
-  if (req.mode === 'navigate') {
-    var isApp = url.pathname === base.pathname || url.pathname === base.pathname + 'index.html';
-    if (!isApp) return;
-    var net = fetch(req, { cache: 'no-store' }).then(function (res) {
-      return save('./index.html', res).then(function () { return res; });
-    });
-    e.waitUntil(net.catch(function () {}));
-    e.respondWith(new Promise(function (resolve, reject) {
-      var timer = setTimeout(function () { cached('./index.html').then(function (r) { if (r) resolve(r); }); }, 4000);
-      net.then(function (res) { clearTimeout(timer); resolve(res); }, function (err) {
-        clearTimeout(timer);
-        cached('./index.html').then(function (r) { if (r) resolve(r); else reject(err); });
+  var req = e.request;
+  if (req.method !== 'GET') return;
+  var url = new URL(req.url);
+  if (url.origin === self.location.origin) {
+    // APP 檢查有沒有新版時（網址帶 ?v=），一定要去網路拿，不能用存起來的舊版
+    if (url.searchParams.has('v') || req.cache === 'no-store') { e.respondWith(fetch(req, { cache: 'no-store' })); return; }
+    if (req.mode === 'navigate') {
+      e.respondWith(fetch(req, { cache: 'no-store' }).then(function (res) {
+        if (res.ok && /\/(index\.html)?$/.test(url.pathname)) { var cp = res.clone(); caches.open(SHELL).then(function (c) { c.put('./index.html', cp); }); }
+        return res;
+      }).catch(function () {
+        return caches.match('./index.html').then(function (r) { return r || caches.match('./'); });
+      }));
+      return;
+    }
+    e.respondWith(caches.match(req, { ignoreSearch: true }).then(function (hit) {
+      var net = fetch(req).then(function (res) {
+        if (res.ok) { var cp = res.clone(); caches.open(SHELL).then(function (c) { c.put(req, cp); }); }
+        return res;
+      });
+      return hit || net;
+    }));
+    return;
+  }
+  if ((url.hostname === 'drive.google.com' && url.pathname === '/thumbnail') || /googleusercontent\.com$/.test(url.hostname)) {
+    e.respondWith(caches.open(PHOTOS).then(function (c) {
+      return c.match(req).then(function (hit) {
+        if (hit) return hit;
+        return fetch(req).then(function (res) {
+          if (res.ok || res.type === 'opaque') { c.put(req, res.clone()).then(trim).catch(function () {}); }
+          return res;
+        }).catch(function (err) {
+          // 離線：找同一張照片（同樣的 id）其他大小的縮圖
+          var id = url.searchParams.get('id');
+          if (!id) throw err;
+          return c.keys().then(function (ks) {
+            var k = ks.filter(function (r) { try { return new URL(r.url).searchParams.get('id') === id; } catch (x) { return false; } }).pop();
+            if (!k) throw err;
+            return c.match(k);
+          });
+        });
       });
     }));
-    return;
   }
-
-  if (/\.woff2$/.test(url.pathname)) {
-    e.respondWith(caches.open(FONTS).then(function (c) {
-      return c.match(FONT).then(function (hit) { return hit || fetch(FONT).then(function (res) { if (res.ok) c.put(FONT, res.clone()).catch(function () {}); return res; }); });
-    }));
-    return;
-  }
-
-  e.respondWith(cached(req).then(function (hit) {
-    var net = fetch(req).then(function (res) { return save(req, res).then(function () { return res; }); });
-    if (hit) { e.waitUntil(net.catch(function () {})); return hit; }
-    return net;
-  }));
 });
