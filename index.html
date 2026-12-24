@@ -231,10 +231,12 @@ mark{background:var(--sky);color:inherit;border-radius:6px;padding:0 2px}.gs{gap
 .nopic{display:grid;place-content:center;justify-items:center;width:100%;height:100%;min-height:80px;background:var(--soft);color:var(--primary)}
 .hero .t{min-width:0}.hero .in{gap:6px}.hero .cl~.ib,.hero .ib.cl{width:40px;height:40px}.hero:has(.cl) h1{font-size:clamp(1.15rem,5.6vw,1.75rem)}.lost{flex-wrap:wrap;justify-content:flex-end}.lost .grow{flex:1 0 100%}
 .sw img{width:100%;height:100%;object-fit:cover}
+#bad{position:fixed;left:0;right:0;top:calc(6px + env(safe-area-inset-top));z-index:99;padding:0 12px;pointer-events:none}#bad .note{max-width:560px;margin:0 auto;pointer-events:auto;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.lost2 .sw{width:84px;height:84px;flex:none;border-radius:16px;overflow:hidden}
 </style>
 </head>
 <body>
-<div id="app"><div id="page"><main><p class="muted" style="padding:40px 0;text-align:center">小屋開門中…</p></main></div></div>
+<div id="bad"></div><div id="app"><div id="page"><main><p class="muted" style="padding:40px 0;text-align:center">小屋開門中…</p></main></div></div>
 <nav id="nav" aria-label="主要導覽"></nav>
 <div id="sheet"></div>
 <div id="dlg"></div>
@@ -245,6 +247,25 @@ mark{background:var(--sky);color:inherit;border-radius:6px;padding:0 2px}.gs{gap
 <input type="file" id="pickPdf" accept="application/pdf,.pdf" multiple hidden>
 
 <script>
+/* 啟動看守：8 秒內沒打開，就說明原因和下一步。這段獨立執行，下面的程式有問題時也能顯示。不會刪除任何資料 */
+var BOOT = { step: '讀取程式', ok: false, err: '' };
+window.addEventListener('error', function (e) { if (!BOOT.ok && e.message) { BOOT.err = e.message + '（' + (e.lineno || 0) + '）'; BOOT.show(); } });
+window.addEventListener('unhandledrejection', function (e) { if (!BOOT.ok) BOOT.err = String(e.reason && e.reason.message || e.reason); });
+BOOT.show = function () {
+  if (BOOT.ok) return; var db = BOOT.step === '打開資料' || BOOT.step === '讀取資料', el = document.getElementById('page');
+  el.innerHTML = '<main><div style="max-width:480px;margin:40px auto"><h2>小屋還沒打開</h2><p>資料還在這台裝置上，沒有被刪除。請不要清除瀏覽器資料，也不要移除 APP。</p><ol style="padding-left:1.3em;line-height:1.8">' +
+    (db ? '<li>關掉其他打開小屋的分頁和視窗，再按「重新打開」。</li><li>還是不行，把手機重新開機再打開。</li>' : '<li>確認有網路，按「重新下載程式」。</li>') +
+    '</ol><p style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn pri" id="bootGo">重新打開</button><button class="btn" id="bootGet">重新下載程式</button></p><p class="small muted" id="bootInfo"></p></div></main>';
+  document.getElementById('bootInfo').textContent = '還是打不開時，請截圖這一段：1.3.1／停在「' + BOOT.step + '」' + (BOOT.err ? '／' + BOOT.err : '') + '／' + navigator.userAgent.replace(/^.*?\((.*?)\).*?(Chrome\/\d+|Version\/\d+).*$/, '$1 $2');
+  document.getElementById('bootGo').onclick = function () { location.reload(); };
+  document.getElementById('bootGet').onclick = function () {   // 只重新下載程式檔，不碰作品資料
+    this.disabled = true; if (!navigator.onLine) { this.disabled = false; this.textContent = '請先連上網路'; return; }
+    (window.caches ? caches.keys().then(function (l) { return Promise.all(l.filter(function (n) { return n.indexOf('ch-shell') === 0; }).map(function (n) { return caches.delete(n); })); }) : Promise.resolve()).catch(function () {}).then(function () { location.replace(location.pathname + '?r=' + Date.now()); });
+  };
+};
+setTimeout(function () { BOOT.show(); }, 8000);
+</script>
+<script>
 /* ============================================================
    我的鉤織小屋　第二階段：作品、計數器、針法、圖解、收藏與搜尋
    目錄：1 版本　2 資料庫　3 設定　4 主題　5 圖示　6 首頁　7 其他頁面　7A 作品　7B 計數器　7C 針法
@@ -252,10 +273,12 @@ mark{background:var(--sky);color:inherit;border-radius:6px;padding:0 2px}.gs{gap
         8 設定視窗　9 備份　10 操作　11 啟動
    ============================================================ */
 'use strict';
+BOOT.step = '準備畫面';
 
 /* ---------- 1 版本與更新紀錄 ---------- */
-var VERSION = '1.3.0';
+var VERSION = '1.3.1';
 var CHANGELOG = [
+  { v: '1.3.1', d: '2026-12-24', items: ['修正更新後可能一直停在「小屋開門中」的問題，原本的資料會保留', '修正另一個小屋畫面開著時，新加的照片可能沒有存進手機的問題；真的存好才會顯示「已加入」', '新增「找回照片」，在設定的「資料」裡', '其他裝置的新內容會自動出現，不用自己刷新', '點開照片會自動下載原圖', '照片區會寫明照片有沒有存好、有沒有上傳', '打不開時會說明原因，並提供「重新打開」和「重新下載程式」', '一張照片上傳失敗時，不會再擋住其他照片', '在範例作品裡加照片，會當成自己的作品同步和保留'] },
   { v: '1.3.0', d: '2026-12-24', items: ['新增雲端同步：手機、平板、電腦用同一份資料，沒有網路時先存在裝置，連上後自動同步', '兩台裝置改了同一個地方時，會讓你選要保留哪一份', '照片和 PDF 會存到你的 Google 雲端硬碟，沒下載到這台的會標示出來', '新增雲端備份與還原，有修改的日子每天自動備份', '每一圈、每一行、每個步驟旁邊都有垃圾桶，刪除後會自動往前補，也可以復原', '「已刪除的資料」可以設定保留天數，也能找回照片、計數器、製作時間和某一圈', '可以查看並換回以前的版本', '編輯到一半 APP 被關掉，下次打開可以繼續編輯', '重複次數改用 *，例如 (X, V)*6，才不會和短針 X 搞混'] },
   { v: '1.2.1', d: '2026-12-24', items: ['點到視窗旁邊時，視窗不會再關閉', '沒有寫步驟或做法也能儲存，空白的圈會保留', '符號鍵盤和每一圈的做法，可以自己選要顯示圖案、縮寫或中文名稱'] },
   { v: '1.2.0', d: '2026-12-24', items: ['新增符號鍵盤：點符號就能寫好一圈，按「下一圈」繼續，會自動算針數', '貼上文字圖解時，會自動認出 R1、第 1 圈、R4-6，並在加入前先預覽', '新增針法資料庫：內建 60 多種針法和符號，包含內半針 BLO、外半針 FLO，都可以編輯，也能新增自己的', '符號圖案可以改選別的，或用手指自己畫', '離開還沒儲存的內容時，可以選「取消、不儲存、儲存」', '新增圖解管理：網址、圖片、PDF、文字圖解，可以連結作品', '新增收藏頁和收藏分類', '新增全站搜尋', '刪除的圖解和針法也可以從設定找回'] },
@@ -280,39 +303,48 @@ var CHANGELOG = [
    history   舊版本（每筆資料保留最近 20 版）
    outbox    等待同步到雲端的資料（同一筆只記一次）
    purged    任何一筆有這個記號＝已永久刪除，只留編號，讓其他裝置也刪除
-   meta      只屬於這台裝置：雲端連線、上次同步的內容、還沒儲存的表單（不同步、不備份）
+   meta      （舊資料庫放在 snapshots）只屬於這台裝置：雲端連線、上次同步的內容、還沒儲存的表單（不同步、不備份）
    snapshots 還原備份前自動留下的副本                                   */
 var DATA = ['works', 'steps', 'counters', 'counterLogs', 'timeLogs', 'patterns', 'stitches', 'favorites', 'files', 'settings'];
 var KEEP_HISTORY = 20;
 
 var DB = (function () {
-  var db = null, mem = null;
+  var db = null, mem = null, opening = null, MN = 'meta', act = [];
+  /* 手機把背景的 APP 凍結前，先放開資料庫，才不會卡住另一個打開的小屋。同步中斷沒關係，下次會重來 */
+  document.addEventListener('freeze', function () { act.forEach(function (a) { if (a.sync) try { a.t.abort(); } catch (e) {} }); if (db) { db.close(); db = null; opening = null; } });
+  /* 不指定版本：直接用裝置上現有的資料庫，不需要等其他分頁關閉就能打開。
+     1.2 以前建立的資料庫沒有 meta，改放在 snapshots，不必升級資料庫。 */
   function open() {
-    return new Promise(function (ok, no) {
+    return opening = opening || new Promise(function (ok, no) {
       if (!window.indexedDB) { no(new Error('此瀏覽器沒有 IndexedDB')); return; }
-      var r = indexedDB.open('crochet_house', 2);
-      r.onupgradeneeded = function () {
-        var d = r.result;
-        d.createObjectStore('meta', { keyPath: 'id' });   // 1.3.0 新增；原本的資料不受影響
-        if (d.objectStoreNames.contains('works')) return;
-        DATA.forEach(function (s) { d.createObjectStore(s, { keyPath: 'id' }); });
+      var made = false, r = indexedDB.open('crochet_house');
+      r.onupgradeneeded = function () {   // 只有第一次使用才會執行
+        var d = r.result; made = true;
+        DATA.concat('meta', 'outbox', 'snapshots').forEach(function (s) { d.createObjectStore(s, { keyPath: 'id' }); });
         d.createObjectStore('history', { keyPath: 'key', autoIncrement: true }).createIndex('ref', 'ref');
-        d.createObjectStore('outbox', { keyPath: 'id' });
-        d.createObjectStore('snapshots', { keyPath: 'id' });
       };
-      r.onsuccess = function () { db = r.result; db.onversionchange = function () { db.close(); }; ok(); };
-      r.onerror = function () { no(r.error); };
-      r.onblocked = function () { $('#page').innerHTML = '<main><p class="note warn" style="margin-top:40px">請先關閉其他打開小屋的分頁或視窗，這裡就會繼續。</p></main>'; };
+      r.onsuccess = first;
+      function first() {
+        var d = r.result;
+        if (made && d.version < 2) { made = false; d.close(); var r2 = indexedDB.open('crochet_house', 2); r2.onsuccess = function () { r = r2; first(); }; r2.onerror = function () { opening = null; no(r2.error); }; return; }   // 新資料庫用版本 2，和 1.3.0 相同
+        db = d; MN = d.objectStoreNames.contains('meta') ? 'meta' : 'snapshots';
+        function gone() { if (db === d) { db = null; opening = null; } }   // 連線被系統關閉時，下次使用會自動重新打開
+        d.onversionchange = function () { d.close(); gone(); }; d.onclose = gone; ok();
+      }
+      r.onerror = function () { opening = null; no(r.error); };
     });
   }
   function useMemory() { mem = {}; DATA.concat('snapshots').forEach(function (s) { mem[s] = {}; }); }
-  function tx(stores, mode, fn) {
-    return new Promise(function (ok, no) {
-      var t = db.transaction(stores, mode), out = { v: undefined };
-      t.oncomplete = function () { ok(out.v); };
-      t.onerror = t.onabort = function () { no(t.error || new Error('資料沒有存成功')); };
+  function tx(stores, mode, fn, again, sync) {
+    function nm(s) { return s === 'meta' ? MN : s; }
+    return (db ? Promise.resolve() : open()).then(function () { return new Promise(function (ok, no) {
+      var real, out = { v: undefined }, t = { objectStore: function (s) { return real.objectStore(nm(s)); } };
+      try { real = db.transaction(stores.map(nm), mode); } catch (e) { if (again || !e || e.name !== 'InvalidStateError') throw e; db = null; opening = null; ok(tx(stores, mode, fn, true, sync)); return; }
+      var me = { t: real, sync: sync }; act.push(me); function end() { act.splice(act.indexOf(me), 1); }
+      real.oncomplete = function () { end(); ok(out.v); };
+      real.onabort = function () { end(); no(real.error || new Error('資料沒有存成功')); };
       fn(t, out);
-    });
+    }); });
   }
   function all(store) {
     if (mem) return Promise.resolve(Object.keys(mem[store]).map(function (k) { return mem[store][k]; }));
@@ -441,9 +473,9 @@ function cleanSettings(raw) {
   return o;
 }
 function setS(key, value) {
-  WR++; S[key] = value; applyTheme(); render(); drawSheet();
+  WR++; pend(1); S[key] = value; applyTheme(); render(); drawSheet();
   saveQ = saveQ.then(function () { return DB.put('settings', { id: key, value: clone(value) }); })
-    .then(tellOthers, function (e) { toast('設定沒有存成功：' + (e.message || e)); });
+    .then(function () { pend(-1); tellOthers(); }, function (e) { pend(-1); FAILN++; toast('設定沒有存成功：' + (e.message || e)); });
   return saveQ;
 }
 function readAll() { return Promise.all([DB.all('settings')].concat(LIVE.map(DB.all))); }
@@ -650,7 +682,7 @@ function renderSettings() {
     '<section class="set"><h2>外觀</h2><div class="list">' + setRow('color', '主題與字體', esc(palette().name) + '、' + MODES[S.theme.mode] + '、' + FONTS[S.theme.font][0], 'theme') + setRow('home', 'APP 名稱', esc(S.appName), 'name') + '</div></section>' +
     '<section class="set"><h2>版面</h2><div class="list">' + setRow('edit', '首頁區塊', S.home.length + ' 個區塊', 'home') + setRow('more', '導覽列', S.nav.map(function (k) { return PAGES[k].n; }).join('、'), 'nav') + setRow('library', '材料庫網址', S.libraryUrl ? '已設定' : '尚未設定', 'library') + '</div></section>' +
     '<section class="set"><h2>作品與計數器</h2><div class="list">' + setRow('works', '作品狀態', S.statuses.length + ' 種狀態', 'statuses') + setRow('stitches', '符號顯示方式', '鍵盤：' + S.keyShow.map(function (k) { return KSHOW[k]; }).join('、'), 'show') + setRow('counter', '計數器設定', CSTYLES[S.counter.style] + '、' + CSIZES[S.counter.size] + '按鈕', 'cset') + setRow('trash', '已刪除的資料', binItems().length ? binItems().length + ' 筆' : '', 'trash') + '</div></section>' +
-    '<section class="set"><h2>資料</h2><div class="list"><button class="li" id="clRow" data-act="sheet" data-v="cloud">' + clRow(cloudState()) + '</button>' + setRow('save', '匯出備份檔', S.backupAt ? '上次匯出：' + when(S.backupAt) : '還沒有匯出過', 'export') + setRow('restore', '還原備份檔', '', 'import') + setRow('disk', '儲存狀態', '', 'storage') + setRow('star', '範例資料', hasSample() ? '目前已載入' : '先看看有作品時的首頁', 'sample') + '</div></section>' +
+    '<section class="set"><h2>資料</h2><div class="list"><button class="li" id="clRow" data-act="sheet" data-v="cloud">' + clRow(cloudState()) + '</button>' + setRow('save', '匯出備份檔', S.backupAt ? '上次匯出：' + when(S.backupAt) : '還沒有匯出過', 'export') + setRow('restore', '還原備份檔', '', 'import') + setRow('disk', '儲存狀態', '', 'storage') + '<button class="li" data-act="find">' + ic('picture') + '<span class="grow nm">找回照片</span>' + ic('next') + '</button>' + setRow('star', '範例資料', hasSample() ? '目前已載入' : '先看看有作品時的首頁', 'sample') + '</div></section>' +
     '<section class="set"><h2>說明</h2><div class="list">' + setRow('book', '使用教學', '', 'help') + setRow('info', '版本與更新紀錄', '版本 ' + VERSION, 'about') + '</div></section></main>';
 }
 function render() {
@@ -761,7 +793,19 @@ function tryClose() {
 function nav(h) { var s = history.state && history.state.sheet, same = location.hash === '#p-' + h; hideSheet(); if (page === 'works') ui.top = window.scrollY; if (s) location.replace('#p-' + h); else location.hash = 'p-' + h; if (same) route(); }
 function hideSheet() { if (sheet && SAVERS[sheet]) dropDraft(); hideLeave(); edited = false; sheet = null; draft = null; drawSheet(); if (lastFocus && lastFocus.isConnected) lastFocus.focus(); }
 var tt = 0;
+/* PEND＝還沒寫進裝置的筆數；太久沒寫完就提醒，離開頁面前也會先問 */
+var PEND = 0, PT = 0, FAILN = 0, BADSAVE = '', SLOW = false;
+function pend(n) { PEND = Math.max(0, PEND + n); clearTimeout(PT); if (PEND) PT = setTimeout(function () { SLOW = true; badBar(); }, 4000); else { SLOW = false; badBar(); } }
+function badBar() {
+  var b = $('#bad'), t = BADSAVE || (SLOW ? '內容還沒存好，請先不要關閉或重新整理。如果一直出現，請關掉其他打開小屋的分頁。' : '');
+  b.innerHTML = t ? '<div class="note warn row" role="alert"><span class="grow">' + esc(t) + '</span>' + (BADSAVE ? '<button class="btn sm" data-act="badOk">知道了</button>' : '') + '</div>' : '';
+}
+window.addEventListener('beforeunload', function (e) { if (PEND) { e.preventDefault(); e.returnValue = ''; } });
 function toast(msg, act, label) {
+  if (PEND && !act && /^已/.test(msg)) { var f = FAILN; saveQ.then(function () { if (f === FAILN) toast2(msg); }); return; }   // 真的寫進裝置後才說「已…」
+  toast2(msg, act, label);
+}
+function toast2(msg, act, label) {
   var t = $('#toast'); t.innerHTML = '<span>' + esc(msg) + '</span>' + (act ? '<button data-act="' + act + '">' + label + '</button>' : '');
   t.className = 'on'; clearTimeout(tt); if (act !== 'reload') tt = setTimeout(function () { t.className = ''; }, act ? 7000 : 3200);
 }
@@ -800,12 +844,14 @@ function workMin(w) { return kids('timeLogs', w).reduce(function (s, t) { return
 function saveRec(store, patch) {
   var now = new Date().toISOString(), list = D[store], i = list.findIndex(function (x) { return x.id === patch.id; });
   var bin = store === 'works' ? D.trash : D.bin[store], n = Object.assign({ deletedAt: '', createdAt: now }, list[i] || bin.find(function (x) { return x.id === patch.id; }), patch, { updatedAt: now });
-  WR++; if (store === 'steps') USED[n.id] = 1;
+  WR++; pend(1); if (store === 'files') UNS[n.id] = 1; if (store === 'steps') USED[n.id] = 1;
   if (i >= 0) list.splice(i, 1);
   if (store === 'stitches') VOC = null;
   if (D.bin[store]) { D.bin[store] = D.bin[store].filter(function (x) { return x.id !== n.id; }); if (n.deletedAt) D.bin[store].push(n); }
   if (n.deletedAt) { if (store === 'works') D.trash.push(n); } else { list.push(n); if (store === 'works') D.trash = D.trash.filter(function (x) { return x.id !== n.id; }); }
-  saveQ = saveQ.then(function () { return DB.put(store, patch); }).then(tellOthers).catch(function (e) { toast('沒有存成功：' + (e.message || e)); return load().then(render); });
+  saveQ = saveQ.then(function () { return DB.put(store, patch); })
+    .then(function () { pend(-1); delete UNS[n.id]; phPaint(); tellOthers(); }, function (e) { pend(-1); FAILN++; delete UNS[n.id]; BADSAVE = '剛才的' + (store === 'files' ? '照片或 PDF' : '修改') + '沒有存進手機，請重新加一次。原因：' + (e.message || e); badBar(); return load().then(render); });
+  if (store === 'files' && n.workId && !n.deletedAt && (work(n.workId) || {}).sample) saveRec('works', { id: n.workId, sample: false });
   return n;
 }
 function softDelete(store, id, msg) {
@@ -848,7 +894,7 @@ function gotPhotos(e) {
   var fs = [].slice.call(e.target.files), fn = PICK, mx = PICKMAX; if (!fs.length || !fn) return;
   toast('照片處理中…');
   fs.reduce(function (p, f) { return p.then(function (a) { return shrink(f, mx).then(function (o) { a.push(Object.assign({ id: uid(), name: f.name || '照片' }, o)); return a; }, function (er) { a.err = er; return a; }); }); }, Promise.resolve([]))
-    .then(function (a) { if (a.length) fn(a); if (a.err) fail(a.err); else $('#toast').className = ''; });
+    .then(function (a) { if (a.length) fn(a); if (a.err) fail(a.err); else if ($('#toast').textContent.indexOf('照片處理中') === 0) $('#toast').className = ''; });
 }
 
 /* 作品列表 */
@@ -916,7 +962,18 @@ function timeBody(w) {
     l.slice(0, all ? undefined : 3).map(function (t) { return '<button class="li" data-act="editTime" data-v="' + esc(t.id) + '"><span class="grow">' + esc(t.date) + '</span>' + hm(t.minutes) + ic('next') + '</button>'; }).join('') +
     '<div class="li wrap"><button class="btn" data-act="editTime" data-v="">' + ic('plus') + '自己填時間</button>' + (l.length > 3 ? '<button class="btn" data-act="allLogs">' + (all ? '收起' : '看全部 ' + l.length + ' 筆') + '</button>' : '') + '</div></div>';
 }
-function photoBody(w) {
+var UNS = {};   // 還沒寫進裝置的照片
+function phState(w) {
+  var ps = photosOf(w); if (!ps.length) return '選好照片就會自動儲存，不用再按儲存。';
+  var u = ps.filter(function (p) { return UNS[p.id]; }).length; if (u) return '正在儲存 ' + u + ' 張照片，請先不要關閉…';
+  if (DB.isMemory()) return '這個瀏覽器不能儲存照片。';
+  if (!CL) return '✓ ' + ps.length + ' 張照片都已存在這台裝置。';
+  var n = ps.filter(function (p) { var m = META['files:' + p.id]; return !m || !m.up; }).length;
+  return n ? '✓ 已存在這台裝置，還有 ' + n + ' 張等待上傳雲端。' : '✓ ' + ps.length + ' 張照片都已存好，也同步到雲端。';
+}
+function phPaint() { var e = $('#phSt'), w = page === 'work' && work(arg); if (e && w) e.textContent = phState(w); }
+function photoBody(w) { return photoList(w) + '<p class="small muted" id="phSt" role="status">' + phState(w) + '</p>'; }
+function photoList(w) {
   var ps = photosOf(w), has = Object.keys(GROUPS).filter(function (g) { return ps.some(function (p) { return p.group === g; }); });
   return has.length ? has.map(function (g) { return '<h3>' + GROUPS[g] + '</h3><div class="photos">' + ps.filter(function (p) { return p.group === g; }).map(function (p) { return '<button data-act="photo" data-v="' + p.id + '">' + img(p) + '</button>'; }).join('') + '</div>'; }).join('') :
     '<div class="empty">' + ball(1, 'sleep') + '<p>還沒有照片。</p></div>';
@@ -999,11 +1056,11 @@ Object.assign(SHEETS, {
       (histId() ? '<p><button class="btn sm" data-act="hist" data-s="' + (draft.c && !draft.w ? 'counterLogs' : 'steps') + '" data-v="' + esc(histId()) + '">' + ic('undo') + '以前的版本</button></p>' : '') + '<div class="act">' + (draft.step && draft.id ? '<button class="btn bad" data-act="delStep">刪除</button>' : '') + '<button class="btn pri" data-act="saveRecord">儲存</button></div>';
   }],
   time: ['製作時間', function () { return fInput('date', '日期', 'date') + '<div class="cols two">' + fInput('h', '小時', 'number', 'min="0" max="99" inputmode="numeric" placeholder="0"') + fInput('m', '分鐘', 'number', 'min="0" max="59" inputmode="numeric" placeholder="0"') + '</div><div class="act">' + (draft.id ? '<button class="btn bad" data-act="delTime">刪除</button>' : '') + '<button class="btn pri" data-act="saveTime">儲存</button></div>'; }],
-  addPhoto: ['加照片', function () { return '<h3>這些照片是</h3>' + fSeg('group', GROUPS) + '<div class="act"><button class="btn" data-act="shoot" data-v="1">' + ic('camera') + '拍照</button><button class="btn pri" data-act="shoot">' + ic('picture') + '從相簿選</button></div><p class="small muted" style="margin-top:12px">照片會先縮小再儲存，原本的照片不會改變。</p>'; }],
+  addPhoto: ['加照片', function () { return '<h3>這些照片是</h3>' + fSeg('group', GROUPS) + '<div class="act"><button class="btn" data-act="shoot" data-v="1">' + ic('camera') + '拍照</button><button class="btn pri" data-act="shoot">' + ic('picture') + '從相簿選</button></div><p class="note" style="margin-top:12px">選好就會自動儲存，不用再按儲存。</p><p class="small muted">照片會先縮小再儲存，相簿裡的照片不會改變。</p>'; }],
   photo: ['照片', function () {
     var f = D.files.find(function (x) { return x.id === draft.id; }); if (!f) return '<p>這張照片已經刪除。</p>';
     var w = f.group && work(f.workId);
-    return '<div class="one zm" data-act="zoom">' + img(f, true) + '</div>' + (f.blob ? '<p class="small muted" style="text-align:center">點圖片可以放大</p>' : '<p class="note row"><span class="grow">現在顯示的是縮圖，原圖還沒下載到這台。</span><button class="btn" data-act="getPhoto" data-v="' + esc(f.id) + '">下載原圖</button></p>') + (w ? '<h3>分類</h3>' + '<div class="seg">' + Object.keys(GROUPS).map(function (g) { return '<button data-act="regroup" data-v="' + g + '" aria-pressed="' + (f.group === g) + '">' + GROUPS[g] + '</button>'; }).join('') + '</div><div class="act"><button class="btn bad" data-act="delPhoto">刪除</button><button class="btn pri" data-act="setCover"' + (w.coverId === f.id ? ' disabled' : '') + '>' + (w.coverId === f.id ? '目前的封面' : '設為封面') + '</button></div>' : '');
+    return '<div class="one zm" data-act="zoom">' + img(f, true) + '</div>' + (f.blob ? '<p class="small muted" style="text-align:center">點圖片可以放大</p>' : '<p class="note row"><span class="grow" role="status">' + (DLE[f.id] ? '原圖還沒下載：' + esc(DLE[f.id]) : '正在下載原圖…') + '</span>' + (DLE[f.id] ? '<button class="btn" data-act="getPhoto" data-v="' + esc(f.id) + '">再試一次</button>' : '') + '</p>') + (w ? '<h3>分類</h3>' + '<div class="seg">' + Object.keys(GROUPS).map(function (g) { return '<button data-act="regroup" data-v="' + g + '" aria-pressed="' + (f.group === g) + '">' + GROUPS[g] + '</button>'; }).join('') + '</div><div class="act"><button class="btn bad" data-act="delPhoto">刪除</button><button class="btn pri" data-act="setCover"' + (w.coverId === f.id ? ' disabled' : '') + '>' + (w.coverId === f.id ? '目前的封面' : '設為封面') + '</button></div>' : '');
   }],
   filter: ['篩選與排序', function () {
     function pick(k, t, l) { return l.length ? '<h3>' + t + '</h3><div class="chips in">' + l.map(function (v) { return '<button class="chip" data-act="fpick" data-k="' + k + '" data-v="' + esc(v) + '" aria-pressed="' + (ui[k] === v) + '">' + esc(v) + '</button>'; }).join('') + '</div>' : ''; }
@@ -1297,7 +1354,7 @@ function filesOf(x) { return (x.fileIds || []).map(function (i) { return D.files
 function isPdf(f) { return f.type === 'application/pdf'; }
 function fFiles(pdf) {
   return '<div class="f"><span>' + (pdf ? '圖片或 PDF' : '照片') + '</span>' + (draft.files.length ? '<div class="photos">' + draft.files.map(function (f, i) { return '<div class="ph">' + (isPdf(f) ? '<div class="pdf">' + ic('patterns') + '<span class="small">' + esc(f.name) + '</span></div>' : img(f)) + '<button class="ib" data-act="fdel" data-i="' + i + '" aria-label="移除' + esc(f.name) + '">' + ic('x') + '</button></div>'; }).join('') + '</div>' : '') +
-    '<div class="row" style="margin-top:8px"><button class="btn sm" data-act="fadd" data-v="cam">' + ic('camera') + '拍照</button><button class="btn sm" data-act="fadd" data-v="pic">' + ic('picture') + '選照片</button>' + (pdf ? '<button class="btn sm" data-act="fadd" data-v="pdf">' + ic('patterns') + '選 PDF</button>' : '') + '</div></div>';
+    '<div class="row" style="margin-top:8px"><button class="btn sm" data-act="fadd" data-v="cam">' + ic('camera') + '拍照</button><button class="btn sm" data-act="fadd" data-v="pic">' + ic('picture') + '選照片</button>' + (pdf ? '<button class="btn sm" data-act="fadd" data-v="pdf">' + ic('patterns') + '選 PDF</button>' : '') + '</div><p class="small muted" style="margin:8px 0 0">選好後，要按下面的「儲存」才會存起來。</p></div>';
 }
 function saveFiles(old) {   // 把表單裡新加的附件存起來，移除的先標記刪除
   var ids = draft.files.map(function (f) { return f.id; });
@@ -1574,7 +1631,7 @@ Object.assign(ACT, {
   delTime: function () { var id = draft.id; closeSheet(); remove('timeLogs', id, '已刪除這筆時間'); },
   addPhoto: function () { form({ group: isDone(work(arg)) ? 'done' : 'process' }); openSheet('addPhoto'); },
   shoot: function (el) { var id = arg, g = draft.f.group; pickPhoto(el.dataset.v, function (a) { a.forEach(function (f) { saveRec('files', Object.assign(f, { workId: id, group: g })); }); if (sheet === 'addPhoto') closeSheet(); render(); toast('已加入 ' + a.length + ' 張照片'); }); },
-  photo: function (el) { form({}, el.dataset.v); openSheet('photo'); },
+  photo: function (el) { form({}, el.dataset.v); openSheet('photo'); wantPhoto(); },
   regroup: function (el) { saveRec('files', { id: draft.id, group: el.dataset.v }); render(); drawSheet(); },
   setCover: function () { var f = D.files.find(function (x) { return x.id === draft.id; }); saveRec('works', { id: f.workId, coverId: f.id }); closeSheet(); render(); toast('已換封面'); },
   delPhoto: function () { var id = draft.id; ask('刪除這張照片？', '刪除後，畫面下方會出現「復原」，可以馬上找回。', '刪除照片', function () { closeSheet(); remove('files', id, '已刪除照片'); }); },
@@ -2011,7 +2068,7 @@ function api(action, body, ms) {
 }
 function mput(rec) { return DB.tx(['meta'], 'readwrite', function (t) { t.objectStore('meta').put(rec); }); }
 function mdel(id) { return DB.tx(['meta'], 'readwrite', function (t) { t.objectStore('meta').delete(id); }); }
-function loadMeta() { return DB.isMemory() ? Promise.resolve() : DB.all('meta').then(function (l) { var o = {}; CL = null; l.forEach(function (x) { if (x.id === 'cloud') CL = x; else if (x.id !== 'draft') o[x.id] = x; }); META = o; STALE = false; }); }
+function loadMeta() { return DB.isMemory() ? Promise.resolve() : DB.all('meta').then(function (l) { var o = {}; CL = null; l.forEach(function (x) { if (x.id === 'cloud') CL = x; else if (x.id !== 'draft' && x.id !== 'before-restore') o[x.id] = x; }); META = o; STALE = false; }); }
 function deviceName() { var u = navigator.userAgent, k = /iPad/.test(u) || (isIOS && navigator.maxTouchPoints > 1 && !/iPhone/.test(u)) ? 'iPad' : /iPhone/.test(u) ? 'iPhone' : /Android/.test(u) ? (/Mobile/.test(u) ? 'Android 手機' : 'Android 平板') : /Windows/.test(u) ? 'Windows 電腦' : /Mac/.test(u) ? 'Mac 電腦' : '電腦'; return k + '（' + (/Edg\//.test(u) ? 'Edge' : /SamsungBrowser/.test(u) ? '三星瀏覽器' : /Chrome\//.test(u) ? 'Chrome' : /Firefox/.test(u) ? 'Firefox' : 'Safari') + '）'; }
 function gsUrl(u) { u = String(u || '').trim(); return /^https:\/\/script\.google\.com\/(a\/[^\/]+\/)?macros\/s\/[\w-]+\/exec$/.test(u) ? u : ''; }
 
@@ -2020,7 +2077,7 @@ var KT = 0, K0 = 0;
 function kick() { if (!CL || SY.run === 'x') return; var n = Date.now(); if (!K0) K0 = n; clearTimeout(KT); KT = setTimeout(syncNow, Math.max(200, Math.min(4000, K0 + 20000 - n))); cloudPaint(); }
 function syncNow() {
   clearTimeout(KT); K0 = 0;
-  if (!CL || DB.isMemory() || framed) return Promise.resolve();
+  if (!CL || DB.isMemory() || framed || document.visibilityState === 'hidden') return Promise.resolve();
   if (SY.run) { SY.again = true; return SY.p; }
   if (CL.out) return Promise.resolve();
   if (!navigator.onLine) { cloudPaint(); return Promise.resolve(); }
@@ -2052,13 +2109,13 @@ function doSync() {
       });
     });
   }
-  return round().then(fixRows).then(function (n) { return n ? round() : null; }).then(upFiles).then(getThumbs).then(function () { CL.at = new Date().toISOString(); return mput(CL); });
+  return round().then(fixRows).then(function (n) { return n ? round() : null; }).then(function () { return upFiles().then(function () { return null; }, function (e) { return e; }).then(function (e) { return getThumbs().then(function () { if (e) throw e; }); }); }).then(function () { CL.at = new Date().toISOString(); return mput(CL); });
 }
 /* 後台換了一份新的試算表：把這台的資料重新送一次，不會刪除任何東西 */
 function resetMeta(db) {
   return saveQ.then(function () { return DB.tx(DATA.concat('meta', 'outbox'), 'readwrite', function (t) {
     var m = t.objectStore('meta'), now = new Date().toISOString();
-    m.openCursor().onsuccess = function (e) { var c = e.target.result; if (!c) return; if (c.key !== 'cloud' && c.key !== 'draft') c.delete(); c.continue(); };
+    m.openCursor().onsuccess = function (e) { var c = e.target.result; if (!c) return; if (c.key !== 'cloud' && c.key !== 'draft' && c.key !== 'before-restore') c.delete(); c.continue(); };
     CL.db = db; CL.cursor = 0; m.put(CL); META = {};
     DATA.forEach(function (s) { t.objectStore(s).getAllKeys().onsuccess = function (e) { e.target.result.forEach(function (id) { t.objectStore('outbox').put({ id: s + ':' + id, store: s, recId: id, at: now }); }); }; });
   }); });
@@ -2066,7 +2123,7 @@ function resetMeta(db) {
 /* 挑出要送的修改。送出前先記下修改編號，沒收到回覆時重送也不會被當成別人的修改 */
 function batch() {
   var out = [], sm = samplesNow(), size = 0;
-  return DB.tx(DATA.concat('meta', 'outbox'), 'readwrite', function (t) {
+  return DB.tx(DATA.concat('meta', 'outbox'), 'readwrite', function (t) {   // 同步用
     var ob = t.objectStore('outbox');
     ob.getAll().onsuccess = function (e) {
       e.target.result.forEach(function (o) {
@@ -2091,7 +2148,7 @@ function batch() {
         };
       });
     };
-  }).then(function () { return out; });
+  }, false, true).then(function () { return out; });
 }
 function recName(store, r) {
   if (store === 'settings') return r.id;
@@ -2129,7 +2186,7 @@ function absorb(ch, r) {
         };
       });
       ms.put(next);
-    }).then(function () { CL = next; Object.assign(META, up); });
+    }, false, true).then(function () { CL = next; Object.assign(META, up); });
   });
   var q = saveQ; saveQ = saveQ.catch(function () { STALE = true; });
   return q.then(r.list.length ? settle : null);
@@ -2139,7 +2196,7 @@ function settle() { var n = WR; return saveQ.then(readAll).then(function (r) { i
 var LATER = false;
 function softRender() {
   var a = document.activeElement; if (a && a.closest && a.closest('#page') && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) { LATER = true; return; }
-  LATER = false; var y = window.scrollY; if ((page === 'work' && !work(arg)) || !sheet || draft || !/^(cloud|conf|trash)$/.test(sheet)) render(); else { render(); drawSheet(); } window.scrollTo(0, y);
+  LATER = false; var y = window.scrollY; if ((page === 'work' && !work(arg)) || !sheet || draft || !/^(cloud|conf|trash)$/.test(sheet)) render(); else { render(); drawSheet(); } if (sheet === 'photo' && draft && D.files.some(function (f) { return f.id === draft.id; })) drawSheet(); window.scrollTo(0, y);
 }
 document.addEventListener('focusout', function () { if (LATER) setTimeout(softRender, 60); });
 /* 兩台裝置離線時都新增了同一圈：內容一樣就留一筆，不一樣就排在後面，兩筆都保留 */
@@ -2180,6 +2237,14 @@ function putBlob(id, o) {   // 只存附件內容，不算修改
   var f = D.files.find(function (x) { return x.id === id; }); if (f) Object.assign(f, o); return saveQ;
 }
 function unb64(s, type) { return urlToBlob('data:' + type + ';base64,' + s); }
+var DLE = {};
+/* 打開照片時自動下載原圖 */
+function wantPhoto() {
+  var id = draft && draft.id, f = D.files.find(function (x) { return x.id === id; }); if (sheet !== 'photo' || !f || f.blob) return Promise.resolve();
+  function done(e) { if (e) DLE[id] = e.message || String(e); else delete DLE[id]; if (sheet === 'photo' && draft && draft.id === id) drawSheet(); if (!e) softRender(); }
+  if (DLE[id]) return Promise.resolve();
+  return needFile(id).then(function () { done(); }, done);
+}
 function getThumbs() {
   var l = D.files.filter(function (f) { var m = META['files:' + f.id]; return !f.thumb && !f.blob && m && m.th && !f.nothumb; }).map(function (f) { return f.id; });
   function next() { var a = l.splice(0, 12); if (!a.length) return; return api('getThumbs', { ids: a }).then(function (r) { r.forEach(function (x) { if (x.data) putBlob(x.id, { thumb: unb64(x.data, 'image/jpeg') }); }); softRender(); }).then(next); }
@@ -2213,6 +2278,7 @@ function cloudState() {
 }
 function cloudBtn() { if (!CL) return ''; var s = cloudState(); return '<button class="ib cl ' + s.c + '" data-act="sheet" data-v="cloud" aria-label="雲端同步：' + s.t + '">' + ic(s.i) + '</button>'; }
 function cloudPaint() {
+  phPaint();
   [].forEach.call(document.querySelectorAll('.ib.cl'), function (b) { b.outerHTML = cloudBtn(); });
   var s = cloudState(), r = $('#clRow'); if (r) r.innerHTML = clRow(s); if (sheet === 'cloud' && $('#clBox')) $('#clBox').innerHTML = clBox(s);
   var n = $('#clNote'); if (n) n.outerHTML = cloudNote();
@@ -2308,7 +2374,7 @@ Object.assign(ACT, {
     saveRec(c.store, Object.assign({ deletedAt: '' }, rec)); draft = null; render(); if (confs().length) drawSheet(true); else { closeSheet(); toast('已處理好，會同步到其他裝置'); }
   },
   openPdf: function (el) { var f = D.files.find(function (x) { return x.id === el.dataset.v; }); el.disabled = true; toast('正在下載「' + f.name + '」…'); return needFile(f.id).then(function () { render(); drawSheet(); toast('下載好了，再按一次就能打開'); }).catch(function (e) { el.disabled = false; fail(e); }); },
-  getPhoto: function (el) { var id = el.dataset.v; el.disabled = true; return needFile(id).then(function () { render(); drawSheet(); }).catch(function (e) { el.disabled = false; fail(e); }); }
+  getPhoto: function (el) { delete DLE[el.dataset.v]; drawSheet(); return wantPhoto(); }
 });
 SAVERS.conf = undefined;
 function readLink(t) { var m = /#link=([\w-]+)\s*$/.exec(t); if (!m) return null; try { var j = JSON.parse(atob(m[1].replace(/-/g, '+').replace(/_/g, '/'))); return gsUrl(j.u) && /^[A-Z0-9]{8,24}$/.test(j.c) ? { url: j.u, code: j.c, invited: true } : null; } catch (e) { return null; } }
@@ -2317,12 +2383,45 @@ function takeLink() {
   if (location.hash.indexOf('#link=') !== 0) return false; CLNEW = readLink(location.hash) || CLNEW;
   history.replaceState(null, '', location.pathname + '#p-home'); return true;
 }
+/* 在範例作品裡加了照片，就當成自己的作品：會同步，清除範例時也會保留 */
+function keepSamples() { D.works.forEach(function (w) { if (w.sample && D.files.some(function (f) { return f.workId === w.id; })) saveRec('works', { id: w.id, sample: false }); }); }
+var FD = {};
+/* 直接從資料庫找出「有內容、但現在沒有任何地方顯示」的附件；也看還原前留下的副本 */
+function findFiles() {
+  return saveQ.then(function () { return Promise.all([DB.all('files'), DB.all('snapshots')]); }).then(function (r) {
+    var used = {}, seen = {}, out = [], sum = { all: 0, blob: 0 };
+    D.files.forEach(function (f) { if (f.group && work(f.workId)) used[f.id] = 1; });
+    D.patterns.concat(D.stitches).forEach(function (x) { (x.fileIds || []).forEach(function (i) { used[i] = 1; }); }); D.steps.concat(D.counterLogs).forEach(function (x) { if (x.fileId) used[x.fileId] = 1; });
+    function look(f, why) { if (!f || seen[f.id] || !(f.blob instanceof Blob || f.thumb instanceof Blob) || (used[f.id] && D.files.some(function (x) { return x.id === f.id; }))) return; seen[f.id] = 1; out.push({ f: f, why: why || (f.deletedAt ? '已刪除' : D.trash.some(function (w) { return w.id === f.workId; }) ? '作品已刪除' : '找不到原本的作品或位置') }); }
+    r[0].forEach(function (f) { if (!f.purged) { sum.all++; if (f.blob) sum.blob++; } look(f); });
+    r[1].forEach(function (x) { if (x.id === 'before-restore') ((x.data || {}).files || []).forEach(function (f) { look(f, '還原備份前的副本'); }); });
+    FD = { list: out, sum: sum };
+  });
+}
+SHEETS.find = ['找回照片', function () {
+  if (FD.err) return '<p class="note warn">' + esc(FD.err) + '</p>'; if (!FD.list) return '<p class="muted">正在找…</p>';
+  var on = D.files.filter(function (f) { return f.blob; }).length, cl = missing().length;
+  return '<p>這台裝置存有 ' + FD.sum.blob + ' 份照片與 PDF' + (cl ? '，另外 ' + cl + ' 份在雲端還沒下載' : '') + '。</p>' + (FD.list.length ? '<h3>有 ' + FD.list.length + ' 份目前沒有顯示</h3><div class="list lost2">' + FD.list.map(function (x, i) { return '<div class="li"><span class="sw">' + (isPdf(x.f) ? ic('patterns') : img(x.f)) + '</span><span class="grow"><span class="nm">' + esc(x.f.name || '照片') + '</span><br><span class="small muted">' + when(x.f.createdAt) + '・' + x.why + '</span></span><button class="btn sm" data-act="findBack" data-i="' + i + '">放回</button></div>'; }).join('') + '</div>' : '<p class="note">沒有找到其他照片。如果照片不在這裡，表示它沒有寫進這台裝置，請從手機相簿重新加入。</p>');
+}];
+SHEETS.findTo = ['放進哪件作品？', function () { return D.works.length ? '<div class="list">' + D.works.slice().sort(byNew('updatedAt')).map(function (w) { return '<button class="li" data-act="findPut" data-v="' + esc(w.id) + '"><span class="grow nm">' + esc(w.name) + '</span>' + ic('next') + '</button>'; }).join('') + '</div>' : '<p>請先新增一件作品，再把照片放進去。</p>'; }];
+Object.assign(ACT, {
+  badOk: function () { BADSAVE = ''; badBar(); },
+  find: function () { FD = {}; openSheet('find'); return findFiles().catch(function (e) { FD.err = e.message || String(e); }).then(function () { if (sheet === 'find') drawSheet(); }); },
+  findBack: function (el) { FD.pick = FD.list[+el.dataset.i].f; if (isPdf(FD.pick)) { var id = uid(); saveRec('files', Object.assign({}, FD.pick, { deletedAt: '', workId: '', group: '' })); saveRec('patterns', { id: id, name: FD.pick.name || '找回的 PDF', category: '', url: '', text: '', note: '', fileIds: [FD.pick.id], workIds: [], fav: false }); toast('已放回圖解'); render(); ACT.find(); return; } openSheet('findTo'); },
+  findPut: function (el) { saveRec('files', Object.assign({}, FD.pick, { workId: el.dataset.v, group: FD.pick.group || 'process', deletedAt: '' })); render(); toast('已放回作品'); ACT.find(); }
+});
+var POLL = 0;
 function startCloud() {
   if (DB.isMemory()) return;
   window.addEventListener('online', function () { cloudPaint(); syncNow(); }); window.addEventListener('offline', cloudPaint);
-  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') syncNow(); else if (SY.wait || K0) syncNow(); });
-  setInterval(function () { if (document.visibilityState === 'visible') syncNow(); }, 120000);
-  countWait().then(cloudPaint).then(purgeOld).then(syncNow).catch(function () {});
+  /* 切回小屋時馬上檢查；使用中每 15 秒、5 分鐘沒有操作後每 60 秒檢查一次，畫面關著時不檢查 */
+  function back() { used = Date.now(); if (Date.now() - POLL > 2000) poll(true); }
+  function poll(now) { POLL = Date.now(); if (document.visibilityState === 'visible' && !SY.run && (now || !(SY.fail > 1))) syncNow(); }
+  var used = Date.now(); ['pointerdown', 'keydown'].forEach(function (k) { document.addEventListener(k, function () { used = Date.now(); }, { passive: true, capture: true }); });
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') back(); });
+  window.addEventListener('pageshow', back); window.addEventListener('focus', back);
+  setInterval(function () { if (Date.now() - POLL >= (Date.now() - used < 300000 ? 14500 : 59500)) poll(); }, 5000);
+  keepSamples(); countWait().then(cloudPaint).then(purgeOld).then(syncNow).catch(function () {});
 }
 
 /* ---------- 10B 回收桶、以前的版本、還沒儲存的內容 ---------- */
@@ -2412,14 +2511,17 @@ function startSW() {
   navigator.serviceWorker.addEventListener('controllerchange', function () { if (had) toast('有新版本可以使用', 'reload', '更新'); had = true; });
   navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(function () {});
 }
-DB.open().catch(function () { DB.useMemory(); }).then(load).then(loadSnap).then(loadMeta).then(findLost).then(function () {
+BOOT.step = '打開資料';
+DB.open().catch(function (e) { if (window.indexedDB && !framed && !(e && e.name === 'SecurityError')) throw e; BOOT.err = String(e && e.message || e); DB.useMemory(); })   // 資料庫暫時打不開時不能裝作是空的小屋
+  .then(function () { BOOT.step = '讀取資料'; return load(); }).then(loadSnap).then(loadMeta).then(findLost).then(function () {
+  BOOT.step = '顯示畫面';
   var link = takeLink();
   window.addEventListener('hashchange', route);
   if (darkMq.addEventListener) darkMq.addEventListener('change', applyTheme);
   if (channel) channel.onmessage = function () { STALE = true; saveQ.then(function () { return STALE ? loadMeta() : null; }).then(function () { return draft ? load() : refresh(); }).catch(function () {}); };
   if (S.look < 2) { DB.put('settings', { id: 'theme', value: clone(S.theme) }); DB.put('settings', { id: 'look', value: 2 }); S.look = 2; }
-  route(); startSW(); readInfo(); startCloud(); if (link && CLNEW) openSheet('cloud');
-}).catch(function (e) { $('#page').innerHTML = '<main><p class="note warn" style="margin-top:40px">資料讀取失敗，請重新整理。資料沒有被刪除。<br><span class="small">' + esc(e && e.message) + '</span></p></main>'; });
+  route(); BOOT.ok = true; startSW(); readInfo(); startCloud(); if (link && CLNEW) openSheet('cloud');
+}).catch(function (e) { BOOT.err = String(e && e.message || e); BOOT.ok = false; BOOT.show(); startSW(); });
 </script>
 </body>
 </html>
