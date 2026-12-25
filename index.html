@@ -401,6 +401,7 @@ html.locked,html.locked body{overflow:hidden!important}html.locked #app,html.loc
 @media(min-width:700px){.penb{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:20px;align-items:center}.penb #draw{margin:6px 0}.pent .chips{grid-template-columns:1fr 1fr}}
 /* 每件預計用量 */
 .pel{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.pel .sw{flex:none}.peq{display:flex;align-items:center;gap:6px;flex:none}.peq input{width:88px;min-height:46px;border:1px solid var(--line);border-radius:16px;padding:6px 10px;background:var(--card);color:var(--text);font:inherit;text-align:right}.peq input:disabled{opacity:.5}.peq span{min-width:1.5em}
+.peq select{width:82px;flex:none;min-height:46px;padding:6px 26px 6px 12px;background-position:calc(100% - 16px) 55%,calc(100% - 9px) 55%;text-overflow:clip}.peq [data-pl],.peq:has(select) input{width:80px}.lenb{margin-top:6px}.ptime{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px}.lens{display:flex;margin:14px 0;align-items:center;gap:8px;flex-wrap:wrap}.lens input{width:96px;flex:1 1 80px}.lens select{width:auto;flex:none;min-height:50px}.lens input{min-height:50px;border:1px solid var(--line);border-radius:16px;padding:6px 12px;background:var(--card);color:var(--text);font:inherit}
 .pel.hot { background: var(--soft); border-radius: 14px; box-shadow: 0 0 0 6px var(--soft); }
 .cdot{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--c);font:700 .8rem/1 system-ui,sans-serif;font-style:normal;box-shadow:0 0 0 1px color-mix(in srgb,var(--text) 35%,transparent);flex:none;vertical-align:middle}
 .cdots{display:inline-flex;gap:3px;margin:0 6px;vertical-align:middle;flex:none}.cdb{border:0;background:none;padding:8px 4px;margin:-8px 0;min-height:40px;vertical-align:middle}
@@ -458,6 +459,13 @@ html.locked,html.locked body{overflow:hidden!important}html.locked #app,html.loc
 @media(orientation:portrait),(max-width:699px){.gx-go>div{display:contents}.gx-go>.gx-over{display:block;order:9}.gx-ed{display:grid;gap:12px}.gx-cr .gx-edit{height:min(50dvh,640px)}}
 .gxim{width:100%;height:100%;object-fit:contain;image-rendering:pixelated;padding:3px}
 @media(max-width:699px){.gx-ed .gx-edit{height:min(46dvh,640px)}}
+.cwb{margin:14px 0}.cwb h3{margin-top:0}.cwo{padding:10px 14px 14px;border-top:1px solid var(--line)}.cdot.s{width:14px;height:14px;min-width:14px;margin-right:6px}
+.pbw{display:flex;align-items:center;gap:6px;min-width:0}.pbw .pbar{flex:1 1 auto;min-width:0;margin-right:0}.pbw .ib{flex:none;background:var(--soft);margin-bottom:8px}
+.cnow{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px 8px;min-height:44px;margin:8px 8px 4px 0;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--text);text-align:left;font-size:1rem;font-weight:400}.cnow.none{border-style:dashed;border-radius:18px;font-size:.9375rem}.cnow.none .ico{width:20px;height:20px;flex:none}.cnow.none span{flex:1}
+.txtools{gap:8px;margin-top:12px}.li>.txtools{margin:0;width:100%}.txtools .btn{flex:1 0 auto}.ptext .tnote{margin-top:8px}
+.hmin{display:flex;align-items:center;gap:10px;min-height:48px}.hmin .grow{min-width:0}.htog{margin-left:auto;background:var(--soft)}.hmin .htog{margin-left:0}.wall{align-items:center;gap:10px}.wall b{margin-left:auto}.wall .htog{margin:-8px 0}@media(max-width:480px){.hmin .hbar{visibility:hidden}}
+.ctip.chg{background:none;padding:0}.ctip.chg>div:first-child{width:100%}.ctip.chg>div>div+div{padding:6px 12px 0}.cchg{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.125rem;padding:10px 12px;border-radius:16px;background:var(--card);border:3px solid var(--c);outline:1px solid var(--muted);color:var(--text);animation:cchg .5s ease-out 2}.cchg .ico{flex:none}@keyframes cchg{50%{transform:scale(1.03)}}@media(prefers-reduced-motion:reduce){.cchg{animation:none}}
+.sheet{scroll-padding-bottom:96px}
 </style>
 </head>
 <body>
@@ -501,8 +509,9 @@ setTimeout(function () { BOOT.show(); }, 8000);
 BOOT.step = '準備畫面';
 
 /* ---------- 1 版本與更新紀錄 ---------- */
-var VERSION = '1.15.0';
+var VERSION = '1.16.0';
 var CHANGELOG = [
+  { v: '1.16.0', d: '2026-12-25', items: ['從圖片、PDF、文字帶入做法時，會認出寫在上面的顏色，自動標到圈數，或標在同一圈裡', '名稱接近的顏色會對應到作品裡的線，加入前可以檢查和更改', '看不出是哪幾針的顏色會照原文留著，並告訴你是哪幾圈', '已經加入的做法，可以在「換色」按「認出做法裡寫的顏色」再認一次，自己標過的不會被改掉', '三種看法和文字部位，都會一直顯示現在用什麼顏色；只加了顏色、還沒選圈數時會提醒', '按完成進到要換線的那一圈，會用明顯的框提醒要換成什麼顏色', '文字部位（例如鬍子）也能看著圖解鉤，下面多了編輯、換色、加做法，也能改成圈數或行數', '改部位名稱更好找：再點一次已選的部位，或按右邊固定的鉛筆', '已經存好的部位名稱、說明和做法，可以一次轉成繁體，轉之前先列給你看', '作品頁最上面的封面、進度條和按鈕可以收起或打開，每台裝置各自記住', '換色、編輯顏色、連結圖解、篩選、備註等 11 個畫面，「完成」「儲存」固定在下方，不用捲到最底', '只有文字說明的部位也能計時，可以開始、暫停、停止', '預計用量和實際用量可以用公分、公尺填，會顯示大約幾克。材料庫沒寫長度的線，看標籤填一次就好'] },
   { v: '1.15.0', d: '2026-12-25', items: ['格子色圖新增「估要用多少線」：先試鉤一小塊，填鉤了幾顆或幾針、用掉幾公克或幾公分，就會估出整張和每種顏色大約要用多少', '填了線標的公克和公尺，會同時顯示重量和長度，也會算要準備幾捲', '可以加上線頭和備用。這是估計，不會動到材料庫的庫存和預計用量', '新增作品時可以選「也在材料庫建一個專案」，名稱、件數一起帶過去，並自動連起來', '已經有的作品，在「材料」按「在材料庫建專案」就能補建；之後選的材料也能加進專案', '建專案和加材料都不會扣庫存，重送或換裝置送也只會有一個專案（要先更新材料庫後台）', '修正：格子色圖「從哪些分類找線」選好後，重開小屋會忘記'] },
   { v: '1.14.0', d: '2026-12-25', items: ['新增格子色圖：把像素圖、有格線的圖或照片變成格子，照著顏色換線鉤出圖案', '會自動算幾格、幾種顏色，四周的背景可以選要鉤或不鉤，也能自己畫一張', '四種鉤法：短針來回、一圈一圈、對角線（毯子）、豆豆針（鼓起來的）', '跟著鉤時只亮現在這一排，告訴你鉤幾針、接著換什麼顏色、什麼時候換線；可以退一段或退一格', '可以一格一格改、整塊換、整個顏色換，做成圖之後也能拉框裁切，也能從材料庫的毛線照片吸顏色，或自動配出最接近的線', '連結作品後，按「這段好了」會自動計時；每件作品、每一件各自記住鉤到哪裡', '格子圖收在「圖解」裡，會一起同步、備份，刪除後可以找回'] },
   { v: '1.13.0', d: '2026-12-25', items: ['計時設定多一個選項：一個部位做完時「繼續計時」或「先暫停」。沒有改的話和以前一樣繼續計時', '選「先暫停」時，頭做完就停下來並記好時間，按「接著做：身體」或完成下一圈再繼續', '從作品點進圖解、計數器時，返回會回到那件作品原本看的位置；從圖解列表點進去的，還是回列表', '從圖片讀做法時，簡體字會自動轉成繁體，可以按「改回原文」。都在這台裝置上轉，不會傳出去', 'PDF、圖解文字和貼上的內容有簡體字時，會出現「轉成繁體」按鈕，按了才會轉'] },
@@ -1252,7 +1261,7 @@ var SHEETS = {
       '<details><summary>改變首頁的內容</summary><p>在首頁按右上角的鉛筆，可以加入、移除和調整區塊順序。</p></details>' +
       '<details><summary>換顏色和字體</summary><p>到「設定」的「主題與字體」。按「匯入字型檔」可以用自己的字體，只套用在這台裝置。按「自訂配色卡」可以調出自己的顏色。</p></details>' +
       '<details><summary>沒有網路時使用</summary><p>有網路時先開啟過一次，之後沒有網路也能打開。「設定」的「儲存狀態」會顯示是否已準備好。</p></details>' +
-      '<details><summary>手機、平板、電腦一起用</summary><p>到「設定」的「雲端同步」連線。之後在已連線的裝置按「加入其他裝置」，把連結傳到另一台打開就可以。首頁右上角的雲朵會顯示同步狀態。</p></details><details><summary>和材料庫一起用</summary><ol><li>到「設定」的「連結材料庫」，照畫面說明連結一次。</li><li>在作品按「選材料」，再點材料填預計用量。</li><li>鉤的時候隨時修改實際用量，這時不會扣庫存。</li><li>完成時按「確認用量並送出」，再到材料庫的「小屋請求」按「同意」。</li></ol><p>作品連到材料庫專案時，在「材料」按「改每件預計用量」，可以直接改專案裡每件要用多少。</p></details><details><summary>刪除某一圈</summary><p>按那一圈右邊的垃圾桶，後面的圈會自動往前補。刪錯可以馬上按「復原」，或到「設定」的「已刪除的資料」找回。</p></details><details><summary>看每個部位花多久</summary><p>作品有分部位時，計時會自動記到正在做的部位，換部位也會跟著換。在作品的「製作時間」可以看到總時間和每個部位的時間。縫合時按計時旁邊的部位名稱，選「縫合、收尾」。</p></details><details><summary>設定密碼和指紋</summary><ol><li>到「設定」的「APP 密碼」，按「設定密碼」，輸入 4～8 個數字。</li><li>按「啟用」，就能用手機登記的指紋或臉部解鎖。</li><li>選離開多久後要上鎖。</li></ol><p>每台裝置分開設定。忘記時在鎖住的畫面按「忘記密碼？」，資料不會被刪除。</p></details><details><summary>從圖片讀做法</summary><p>在作品按「加做法」再選「從圖片讀」，選打字的圖解圖片。讀到簡體字會自動轉成繁體，也可以按「改回原文」。讀完先對照原圖檢查，再加入。手繪的符號圖讀不了。</p></details><details><summary>新增作品時，也在材料庫建專案</summary><p>新增作品的畫面選「一起建」，材料庫就會有同名的專案，並自動連起來。已經有的作品，在「材料」按「在材料庫建專案」。</p><p>之後才選的材料，填好預計用量，再按「把材料加進專案」。建專案、加材料都不會扣庫存，做好並確認用量後才會扣。</p></details><details><summary>照格子色圖換線鉤</summary><ol><li>在作品的「圖解」或圖解頁按「加格子色圖」，選像素圖、照片，或自己畫。</li><li>線沒有對齊時，拖四個角或改格數，再按「做成格子圖」。</li><li>選短針來回、一圈一圈、對角線或豆豆針。</li><li>照著畫面鉤，鉤完一段按「這段好了」。</li></ol><p>按「改圖、換顏色」可以一格一格改，也能選材料庫的線，在毛線照片上點一下就會吸那裡的顏色。按「自動配材料庫的線」會幫每個顏色找最接近的線。自動讀照片要材料庫也更新才有；還沒更新時，先照顏色名稱猜。圖片只在這台裝置上處理。</p><p>按「估要用多少線」，先試鉤一小塊，填鉤了多少、用掉多少，就會估出每種顏色大約要用幾公克或幾公分。</p></details><details><summary>用自己畫的圖當計數器</summary><p>到「計數器設定」的「數字的樣式」，選「我的」再按「加自己的圖」。可以拖動位置、調大小，也可以放好幾張隨圈數換。</p></details><details><summary>備份資料</summary><p>連上雲端後，每天會自動備份，可以在「雲端同步」的「雲端備份與還原」換回以前的資料。沒有連雲端時，請到「設定」按「匯出備份檔」。</p></details>';
+      '<details><summary>手機、平板、電腦一起用</summary><p>到「設定」的「雲端同步」連線。之後在已連線的裝置按「加入其他裝置」，把連結傳到另一台打開就可以。首頁右上角的雲朵會顯示同步狀態。</p></details><details><summary>和材料庫一起用</summary><ol><li>到「設定」的「連結材料庫」，照畫面說明連結一次。</li><li>在作品按「選材料」，再點材料填預計用量。</li><li>鉤的時候隨時修改實際用量，這時不會扣庫存。</li><li>完成時按「確認用量並送出」，再到材料庫的「小屋請求」按「同意」。</li></ol><p>作品連到材料庫專案時，在「材料」按「改每件預計用量」，可以直接改專案裡每件要用多少。</p></details><details><summary>刪除某一圈</summary><p>按那一圈右邊的垃圾桶，後面的圈會自動往前補。刪錯可以馬上按「復原」，或到「設定」的「已刪除的資料」找回。</p></details><details><summary>看每個部位花多久</summary><p>作品有分部位時，計時會自動記到正在做的部位，換部位也會跟著換。在作品的「製作時間」可以看到總時間和每個部位的時間。縫合時按計時旁邊的部位名稱，選「縫合、收尾」。</p></details><details><summary>設定密碼和指紋</summary><ol><li>到「設定」的「APP 密碼」，按「設定密碼」，輸入 4～8 個數字。</li><li>按「啟用」，就能用手機登記的指紋或臉部解鎖。</li><li>選離開多久後要上鎖。</li></ol><p>每台裝置分開設定。忘記時在鎖住的畫面按「忘記密碼？」，資料不會被刪除。</p></details><details><summary>從圖片讀做法</summary><p>在作品按「加做法」再選「從圖片讀」，選打字的圖解圖片。讀到簡體字會自動轉成繁體，也可以按「改回原文」。讀完先對照原圖檢查，再加入。手繪的符號圖讀不了。</p></details><details><summary>認出圖解上寫的顏色</summary><p>用圖片、PDF 或文字帶入做法時，像「第 1-5 圈 紅色」「R6 換白色」「12X（紅），6X（白）」會自動標上顏色。加入前可以點顏色，選要對應哪一種線。</p><p>只能認寫出來的字。只用色塊或線的顏色表示、沒有寫字的圖解，要自己在「換色」標。</p></details><details><summary>新增作品時，也在材料庫建專案</summary><p>新增作品的畫面選「一起建」，材料庫就會有同名的專案，並自動連起來。已經有的作品，在「材料」按「在材料庫建專案」。</p><p>之後才選的材料，填好預計用量，再按「把材料加進專案」。建專案、加材料都不會扣庫存，做好並確認用量後才會扣。</p></details><details><summary>照格子色圖換線鉤</summary><ol><li>在作品的「圖解」或圖解頁按「加格子色圖」，選像素圖、照片，或自己畫。</li><li>線沒有對齊時，拖四個角或改格數，再按「做成格子圖」。</li><li>選短針來回、一圈一圈、對角線或豆豆針。</li><li>照著畫面鉤，鉤完一段按「這段好了」。</li></ol><p>按「改圖、換顏色」可以一格一格改，也能選材料庫的線，在毛線照片上點一下就會吸那裡的顏色。按「自動配材料庫的線」會幫每個顏色找最接近的線。自動讀照片要材料庫也更新才有；還沒更新時，先照顏色名稱猜。圖片只在這台裝置上處理。</p><p>按「估要用多少線」，先試鉤一小塊，填鉤了多少、用掉多少，就會估出每種顏色大約要用幾公克或幾公分。</p></details><details><summary>用自己畫的圖當計數器</summary><p>到「計數器設定」的「數字的樣式」，選「我的」再按「加自己的圖」。可以拖動位置、調大小，也可以放好幾張隨圈數換。</p></details><details><summary>備份資料</summary><p>連上雲端後，每天會自動備份，可以在「雲端同步」的「雲端備份與還原」換回以前的資料。沒有連雲端時，請到「設定」按「匯出備份檔」。</p></details>';
   }],
   about: ['版本與更新紀錄', function () { return '<p class="small muted">圓體字使用 justfont 的<a href="https://github.com/justfont/Huninn" target="_blank" rel="noopener" style="color:inherit">粉圓體</a>（SIL OFL 1.1 授權，可免費使用）。簡繁對照使用 <a href="https://github.com/BYVoid/OpenCC" target="_blank" rel="noopener" style="color:inherit">OpenCC</a>（Apache License 2.0）。</p>' + CHANGELOG.map(function (c) { return '<h3>版本 ' + c.v + '（' + c.d + '）</h3><ul style="padding-left:1.3em;margin:0">' + c.items.map(function (i) { return '<li>' + i + '</li>'; }).join('') + '</ul>'; }).join(''); }],
   copy: ['備份內容', function () { return '<p>全選並複製以下內容，貼到記事本存成 .json 檔。</p><textarea id="backupText" readonly>' + esc(draft.text) + '</textarea>'; }]
@@ -1542,7 +1551,7 @@ Object.assign(SHEETS, {
       '<button class="btn sm" data-act="cuAdd">' + ic('plus') + '加欄位</button></div></details><div class="act stick"><button class="btn pri" data-act="saveWork">儲存</button></div>';
   }],
   status: ['作品狀態', function () { var w = work(arg); return '<div class="list">' + S.statuses.map(function (s) { return '<button class="li" data-act="setStatus" data-v="' + esc(s.id) + '"><span class="grow nm">' + esc(s.n) + '</span>' + (w.status === s.id ? ic('check') : '') + '</button>'; }).join('') + '</div>'; }],
-  workMore: ['更多操作', function () { return '<div class="list"><button class="li" data-act="editWork">' + ic('edit') + '<span class="grow nm">編輯</span></button><button class="li" data-act="copyWork">' + ic('copy') + '<span class="grow"><span class="nm">複製成新作品</span><br><span class="small muted">帶走作品資料和每' + unit(work(arg)) + '的說明，進度從頭開始</span></span></button><button class="li" data-act="askDelWork">' + ic('trash') + '<span class="grow nm">刪除作品</span></button><button class="li" data-act="hist" data-s="works" data-v="' + esc(arg) + '">' + ic('undo') + '<span class="grow nm">以前的版本</span></button></div>'; }],
+  workMore: ['更多操作', function () { return '<div class="list">' + (headOn() ? '' : headGo(work(arg))) + '<button class="li" data-act="editWork">' + ic('edit') + '<span class="grow nm">編輯</span></button><button class="li" data-act="copyWork">' + ic('copy') + '<span class="grow"><span class="nm">複製成新作品</span><br><span class="small muted">帶走作品資料和每' + unit(work(arg)) + '的說明，進度從頭開始</span></span></button><button class="li" data-act="askDelWork">' + ic('trash') + '<span class="grow nm">刪除作品</span></button><button class="li" data-act="hist" data-s="works" data-v="' + esc(arg) + '">' + ic('undo') + '<span class="grow nm">以前的版本</span></button>' + (zhList(work(arg)).length ? '<button class="li" data-act="zhWork">' + ic('edit') + '<span class="grow"><span class="nm">把簡體字轉成繁體</span><br><span class="small muted">部位名稱、說明和做法，先給你看再改</span></span></button>' : '') + '</div>'; }],
   ask: [function () { return ASK.title; }, function () { return '<p>' + ASK.text + '</p><div class="act"><button class="btn" data-act="close">取消</button><button class="btn bad" data-act="askYes">' + ASK.label + '</button></div>'; }],
   ptext: ['文字進度', function () { if (!draft) form({ text: work(arg).progress.text || '' }); return '<textarea data-f="text" aria-label="文字進度" placeholder="例如：身體完成，正在鉤左耳">' + esc(draft.f.text) + '</textarea><div class="act"><button class="btn pri" data-act="savePtext">儲存</button></div>'; }],
   rec: [function () { return draft.title; }, function () {
@@ -1562,12 +1571,12 @@ Object.assign(SHEETS, {
     function pick(k, t, l) { return l.length ? '<h3>' + t + '</h3><div class="chips in">' + l.map(function (v) { return '<button class="chip" data-act="fpick" data-k="' + k + '" data-v="' + esc(v) + '" aria-pressed="' + (ui[k] === v) + '">' + esc(v) + '</button>'; }).join('') + '</div>' : ''; }
     var ms = {}; D.works.forEach(function (w) { if (w.startDate) ms[w.startDate.slice(0, 7)] = 1; });
     return '<h3>排序</h3><div class="chips in">' + Object.keys(SORTS).map(function (k) { return '<button class="chip" data-act="fsort" data-v="' + k + '" aria-pressed="' + (ui.sort === k) + '">' + SORTS[k] + '</button>'; }).join('') + '</div>' + pick('cat', '分類', uniq('category')) + pick('folder', '資料夾', uniq('folder')) + pick('tag', '標籤', uniq('tags')) + pick('month', '開始月份', Object.keys(ms).sort().reverse()) +
-      '<div class="act"><button class="btn" data-act="clearFilter">清除條件</button><button class="btn pri" data-act="close">看 ' + listed().length + ' 件作品</button></div>';
+      '<div class="act stick"><button class="btn" data-act="clearFilter">清除條件</button><button class="btn pri" data-act="close">看 ' + listed().length + ' 件作品</button></div>';
   }],
   statuses: ['作品狀態', function () {
     return '<p>點鉛筆可以改名。「進行中」和「已完成」會影響首頁的數字，所以不能移除。</p><div class="list" style="margin-top:14px">' + S.statuses.map(function (s, i) {
       return '<div class="li"><span class="grow"><span class="nm">' + esc(s.n) + '</span><br><span class="small muted">' + ST_TYPES[s.t] + '</span></span><button class="ib" data-act="stMove" data-i="' + i + '" aria-label="' + esc(s.n) + '往前移"' + (i ? '' : ' disabled') + '>' + ic('up') + '</button><button class="ib" data-act="stEdit" data-i="' + i + '" aria-label="修改' + esc(s.n) + '">' + ic('edit') + '</button></div>';
-    }).join('') + '</div><div class="act"><button class="btn pri" data-act="stEdit" data-i="-1">' + ic('plus') + '新增狀態</button></div>';
+    }).join('') + '</div><div class="act stick"><button class="btn pri" data-act="stEdit" data-i="-1">' + ic('plus') + '新增狀態</button></div>';
   }],
   stEdit: [function () { return draft.id ? '修改狀態' : '新增狀態'; }, function () {
     var fix = draft.id === '進行中' || draft.id === '已完成';
@@ -1754,7 +1763,7 @@ function readRow(text) {
 var KSHOW = { icon: '圖案', abbr: '縮寫', name: '中文名稱' }, RSHOW = { icon: '圖案', abbr: '縮寫', name: '中文名稱', count: '針數' };
 function shows(g, k) { return S[g].indexOf(k) >= 0; }
 /* 一圈的做法：照設定顯示圖案、縮寫、中文；看不懂的文字一律顯示原文 */
-function rowText(text, rc) { var r = readRow(text), h = ''; if (r && shows('rowShow', 'icon')) h += '<div class="syms">' + r.icons + '</div>'; return (!r || String(text).indexOf('〔') >= 0 || shows('rowShow', 'abbr') || !['icon', 'name'].some(function (k) { return shows('rowShow', k); }) ? '<div class="pre">' + (rc ? colRec(rc) : esc(plainT(text))) + '</div>' : '') + h; }
+function rowText(text, rc) { var r = readRow(text), h = ''; if (r && shows('rowShow', 'icon')) h += '<div class="syms">' + r.icons + '</div>'; return (!r || String(text).indexOf('〔') >= 0 || shows('rowShow', 'abbr') || !['icon', 'name'].some(function (k) { return shows('rowShow', k); }) ? '<div class="pre">' + (rc ? rc.html || colRec(rc) : esc(plainT(text))) + '</div>' : '') + h; }
 function rowHint(text, prev, pad) {
   var r = text && readRow(text), p = prev && readRow(prev), w = '', soft = '';
   if (!r) {
@@ -1827,20 +1836,24 @@ function splitPattern(text, from, plain) {
   }
   lines.forEach(function (ln) {
     var rp = !plain && cur && repLine(ln, cur.b - off); if (rp) { if (!res.rep && !off) res.rep = rp; res.memos.push({ at: cur.b, text: ln, rep: !!(res.rep === rp) }); return; }
+    var cl = plain ? null : cwLine(ln); if (cl && cl.l) { var ca = cl.l[0], cm = cl.l.length === 1 ? { at: ca.a + off - 1, from: ca.a + off, to: ca.b + off, text: ln } : { at: cur ? cur.b : 0, text: ln }; cm.raw = ln; cm.cl = cl.l.map(function (x) { return { a: x.a + off, b: x.b + off, n: x.n, go: x.go }; }); res.memos.push(cm); return; }
+    if (cl && !(cur && !cur.t)) { res.memos.push({ at: cur ? cur.b : 0, text: ln }); return; }
     var g = plain ? null : rangeLine(ln); if (g && !g.row) { res.memos.push({ at: g.a + off - 1, from: g.a + off, to: g.b + off, text: g.text }); return; }
     if (g) { open(g.a, g.b); cur.t = g.text; return; }
     var h = half(ln), m, p = 0, hits = []; RE.lastIndex = 0;
     while ((m = RE.exec(h))) { hits.push({ s: m.index + m[1].length, e: m.index + m[0].length, a: m[2] || m[4], b: m[3] || m[5] }); if (m[0] === '') RE.lastIndex++; }
     if (!hits.length && (m = RL.exec(h))) hits.push({ s: 0, e: m[0].length, a: m[1], b: m[2] });
+    if (!hits.length && !plain && cur && cwSt(ln)) { cur.t += (cur.t ? ', ' : '') + ln; return; }
     if (!hits.length && memo(ln, cur)) { res.memos.push({ at: cur ? cur.b : 0, text: ln }); return; }
     if (!hits.length) { if (cur) cur.t += (cur.t ? ' ' : '') + ln; else res.skipped.push(ln); return; }
     if (hits[0].s > 0) { p = ln.slice(0, hits[0].s).trim(); if (cur) cur.t += (cur.t ? ' ' : '') + p; else if (p) res.skipped.push(p); }
     hits.forEach(function (x, i) { open(x.a, x.b); cur.t = ln.slice(x.e, i + 1 < hits.length ? hits[i + 1].s : undefined).replace(/[\s;；,，]+$/, '').trim(); });
   });
   if (!res.marked) {
-    res.skipped = []; res.memos = []; from = Math.max(1, Math.floor(Number(from) || 1)); var some = lines.some(readRow1), k = 0;
-    lines.reduce(function (a, l) { return a.concat(l.split(/[;；]/)); }, []).map(function (x) { return x.trim(); }).filter(Boolean).forEach(function (t) { var g = plain ? null : rangeLine(t); if (g) { res.memos.push({ at: g.a - 1, from: g.a, to: g.b, text: g.text }); return; } if (!plain && some && !readRow(t) && MEMO.test(t)) { res.memos.push({ at: from + k - 1, text: t }); return; } rows.push({ a: from + k, b: from + k, t: t }); k++; });
+    res.skipped = []; res.memos = []; from = Math.max(1, Math.floor(Number(from) || 1)); var some = lines.some(function (l) { return readRow1(l) || cwSt(l); }), k = 0, cs = plain ? [] : lines.map(function (l) { var c = cwLine(l); return c && c.l ? { raw: l, cl: c.l } : null; }).filter(Boolean);
+    lines.reduce(function (a, l) { return a.concat(l.split(/[;；]/)); }, []).map(function (x) { return x.trim(); }).filter(Boolean).forEach(function (t) { var c = cs.find(function (x) { return x.raw === t; }); if (c) { res.memos.push(Object.assign({ at: c.cl[0].a - 1, from: c.cl[0].a, to: c.cl[0].b, text: t }, c)); return; } if (!plain && some && cwLine(t)) { res.memos.push({ at: from + k - 1, text: t }); return; } var g = plain ? null : rangeLine(t); if (g) { res.memos.push({ at: g.a - 1, from: g.a, to: g.b, text: g.text }); return; } if (!plain && some && !readRow(t) && MEMO.test(t) && !cwSt(t)) { res.memos.push({ at: from + k - 1, text: t }); return; } rows.push({ a: from + k, b: from + k, t: t }); k++; });
   }
+  if (rows.length) res.memos.forEach(function (m) { if (m.cl && m.cl.length === 1 && res.marked && m.cl[0].b - m.cl[0].a < 60) for (var n = m.cl[0].a; n <= m.cl[0].b; n++) if (!rows.some(function (r) { return r.a <= n && r.b >= n; })) { rows.push({ a: n, b: n, t: m.raw.replace(/^\s*(?:第|R(?:nd|ow|ound)?s?\.?)?\s*\d+[^\u4e00-\u9fffA-Za-z]*[圈行排段]?(?:\s*[-~～–—至到]\s*(?:第|R)?\s*\d+\s*[圈行排段]?)?[\s:：,，、]*/i, '') || m.raw }); rows.sort(function (x, y) { return x.a - y.a; }); } });
   res.list = []; rows.forEach(function (r) { if (r.t) for (var n = r.a; n <= r.b; n++) res.list.push({ no: n, text: r.t }); });
   return res;
 }
@@ -2341,14 +2354,14 @@ function cInfo(c) {
   if (c.kind !== 'round' && c.kind !== 'row') { var g0 = goalOf(c), l0 = c.value ? logOf(c, c.value) : null; return (g0 ? '<div class="muted">目標 ' + g0 + ' ' + KINDS[c.kind][1] + '</div>' : '') + recBody(l0); }
   var w = linked(c), g = goalOf(c), n = c.value + 1, u = w ? unit(w) : KINDS[c.kind][1], pv = w ? rowsOf(w)[n - 1] : logOf(c, n - 1), r = w ? rowsOf(w)[n] : logOf(c, n);
   var pn = w && partNow(w); if (pn && pn.text) return textCard(w);
-  var mb = w ? (g && c.value >= g ? '' : rangeBox(w, n)) + memoBox(memosAt(w, c.value, g && c.value >= g)) : '';
+  var mb = w ? (g && c.value >= g ? '' : colNow(w, n) + colTips(w, n, rowsOf(w)) + rangeBox(w, n)) + memoBox(memosAt(w, c.value, g && c.value >= g)) : '';
   if (g && c.value >= g) return mb + '<div class="nm">' + (pn ? esc(pn.name) + ' ' : '') + g + ' ' + u + '都完成了</div>' + (w ? partTail(w) : '');
   return mb + '<div class="nm">接著鉤第 ' + n + ' ' + u + (g ? '<span class="muted">（共 ' + g + ' ' + u + '）</span>' : '') + '</div>' + recBody(r, (pv || {}).text);
 }
 /* 部位的畫面 */
 function partBar(w) {
   var l = partsOf(w), p = pid(w); if (!l.length) return '';
-  return '<div class="chips pbar">' + l.map(function (x) { var t = partState(w, x); return '<button class="chip" data-act="partGo" data-v="' + esc(x.id) + '" aria-pressed="' + (x.id === p) + '">' + (x.text ? ic('note') : '') + esc(x.name) + (t ? ' <span class="small">' + t + '</span>' : '') + '</button>'; }).join('') + '<button class="chip" data-act="partNew" aria-label="新增部位">' + ic('plus') + '</button><button class="chip" data-act="partEdit" aria-label="編輯「' + esc((partNow(w) || {}).name) + '」">' + ic('edit') + '</button></div>';
+  return '<div class="pbw"><div class="chips pbar">' + l.map(function (x) { var t = partState(w, x); return '<button class="chip" data-act="partGo" data-v="' + esc(x.id) + '" aria-pressed="' + (x.id === p) + '"' + (x.id === p ? ' title="再點一次可以改名稱"' : '') + '>' + (x.text ? ic('note') : '') + esc(x.name) + (t ? ' <span class="small">' + t + '</span>' : '') + '</button>'; }).join('') + '</div><button class="ib" data-act="partNew" aria-label="新增部位">' + ic('plus') + '</button><button class="ib" data-act="partEdit" aria-label="編輯「' + esc((partNow(w) || {}).name) + '」">' + ic('edit') + '</button></div>';
 }
 function nextBtn(w) { var n = partNext(w); return n ? '<button class="btn pri" data-act="partGo" data-go="1" data-v="' + esc(n.id) + '">接著做：' + esc(n.name) + ic('next') + '</button>' + pauseNote(w) : pauseNote(w); }
 /* 做到部位最後一圈後：顯示補充說明和下一個部位 */
@@ -2356,7 +2369,73 @@ function partTail(w, li) {
   var p = partNow(w); if (!p || p.text || !(p.note || partDone(w, p))) return ''; var d = partDone(w, p), b = d && partNext(w) ? nextBtn(w) : ''; if (!p.note && !b) return '';
   return '<div class="' + (li ? 'li ' : '') + 'ptail"><div class="grow">' + (p.note ? '<div class="small muted">' + esc(p.name) + '做完後</div><div class="pre">' + esc(p.note) + '</div>' : '') + b + '</div></div>';
 }
-function textCard(w) { var p = partNow(w); return '<div class="panel ptext"><div class="pre">' + (esc(p.note) || '<span class="muted">還沒寫說明，按上面的鉛筆可以加上。</span>') + '</div><div class="act"><button class="btn' + (p.done ? '' : ' pri') + '" data-act="partTick">' + ic('check') + (p.done ? '已完成，取消勾選' : '完成這一段') + '</button></div>' + (p.done ? (partNext(w) ? nextBtn(w) : finBtns(w)) : pauseNote(w)) + '</div>'; }
+/* ---------- 現在用什麼顏色、文字部位 ---------- */
+function isText(w) { return !!(w && partNow(w) || {}).text; }
+/* 目前這一圈（或這一段文字）的顏色，三種看法和計數器都用這一行 */
+function colNow(w, n) {
+  if (!w || !colsOf(w).length) return ''; var tx = isText(w), u = unit(w), t = tx ? '' : (rowsOf(w)[n] || {}).text || '', l = [], act = tx ? 'data-act="cols"' : 'data-act="colRow" data-n="' + n + '"';
+  colSegs(t, colAt(w, n)).forEach(function (s) { if (s.c && l.indexOf(s.c) < 0) l.push(s.c); });
+  if (l.length) return '<button class="cnow" ' + act + ' aria-label="換這裡的顏色"><span class="small muted">' + (l.length > 1 ? '這' + u + '用' : '現在用') + '</span>' + l.map(function (k) { return colTag(colOf(w, k)); }).join('') + '</button>';
+  return colMarked(w) ? '' : '<button class="cnow none" data-act="cols">' + ic('palette') + '<span>顏色加好了，還要選' + (tx ? '這一段用哪一個' : '第幾' + u + '用哪一個') + '</span>' + ic('next') + '</button>';
+}
+/* 這件作品有沒有標過顏色（只加了顏色還不算） */
+function colMarked(w) { return Object.keys(w.cr || {}).some(function (p) { return Object.keys(w.cr[p]).some(function (n) { return w.cr[p][n] && w.cr[p][n] !== '-'; }); }) || kids('steps', w).some(function (s) { return String(s.text).indexOf('〔') >= 0; }); }
+function textNote(p) { return '<div class="pre">' + (esc(p.note) || '<span class="muted">還沒寫說明，按「編輯」可以加上。</span>') + '</div>'; }
+function textTools() { return '<div class="row wrap txtools"><button class="btn sm" data-act="partEdit">' + ic('edit') + '編輯</button><button class="btn sm" data-act="cols">' + ic('palette') + '換色</button><button class="btn sm" data-act="sheet" data-v="addRows">' + ic('plus') + '加做法</button>' + (zhHas(partNow(hereWork()).name + (partNow(hereWork()).note || '')) ? '<button class="btn sm" data-act="zhWork">轉成繁體</button>' : '') + '</div>'; }
+function textCard(w) {
+  var p = partNow(w); return '<div class="panel ptext">' + (page === 'work' ? '<div class="ptime"><b class="mid">' + esc(p.name) + '</b>' + timerBar(w, true) + '</div>' : '') + textNote(p) + colPartTip(w) + colNow(w, 1) + '<div class="act"><button class="btn' + (p.done ? '' : ' pri') + '" data-act="partTick">' + ic('check') + (p.done ? '已完成，取消勾選' : '完成這一段') + '</button></div>' + textEnd(w) + textTools() + '</div>';
+}
+function textEnd(w) { var p = partNow(w); return p.done ? (partNext(w) ? nextBtn(w) : finBtns(w)) : pauseNote(w) || (page === 'work' ? timeNote(w) : ''); }
+/* 看著圖解鉤，現在是文字部位：說明、顏色、圖解、完成都在 */
+function textChart(w, pic) {
+  var p = partNow(w); return '<div class="list"><div class="li pgh"><div class="grow"><b class="mid">' + esc(p.name) + '</b>' + textNote(p) + colPartTip(w) + colNow(w, 1) + '</div>' + timerBar(w, true) + '</div><div class="li">' + textTools() + '</div></div>' + pic +
+    '<div class="nowb">' + (p.done ? '<button class="btn" data-act="partTick">' + ic('undo') + '還沒做完</button>' + textEnd(w) : '<button class="btn pri" id="bdone" data-act="partTick">' + ic('check') + '完成這一段</button>' + textEnd(w)) + '</div>';
+}
+/* 文字說明改成圈數或行數：原文留在 txt0，可以改回來 */
+function partToRows(w, n) {
+  var p = partNow(w), was = { text: true, note: p.note || '', done: !!p.done }; w = savePart(w, p.id, { text: false, txt0: p.note || '', note: '' }); w = setTotal(w, n) || work(w.id);
+  if (was.done) Object.keys(rowsOf(w)).forEach(function (k) { if (+k <= n) saveRow(w, +k, { done: true }); }); syncCounter(work(w.id)); return { w: work(w.id), id: p.id, was: was };
+}
+function partToText(w, id) { var p = w.parts[id], all = rowsMax(w, id), t = total(w, id); savePart(w, id, { text: true, note: [p.txt0, p.note].filter(Boolean).join('\n'), txt0: '', done: !!t && all >= t }); }
+Object.assign(ACT, {
+  partRows: function () { var w = hereWork(), p = partNow(w); form({ text: p.note || '', from: 1, one: true }); draft.toRows = p.id; openSheet('bulk'); },
+  partUnit: function (el) { savePart(hereWork(), draft.toRows, { unit: el.dataset.v }); drawSheet(true); },
+  partText: function () { var w = hereWork(), id = draft.id; partToText(w, id); closeSheet(); render(); toast('已改回文字說明'); },
+  partZh: function () { var f = draft.f; f.name = zhT(f.name).slice(0, 12); f.note = zhT(f.note); draft.dirty = true; drawSheet(true); },
+  /* 存好的作品：先列出會改的字，再一次轉成繁體 */
+  zhWork: function () { if (sheet === 'part') draft = null; edited = false; openSheet('zhWork'); },
+  zhWorkGo: function () {
+    var w = hereWork(), l = zhList(w), ps = clone(w.parts || {}), o = {}; if (!l.length) { closeSheet(); return; }
+    l.forEach(function (x) { if (x.p) ps[x.p][x.f] = x.b; else if (x.id) saveRec('steps', Object.assign({ id: x.id }, kv(x.f, x.b))); else o[x.f] = x.b; }); saveRec('works', Object.assign({ id: w.id, parts: ps }, o));
+    draft = null; edited = false; closeSheet(); render(); undoToast('已轉成繁體', function () {
+      var c = work(w.id), q = clone(c.parts || {}), z = {}; l.forEach(function (x) { if (x.p) { if (q[x.p]) q[x.p][x.f] = x.a; } else if (x.id) saveRec('steps', Object.assign({ id: x.id }, kv(x.f, x.a))); else z[x.f] = x.a; }); saveRec('works', Object.assign({ id: w.id, parts: q }, z)); render(); });
+  },
+  colText: function (el) { var w = hereWork(), was = clone(w.cr || {}); colSet(w, 1, 2000, el.dataset.v); drawSheet(true); render(); undoToast(el.dataset.v ? '已標上顏色' : '已拿掉顏色', function () { saveRec('works', { id: w.id, cr: was }); if (sheet === 'cols') drawSheet(); render(); }); },
+  headTog: function () { FOLD.head = headOn() ? 0 : 1; try { localStorage.setItem('ch_fold', JSON.stringify(FOLD)); } catch (e) {} render(); var b = $('#htog'); if (b) b.focus({ preventScroll: true }); }
+});
+function kv(k, v) { var o = {}; o[k] = v; return o; }
+function zhList(w) {
+  var l = []; function add(t, a, o) { if (!a || !zhHas(a)) return; var b = zhT(a); if (b !== a) l.push(Object.assign({ t: t, a: a, b: b }, o)); }
+  add('作品名稱', w.name, { f: 'name' }); add('備註', w.note, { f: 'note' });
+  partsOf(w).forEach(function (p) { add('部位名稱', p.name, { p: p.id, f: 'name' }); add(p.name + (p.text ? '的說明' : '做完後'), p.note, { p: p.id, f: 'note' }); });
+  kids('steps', w).slice().sort(function (a, b) { return a.no - b.no; }).forEach(function (s) { var pn = (w.parts || {})[s.part || '0']; if (pn && pn.del) return; var h = (pn ? pn.name + ' ' : '') + (s.kind === 'memo' ? '備註' : s.kind === 'step' ? '第 ' + s.no + ' 步' : isRow(s) ? '第 ' + s.no + ' ' + unit(w, s.part || '0') : s.name || '標記'); add(h, s.text, { id: s.id, f: 'text' }); add(h + '的補充', s.note, { id: s.id, f: 'note' }); }); return l;
+}
+SHEETS.zhWork = ['轉成繁體', function () {
+  var l = zhList(hereWork()); return l.length ? '<p class="muted">會改這 ' + l.length + ' 個地方，針法和針數不會變。連結的圖解原文不會動。</p><div class="bpv" style="margin-top:12px">' + l.slice(0, 100).map(function (x) { return '<div class="bl"><b>' + esc(zhT(x.t)) + '</b><div><div class="pre">' + esc(x.b) + '</div><div class="small muted pre">原本：' + esc(x.a) + '</div></div></div>'; }).join('') + '</div>' + (l.length > 100 ? '<p class="small muted">還有 ' + (l.length - 100) + ' 個沒有列出來。</p>' : '') + '<div class="act stick"><button class="btn" data-act="close">先不要</button><button class="btn pri" data-act="zhWorkGo">轉成繁體</button></div>' : '<p>這件作品裡沒有簡體字。</p>';
+}];
+/* 長按部位也能打開編輯 */
+document.addEventListener('contextmenu', function (e) { var b = e.target.closest && e.target.closest('.pbar [data-act=partGo]'); if (!b) return; e.preventDefault(); var w = hereWork(); if (b.dataset.v !== pid(w)) { goPart(w, b.dataset.v); render(); } ACT.partEdit(); });
+/* 前一個部位最後用的顏色，換部位時用來提醒 */
+function colBefore(w) { var l = partsOf(w), i = l.findIndex(function (p) { return p.id === pid(w); }), p = l[i - 1]; if (!p) return ''; return colAt(w, p.text ? 1 : total(w, p.id) || 1, p.id); }
+function colPartTip(w) { var k = colAt(w, 1), b = colBefore(w); return k && b && k !== b ? '<div class="mbox ctip chg">' + colChg('這一段', colOf(w, k)) + '</div>' : ''; }
+function colChg(t, c) { return '<div class="cchg" style="--c:' + esc(c.h) + '">' + ic('palette') + '<span>要換線了！' + t + '用 ' + colTag(c) + '</span></div>'; }
+/* 作品頁最上面那一塊：可以收成一行，只記在這台裝置 */
+function headOn() { return FOLD.head === undefined || !!FOLD.head; }
+function headBtn() { var o = headOn(); return '<button class="ib htog" id="htog" data-act="headTog" aria-expanded="' + o + '" aria-label="' + (o ? '收起' : '打開') + '封面和按鈕">' + ic(o ? 'up' : 'down') + '</button>'; }
+function headGo(w) {   // 四個按鈕去的地方，收起時放在「⋯」裡
+  var src = safeUrl(w.source || ''), p = patternsOf(w)[0];
+  return '<button class="li" data-act="count" data-v="' + esc(w.id) + '">' + ic('counter') + '<span class="grow nm">計數器</span></button>' + (p ? '<button class="li" data-act="go" data-v="pattern/' + esc(p.id) + '">' + ic('patterns') + '<span class="grow nm">看圖解</span></button>' : src ? '<a class="li" href="' + esc(src) + '" target="_blank" rel="noopener">' + ic('patterns') + '<span class="grow nm">看教學</span></a>' : '') + '<button class="li" data-act="addPhoto">' + ic('camera') + '<span class="grow nm">加照片</span></button>';
+}
 function goPart(w, p) {
   w = saveRec('works', { id: w.id, part: p });
   countersOf(w.id).filter(linked).forEach(function (c) { saveRec('counters', { id: c.id, value: rowsMax(w), undo: [] }); }); ui.allRows[w.id] = false; if (S.timer && S.timer.workId === w.id) timerFollow(); return w;
@@ -2367,16 +2446,16 @@ Object.assign(SHEETS, {
   part: [function () { return draft.id ? '編輯部位' : '新增部位'; }, function () {
     var w = hereWork(), f = draft.f, u = f.unit, l = partsOf(w), dl = Object.keys(w.parts || {}).filter(function (k) { return w.parts[k].del; }), at = l.findIndex(function (x) { return x.id === draft.id; });
     return (l.length ? '' : fInput('old', '現在寫好的' + unit(w) + '是哪個部位', 'text', 'maxlength="12" autocomplete="off" placeholder="例如：頭"') + '<h3>接下來的部位</h3>') + fInput('name', '名稱', 'text', 'maxlength="12" autocomplete="off" placeholder="例如：身體"') + fChips('name', PNAMES) +
-      '<div class="f"><span>這一段是</span>' + (draft.id ? '<div class="muted">' + (f.type === 'text' ? '文字說明' : '圈數或行數') + '</div>' : fSeg('type', { rows: '圈數或行數', text: '文字說明' })) + '</div>' + (f.type === 'text' ? '' : '<div class="f"><span>怎麼鉤</span>' + fSeg('unit', { 圈: '一圈一圈', 行: '一行一行（片鉤）' }) + '</div>') +
+      '<div class="f"><span>這一段是</span>' + (draft.id ? '<div class="row wrap"><span class="muted">' + (f.type === 'text' ? '文字說明' : '圈數或行數') + '</span>' + (f.type === 'text' ? '<button class="btn sm" data-act="partRows">' + ic('rows') + '改成圈數或行數</button>' : (w.parts[draft.id] || {}).txt0 ? '<button class="btn sm" data-act="partText">' + ic('note') + '改回文字說明</button>' : '') + '</div>' : fSeg('type', { rows: '圈數或行數', text: '文字說明' })) + '</div>' + (f.type === 'text' ? '' : '<div class="f"><span>怎麼鉤</span>' + fSeg('unit', { 圈: '一圈一圈', 行: '一行一行（片鉤）' }) + '</div>') +
       (f.type === 'text' ? '' : fInput('total', '總共幾' + u, 'number', 'placeholder="可空白" min="0" max="2000" inputmode="numeric"')) +
-      '<label class="f"><span>' + (f.type === 'text' ? '說明' : '做完後的補充（可空白）') + '</span><textarea class="lo" data-f="note" placeholder="例如：塞棉花，留 20 公分線尾，用來縫合">' + esc(f.note) + '</textarea></label>' +
+      '<label class="f"><span>' + (f.type === 'text' ? '說明' : '做完後的補充（可空白）') + '</span><textarea class="lo" data-f="note" placeholder="例如：塞棉花，留 20 公分線尾，用來縫合">' + esc(f.note) + '</textarea></label>' + ((w.parts || {})[draft.id] && w.parts[draft.id].txt0 ? '<p class="small muted pre">原本的說明：' + esc(w.parts[draft.id].txt0) + '</p>' : '') + (zhHas(f.name + f.note) ? '<p><button class="btn sm" data-act="partZh">轉成繁體</button></p>' : '') + (draft.id && zhList(w).length > 1 ? '<p><button class="btn sm" data-act="zhWork">整件作品的簡體字一起轉</button></p>' : '') +
       (draft.id ? '<div class="row wrap">' + (at > 0 ? '<button class="btn sm" data-act="partMove" data-v="-1">往前移</button>' : '') + (at < l.length - 1 ? '<button class="btn sm" data-act="partMove" data-v="1">往後移</button>' : '') + '<button class="btn sm" data-act="partCopy">' + ic('copy') + '再做一份</button></div>' : '') +
       (!draft.id && dl.length ? '<h3>已刪除的部位</h3><div class="list">' + dl.map(function (k) { return '<div class="li"><span class="grow nm">' + esc(w.parts[k].name) + '</span><button class="btn sm" data-act="partBack" data-v="' + esc(k) + '">放回</button></div>'; }).join('') + '</div>' : '') +
       '<div class="act stick">' + (draft.id && l.length > 1 ? '<button class="btn bad" data-act="partDel">刪除</button>' : '') + '<button class="btn pri" data-act="partSave">儲存</button></div>';
   }]
 });
 Object.assign(ACT, {
-  partGo: function (el) { var w = goPart(hereWork(), el.dataset.v); if (el.dataset.go) partResume(w); render(); var b = $('#big'); if (b) b.classList.add('nx'); },
+  partGo: function (el) { if (!el.dataset.go && el.dataset.v === pid(hereWork())) { ACT.partEdit(); return; } var w = goPart(hereWork(), el.dataset.v); if (el.dataset.go) partResume(w); render(); var b = $('#big'); if (b) b.classList.add('nx'); },
   partNew: function () { form({ old: '', name: '', type: 'rows', unit: unit(hereWork()), total: '', note: '' }); openSheet('part'); },
   partEdit: function () { var w = hereWork(), p = partNow(w); form({ name: p.name, type: p.text ? 'text' : 'rows', unit: unit(w), total: total(w) || '', note: p.note || '' }, p.id); openSheet('part'); },
   partSave: function () {
@@ -2413,10 +2492,10 @@ function ofW(w) { return { w: w, v: rowsMax(w), g: total(w), u: unit(w), o: rows
 function bigRow(x) {
   var w = x.w, c = x.c, g = x.g, n = x.v + 1, u = x.u, o = x.o, r = o[n], nx = o[n + 1], at = (w ? ' data-w="' + esc(w.id) + '"' : ' data-c="' + esc(c.id) + '"') + ' data-n="' + n + '"', len = r && r.text ? star(r.text).length : 0;
   var pn = w && partNow(w);
-  if (pn && pn.text) return '<div class="bh"><b>' + esc(pn.name) + '</b><button class="ib" data-act="partEdit" aria-label="編輯說明">' + ic('edit') + '</button></div><div class="bt ' + ((pn.note || '').length > 60 ? 'l4' : 'l3') + '"><div class="pre">' + (esc(pn.note) || '還沒寫說明') + '</div></div>';
-  var mb = w ? (g && x.v >= g ? '' : colTips(w, n, o) + rangeBox(w, n)) + memoBox(memosAt(w, x.v, g && x.v >= g)) : '';
+  if (pn && pn.text) return '<div class="bh"><b>' + esc(pn.name) + '</b><button class="ib" data-act="partEdit" aria-label="編輯說明">' + ic('edit') + '</button></div><div class="bt ' + ((pn.note || '').length > 60 ? 'l4' : 'l3') + '"><div class="pre">' + (esc(pn.note) || '還沒寫說明') + '</div></div>' + colPartTip(w) + colNow(w, 1) + textTools();
+  var mb = w ? (g && x.v >= g ? '' : colNow(w, n) + colTips(w, n, o) + rangeBox(w, n)) + memoBox(memosAt(w, x.v, g && x.v >= g)) : '';
   if (g && x.v >= g) return mb + '<div class="bt end">' + ball(1, 'happy') + '<h2>' + (pn ? esc(pn.name) + ' ' : '') + g + ' ' + u + '都完成了</h2>' + (pn && pn.note ? '<div class="ptail pre">' + esc(pn.note) + '</div>' : '') + '</div>';
-  return '<div class="bh"><span>' + (pn ? '<span class="pill pnm">' + esc(pn.name) + '</span>' : '') + '<b>第 ' + n + ' ' + u + '</b>' + (w ? colBtn(w, r, n) : '') + (g ? '<span class="muted">共 ' + g + ' ' + u + '</span>' : '') + '</span><button class="ib" data-act="rec"' + at + ' aria-label="編輯第 ' + n + ' ' + u + '">' + ic('edit') + '</button></div>' + mb +
+  return '<div class="bh"><span>' + (pn ? '<span class="pill pnm">' + esc(pn.name) + '</span>' : '') + '<b>第 ' + n + ' ' + u + '</b>' + (g ? '<span class="muted">共 ' + g + ' ' + u + '</span>' : '') + '</span><button class="ib" data-act="rec"' + at + ' aria-label="編輯第 ' + n + ' ' + u + '">' + ic('edit') + '</button></div>' + mb +
     '<div class="bt ' + (len > 90 ? 'l4' : len > 44 ? 'l3' : len > 18 ? 'l2' : 'l1') + '">' + (r && (r.text || r.note || r.fileId) ? recBody(r, (o[n - 1] || {}).text) : '<p class="muted">這一' + u + '還沒寫做法</p><button class="btn pri" data-act="rec"' + at + '>' + ic('edit') + '寫做法</button>') + '</div>' +
     (pn && !g && x.v && !(r && r.text) ? '<div class="bn"><button class="btn sm" data-act="partEnd">「' + esc(pn.name) + '」到這裡就做完了</button></div>' : '') + (g && n >= g ? (w && partNext(w) ? '<div class="bn"><span class="muted">接著</span><span class="cut">' + esc(partNext(w).name) + '</span></div>' : '') : '<div class="bn"><span class="muted">下一' + u + '</span><span class="cut">' + (nx && nx.text ? colRec(nx) : '<span class="muted">還沒寫</span>') + '</span></div>');
 }
@@ -2431,7 +2510,7 @@ function bigCard(x, act) {
 function swIcons(act, on, a, b) { return '<span class="sw2" role="group" aria-label="顯示方式">' + [[false, a], [true, b]].map(function (k) { return '<button data-act="' + act + '" data-v="' + (k[0] ? 'big' : '') + '" aria-pressed="' + (k[0] === on) + '" aria-label="' + k[1][1] + '" title="' + k[1][1] + '">' + ic(k[1][0]) + '</button>'; }).join('') + '</span>'; }
 function rowsBig(w) {
   var x = ofW(w), u = x.u;
-  if ((partNow(w) || {}).text) return bigCard(x, 'wDone') + (partNow(w).done && !partNext(w) ? '<div class="bdone">' + finBtns(w) + '</div>' : '');
+  if ((partNow(w) || {}).text) return '<div class="cbar">' + timerBar(w, true) + '</div>' + bigCard(x, 'wDone') + (partNow(w).done && !partNext(w) ? '<div class="bdone">' + finBtns(w) + '</div>' : partNow(w).done ? '' : timeNote(w));
   var fin = x.g && x.v >= x.g && !partNext(w);
   return '<div class="cbar">' + timerBar(w, true) + '<span class="cn"><button class="ib rd" data-act="wStep" data-v="-1" aria-label="退回一' + u + '"' + (x.v ? '' : ' disabled') + '>−</button><b class="' + digits(x.v) + '" aria-live="polite">' + x.v + '</b><button class="ib rd plus" data-act="wStep" data-v="1" aria-label="加一' + u + '"' + (x.g && x.v >= x.g ? ' disabled' : '') + '>+</button></span></div>' + (fin ? '<div class="bigrow t' + S.counter.text + '" id="big" aria-live="polite">' + bigRow(x) + '</div><div class="bdone">' + finBtns(w) + '</div>' : bigCard(x, 'wDone')) + (x.g && x.v >= x.g ? '' : timeNote(w)) + ((partNow(w) || {}).text ? '' : '<h3 class="bh3">每一' + u + '</h3>' + progressBody(w));
 }
@@ -2596,8 +2675,8 @@ function paint(id, dir) {   // 只更新數字，連續點擊時按鈕不會重�
   if (!a || !$('#cv')) return; if (bigView(a) !== !!$('#big')) { render(); return; } var v = $('#cv'), x = String(a.value);
   if (v.textContent !== x) { var ow = faceOf(S.counter.style), of1 = ow && $('.count .face .ownf'); if (of1 && +of1.dataset.fr !== frameAt(ow, a)) of1.outerHTML = face(); if ((BLOOMS[S.counter.style] || {}).grows && $('.count .face>svg')) $('.count .face>svg').outerHTML = face(); v.textContent = x; v.className = digits(a.value); void v.offsetWidth; v.classList.add(dir < 0 ? 'dn' : 'up'); }
   if ($('#big') && $('#blist')) {
-    var foc = document.activeElement && document.activeElement.id === 'bdone'; $('#bigw').innerHTML = bigCard(ofC(a), 'doneRow'); $('#big').classList.add(dir < 0 ? 'pv' : 'nx'); if (foc) $('#bdone').focus({ preventScroll: true }); $('#blist').innerHTML = bigList(a); if ($('.pbar')) $('.pbar').outerHTML = partBar(linked(a));
-  } else { $('#cinfo').innerHTML = cInfo(a); if ($('.pbar')) $('.pbar').outerHTML = partBar(linked(a)); } $('#cundo').disabled = !(a.undo || []).length;
+    var foc = document.activeElement && document.activeElement.id === 'bdone'; $('#bigw').innerHTML = bigCard(ofC(a), 'doneRow'); $('#big').classList.add(dir < 0 ? 'pv' : 'nx'); if (foc) $('#bdone').focus({ preventScroll: true }); $('#blist').innerHTML = bigList(a); if ($('.pbw')) $('.pbw').outerHTML = partBar(linked(a));
+  } else { $('#cinfo').innerHTML = cInfo(a); if ($('.pbw')) $('.pbw').outerHTML = partBar(linked(a)); } $('#cundo').disabled = !(a.undo || []).length;
 }
 function onoff(k, name, sub) { return '<button class="li" data-act="cswitch" data-v="' + k + '" role="switch" aria-checked="' + S.counter[k] + '"><span class="grow"><span class="nm">' + name + '</span>' + (sub ? '<br><span class="small muted">' + sub + '</span>' : '') + '</span><i class="sws"></i></button>'; }
 var CGROUPS = { g: ['花草', ['nature', 'vine', 'sprig', 'straw']], y: ['毛線', ['cute', 'balls', 'wind', 'hat', 'basket', 'rope']], o: ['其他', ['cloud', 'rainbow', 'donut', 'mug', 'cottage', 'simple']], u: ['我的', []] };
@@ -2656,13 +2735,13 @@ Object.assign(ACT, {
 Object.assign(SHEETS, {
   show: ['符號顯示方式', function () {
     var ex = '(X, V)*6';
-    return '<p class="muted">想看哪些就選哪些，可以只選一種，也可以一起顯示。</p><h3>符號鍵盤的按鍵</h3>' + showChips('keyShow', KSHOW) + '<h3>每一圈的做法</h3>' + showChips('rowShow', RSHOW) + '<div class="panel" style="margin-top:14px"><div class="nm">第 3 圈</div>' + rowText(ex) + rowHint(ex, '') + '</div><p class="small muted" style="margin-top:10px">編輯時仍會用縮寫輸入。看不懂的文字會顯示原文。</p><div class="act"><button class="btn pri" data-act="close">完成</button></div>';
+    return '<p class="muted">想看哪些就選哪些，可以只選一種，也可以一起顯示。</p><h3>符號鍵盤的按鍵</h3>' + showChips('keyShow', KSHOW) + '<h3>每一圈的做法</h3>' + showChips('rowShow', RSHOW) + '<div class="panel" style="margin-top:14px"><div class="nm">第 3 圈</div>' + rowText(ex) + rowHint(ex, '') + '</div><p class="small muted" style="margin-top:10px">編輯時仍會用縮寫輸入。看不懂的文字會顯示原文。</p><div class="act stick"><button class="btn pri" data-act="close">完成</button></div>';
   }],
-  bulk: [function () { return draft && draft.chart ? '檢查做法' : mode(hereWork()) === 'rows' ? '貼上文字圖解' : '貼上多個步驟'; }, function () {
+  bulk: [function () { return draft && draft.toRows ? '改成一' + unit(hereWork()) + '一' + unit(hereWork()) + '的做法' : draft && draft.chart ? '檢查做法' : mode(hereWork()) === 'rows' ? '貼上文字圖解' : '貼上多個步驟'; }, function () {
     var w = hereWork(), rs = rowsOf(w), rw = mode(w) === 'rows', next = Object.keys(rs).reduce(function (a, k) { return rs[k].text ? Math.max(a, +k) : a; }, 0) + 1;
     if (!draft) form({ text: '', from: next });
-    return '<p class="muted">' + (rw && draft.chart ? '這是從圖解認出來的內容，請先往下檢查每一' + unit(w) + '。有錯可以直接改文字，確認後再帶入。' : rw ? '整段貼上就好，會自動認出 R1、第 1 圈、R4-6。沒有寫圈數時，一行就是一' + unit(w) + '。' : '每一行會變成一個步驟，空白行會略過。') + '</p>' + (draft.img ? '<div class="oc2"><div>' + imgHead() + '</div><div>' + imgNote() : '') + '<div id="zhb">' + zhBar() + '</div><textarea data-f="text" aria-label="內容" style="margin-top:10px" placeholder="' + (rw ? 'R1：6X&#10;R2：6V（12）&#10;R3：(X, V)*6（18）&#10;R4-6：18X' : '鉤花瓣&#10;鉤葉子&#10;組合') + '">' + esc(draft.f.text) + '</textarea>' +
-      (rw ? '<div id="bfrom"' + (splitPattern(draft.f.text, 1).marked ? ' hidden' : '') + '>' + fInput('from', '從第幾' + unit(w) + '開始', 'number', 'min="1" max="2000" inputmode="numeric"') + '</div><div id="bprev">' + bulkPreview() + '</div>' : '') + (draft.img ? '</div></div>' : '') + '<div class="act stick"><button class="btn pri" data-act="saveBulk">' + (draft.chart ? '沒問題，帶入' : '加入') + '</button></div>';
+    return (draft.toRows ? '<div class="seg">' + [['圈', '一圈一圈'], ['行', '一行一行（片鉤）']].map(function (x) { return '<button data-act="partUnit" data-v="' + x[0] + '" aria-pressed="' + (unit(w) === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>' : '') + '<p class="muted"' + (draft.toRows ? ' style="margin-top:12px"' : '') + '>' + (draft.toRows ? '先放原本的說明，一行就是一' + unit(w) + '，可以在這裡改。確認後這個部位就能數' + unit(w) + '數，原文會留著，也可以改回來。' : rw && draft.chart ? '這是從圖解認出來的內容，請先往下檢查每一' + unit(w) + '。有錯可以直接改文字，確認後再帶入。' : rw ? '整段貼上就好，會自動認出 R1、第 1 圈、R4-6。沒有寫圈數時，一行就是一' + unit(w) + '。' : '每一行會變成一個步驟，空白行會略過。') + '</p>' + (draft.img ? '<div class="oc2"><div>' + imgHead() + '</div><div>' + imgNote() : '') + '<div id="zhb">' + zhBar() + '</div><textarea data-f="text" aria-label="內容" style="margin-top:10px" placeholder="' + (rw ? 'R1：6X&#10;R2：6V（12）&#10;R3：(X, V)*6（18）&#10;R4-6：18X' : '鉤花瓣&#10;鉤葉子&#10;組合') + '">' + esc(draft.f.text) + '</textarea>' +
+      (rw ? '<div id="bfrom"' + (splitPattern(draft.f.text, 1).marked ? ' hidden' : '') + '>' + fInput('from', '從第幾' + unit(w) + '開始', 'number', 'min="1" max="2000" inputmode="numeric"') + '</div><div id="bprev">' + bulkPreview() + '</div>' : '') + (draft.img ? '</div></div>' : '') + '<div class="act stick"><button class="btn pri" data-act="saveBulk">' + (draft.toRows ? '改成這樣' : draft.chart ? '沒問題，帶入' : '加入') + '</button></div>';
   }],
   pad: [function () { return '點符號寫做法'; }, function () {
     var n = draft.no, u = padUnit(), p = '', k; for (k = Math.max(1, n - 2); k < n; k++) p += '<button data-act="padAt" data-v="' + k + '"><span class="muted">第 ' + k + ' ' + u + '</span> ' + (colHtml((padGet(k) || {}).text || '', draft.w, k) || '<span class="muted">空白</span>') + '</button>';
@@ -2693,10 +2772,10 @@ Object.assign(SHEETS, {
       '<label class="f"><span>文字圖解</span><textarea data-f="text" placeholder="R1：6X&#10;R2：6V（12）">' + esc(draft.f.text) + '</textarea></label><label class="f"><span>備註</span><textarea class="lo" data-f="note">' + esc(draft.f.note) + '</textarea></label>' +
       '<div class="act stick">' + (draft.id ? '<button class="btn bad" data-act="askDelPattern">刪除</button><button class="btn" data-act="hist" data-s="patterns" data-v="' + esc(draft.id) + '">以前的版本</button>' : '') + '<button class="btn pri" data-act="savePattern">儲存</button></div>';
   }],
-  linkWorks: ['連結作品', function () { var p = pattern(arg); return D.works.length ? '<div class="list">' + D.works.slice().sort(byNew('updatedAt')).map(function (w) { return '<button class="li" data-act="plink" data-w="' + esc(w.id) + '" data-p="' + esc(p.id) + '"><span class="grow nm">' + esc(w.name) + '</span>' + ((p.workIds || []).indexOf(w.id) >= 0 ? ic('check') : '') + '</button>'; }).join('') + '</div><div class="act"><button class="btn pri" data-act="close">完成</button></div>' : '<p>還沒有作品。</p>'; }],
-  linkPatterns: ['連結圖解', function () { return (D.patterns.length ? '<div class="list">' + D.patterns.slice().sort(byNew('updatedAt')).map(function (p) { return '<button class="li" data-act="plink" data-w="' + esc(arg) + '" data-p="' + esc(p.id) + '"><span class="grow nm">' + esc(p.name) + '</span>' + ((p.workIds || []).indexOf(arg) >= 0 ? ic('check') : '') + '</button>'; }).join('') + '</div>' : '') + '<div class="act"><button class="btn" data-act="newPattern" data-w="' + esc(arg) + '">' + ic('plus') + '新增圖解</button>' + (D.patterns.length ? '<button class="btn pri" data-act="close">完成</button>' : '') + '</div>'; }],
+  linkWorks: ['連結作品', function () { var p = pattern(arg); return D.works.length ? '<div class="list">' + D.works.slice().sort(byNew('updatedAt')).map(function (w) { return '<button class="li" data-act="plink" data-w="' + esc(w.id) + '" data-p="' + esc(p.id) + '"><span class="grow nm">' + esc(w.name) + '</span>' + ((p.workIds || []).indexOf(w.id) >= 0 ? ic('check') : '') + '</button>'; }).join('') + '</div><div class="act stick"><button class="btn pri" data-act="close">完成</button></div>' : '<p>還沒有作品。</p>'; }],
+  linkPatterns: ['連結圖解', function () { return (D.patterns.length ? '<div class="list">' + D.patterns.slice().sort(byNew('updatedAt')).map(function (p) { return '<button class="li" data-act="plink" data-w="' + esc(arg) + '" data-p="' + esc(p.id) + '"><span class="grow nm">' + esc(p.name) + '</span>' + ((p.workIds || []).indexOf(arg) >= 0 ? ic('check') : '') + '</button>'; }).join('') + '</div>' : '') + '<div class="act stick"><button class="btn" data-act="newPattern" data-w="' + esc(arg) + '">' + ic('plus') + '新增圖解</button>' + (D.patterns.length ? '<button class="btn pri" data-act="close">完成</button>' : '') + '</div>'; }],
   toWork: ['放進哪件作品？', function () { var l = D.works.filter(function (w) { return !isDone(w); }).sort(byNew('updatedAt')); return '<p class="muted">會先讓你看分好的每一圈，確認後才加入。</p><div class="list" style="margin-top:12px">' + l.map(function (w) { return '<button class="li" data-act="pto" data-v="' + esc(w.id) + '"><span class="grow"><span class="nm">' + esc(w.name) + '</span>' + (mode(w) === 'rows' ? '' : '<br><span class="small muted">進度會改用「圈／行」，原本的進度會保留</span>') + '</span>' + ic('next') + '</button>'; }).join('') + '</div>' + (l.length ? '' : '<p>還沒有製作中的作品，請先新增一件。</p>'); }],
-  favAdd: ['新增收藏', function () { if (!draft) form({ url: '', name: '', folder: '' }); return '<h3>教學網址</h3>' + fInput('url', '網址', 'url', 'inputmode="url" placeholder="https://"') + fInput('name', '名稱', 'text', 'maxlength="60"') + fInput('folder', '收藏分類（可空白）', 'text', 'maxlength="20"') + fChips('folder', favFolders()) + '<div class="act"><button class="btn pri" data-act="saveFavUrl">收藏網址</button></div><h3>配色組合</h3><button class="btn" data-act="saveFavPal">' + ic('color') + '收藏目前的配色「' + esc(palette().name) + '」</button>'; }],
+  favAdd: ['新增收藏', function () { if (!draft) form({ url: '', name: '', folder: '' }); return '<h3>教學網址</h3>' + fInput('url', '網址', 'url', 'inputmode="url" placeholder="https://"') + fInput('name', '名稱', 'text', 'maxlength="60"') + fInput('folder', '收藏分類（可空白）', 'text', 'maxlength="20"') + fChips('folder', favFolders()) + '<h3>配色組合</h3><button class="btn" data-act="saveFavPal">' + ic('color') + '收藏目前的配色「' + esc(palette().name) + '」</button><div class="act stick"><button class="btn pri" data-act="saveFavUrl">收藏網址</button></div>'; }],
   favMore: ['收藏分類', function () { return fInput('folder', '放在哪個分類', 'text', 'maxlength="20" placeholder="輸入新的，或點選下面的分類"') + fChips('folder', favFolders()) + '<div class="act"><button class="btn bad" data-act="unfav">取消收藏</button><button class="btn pri" data-act="saveFolder">儲存</button></div>'; }],
   trash: ['已刪除的資料', function () {
     var l = binItems();
@@ -2709,15 +2788,18 @@ function splitParts(text) {
   var L = String(text).split(/\r?\n/).map(function (x) { return x.trim(); }).filter(Boolean), at = [], out = [], extra = [];
   function un(l) { return /^\W*第\s*\d+[^圈行排段]{0,8}[行排段]|^\W*row/i.test(l) ? '行' : /^\W*第\s*\d+[^圈行排段]{0,8}圈|^\W*r(ou)?nd/i.test(l) ? '圈' : ''; }
   function mark(l) { var r = splitPattern(l, 1); return r.marked && !r.skipped.length ? r.rows[0].a : 0; }
-  L.forEach(function (l, i) { if (mark(l) === 1) at.push(i); }); var HL = /^([^\d:：()（）]{1,8})\s*[:：]\s*(.*)$/, NH = /注意|備註|备注|提醒|說明|说明|材料|工具/; if (at.length < 2 && !(at.length && !draft.f.plain && splitPattern(text, 1).rep) && !(draft && draft.img && at.length && L.some(function (l) { return HL.test(l) && !NH.test(l); }))) return null;
-  var head = at.map(function (i, n) { var h = i > (n ? at[n - 1] + 1 : 0) - (n ? 0 : 0) && i > 0 ? L[i - 1] : ''; return h && !mark(h) && !rangeLine(h) && h.length <= 20 && !readRow(h) ? h.replace(/^[【\[（(#＃*\s]+|[】\]）)：:*\s]+$/g, '') || h : ''; });
+  L.forEach(function (l, i) { if (mark(l) === 1) at.push(i); }); var HL = /^([^\d:：()（）]{1,8})\s*[:：]\s*(.*)$/, NH = /注意|備註|备注|提醒|說明|说明|材料|工具/; if (at.length < 2 && !(at.length && !draft.f.plain && splitPattern(text, 1).rep) && !(draft && draft.img && at.length && L.some(function (l) { return HL.test(l) && !NH.test(l) && !cwSt(l) && !cwLine(l); }))) return null;
+  /* 緊接在部位第 1 圈前面、講顏色的行，算那個部位的 */
+  var hd = [], up = draft.f.plain ? at.slice() : at.map(function (i, n) { var c, lo = n ? at[n - 1] + 1 : 0; while (i > lo && (c = cwLine(L[i - 1])) && (!c.l || c.l[0].a === 1 || up0(c, i))) i--; return i; });
+  function up0(c, i) { var p = i > 1 && cwLine(L[i - 2]); return !!(p && p.l && p.l[0].a < c.l[0].a); }
+  var head = up.map(function (i, n) { var h = i > (n ? at[n - 1] + 1 : 0) && i > 0 ? L[i - 1] : ''; hd[n] = h; return h && !mark(h) && !rangeLine(h) && h.length <= 20 && !readRow(h) ? h.replace(/^[【\[（(#＃*\s]+|[】\]）)：:*\s]+$/g, '').replace(/([（(])([^（）()]*)$/, function (a, b, x) { return b + x + (b === '(' ? ')' : '）'); }) || h : ''; });
   at.forEach(function (i, n) {
-    var end = n + 1 < at.length ? at[n + 1] - (head[n + 1] ? 1 : 0) : L.length, seg = L.slice(i, end), note = [], rg = seg.filter(function (l) { return rangeLine(l); }); seg = seg.filter(function (l) { return !rangeLine(l); });
-    while (seg.length > 1 && !(!draft.f.plain && repLine(seg[seg.length - 1], REPK(seg))) && !mark(seg[seg.length - 1]) && !readRow(seg[seg.length - 1])) note.unshift(seg.pop());
+    var end = n + 1 < at.length ? up[n + 1] - (head[n + 1] ? 1 : 0) : L.length, seg = L.slice(up[n], end), note = [], rg = seg.filter(function (l) { return rangeLine(l); }); seg = seg.filter(function (l) { return !rangeLine(l); });
+    while (seg.length > 1 && !(!draft.f.plain && repLine(seg[seg.length - 1], REPK(seg))) && !mark(seg[seg.length - 1]) && !readRow(seg[seg.length - 1]) && !(!draft.f.plain && (cwSt(seg[seg.length - 1]) || cwLine(seg[seg.length - 1])))) note.unshift(seg.pop());
     if (!draft.f.plain) seg = seg.concat(rg); else note = note.concat(rg);
     var sp = splitPattern(seg.join('\n'), 1, draft.f.plain), nm = (head[n] || '第 ' + (n + 1) + ' 部分').slice(0, 12), un1 = un(L[i]) || unit(hereWork()), rp = sp.rep, c = rp ? Math.max(2, Math.min(9, draft.f.rep || 2)) : 1;
-    for (var q = 1; q < c; q++) out.push({ name: (head[n] ? nm.slice(0, 9) + ' ' + q : '第 ' + q + ' 個'), list: sp.list.filter(function (x) { return x.no <= rp.k; }), memos: sp.memos.filter(function (x) { return !x.rep && (x.from ? x.from <= rp.k : x.at < rp.k); }).map(function (x) { return x.from ? Object.assign({}, x, { to: Math.min(x.to, rp.k) }) : x; }), note: rp.pre, unit: un1, rep: rp, src: [i, end], marked: sp.marked });
-    out.push({ name: rp ? (head[n] ? nm.slice(0, 9) + ' ' + c : '第 ' + c + ' 個') : nm, src: [i, end], marked: sp.marked, list: sp.list, memos: rp ? sp.memos.filter(function (x) { return !x.rep; }).concat(rp.post ? [{ at: rp.k, text: rp.post }] : []) : sp.memos, note: note.join('\n'), unit: un1 });
+    for (var q = 1; q < c; q++) out.push({ name: (head[n] ? nm.slice(0, 9) + ' ' + q : '第 ' + q + ' 個'), list: sp.list.filter(function (x) { return x.no <= rp.k; }), memos: sp.memos.filter(function (x) { return !x.rep && (x.from ? x.from <= rp.k : x.at < rp.k); }).map(function (x) { return x.from ? Object.assign({}, x, { to: Math.min(x.to, rp.k) }) : x; }), note: rp.pre, unit: un1, hd: hd[n], rep: rp, src: [i, end], marked: sp.marked });
+    out.push({ name: rp ? (head[n] ? nm.slice(0, 9) + ' ' + c : '第 ' + c + ' 個') : nm, src: [i, end], marked: sp.marked, hd: hd[n], list: sp.list, memos: rp ? sp.memos.filter(function (x) { return !x.rep; }).concat(rp.post ? [{ at: rp.k, text: rp.post }] : []) : sp.memos, note: note.join('\n'), unit: un1 });
     if (draft && draft.img) { var keep = [], tp = null; note.forEach(function (l) { var m = HL.exec(l); if (m && !NH.test(l)) { tp = { name: m[1].trim(), list: [], memos: [], note: m[2], text: true, unit: un1 }; out.push(tp); } else if (tp) tp.note += (tp.note ? '\n' : '') + l; else keep.push(l); }); out.filter(function (x) { return x.src && x.src[0] === i; }).pop().note = keep.join('\n'); }
   });
   return out.filter(function (x) { return x.list.length || x.text; });
@@ -2730,7 +2812,7 @@ function addParts(w, ps) {
   var l = partsOf(w), rs = rowsOf(w), first = !l.length && !Object.keys(rs).some(function (k) { return rs[k].text; }), go;
   if (!l.length && !first) { var top = Object.keys(rs).reduce(function (a, k) { return rs[k].text ? Math.max(a, +k) : a; }, 0); if (!total(w)) w = setTotal(w, top); w = savePart(w, '0', { i: 0, name: '原本的', unit: unit(w) }); l = partsOf(w); }
   var i = l.length ? l[l.length - 1].i + 1 : 0;
-  ps.forEach(function (x, n) { var id = first && !n ? '0' : uid(), t; if (x.text) { w = savePart(w, id, { i: i + n, name: x.name, note: x.note, text: true }); return; } t = x.list[x.list.length - 1].no; w = savePart(w, id, { i: i + n, name: x.name, note: x.note, unit: x.unit }); w = setTotal(w, t, id); w = saveRec('works', { id: w.id, part: id }); x.list.forEach(function (y) { saveRow(w, y.no, { text: y.text }); }); x.memos.forEach(function (y) { addMemo(w, y.at, y.text, y.from, y.to); }); go = go || id; });
+  ps.forEach(function (x, n) { var id = first && !n ? '0' : uid(), t; if (x.text) { w = savePart(w, id, { i: i + n, name: x.name, note: x.note, text: true }); return; } t = x.list[x.list.length - 1].no; w = savePart(w, id, { i: i + n, name: x.name, note: x.note, unit: x.unit }); w = setTotal(w, t, id); w = saveRec('works', { id: w.id, part: id }); x.list.forEach(function (y) { cwRowSave(w, y); }); x.memos.forEach(function (y) { addMemo(w, y.at, y.text, y.from, y.to); }); w = cwSaveCr(w, id, x); go = go || id; });
   goPart(work(w.id), go);
 }
 function repNote(bp) {
@@ -2739,12 +2821,12 @@ function repNote(bp) {
 }
 function listGet(l) { var o = {}; l.forEach(function (x) { o[x.no] = x.text; }); return function (n) { return o[n]; }; }
 function bulkPreview() {
-  var bp = bulkParts(hereWork());
-  if (bp) return '<h3>會分成 ' + bp.length + ' 個部位</h3>' + repNote(bp) + bp.map(function (x) { if (x.text) return '<h3>' + esc(x.name) + '<span class="small muted">　文字說明</span></h3><div class="bpv"><div class="bl"><div class="pre">' + esc(x.note || '（沒有說明）') + '</div></div></div>'; return '<h3>' + esc(x.name) + '<span class="small muted">　' + x.list.length + ' ' + x.unit + '</span></h3>' + repBtn(x.list, x.unit, (x.src || []).join('-')) + '<div class="bpv">' + rangePrev(x.memos, x.unit) + x.list.slice(0, 100).map(function (y, i) { var pv = x.list[i - 1]; return '<div class="bl"><b>第 ' + y.no + ' ' + x.unit + '</b><div>' + rowText(y.text) + rowHint(y.text, pv && pv.no === y.no - 1 ? pv.text : '') + (x.src && x.marked ? fixBtn(findFix(listGet(x.list), y.no), x.unit, x.src.join('-')) : '') + '</div></div>' + memoPrev(x.memos, y.no); }).join('') + '</div>' + (x.note ? '<p class="small muted pre">做完後：' + esc(x.note) + '</p>' : ''); }).join('') + '<button class="btn sm" data-act="bulkOne">不要分部位，全部接在一起</button>';
-  var w = hereWork(), r = splitPattern(draft.f.text, draft.f.from, draft.f.plain), u = unit(w), warn = 0, prev = '', h; if (!r.list.length) return r.memos.length ? '<h3>會加入 ' + r.memos.length + ' 則備註</h3><div class="bpv">' + rangePrev(r.memos, u) + '</div>' : '';
-  h = r.list.slice(0, 200).map(function (x, i) { var t = rowHint(x.text, i && r.list[i - 1].no === x.no - 1 ? prev : ''); prev = x.text; if (t.indexOf('hint') > 0) warn++; return '<div class="bl"><b>第 ' + x.no + ' ' + u + '</b><div>' + rowText(x.text) + t + (r.marked && !r.again ? fixBtn(findFix(listGet(r.list), x.no), u, 'all') : '') + '</div></div>' + memoPrev(r.memos, x.no, i === r.list.length - 1); }).join(''); h = rangePrev(r.memos, u) + memoPrev(r.memos, r.list[0].no - 1) + h;
+  var bp = bulkParts(hereWork()), P = bp && cwBulk(hereWork(), bp);
+  if (bp) return '<h3>會分成 ' + bp.length + ' 個部位</h3>' + repNote(bp) + cwBox(P, hereWork()) + bp.map(function (x) { if (x.text) return '<h3>' + esc(x.name) + '<span class="small muted">　文字說明</span></h3><div class="bpv"><div class="bl"><div class="pre">' + esc(x.note || '（沒有說明）') + '</div></div></div>'; return '<h3>' + esc(x.name) + '<span class="small muted">　' + x.list.length + ' ' + x.unit + '</span></h3>' + repBtn(x.raw || x.list, x.unit, (x.src || []).join('-')) + '<div class="bpv">' + rangePrev(x.memos, x.unit) + x.list.slice(0, 100).map(function (y, i) { var pv = x.list[i - 1]; return '<div class="bl"><b>第 ' + y.no + ' ' + x.unit + cwDot(P, x, y.no) + '</b><div>' + cwText(P, x, y) + rowHint(y.text, pv && pv.no === y.no - 1 ? pv.text : '') + (x.src && x.marked && cwFix(x, y.no) ? fixBtn(findFix(listGet(x.list), y.no), x.unit, x.src.join('-')) : '') + '</div></div>' + memoPrev(x.memos, y.no); }).join('') + '</div>' + (x.note ? '<p class="small muted pre">做完後：' + esc(x.note) + '</p>' : ''); }).join('') + '<button class="btn sm" data-act="bulkOne">不要分部位，全部接在一起</button>';
+  var w = hereWork(), r = splitPattern(draft.f.text, draft.f.from, draft.f.plain), u = unit(w), warn = 0, prev = '', h; P = cwBulk(w, null, r); if (!r.list.length) return P && P.names.length ? cwBox(P, w) : r.memos.length ? '<h3>會加入 ' + r.memos.length + ' 則備註</h3><div class="bpv">' + rangePrev(r.memos, u) + '</div>' : '';
+  h = r.list.slice(0, 200).map(function (x, i) { var t = rowHint(x.text, i && r.list[i - 1].no === x.no - 1 ? prev : ''); prev = x.text; if (t.indexOf('hint') > 0) warn++; return '<div class="bl"><b>第 ' + x.no + ' ' + u + cwDot(P, r, x.no) + '</b><div>' + cwText(P, r, x) + t + (r.marked && !r.again && cwFix(r, x.no) ? fixBtn(findFix(listGet(r.list), x.no), u, 'all') : '') + '</div></div>' + memoPrev(r.memos, x.no, i === r.list.length - 1); }).join(''); h = rangePrev(r.memos, u) + memoPrev(r.memos, r.list[0].no - 1) + h;
   return '<h3>會分成 ' + r.list.length + ' ' + u + (r.memos.length ? '，另有 ' + r.memos.length + ' 則備註' : '') + '</h3>' + (r.memos.length || draft.f.plain ? '<p class="note row"><span class="grow">' + (draft.f.plain ? '文字會接在前一' + u + '的做法後面。' : '看起來不是做法的文字會變成備註，不算' + u + '數。') + '</span><button class="btn sm" data-act="bulkPlain">' + (draft.f.plain ? '改成備註' : '不要變成備註') + '</button></p>' : '') + (r.again || r.rep ? '<p class="note">' + (r.again ? '圖解裡的' + u + '數重新從 1 開始，可能是不同部位，後面的會接著往下排。' : '圖解寫要重複做，目前只當成備註。') + '</p><button class="btn sm" data-act="bulkOne">分成不同部位</button>' : '') + (warn ? '<p class="note warn">有 ' + warn + ' ' + u + '的針數要再確認，請看標示的地方。</p>' : '') +
-    (r.skipped.length ? '<p class="small muted" style="margin:8px 0">開頭沒有' + u + '數的文字不會加入：' + esc(r.skipped.join('、').slice(0, 80)) + '</p>' : '') + (r.again ? '' : repBtn(r.list, u, 'all')) + '<div class="bpv">' + h + '</div>';
+    (r.skipped.length ? '<p class="small muted" style="margin:8px 0">開頭沒有' + u + '數的文字不會加入：' + esc(r.skipped.join('、').slice(0, 80)) + '</p>' : '') + (r.again ? '' : repBtn(r.raw || r.list, u, 'all')) + cwBox(P, w) + '<div class="bpv">' + h + '</div>';
 }
 var PENDING = null;
 Object.assign(ACT, {
@@ -2758,16 +2840,17 @@ Object.assign(ACT, {
   bulkPlain: function () { draft.f.plain = !draft.f.plain; $('#bprev').innerHTML = bulkPreview(); },
   bulkOne: function () { draft.f.one = draft.f.one !== true; $('#bprev').innerHTML = bulkPreview(); },
   saveBulk: function () {
-    var bp = bulkParts(hereWork()); if (bp) { if (bp.reduce(function (a, x) { return a + x.list.length; }, 0) > 2000) { toast('最多 2000 圈'); return; } addParts(hereWork(), bp); closeSheet(); render(); toast('已加入 ' + bp.length + ' 個部位'); return; }
-    var w = hereWork(), rw = mode(w) === 'rows', u = unit(w), sp = rw ? splitPattern(draft.f.text, draft.f.from, draft.f.plain) : null, l = rw ? sp.list : draft.f.text.split(/\r?\n/).map(function (x) { return x.trim(); }).filter(Boolean);
-    if (!l.length && !(sp && sp.memos.length)) { closeSheet(); toast('沒有內容，沒有新增'); return; }
+    var bp = bulkParts(hereWork()); if (bp) { if (bp.reduce(function (a, x) { return a + x.list.length; }, 0) > 2000) { toast('最多 2000 圈'); return; } var P1 = cwBulk(hereWork(), bp); addParts(cwSaveCols(hereWork(), P1), bp); closeSheet(); render(); toast('已加入 ' + bp.length + ' 個部位'); return; }
+    var w = hereWork(), rw = mode(w) === 'rows', u = unit(w), sp = rw ? splitPattern(draft.f.text, draft.f.from, draft.f.plain) : null, P = rw ? cwBulk(w, null, sp) : null, l = rw ? sp.list : draft.f.text.split(/\r?\n/).map(function (x) { return x.trim(); }).filter(Boolean);
+    if (!l.length && !(sp && sp.memos.length) && !(P && P.names.length)) { closeSheet(); toast('沒有內容，沒有新增'); return; }
+    var txp = rw && isText(w) && !bp; if (txp && !l.length) { toast('還看不出要分成幾' + u + '，請一' + u + '寫一行'); return; }
     var top = !l.length ? 0 : rw ? l[l.length - 1].no : l.length; if (top > 2000 || l.length > 2000) { toast('最多 2000 ' + (rw ? u : '個步驟')); return; }
     var ch = draft.chart; function go() {
-      if (rw) { if (ch && !total(w)) w = setTotal(w, top); l.forEach(function (x) { saveRow(w, x.no, { text: x.text }); }); if (total(w) && top > total(w)) setTotal(w, top); w = work(w.id); var had = memosOf(w); sp.memos.forEach(function (x) { if (!had.some(function (y) { return y.no === x.at && y.text === x.text && (y.from || 0) === (x.from || 0) && (y.to || 0) === (x.to || 0); })) addMemo(w, x.at, x.text, x.from, x.to); }); }
+      if (rw) { if (ch && !total(w)) w = setTotal(w, top); l.forEach(function (x) { cwRowSave(w, x); }); if (total(w) && top > total(w)) setTotal(w, top); if (P) { w = cwSaveCols(w, P); w = cwSaveCr(w, pid(w), sp); } if (txp) { var tr = partToRows(work(w.id), top); setTimeout(function () { undoToast('「' + partNow(tr.w).name + '」改成 ' + top + ' ' + u + '了', function () { savePart(work(w.id), tr.id, Object.assign({ txt0: '' }, tr.was)); render(); }); }, 60); } w = work(w.id); var had = memosOf(w); sp.memos.forEach(function (x) { if (!had.some(function (y) { return y.no === x.at && y.text === x.text && (y.from || 0) === (x.from || 0) && (y.to || 0) === (x.to || 0); })) addMemo(w, x.at, x.text, x.from, x.to); }); }
       else { var st = stepsOf(w), n = st.length ? st[st.length - 1].no : 0; l.forEach(function (t, i) { saveRec('steps', { id: uid(), workId: w.id, kind: 'step', no: n + i + 1, text: t, note: '', fileId: '', done: false }); }); }
-      closeSheet(); render(); toast(l.length ? '已加入 ' + l.length + ' ' + (rw ? u : '個步驟') : '已加入備註');
+      closeSheet(); render(); toast(l.length ? '已加入 ' + l.length + ' ' + (rw ? u : '個步驟') : P && P.names.length ? '已標上顏色' : '已加入備註');
     }
-    var rs = rowsOf(w), hit = rw ? l.filter(function (x) { var r = rs[x.no]; return r && r.text && r.text !== x.text; }).length : 0;
+    var rs = rowsOf(w), hit = rw && !txp ? l.filter(function (x) { var r = rs[x.no]; return r && r.text && unCol(r.text) !== unCol(x.text) && r.text !== ((sp.raw || []).find(function (y) { return y.no === x.no; }) || x).text; }).length : 0;
     if (hit) ask('取代原本的內容？', '有 ' + hit + ' ' + u + '已經寫過做法，會換成新貼上的內容。備註、照片和完成記號會保留。', '取代', go); else go();
   },
   pad: function () { openPad(hereWork()); },
@@ -3430,9 +3513,10 @@ function chartsOf(w) { return patternsOf(w).filter(function (p) { return p.text 
 function rview(w) { return S.counter.rows === 'chart' && !chartsOf(w).length ? 'list' : S.counter.rows; }
 function workHead(w) {
   var f = coverOf(w), src = safeUrl(w.source || ''), p = pct(w), l = mode(w) === 'rows' ? partsOf(w) : [];
+  if (!headOn()) return '<div class="hmin"><button class="pill tap" data-act="sheet" data-v="status">' + esc(stOf(w.status).n) + ic('down') + '</button>' + pcPill(w) + (p === null ? '<span class="grow"></span>' : '<div class="grow hbar">' + meter(w, p) + '</div><b>' + p + '%</b>') + headBtn() + '</div>';
   return '<div class="top2">' + (f ? '<button class="cov" data-act="photo" data-v="' + f.id + '" aria-label="看照片">' + img(f) + '</button>' : '<div class="cov tone' + hash(w.name) % 3 + '">' + cover(w) + '</div>') +
-    '<div class="grow"><div class="row wrap"><button class="pill tap" data-act="sheet" data-v="status">' + esc(stOf(w.status).n) + ic('down') + '</button>' + pcPill(w) + (w.category ? '<span class="pill">' + esc(w.category) + '</span>' : '') + '</div>' +
-    (p === null || (mode(w) === 'rows' && !l.length) ? '' : '<div class="wall"><span>' + (l.length ? '全部 ' + l.length + ' 個部位' : '完成') + '</span><b>' + p + '%</b></div>' + meter(w, p)) + '</div></div>' +
+    '<div class="grow"><div class="row wrap"><button class="pill tap" data-act="sheet" data-v="status">' + esc(stOf(w.status).n) + ic('down') + '</button>' + pcPill(w) + (w.category ? '<span class="pill">' + esc(w.category) + '</span>' : '') + (p === null || (mode(w) === 'rows' && !l.length) ? headBtn() : '') + '</div>' +
+    (p === null || (mode(w) === 'rows' && !l.length) ? '' : '<div class="wall"><span>' + (l.length ? '全部 ' + l.length + ' 個部位' : '完成') + '</span><b>' + p + '%</b>' + headBtn() + '</div>' + meter(w, p)) + '</div></div>' +
     '<div class="quick four slim"><button data-act="count" data-v="' + esc(w.id) + '">' + ic('counter') + '計數器</button>' + (patternsOf(w).length ? '<button data-act="go" data-v="pattern/' + esc(patternsOf(w)[0].id) + '">' + ic('patterns') + '看圖解</button>' : src ? '<a href="' + esc(src) + '" target="_blank" rel="noopener">' + ic('patterns') + '看教學</a>' : '') + '<button data-act="addPhoto">' + ic('camera') + '加照片</button><button data-act="editWork">' + ic('edit') + '編輯</button></div>';
 }
 function renderWork() {
@@ -3515,7 +3599,7 @@ var RS9 = {};
 function rowLine(w, no, r, cur, prev) {
   var u = unit(w), t = '第 ' + no + ' ' + u, ed = ui.tidy === w.id, now = no === cur && !ed;
   var at = 'data-act="rec" data-w="' + esc(w.id) + '" data-n="' + no + '"', past = no < cur && r && r.done && !ed && !(r.note || r.fileId), body = past ? '' : recBody(r, prev);
-  return '<div class="li rw' + (no === cur ? ' now' : '') + (r && r.done ? ' ok' : '') + '">' + tick('rowTick', no, r && r.done, t + '完成') + '<div class="grow"><div class="nm">' + t + colBtn(w, r, no) + (no === cur ? '<span class="pill">現在</span>' : past && r.text ? '<span class="pt">' + colRec(r) + '</span>' : '') + '</div>' + (now ? colTips(w, no, rowsOf(w)) : '') + rangesAt(w, no).map(function (x) { return '<button class="rmemo" data-act="memo" data-v="' + esc(x.id) + '" aria-label="編輯範圍備註">' + ic('note') + '<span class="pre"><b>' + rangeTxt(x, u) + '</b>　' + esc(x.text) + '</span></button>'; }).join('') + (body || past ? body : no === cur ? '<button class="btn sm" ' + at + ' style="margin-top:6px">' + ic('edit') + '寫做法</button>' : '<span class="small muted">還沒寫</span>') + (past ? '' : fixBtn(findFix(function (n) { return (RS9[n] || {}).text; }, no), u)) + '</div>' +
+  return '<div class="li rw' + (no === cur ? ' now' : '') + (r && r.done ? ' ok' : '') + '">' + tick('rowTick', no, r && r.done, t + '完成') + '<div class="grow"><div class="nm">' + t + (now ? '' : colBtn(w, r, no)) + (no === cur ? '<span class="pill">現在</span>' : past && r.text ? '<span class="pt">' + colRec(r) + '</span>' : '') + '</div>' + (now ? colNow(w, no) + colTips(w, no, rowsOf(w)) : '') + rangesAt(w, no).map(function (x) { return '<button class="rmemo" data-act="memo" data-v="' + esc(x.id) + '" aria-label="編輯範圍備註">' + ic('note') + '<span class="pre"><b>' + rangeTxt(x, u) + '</b>　' + esc(x.text) + '</span></button>'; }).join('') + (body || past ? body : no === cur ? '<button class="btn sm" ' + at + ' style="margin-top:6px">' + ic('edit') + '寫做法</button>' : '<span class="small muted">還沒寫</span>') + (past ? '' : fixBtn(findFix(function (n) { return (RS9[n] || {}).text; }, no), u)) + '</div>' +
     (ed ? '<button class="ib" ' + at + ' aria-label="編輯' + t + '">' + ic('edit') + '</button>' + (r || total(w) >= no ? TRB('delRow', no, t) : '') : '<button class="ib go" ' + at + ' aria-label="打開' + t + '">' + ic('edit') + '</button>') +
     (now && hereIs('work') && rview(w) !== 'big' ? '<div class="nowb">' + (no > 1 ? '<button class="btn" data-act="wStep" data-v="-1" aria-label="退回一' + u + '">' + ic('undo') + '</button>' : '') + '<button class="btn pri" id="bdone" data-act="wDone">' + doneTxt(ofW(w)) + '</button>' + timeNote(w) + '</div>' : '') + '</div>';
 }
@@ -3546,10 +3630,11 @@ function pdfBody(id) { var p = PDFP[id] || {}; return (p.urls || []).map(functio
 function fill(id) { [].forEach.call(document.querySelectorAll('[data-pdf]'), function (b) { if (b.dataset.pdf === id) b.innerHTML = pdfBody(id); }); }
 function rowsChart(w) {
   var x = ofW(w), u = x.u, pn = partNow(w), l = chartsOf(w), at = Math.min(ui.chart[w.id] || 0, l.length - 1), p = l[at], n = x.v + 1, r = x.o[n], end = x.g && x.v >= x.g, nx = pn && partNext(w);
-  if (pn && pn.text) return textCard(w);
-  return '<div class="list"><div class="li pgh"><div class="grow"><b class="mid">' + (end ? (pn ? esc(pn.name) + ' ' : '') + '都完成了' : (pn ? esc(pn.name) + ' ' : '') + '第 ' + n + ' ' + u) + '</b>' + (x.g ? '<span class="muted">　共 ' + x.g + ' ' + u + '</span>' : '') + (r && r.text && !end ? '<div>' + rowText(r.text, r) + '</div>' : '') + '</div>' + timerBar(w, true) + '</div>' + (end ? '' : (colTips(w, n, x.o) ? '<div class="li">' + colTips(w, n, x.o) + '</div>' : '') + rangesAt(w, n).map(memoLine).join('')) + memosAt(w, x.v, end).map(memoLine).join('') + '</div>' +
-    (l.length > 1 ? '<div class="chips pch">' + l.map(function (y, i) { return '<button class="chip" data-act="chartAt" data-v="' + i + '" aria-pressed="' + (i === at) + '">' + esc(y.name) + '</button>'; }).join('') + '</div>' : '') +
-    '<div class="chartb' + (ui.czoom ? ' zoom' : '') + '" id="chartb" data-act="czoom" aria-label="圖解，點一下放大或縮小">' + filesOf(p).map(function (f) { return isPdf(f) ? '<div class="pdfv" data-pdf="' + esc(f.id) + '">' + pdfBody(f.id) + '</div>' : img(f, true); }).join('') + (p.text ? '<div class="pre ctext">' + esc(p.text) + '</div>' : '') + '</div>' +
+  var pic = (l.length > 1 ? '<div class="chips pch">' + l.map(function (y, i) { return '<button class="chip" data-act="chartAt" data-v="' + i + '" aria-pressed="' + (i === at) + '">' + esc(y.name) + '</button>'; }).join('') + '</div>' : '') +
+    '<div class="chartb' + (ui.czoom ? ' zoom' : '') + '" id="chartb" data-act="czoom" aria-label="圖解，點一下放大或縮小">' + filesOf(p).map(function (f) { return isPdf(f) ? '<div class="pdfv" data-pdf="' + esc(f.id) + '">' + pdfBody(f.id) + '</div>' : img(f, true); }).join('') + (p.text ? '<div class="pre ctext">' + esc(p.text) + '</div>' : '') + '</div>';
+  if (pn && pn.text) return textChart(w, pic);
+  return '<div class="list"><div class="li pgh"><div class="grow"><b class="mid">' + (end ? (pn ? esc(pn.name) + ' ' : '') + '都完成了' : (pn ? esc(pn.name) + ' ' : '') + '第 ' + n + ' ' + u) + '</b>' + (x.g ? '<span class="muted">　共 ' + x.g + ' ' + u + '</span>' : '') + (r && r.text && !end ? '<div>' + rowText(r.text, r) + '</div>' : '') + (end ? '' : colNow(w, n)) + '</div>' + timerBar(w, true) + '</div>' + (end ? '' : (colTips(w, n, x.o) ? '<div class="li">' + colTips(w, n, x.o) + '</div>' : '') + rangesAt(w, n).map(memoLine).join('')) + memosAt(w, x.v, end).map(memoLine).join('') + '</div>' +
+    pic +
     '<div class="nowb">' + (x.v && !(end && !nx) ? '<button class="btn" data-act="wStep" data-v="-1" aria-label="退回一' + u + '">' + ic('undo') + '</button>' : '') + (end && nx ? '<button class="btn pri" data-act="partGo" data-go="1" data-v="' + esc(nx.id) + '">接著做：' + esc(nx.name) + ic('next') + '</button>' : end ? finBtns(w) : '<button class="btn pri" id="bdone" data-act="wDone">' + doneTxt(x) + '</button>') + (end ? pauseNote(w) : timeNote(w)) + '</div>';
 }
 
@@ -3576,7 +3661,7 @@ function readChart(w, p) {
   if (!pdf.length) { if (filesOf(p).length) ocrBegin(w, filesOf(p).slice(0, 12).map(function (f) { return { id: f.id }; })); else no('這份圖解還沒有文字、照片或 PDF。'); return Promise.resolve(); }
   toast('正在讀 PDF…');
   return pdf.reduce(function (q, f) { return q.then(function (a) { return pdfText(f.id).then(function (t) { return a.concat(t); }); }); }, Promise.resolve([])).then(function (a) {
-    var t = a.join('\n'); if (!(page === 'work' && arg === w.id)) return; if (splitPattern(t, 1).marked || splitParts(t)) checkIn(w, t); else if (t.replace(/\s/g, '').length > 20) no('PDF 裡有文字，但找不到「第幾圈」的做法。'); else return pdf.reduce(function (q, f) { return q.then(function (a) { return a.length >= 12 ? a : pdfPages(f.id).then(function (x) { return a.concat(x); }); }); }, Promise.resolve([])).then(function (x) { if (page === 'work' && arg === w.id) ocrBegin(w, x.slice(0, 12)); });
+    var t = a.join('\n'); if (!(page === 'work' && arg === w.id)) return; if (splitPattern(t, 1).marked || splitPattern(t, 1).memos.some(function (m) { return m.cl; }) || splitParts(t)) checkIn(w, t); else if (t.replace(/\s/g, '').length > 20) no('PDF 裡有文字，但找不到「第幾圈」的做法。'); else return pdf.reduce(function (q, f) { return q.then(function (a) { return a.length >= 12 ? a : pdfPages(f.id).then(function (x) { return a.concat(x); }); }); }, Promise.resolve([])).then(function (x) { if (page === 'work' && arg === w.id) ocrBegin(w, x.slice(0, 12)); });
   }).catch(function (e) { no((e && e.message) || '這份 PDF 打不開。'); });
 }
 var ASKP = null;
@@ -3641,7 +3726,7 @@ ui.chart = {};
 Object.assign(SHEETS, {
   addRows: ['加做法', function () {
     var w = hereWork(); function li(a, v, i, n, s) { return '<button class="li" data-act="' + a + '"' + (v ? ' data-v="' + v + '"' : '') + '>' + ic(i) + '<span class="grow"><span class="nm">' + n + '</span><br><span class="small muted">' + s + '</span></span>' + ic('next') + '</button>'; }
-    return '<div class="list">' + li('chartIn', '', 'patterns', '從圖解帶入', '讀連結圖解的文字、PDF 或圖片，先給你檢查') + li('ocrFile', '', 'camera', '從圖片讀', '選相簿裡的圖片，讀出打字的做法') + li('pad', '', 'stitches', '點符號寫', '一' + unit(w) + '一' + unit(w) + '點，自動算針數') + li('sheet', 'bulk', 'copy', '貼上文字圖解', '自動分成每一' + unit(w) + '和部位') + li('memo', '', 'note', '加備註', '放在兩' + unit(w) + '之間，或從第幾' + unit(w) + '到第幾' + unit(w) + '，不算' + unit(w) + '數') + li('partNew', '', 'plus', partNow(w) ? '新增部位' : '分部位', '例如頭、身體、耳朵') + '</div>';
+    var tx = isText(w); return '<div class="list">' + (tx ? li('partRows', '', 'rows', '用這段說明改成' + unit(w) + '數或行數', '先給你檢查，原文會留著') : '') + li('chartIn', '', 'patterns', '從圖解帶入', '讀連結圖解的文字、PDF 或圖片，先給你檢查') + li('ocrFile', '', 'camera', '從圖片讀', '選相簿裡的圖片，讀出打字的做法') + (tx ? '' : li('pad', '', 'stitches', '點符號寫', '一' + unit(w) + '一' + unit(w) + '點，自動算針數')) + li('sheet', 'bulk', 'copy', '貼上文字圖解', '自動分成每一' + unit(w) + '和部位') + (tx ? '' : li('memo', '', 'note', '加備註', '放在兩' + unit(w) + '之間，或從第幾' + unit(w) + '到第幾' + unit(w) + '，不算' + unit(w) + '數')) + li('partNew', '', 'plus', partNow(w) ? '新增部位' : '分部位', '例如頭、身體、耳朵') + '</div>';
   }],
   inAsk: ['要帶入做法嗎？', function () {
     var p = pattern(ASKP.p), has = p.text || filesOf(p).length;
@@ -3755,7 +3840,7 @@ function ocrImage(w, blob, small, tick) {
   });
 }
 /* 把認出來的字整理成一行一圈。規則只處理符號寫法，不改針數；有疑問的列出來給使用者看 */
-var OCOL = '(?:白|黑|红|紅|灰|蓝|藍|绿|綠|黄|黃|粉|棕|咖啡|咖|橘|橙|紫|米|肤|膚|金|银|銀)色?';
+var OCOL;   // 顏色的字，見「認出圖解上寫的顏色」
 function ocrFix(t) {
   var m = /^\s*((?:第\s*)?(?:R(?:nd|ow|ound)?s?\.?\s*)?[\dO]{1,3}(?:\s*[-~～–—至到]\s*(?:R|第)?\s*[\dO]{1,3})?\s*(?:[圈行排段]\s*[:：]?|[:：.、]))\s*(.*)$/i.exec(t), h = m ? m[1].replace(/O/g, '0') : '', b = m ? m[2] : t;
   b = half(b).replace(/。/g, '.').replace(/(\d)[Oo](?=[\dXx.,)(]|$)/g, '$10').replace(/(^|[\d(.,，\s])×(?=\s*(?:[.,，)]|$|[VA(]))/g, '$1X').replace(/(\d)\s+(?=[A-Za-z])/g, '$1');
@@ -3783,9 +3868,9 @@ function ocrText(pages) {
       var L = [];
       rows.forEach(function (r) {
         r.l.sort(function (a, b) { return a.x0 - b.x0; }); var t = '', bad = false;
-        r.l.forEach(function (x) { if (JUNK.test(x.t) || (t && /^[\u4e00-\u9fff]{2,6}$/.test(x.t) && !WORD.test(x.t) && !new RegExp('^' + OCOL + '$').test(x.t))) { drop.push(x.t); return; } t += (t ? ' ' : '') + x.t; if (x.c < .8) bad = true; }); if (!t) return;
-        var no = ocrNo(t), m = no && /^(.*[A-Za-z\d)）])\s*([\u4e00-\u9fff]{3,6})$/.exec(t); if (m && !WORD.test(m[2])) { t = m[1]; drop.push(m[2]); }
-        if (!seen && !no && !HEAD.test(t) && !/[A-Z(]/.test(t) && l.length > 1) { drop.push(t); return; } seen = true;
+        r.l.forEach(function (x) { if (JUNK.test(x.t) || (t && /^[\u4e00-\u9fff]{2,6}$/.test(x.t) && !WORD.test(x.t) && !cwPure(x.t))) { drop.push(x.t); return; } t += (t ? ' ' : '') + x.t; if (x.c < .8) bad = true; }); if (!t) return;
+        var no = ocrNo(t), m = no && /^(.*[A-Za-z\d)）])\s*([\u4e00-\u9fff]{3,6})$/.exec(t); if (m && !WORD.test(m[2]) && !cwPure(m[2])) { t = m[1]; drop.push(m[2]); }
+        if (!seen && !no && !HEAD.test(t) && !cwLine(t) && !/[A-Z(]/.test(t) && l.length > 1) { drop.push(t); return; } seen = true;
         t = ocrFix(t); var p = L[L.length - 1]; if (!no && !HEAD.test(t) && p && p.no && readRow(t)) { p.t += (/[:：]\s*$/.test(p.t) ? '' : ', ') + t; p.bad = p.bad || bad; return; }
         L.push({ t: t, no: no, bad: bad });
       });
@@ -3807,7 +3892,7 @@ function zhMap() {
   Object.keys(c).forEach(function (k) { delete s[c[k]]; }); Object.keys(p).forEach(function (k) { p[k].split('').forEach(function (x) { delete s[x]; }); });   // 會出現在繁體裡的字都不算簡體
   return ZM = { c: c, p: p, s: s };
 }
-function zhHas(t) { var m = zhMap().s; return String(t).split('').some(function (c) { return m[c] === 1; }); }
+function zhHas(t) { var m = zhMap().s; return /胡子/.test(t) || String(t).split('').some(function (c) { return m[c] === 1; }); }
 function zhT(t) {
   var m = zhMap(), o = '', i = 0, k; t = String(t);
   while (i < t.length) { k = t.substr(i, 2); if (Object.prototype.hasOwnProperty.call(m.p, k)) { o += m.p[k]; i += 2; } else { o += m.c[t[i]] || t[i]; i++; } }
@@ -4622,7 +4707,7 @@ Object.assign(SHEETS, {
     if (s === 'none') return '<p>' + (OC.raw ? '讀到了一些字，但找不到「第幾圈」的做法。' : '圖片裡沒有讀到字。') + '手繪或符號織圖目前讀不了。</p><div class="act col">' + (OC.raw ? '<button class="btn pri" data-act="ocrRaw">看讀到的字，自己修改</button>' : '') + '<button class="btn" data-act="pad">' + ic('stitches') + '自己點符號寫</button>' + ocrLook() + '</div>';
     if (OC.crash) h += '<p class="note warn">上次讀圖片時瀏覽器關掉了，可能是記憶體不夠。這次會用省記憶體的方式讀，也建議一次讀一張。</p>';
     h += '<p>會讀圖片裡打字的做法，例如「R3:2X, V」。讀完先給你檢查，確認後才加入。</p><div class="ocs">' + OC.src.map(function (x, i) { var u = thumbOf(x); return '<button class="ocp" data-act="ocrPick" data-v="' + i + '" aria-pressed="' + OC.on[i] + '" aria-label="第 ' + (i + 1) + ' 張">' + (u ? '<img src="' + u + '" alt="">' : '<span class="nopic">' + ic('cloud') + '<span class="small">還沒下載</span></span>') + (one ? '' : '<i>' + (OC.on[i] ? ic('check') : '') + '</i>') + '</button>'; }).join('') + '</div>';
-    return h + (OC.need.length ? '<p class="note">第一次要先下載辨識工具，約 ' + OCRDL + ' MB，建議用 Wi-Fi。之後會留在這台裝置（約 ' + OCRMB + ' MB），不用再下載。</p>' : '') + (ocrFar() ? '<p class="note small">有 ' + ocrFar() + ' 張圖片還在雲端，按開始後會先下載到這台裝置。</p>' : '') + '<p class="small muted">圖片只在這台裝置上讀，不會傳出去。</p><div class="act' + (ocrLook() ? ' col' : '') + '"><button class="btn pri" data-act="ocrGo"' + (k ? '' : ' disabled') + '>' + (OC.need.length ? '下載並開始讀' : '開始讀') + (one ? '' : '（' + k + ' 張）') + '</button>' + ocrLook() + '</div>';
+    return h + (OC.need.length ? '<p class="note">第一次要先下載辨識工具，約 ' + OCRDL + ' MB，建議用 Wi-Fi。之後會留在這台裝置（約 ' + OCRMB + ' MB），不用再下載。</p>' : '') + (ocrFar() ? '<p class="note small">有 ' + ocrFar() + ' 張圖片還在雲端，按開始後會先下載到這台裝置。</p>' : '') + '<p class="small muted">圖片只在這台裝置上讀，不會傳出去。</p><div class="act stick' + (ocrLook() ? ' col' : '') + '"><button class="btn pri" data-act="ocrGo"' + (k ? '' : ' disabled') + '>' + (OC.need.length ? '下載並開始讀' : '開始讀') + (one ? '' : '（' + k + ' 張）') + '</button>' + ocrLook() + '</div>';
   }],
   ocrTool: ['圖片辨識工具', function () { return (OC.have === undefined ? '<p class="muted">讀取中…</p>' : OC.have ? '<p>已經下載在這台裝置，約 ' + OCRMB + ' MB。刪掉後作品不受影響，下次要用時會再問你要不要下載。</p><div class="act"><button class="btn bad" data-act="ocrDel">刪除辨識工具</button></div>' : '<p>這台裝置還沒有下載。第一次使用「從圖片讀做法」時會先問你。</p>') + '<h3>使用的開源程式</h3><p class="small muted">PP-OCRv6 small（PaddleOCR，Apache-2.0）、eSearch-OCR（Apache-2.0）、ONNX Runtime Web（MIT）。完整授權文字：<a href="ocr-licenses.txt" target="_blank" rel="noopener">ocr-licenses.txt</a></p>'; }]
 });
@@ -4756,7 +4841,7 @@ SHEETS.memo = [function () { return draft.id ? '編輯備註' : '加文字備註
   var w = hereWork(), u = unit(w), f = draft.f;
   return '<p class="muted">單獨的文字，不算' + u + '數。</p><div class="seg"><button data-act="memoRng" data-v="" aria-pressed="' + !f.rng + '">放在兩' + u + '之間</button><button data-act="memoRng" data-v="1" aria-pressed="' + !!f.rng + '">第幾' + u + '到第幾' + u + '</button></div><label class="f"><span>內容</span><textarea class="lo" data-f="text" placeholder="' + (f.rng ? '例如：塞棉花、包鐵絲、記得塞進去' : '例如：塞棉花、換白色線、裝眼睛') + '">' + esc(f.text) + '</textarea></label>' +
     (f.rng ? '<div class="cols two">' + fInput('from', '從第幾' + u, 'number', 'min="1" max="2000" inputmode="numeric"') + fInput('to', '到第幾' + u, 'number', 'min="1" max="2000" inputmode="numeric"') + '</div><p class="small muted">鉤到裡面的每一' + u + '都會顯示。</p>' : fInput('at', '放在第幾' + u + '後面（最前面請填 0）', 'number', 'min="0" max="2000" inputmode="numeric"')) +
-    '<div class="act">' + (draft.id ? '<button class="btn bad" data-act="memoDel" data-v="' + esc(draft.id) + '">刪除</button>' : '') + '<button class="btn pri" data-act="memoSave">儲存</button></div>';
+    '<div class="act stick">' + (draft.id ? '<button class="btn bad" data-act="memoDel" data-v="' + esc(draft.id) + '">刪除</button>' : '') + '<button class="btn pri" data-act="memoSave">儲存</button></div>';
 }];
 Object.assign(ACT, {
   memo: function (el) { var w = hereWork(), x = el.dataset.v && memosOf(w).find(function (y) { return y.id === el.dataset.v; }), n = rowsMax(w); form({ text: x ? x.text : '', rng: x ? !!x.from : false, at: x ? x.no : el.dataset.n !== undefined ? +el.dataset.n : n, from: x && x.from ? x.from : el.dataset.n !== undefined ? +el.dataset.n : n + 1, to: x && x.from ? x.to : '' }, x ? x.id : ''); openSheet('memo'); },
@@ -5409,7 +5494,6 @@ var LV = null;
 function lvs() { if (!LV) { LV = { v: {}, m: {} }; if (LIB) { (LIB.mats || []).forEach(function (m) { LV.m[m.id] = m; }); (LIB.vars || []).forEach(function (v) { if (LV.m[v.mid]) LV.v[v.id] = v; }); } } return LV; }
 function vLabel(v) { return [v.code, v.name || v.color, v.spec].filter(Boolean).join(' '); }
 function vUnit(v) { return v.unit || (lvs().m[v.mid] || {}).unit || '個'; }
-function vUnits(v) { return [{ n: vUnit(v), k: 1 }].concat(((lvs().m[v.mid] || {}).units || []).filter(function (u) { return u.unit && Number(u.factor) > 0; }).map(function (u) { return { n: String(u.unit), k: Number(u.factor) }; })); }
 function matPic(id) { return '<span class="sw mp tone1">' + ic('library') + (/^[\w-]{10,}$/.test(id || '') ? '<img src="https://drive.google.com/thumbnail?id=' + id + '&sz=w200" alt="" loading="lazy" onerror="this.remove()">' : '') + '</span>'; }
 function matsOf(w) { var o = w.mats || {}; return Object.keys(o).filter(function (k) { return !o[k].del; }).map(function (k) { return Object.assign({ id: k, u: { n: '', k: 1 } }, o[k]); }).sort(function (a, b) { return a.i - b.i || (a.id < b.id ? -1 : 1); }); }
 function saveMat(w, id, o) { var ms = clone(work(w.id).mats || {}); ms[id] = Object.assign({}, ms[id], o); return saveRec('works', { id: w.id, mats: ms, sample: false }); }
@@ -5446,14 +5530,14 @@ function colRec(r) { var w = r && r.workId && work(r.workId); return w ? colHtml
 function colEnds(w, n, t) { var s = colSegs(t || '', colAt(w, n)); return [s[0].c, s[s.length - 1].c]; }
 /* 鉤這一圈時的換色提醒 */
 function colTips(w, n, rs) {
-  if (!w || (!colsOf(w).length && !w.cr)) return ''; var t = (rs[n] || {}).text || '', u = unit(w), g = total(w), e = colEnds(w, n, t), b = n > 1 ? colEnds(w, n - 1, (rs[n - 1] || {}).text)[1] : e[0], nx = !g || n < g ? colEnds(w, n + 1, (rs[n + 1] || {}).text)[0] : e[1], h = [];
-  if (e[0] && e[0] !== b) h.push('這' + u + '開始用 ' + colTag(colOf(w, e[0])));
+  if (!w || (!colsOf(w).length && !w.cr)) return ''; var t = (rs[n] || {}).text || '', u = unit(w), g = total(w), e = colEnds(w, n, t), b = n > 1 ? colEnds(w, n - 1, (rs[n - 1] || {}).text)[1] : colBefore(w) || e[0], cg = '', nx = !g || n < g ? colEnds(w, n + 1, (rs[n + 1] || {}).text)[0] : e[1], h = [];
+  if (e[0] && e[0] !== b) cg = colChg('這' + u, colOf(w, e[0]));
   colSegs(t, colAt(w, n)).slice(1).forEach(function (s) {
     var q = star(t).slice(0, s.i), o = q.replace(/[^(（]/g, '').length - q.replace(/[^)）]/g, '').length, r = o ? null : readRow(unCol(q).replace(/[\s,，、]+$/, '')), k = r && !r.loose && r.makes;
     h.push((o ? '括號裡鉤到這裡' : k ? '第 <b>' + k + '</b> 針' : '標示的前一針') + '，最後一次拉出時換成 ' + colTag(colOf(w, s.c)));
   });
   if (nx && nx !== e[1]) h.push('下一' + u + '換 ' + colTag(colOf(w, nx)) + '，這' + u + '最後一針的最後一次拉出就換線');
-  return h.length ? '<div class="mbox ctip"><div>' + h.map(function (x) { return '<div>' + x + '</div>'; }).join('') + '</div></div>' : '';
+  return h.length || cg ? '<div class="mbox ctip' + (cg ? ' chg' : '') + '"><div>' + cg + h.map(function (x) { return '<div>' + x + '</div>'; }).join('') + '</div></div>' : '';
 }
 function colDot(w, r, n) { var k = colAt(w, n), s = r && r.text ? colSegs(r.text, k) : [{ c: k }], l = []; s.forEach(function (x) { if (x.c && l.indexOf(x.c) < 0) l.push(x.c); }); return l.length ? '<span class="cdots" aria-label="顏色：' + esc(l.map(function (x) { return colOf(w, x).n; }).join('、')) + '">' + l.map(function (x) { return dot(colOf(w, x)); }).join('') + '</span>' : ''; }
 function colBtn(w, r, n) { var h = colDot(w, r, n); return h ? '<button class="cdb" data-act="colRow" data-n="' + n + '">' + h + '</button>' : ''; }
@@ -5476,28 +5560,221 @@ function colSave(w, k, o) { var c = clone(work(w.id).cols || {}); c[k] = Object.
 function colPick(w, act, on) { return '<div class="chips in">' + colsOf(w).map(function (k) { var c = colOf(w, k); return '<button class="chip cch" data-act="' + act + '" data-v="' + k + '"' + (on === undefined ? '' : ' aria-pressed="' + (on === k) + '"') + '>' + dot(c) + esc(c.n) + '</button>'; }).join('') + '</div>'; }
 Object.assign(SHEETS, {
   cols: ['換色', function () {
-    var w = hereWork(), u = unit(w), ks = colsOf(w), src = colSrc(w), pn = partNow(w), rn = colRuns(w), t = total(w);
+    var w = hereWork(), u = unit(w), ks = colsOf(w), src = colSrc(w), pn = partNow(w), rn = colRuns(w), t = total(w), tx = isText(w);
     if (!draft) form({ from: rn.length ? '' : 1, to: '' });
     var h = '<h3 style="margin-top:0">這件作品的顏色</h3>';
     if (!ks.length) h += '<p class="muted">先加顏色，再標第幾' + u + '用哪一個。</p>' + (src.length ? '<button class="btn pri" data-act="colAll">' + ic('library') + '把這件作品的線都加進來</button> ' : '');
     else h += '<div class="list">' + ks.map(function (k) { var c = colOf(w, k); return '<button class="li" data-act="colEdit" data-v="' + k + '">' + dot(c) + '<span class="grow"><span class="nm">' + esc(c.n) + '</span>' + (c.at ? '<br><span class="small muted">' + esc(c.at) + '</span>' : '') + '</span>' + ic('next') + '</button>'; }).join('') + '</div>';
     h += '<button class="btn' + (ks.length ? ' sm' : '') + '" data-act="colEdit" style="margin-top:10px">' + ic('plus') + '加一個顏色</button>';
-    if (ks.length) h += '<h3>' + (pn ? esc(pn.name) + '：' : '') + '第幾' + u + '用什麼顏色</h3><div class="cols two">' + fInput('from', '從第幾' + u, 'number', 'min="1" max="2000" inputmode="numeric"') + fInput('to', '到第幾' + u, 'number', 'min="1" max="2000" inputmode="numeric"') + '</div><p class="small muted">填好後點顏色，就會標上去。「到第幾' + u + '」空白就是到最後。</p>' + colPick(w, 'colRange') +
+    if (kids('steps', w).some(function (x) { return x.text; })) h += '<button class="btn sm" data-act="cwAsk" style="margin:10px 0 0 8px">' + ic('search') + '認出做法裡寫的顏色</button>';
+    if (ks.length && !colMarked(w)) h += '<p class="note">還差一步：在下面選' + (tx ? '這一段用哪個顏色' : '第幾' + u + '到第幾' + u + '用哪個顏色') + '，作品頁才會顯示。</p>';
+    if (ks.length && tx) h += '<h3>' + esc(pn.name) + '：這一段用什麼顏色</h3>' + colPick(w, 'colText', colAt(w, 1)) + (colAt(w, 1) ? '<button class="btn sm" data-act="colText" data-v="">不標顏色</button>' : '');
+    else if (ks.length) h += '<h3>' + (pn ? esc(pn.name) + '：' : '') + '第幾' + u + '用什麼顏色</h3><div class="cols two">' + fInput('from', '從第幾' + u, 'number', 'min="1" max="2000" inputmode="numeric"') + fInput('to', '到第幾' + u, 'number', 'min="1" max="2000" inputmode="numeric"') + '</div><p class="small muted">填好後點顏色，就會標上去。「到第幾' + u + '」空白就是到最後。</p>' + colPick(w, 'colRange') +
       (rn.length ? '<div class="list" style="margin-top:14px">' + rn.map(function (x) { return '<div class="li">' + dot(colOf(w, x.k)) + '<span class="grow">第 ' + x.a + (x.b === x.a ? '' : x.b ? '～' + x.b : '') + ' ' + u + (x.b ? '' : '以後') + '　' + esc(colOf(w, x.k).n) + '</span><button class="ib" data-act="colClr" data-a="' + x.a + '" data-b="' + (x.b || 2000) + '" aria-label="拿掉第 ' + x.a + ' ' + u + '起的顏色">' + ic('trash') + '</button></div>'; }).join('') + '</div>' : '') +
       '<p class="note small" style="margin-top:14px">同一' + u + '裡要換色：打開那一' + u + '的編輯，把游標放在要換色的地方，點顏色。</p>';
-    return h + '<div class="act"><button class="btn pri" data-act="close">完成</button></div>';
+    return h + '<div class="act stick"><button class="btn pri" data-act="close">完成</button></div>';
   }],
   colEdit: [function () { return draft.id ? '編輯顏色 ' + draft.id : '加一個顏色'; }, function () {
     var w = hereWork(), src = colSrc(w), f = draft.f;
     return (src.length ? '<h3 style="margin-top:0">對應哪一種線</h3><div class="list">' + src.map(function (x, i) { var on = f.pick === String(i); return '<button class="li" data-act="colSrc" data-v="' + i + '" aria-pressed="' + on + '">' + matPic((lvs().v[x.v] || {}).photo) + '<span class="grow"><span class="nm">' + (x.at ? esc(x.at) + '・' : '') + esc(x.n) + '</span><br><span class="small muted">' + esc(x.m) + '</span></span>' + (on ? ic('check') : '') + '</button>'; }).join('') + '<button class="li" data-act="colSrc" data-v="" aria-pressed="' + (f.pick === '') + '"><span class="grow nm">都不是，自己填</span>' + (f.pick === '' ? ic('check') : '') + '</button></div>' + (projOf(libOf(w)) ? '<p class="small muted">連到材料庫專案時，換成別的配色，顏色會自己換成那個配色的線，不用重標。</p>' : '') : '') +
       (f.pick === '' ? fInput('n', '顏色名稱', 'text', 'maxlength="20" placeholder="例如：米白"') : '') + '<label class="f"><span>標示的顏色</span><input type="color" data-f="h" value="' + esc(f.h) + '" style="width:100%;height:48px"></label><p class="small muted">照名稱先猜一個顏色，和實際的線不像可以改。</p>' +
-      '<div class="act">' + (draft.id ? '<button class="btn bad" data-act="colDel">刪除</button>' : '') + '<button class="btn pri" data-act="colOk">儲存</button></div>';
+      '<div class="act stick">' + (draft.id ? '<button class="btn bad" data-act="colDel">刪除</button>' : '') + '<button class="btn pri" data-act="colOk">儲存</button></div>';
   }],
   colRow: [function () { return '第 ' + draft.no + ' ' + unit(hereWork()) + '的顏色'; }, function () {
     var w = hereWork(), u = unit(w), k = colAt(w, draft.no);
     return '<div class="seg"><button data-act="colOne" data-v="1" aria-pressed="' + !!draft.one + '">只有這' + u + '</button><button data-act="colOne" data-v="" aria-pressed="' + !draft.one + '">從這' + u + '開始都用</button></div><div style="margin-top:14px">' + colPick(w, 'colRowSet', k) + '</div><div class="act"><button class="btn" data-act="colRowSet" data-v="">不標顏色</button><button class="btn" data-act="colMore">' + ic('edit') + '全部的顏色</button></div>';
   }]
 });
+/* ---------- 認出圖解上寫的顏色 ----------
+   只認「寫出來的字」。分三步：cwLine 看整行都在講顏色的（第 1-5 圈 紅色、換白色）；cwRow 看一圈做法裡的（紅色：12X；12X（紅）, 6X（白））；
+   cwPlan 把顏色排到每一圈，並對應作品裡的線。拿掉顏色的字以後，剩下的要讀得懂才算；不確定的整句照原文留著，不猜。 */
+var CWB = '白黑紅红灰藍蓝綠绿黃黄粉棕褐咖橘橙紫膚肤金銀银米駝驼杏裸靛',
+  CWL = '象牙白 象牙 米白 本白 奶白 乳白 純白 纯白 雪白 米黃 米黄 米杏 米咖 奶油 奶茶 奶咖 卡其 焦糖 可可 咖啡 鐵灰 铁灰 銀灰 银灰 酒紅 酒红 大紅 大红 正紅 正红 磚紅 砖红 棗紅 枣红 桃紅 桃红 玫瑰紅 玫瑰红 玫紅 玫红 粉紅 粉红 豆沙 膚粉 藕粉 裸粉 鵝黃 鹅黄 芥末黃 芥末黄 芥末 芥黃 芥黄 檸檬黃 柠檬黄 土黃 土黄 金黃 金黄 橘黃 橘黄 橘紅 橘红 橙紅 橙红 墨綠 墨绿 草綠 草绿 軍綠 军绿 抹茶 橄欖綠 橄榄绿 薄荷綠 薄荷绿 薄荷 翠綠 翠绿 果綠 果绿 嫩綠 嫩绿 湖綠 湖绿 藍綠 蓝绿 天藍 天蓝 水藍 水蓝 藏青 藏藍 藏蓝 海軍藍 海军蓝 寶藍 宝蓝 湖藍 湖蓝 粉藍 粉蓝 霧藍 雾蓝 牛仔藍 牛仔蓝 靛藍 靛蓝 粉紫 薰衣草 紫羅蘭 紫罗兰 香芋'.split(' ').sort(function (a, b) { return b.length - a.length; }),
+  CWE = { white: '白', black: '黑', red: '紅', grey: '灰', gray: '灰', blue: '藍', green: '綠', yellow: '黃', pink: '粉紅', brown: '咖啡', orange: '橘', purple: '紫', beige: '米', cream: '奶油', ivory: '象牙白', navy: '深藍' },
+  CWZ = '(?:[深淺浅亮暗淡]?(?:' + CWL.join('|') + '|[' + CWB + ']))', CWT = '(?:\\s*(?:色\\s*(?:的\\s*)?(?:毛?[線线]|紗|纱)?|毛?[線线]))',
+  CWW = '(?:' + CWZ + CWT + '?|(?:\\b(?:light|dark)\\s+)?\\b(?:' + Object.keys(CWE).join('|') + ')\\b(?:\\s+(?:yarn|colou?r))?|主色' + '[線线]?|配色(?:\\d(?![\\dA-Za-z(]))?(?:\\s*[線线])?|\\b[A-H]\\s*(?:色\\s*[線线]?|[線线])|\\b(?:MC|CC\\d?)\\b)',
+  CWC = '(?:[在於于]?(?:最[後后](?:[一1])?\\s*[針针目]|[結结]尾|下一?[圈行排段]|[這这][圈行排段])?\\s*(?:的?[時时]候?|[開开]始|再|要|就)?\\s*(?:改用|[換换轉转]用|改成|[換换轉转]成|[換换接]上|[換换]回|[換换]|改|接|\\bchange\\s+to\\b|\\bswitch\\s+to\\b)\\s*)', CWU = '(?:用|以|\\bwith\\b|\\buse\\b|\\busing\\b)\\s*', CWV = '(?:\\s*(?:[開开]始|起|[來来])?\\s*(?:[鉤钩勾織织編编]|[鉤钩]織)?(?=[\\s\\d:：,，、(（]|$))';
+var CWTOK = new RegExp('\\(\\s*(' + CWC + ')?(?:' + CWU + ')?(' + CWW + ')' + CWV + '?\\s*\\)|(' + CWC + ')(' + CWW + ')' + CWV + '?|(?:' + CWU + ')?(' + CWW + ')' + CWV + '?', 'gi'),
+  CWPURE = new RegExp('^[\\s(:]*(' + CWC + ')?(?:' + CWU + ')?(' + CWW + ')' + CWV + '?[\\s).。]*$', 'i'), CWSURE = new RegExp(CWT + '|^(?:主|配)色|\\b[A-Za-z]{3,}\\b|\\b(?:MC|CC)', 'i'), CWNX = /下一?[圈行排段]|最[後后][一1]?\s*[針针目]|[結结]尾/;
+var CWNOT = /[縫缝繡绣眼鼻嘴腮珠布]|不[要用換换]/;
+/* 顏色的名稱統一成一種：紅、紅色、紅色線、red 都是「紅」 */
+OCOL = CWZ + '色?';
+function cwKey(s) {
+  s = half(s).trim(); var e = /^(light|dark)?\s*([a-z]{3,})/i.exec(s), n = e && CWE[e[2].toLowerCase()]; if (n) return (e[1] ? (/^l/i.test(e[1]) ? '淺' : '深') : '') + n;
+  s = zhT(s.replace(/\s+/g, '')); if (/^(MC|CC\d?)$/i.test(s)) return s.toUpperCase(); if (/^([A-H]|[主配]色)/i.test(s)) return s.replace(/線$/, '').replace(/^([A-H])色?$/i, function (a, b) { return b.toUpperCase() + '色'; });
+  return s.replace(/的?毛?[線紗]$/, '').replace(/色$/, '') || s;
+}
+function cwSay(k) { return /[色CＣ]\d?$/.test(k) || k.length > 1 ? k : k + '色'; }
+/* A：紅色、主色＝白：圖解自己的代號 */
+function cwLegend(text) {
+  var o = {}, re = new RegExp('(?:^|[\\s,，、;；(])([A-H]|主色|配色\\d?|MC|CC\\d?)\\s*[色線线]?\\s*[:=＝：]\\s*(' + CWZ + CWT + '?|(?:(?:light|dark)\\s+)?(?:' + Object.keys(CWE).join('|') + ')\\b)(?=$|[\\s,，、;；)])', 'gim'), m, h = half(text);
+  while ((m = re.exec(h))) { var k = cwKey(/^[A-H]$/i.test(m[1]) ? m[1] + '色' : m[1]); if (!o[k]) o[k] = cwKey(m[2]); re.lastIndex--; }
+  return o;
+}
+function cwPure(l) { var m = CWPURE.exec(half(l)); return m ? { n: cwKey(m[2]), go: !!m[1], sure: !!m[1] || CWSURE.test(m[2]) } : null; }
+/* 整行都在講哪幾圈用什麼顏色：第 1-5 圈 紅色；R6 換白色；紅色：R1-5、R8；換白色 */
+function cwLine(l) {
+  var h = half(l).trim().replace(/[.。]$/, ''), p = cwPure(h); if (p) return p.sure ? { n: p.n } : null; if (h.length > 120) return null;
+  var R = '(?:(第)\\s*|(R(?:nd|ow|ound)?s?)\\.?\\s*)?(\\d{1,4})\\s*([圈行排段])?(?:\\s*[-~～–—至到]\\s*(?:第\\s*|R\\s*)?(\\d{1,4})\\s*([圈行排段])?)?(?![\\dA-Za-z])\\s*(以[後后]|之[後后]|[開开]始|起)?', re = new RegExp('^(?:' + R + '|(' + CWC + ')?(?:' + CWU + ')?(' + CWW + ')(?:\\s*[鉤钩勾織织](?=[\\s:：,，、)]|$))?)[\\s:：,，、;；()=＝]*', 'i');
+  var i = 0, t = [], num = false, m, s = h.replace(/^[\s(]+/, '');
+  while (i < s.length) { m = re.exec(s.slice(i)); if (!m || !m[0]) return null; i += m[0].length; if (m[9]) t.push({ n: cwKey(m[9]), go: !!m[8] }); else { if (m[1] || m[2] || m[4] || m[6]) num = true; t.push({ a: +m[3], b: +(m[5] || m[3]), go: !!m[7] }); } }
+  if (!num || t.length < 2 || t.some(function (x) { return x.a !== undefined && (x.a < 1 || x.b < x.a || x.b > 2000); })) return null;
+  var out = [], q = [], c = null, first = t[0].n ? 1 : 0;
+  for (i = 0; i < t.length; i++) { var x = t[i]; if (first) { if (x.n) { if (c && !q.length) return null; c = x; q = []; } else { q.push(x); out.push({ a: x.a, b: x.b, n: c.n, go: x.go || (c.go && x.a === x.b) }); } } else if (x.n) { if (!q.length) return null; q.forEach(function (y) { out.push({ a: y.a, b: y.b, n: x.n, go: y.go || (x.go && y.a === y.b) }); }); q = []; } else q.push(x); }
+  return (first ? q.length : !q.length) ? { l: out } : null;
+}
+function cwStrip(t) { CWTOK.lastIndex = 0; return half(t).replace(CWTOK, ' ').replace(/\s*[:]\s*/g, ' ').trim(); }
+/* 一圈做法裡的顏色。base＝鉤到這圈時的顏色。傳回 null＝沒寫顏色；{ bad }＝有寫但看不出是哪幾針；{ text, base 整圈的顏色, end 下一圈起的顏色 } */
+function cwRow(t, base) {
+  t = String(t || ''); if (!t || t.indexOf('〔') >= 0) return null;
+  var h = half(t), k = [], m, i, p = cwPure(t); if (p) return CWNX.test(t) ? { text: t, end: p.n, pure: true } : { text: t, base: p.n, pure: true };
+  CWTOK.lastIndex = 0; while ((m = CWTOK.exec(h))) { if (!m[0]) { CWTOK.lastIndex++; continue; } k.push({ s: m.index, e: m.index + m[0].length, par: m[0][0] === '(', chg: m[1] || m[3] || '', w: m[2] || m[4] || m[5], n: cwKey(m[2] || m[4] || m[5]) }); }
+  if (!k.length) return null;
+  var bl = h.split(''); k.forEach(function (x) { for (var j = x.s; j < x.e; j++) bl[j] = ' '; }); bl = bl.join('');
+  function rd(s) { s = s.replace(/^[\s,，、;；:：.。]+|[\s,，、;；:：.。]+$/g, ''); return !!s && !!readRow(s); }
+  /* 從 from 往後（往前）到同一層的逗號、括號或下一個顏色為止 */
+  function fwdTo(x, j) { var d = 0, q = x.e, z = k[j + 1] ? k[j + 1].s : bl.length; while (q < bl.length && /[\s:：,，、;；]/.test(bl[q]) && q < z) q++; for (; q < bl.length; q++) { if (!d && q >= z) break; if (bl[q] === '(') d++; if (bl[q] === ')') { if (!d) break; d--; } if (!d && /[,，、;；]/.test(bl[q])) break; } return q; }
+  function backTo(x, j) { var d = 0, q = x.s - 1, z = j ? k[j - 1].e : 0; for (; q >= z || (d && q >= 0); q--) { if (bl[q] === ')') d++; if (bl[q] === '(') { if (!d) break; d--; } if (!d && /[,，、;；]/.test(bl[q])) break; } return q + 1; }
+  var pre = 0, post = 0, amb = [];
+  for (i = 0; i < k.length; i++) {
+    var x = k[i], a = h.slice(0, x.s).replace(/\s+$/, ''), b = h.slice(x.e).replace(/^\s+/, ''), A = !a || /[,，、;；(:：.。]$/.test(a), B = !b || /^[,，、;；).。]/.test(b); x.A = A; x.B = B; x.first = !a; x.last = !b || /^[.。]$/.test(b);
+    if (x.chg) { x.t = CWNX.test(x.chg) && !x.last ? 'bad' : 'fwd'; continue; }
+    if (x.par) x.t = A && !B ? 'pre' : A && B && !x.last ? 'pre' : 'post'; else if (A && !B) x.t = 'pre'; else if (A && B) x.t = x.last && !x.first ? 'post' : 'pre'; else if (B) x.t = 'post'; else { x.t = ''; amb.push(x); continue; }
+    if (x.t === 'pre') pre++; else post++;
+  }
+  if (k.some(function (x) { return x.t === 'bad'; }) || (pre && post) || (amb.length && !pre && !post)) return { bad: true }; amb.forEach(function (x) { x.t = pre ? 'pre' : 'post'; if (pre) pre++; else post++; });
+  var rest = cwClean(bl), res = { text: t }, lone = k.length === 1 ? k[0] : null;
+  /* 「換白色，塞棉花」：開頭就說要換，後面是說明 */
+  if (lone && lone.t === 'fwd' && lone.first && /^\s*[,，、;；.。]/.test(h.slice(lone.e))) { res.text = cwClean(t.slice(lone.e)); res.base = lone.n; return res; }
+  if (!readRow(rest) && !readLoose(rest)) return { bad: true };
+  for (i = 0; i < k.length; i++) {
+    x = k[i];
+    if (x.t === 'post') { x.c = backTo(x, i); x.all = !cwClean(bl.slice(0, x.c)) && !cwClean(bl.slice(x.e)).replace(/^[(]?\s*共?\s*\d+\s*[針针]?\s*[)]?$/, ''); var tot = /(?:\(\s*共?\s*\d+\s*[針针]?\s*\)|[=＝]\s*\d+\s*[針针]?|共\s*\d+\s*[針针])\s*[,，]?\s*$/.test(bl.slice(0, x.s)); if (lone && x.last && (tot || x.A)) { x.all = true; continue; } if (!rd(bl.slice(x.c, x.s))) return { bad: true }; }
+    else if (!(x.t === 'fwd' && x.last)) { if (!rd(bl.slice(x.e, fwdTo(x, i)))) return { bad: true }; }
+  }
+  if (lone && lone.t === 'post') { if (!lone.all && !base) return { bad: true }; if (lone.all) { res.base = lone.n; res.text = cwClean(cwCut(t, lone, '')); return res; } }
+  var one = k[0].t === 'pre' && k[0].first && k.slice(1).every(function (x) { return x.t === 'fwd'; }), o = '', at = 0, cur = one ? k[0].n : base || '';
+  if (one) res.base = k[0].n; else if (k[0].t === 'fwd' && k[0].first) res.base = cur = k[0].n;
+  function glue(l, r) { l = l.replace(/[\s,，、;；:：]+$/, ''); r = r.replace(/^[\s,，、;；:：]+/, ''); return !l || !r ? l + r : l + (/\($|（$/.test(l) || /^[)）]/.test(r) ? '' : ', ') + r; }
+  if (post) {
+    /* 寫在後面的顏色只管那一段；沒寫的那幾針要知道原本是什麼顏色才標得出來 */
+    for (i = 0; i < k.length; i++) { x = k[i]; if (x.t === 'fwd') { if (!x.last) return { bad: true }; res.end = x.n; o += t.slice(at, x.s); at = x.e; continue; } var gap = t.slice(at, x.c); if (i && cwClean(gap)) { if (!base) return { bad: true }; gap = glue(' ', '') + gap.replace(/^([\s,，、;；)）]*(?:[*×]\s*\d+)?[\s,，、]*[(（]?)/, '$1〔' + base + '〕'); } var seg = t.slice(x.c, x.s).replace(/^\s+/, function (s) { gap += s; return ''; }); o = (i && !/[,，、;；(（]\s*$/.test(o + gap) ? glue(o + gap, '〔' + x.n + '〕' + seg.trim()) : o + gap + '〔' + x.n + '〕' + seg.trim()); at = x.e; }
+    var tail = t.slice(at); if (cwClean(tail).replace(/^[)）]*\s*(?:[*×x]\s*\d+)?[\s,，]*(?:[(（]?\s*共?\s*\d+\s*[針针]?\s*[)）]?)?$/i, '')) { if (!base) return { bad: true }; tail = tail.replace(/^([\s,，、;；)）]*(?:[*×]\s*\d+)?[\s,，、]*)/, '$1〔' + base + '〕'); } res.text = cwClean(o + tail); if (!readRow(cwUn(res.text)) && !readLoose(cwUn(res.text))) return { bad: true }; return res;
+  }
+  for (i = 0; i < k.length; i++) { x = k[i]; o = glue(o, t.slice(at, x.s)) === o ? o : o + t.slice(at, x.s); at = x.e; if (x.t === 'fwd') { if (!x.first) res.end = x.n; if (x.last) continue; } if (x.first) { if (x.n !== cur) o = '〔' + x.n + '〕'; cur = x.n; } else { o = glue(o, '〔' + x.n + '〕'); cur = x.n; } t = t.slice(0, at) + t.slice(at).replace(/^[\s,，、;；:：]+/, function (s) { return s.replace(/[\s\S]/g, ' '); }); }
+  res.text = cwClean((o + t.slice(at)).replace(/〕\s+/g, '〕')); return readRow(cwUn(res.text)) || readLoose(cwUn(res.text)) ? res : { bad: true };
+}
+function cwCut(t, x, r) { return t.slice(0, x.s) + r + t.slice(x.e); }
+function cwUn(s) { return unCol(s.replace(/〔[^〕]+〕/g, '〔A〕')); }
+function cwClean(s) { return s.replace(/^[\s,，、;；:：.。]+|[\s,，、;；:：.。]+$/g, '').replace(/\s{2,}/g, ' ').replace(/\s+([,，、)）])/g, '$1'); }
+/* 沒有寫圈數、但有顏色也有針法的一行，例如「換白色 6X」 */
+function cwSt(l) { var r = !/\d\s*[圈行排段]/.test(l) && cwRow(l); return !!r && !r.bad && !r.pure && !!readRow(cwUn(r.text)); }
+/* 備註裡的換線：「斷線，換白色」 */
+function cwMemo(t) { var h = half(t), re = new RegExp('(?:' + CWC + ')(' + CWW + ')' + CWV + '?(?=$|[\\s,，、;；.。)])', 'gi'), m = re.exec(h); return m && !CWNOT.test(h) && !/第?\s*\d+\s*[圈行排段]|\bR\s*\d/i.test(h) && !re.exec(h) ? cwKey(m[1]) : ''; }
+
+/* 名稱最接近的線。只有一個符合才算，分不出來就不對應 */
+function cwFam(n) { for (var i = 0; i < HX.length; i++) if (HX[i][0].test(n)) return i; return -1; }
+function cwFit(n, l, lv) { var h = l.filter(function (x) { var s = zhT(half(x.t)).replace(/色/g, ''); return lv === 0 ? s.split(/[\s\/／,，()]+/).indexOf(n) >= 0 : lv === 1 ? s.indexOf(n) >= 0 : cwFam(n) >= 0 && cwFam(n) === cwFam(s); }); return h.length === 1 ? h[0] : h.length ? 0 : null; }
+function cwOpts(w) {
+  var seen = {}, l = colsOf(w).map(function (k) { var c = colOf(w, k); if (c.vid) seen[c.vid] = 1; return { id: 'k:' + k, k: k, t: c.n, h: c.h }; });
+  colSrc(w).forEach(function (x) { if (seen[x.v]) return; seen[x.v] = 1; var v = lvs().v[x.v] || { name: x.n }; l.push({ id: 's:' + x.v, t: x.n, s: x, h: colGuess(v, '#BBBBBB'), y: (v.color || '') + ' ' + x.n }); });
+  return l;
+}
+/* us＝[{ list, memos, hd 部位名稱 }]；pk＝使用者改過的對應；結果直接換掉 list、memos */
+function cwPlan(w, us, pk, all, keep) {
+  var lg = cwLegend(all), names = [], use = {}, uns = [], opt = cwOpts(w), taken = {}, cols = clone(w.cols || {}), key = {}, info = {}, many = {};
+  function N(n) { n = lg[n] || n; if (names.indexOf(n) < 0) names.push(n); return n; }
+  us.forEach(function (u, ui) {
+    var ev = {}, ov = {}, src = {}, d = {}, cur = '', top = u.list.reduce(function (a, x) { return Math.max(a, x.no); }, 0), hd = u.hd && (cwPure(u.hd) || cwPure((/[(（【:：]([^()（）【】:：]{1,8})[)）】]?\s*$/.exec(u.hd) || [])[1] || '')), cnt = {}, has = {}; u.list.forEach(function (x) { has[x.no] = 1; }); if (hd && hd.sure) cur = N(hd.n);
+    function rng(a, b, n, go) { n = N(n); if (go) ev[a] = n; else for (var i = a; i <= b; i++) ov[i] = n; top = Math.max(top, b); }
+    u.memos.forEach(function (m) { if (!m.cl && !m.from && cwPure(m.text)) cnt[m.at] = (cnt[m.at] || 0) + 1; });
+    var ms = u.memos.filter(function (m) {
+      var p; if (m.cl) { m.cl.forEach(function (x) { rng(x.a, x.b, x.n, x.go); }); if (keep) return true; if (has[m.cl[0].a]) { (src[m.cl[0].a] = src[m.cl[0].a] || []).push(m.raw); return false; } return u.list.length > 0; }
+      p = cwPure(m.text); if (p && m.from) { rng(m.from, m.to, p.n); if (!keep && has[m.from]) { (src[m.from] = src[m.from] || []).push(rangeTxt(m, '圈') + ' ' + m.text); return false; } return true; }
+      if (!p && (p = cwLine(m.text)) && p.l) { var df = m.from ? m.from - p.l[0].a : 0; p.l.forEach(function (x) { rng(x.a + df, x.b + df, x.n, x.go); }); return true; } p = cwPure(m.text);
+      if (p && p.sure && cnt[m.at] === 1) { ev[m.at + 1] = N(p.n); if (!keep && has[m.at + 1]) { (src[m.at + 1] = src[m.at + 1] || []).push(m.text); return false; } return true; }
+      if (!p && !m.from && (p = cwMemo(m.text))) ev[m.at + 1] = N(p); return true;
+    });
+    var by = {}, L = []; u.list.forEach(function (x) { by[x.no] = x; });
+    for (var n = 1; n <= Math.min(top, 2000); n++) {
+      if (ev[n]) cur = ev[n]; var x = by[n], bs = ov[n] || cur, r = x && cwRow(x.text, bs), y = x && Object.assign({}, x);
+      if (r && r.bad) { if (!CWNOT.test(x.text)) uns.push({ u: ui, no: n, text: x.text }); r = null; }
+      if (r) { if (r.base) { bs = N(r.base); if (!ov[n]) cur = bs; } if (r.end) cur = N(r.end); y.text = r.text.replace(/〔([^〕]+)〕/g, function (a, b) { return '〔' + N(b) + '〕'; }); if (y.text !== x.text) (src[n] = src[n] || []).push(x.text); }
+      if (bs) d[n] = bs; if (y) { if (src[n]) { if (y.text === x.text) src[n].push(x.text); y.src = src[n].join('／').slice(0, 300); } L.push(y); }
+    }
+    u.raw = u.list; u.list = L; u.memos = ms; u.d = d; u.cw = ui; u.top = Math.min(top, 2000); u.go = cur && !ov[u.top] ? cur : '';
+  });
+  /* 照第一次出現的順序排 */
+  function fst(n) { var f = 1e9; us.forEach(function (u, i) { Object.keys(u.d).forEach(function (k) { if (u.d[k] === n) f = Math.min(f, i * 1e4 + +k); }); u.list.forEach(function (y) { if (y.text.indexOf('〔' + n + '〕') >= 0) f = Math.min(f, i * 1e4 + y.no + .5); }); }); return f; }
+  names = names.map(function (n) { return [n, fst(n)]; }).filter(function (x) { return x[1] < 1e9; }).sort(function (a, b) { return a[1] - b[1]; }).map(function (x) { return x[0]; });
+  var un = names.slice(); [0, 1, 2].forEach(function (lv) { un = un.filter(function (n) { if ((pk || {})[n]) return true; var f = !many[n] && cwFit(n, opt.filter(function (o) { return !taken[o.id]; }).map(function (o) { return o.y ? Object.assign({}, o, { t: o.y }) : o; }), lv); if (f === 0) many[n] = 1; if (!f) return true; taken[f.id] = 1; info[n] = f.id; return false; }); });
+  names.forEach(function (n) {
+    var id = (pk || {})[n] || info[n] || 'n', o = opt.find(function (x) { return x.id === id; }), k = ''; info[n] = id; if (id === 'x') { key[n] = ''; return; } if (o && o.k) { key[n] = o.k; return; }
+    if (o && use[id]) { key[n] = use[id]; return; }
+    for (var i = 65; i < 91 && !k; i++) if (!cols[String.fromCharCode(i)] || cols[String.fromCharCode(i)].del) k = String.fromCharCode(i); if (!k) { key[n] = ''; info[n] = 'x'; return; }
+    cols[k] = o ? { to: { n: o.s.n, l: o.s.l, v: o.s.v }, h: colGuess(lvs().v[o.s.v] || { name: o.s.n }, HD[k.charCodeAt(0) % 6]), del: false } : { to: { n: cwSay(n), l: '', v: '' }, h: colGuess({ name: n }, HD[k.charCodeAt(0) % 6]), del: false }; key[n] = use[id === 'n' ? 'n:' + n : id] = k;
+  });
+  var cr = {};
+  us.forEach(function (u) { var o = {}, last = ''; u.go = key[u.go] || ''; u.at = u.d; u.d = {}; Object.keys(u.at).forEach(function (n) { if (key[u.at[n]]) u.d[n] = key[u.at[n]]; });
+    u.list.forEach(function (y) { if (y.text.indexOf('〔') < 0) return; var y0 = y.text; y.text = y0.replace(/〔([^〕]+)〕/g, function (a, b) { return b.length === 1 && /[A-Z]/.test(b) ? a : key[b] ? '〔' + key[b] + '〕' : ''; }); y.cn = (y0.match(/〔([^〕]+)〕/g) || []).map(function (z) { return z.slice(1, -1); }); });
+    var t = Object.keys(u.d).reduce(function (a, n) { return Math.max(a, +n); }, 0); for (var n = 1; n <= t + 1; n++) { var c = u.d[n] || '-'; if (c !== (last || '-')) o[n] = c; last = c; } cr['cw' + u.cw] = o; });
+  return { names: names, info: info, key: key, opt: opt, us: us, uns: uns, cols: cols, w: Object.assign({}, w, { cols: cols, cr: cr }) };
+}
+function cwNo() { return draft && draft.f && (draft.f.nocol || draft.f.plain); }
+/* 貼上或讀進來的做法：檢查畫面和加入時都用同一份 */
+function cwBulk(w, bp, sp) { if (mode(w) !== 'rows' || cwNo()) return null; var us = bp ? bp.filter(function (x) { return !x.text; }) : [sp], P = cwPlan(w, us, draft.cw, draft.f.text); return draft.cwp = P; }
+function cwRuns(l) { var o = []; l.sort(function (a, b) { return a - b; }).forEach(function (n) { var e = o[o.length - 1]; if (e && e[1] === n - 1) e[1] = n; else o.push([n, n]); }); return o.map(function (x) { return x[0] === x[1] ? x[0] : x[0] + '～' + x[1]; }).join('、'); }
+function cwWhere(P, n, u) {
+  return P.us.map(function (x) { var a = Object.keys(x.at).filter(function (i) { return x.at[i] === n && !(x.list.find(function (y) { return y.no === +i && y.cn && y.cn.length && /^〔/.test(y.text); })); }).map(Number), b = x.list.filter(function (y) { return y.cn && y.cn.indexOf(n) >= 0; }).map(function (y) { return y.no; }), un = x.unit || u, s = [a.length ? '第 ' + cwRuns(a) + ' ' + un : '', b.length ? '第 ' + cwRuns(b) + ' ' + un + '的其中幾針' : ''].filter(Boolean).join('、'); return s && (P.us.length > 1 && x.name ? esc(x.name) + '：' : '') + s; }).filter(Boolean).join('；');
+}
+function cwBox(P, w, scan) {
+  if (!P) return draft.f && draft.f.nocol ? '<p class="note row"><span class="grow">顏色沒有標，照原文留著。</span><button class="btn sm" data-act="cwOff">幫我標顏色</button></p>' : '';
+  if (!P.names.length && !P.uns.length) return ''; var u = unit(w);
+  return (P.names.length ? '<div class="cwb"><h3>圖解上寫的顏色</h3><div class="list">' + P.names.map(function (n, i) {
+    var id = P.info[n], k = P.key[n], c = k && colOf(P.w, k), on = draft.cwo === n, o = P.opt.find(function (x) { return x.id === id; });
+    return '<button class="li" data-act="cwTog" data-v="' + i + '" aria-expanded="' + on + '">' + (c ? dot(c) : '<i class="cdot" style="--c:#ddd;color:#555">－</i>') + '<span class="grow"><span class="nm">' + esc(cwSay(n)) + '</span>' + (o ? '　用 ' + esc(o.t) : id === 'x' ? '　不標' : '') + '<br><span class="small muted">' + cwWhere(P, n, u) + '</span></span>' + ic('down') + '</button>' + (on ? '<div class="cwo"><div class="small muted">這個顏色用哪一種線</div><div class="chips in">' + P.opt.map(function (x) { return [x.id, x.t, x.h]; }).concat([['n', '只寫「' + cwSay(n) + '」'], ['x', '不要標這個顏色']]).map(function (x) { return '<button class="chip" data-act="cwSet" data-i="' + i + '" data-v="' + esc(x[0]) + '" aria-pressed="' + (x[0] === id) + '">' + (x[2] ? '<i class="cdot s" style="--c:' + esc(x[2]) + '"></i>' : '') + esc(x[1]) + '</button>'; }).join('') + '</div></div>' : '');
+  }).join('') + '</div>' + (scan ? '' : '<p class="small muted" style="margin:10px 0">' + u + '數不對的話，直接改上面的文字。加入以後也可以在「換色」裡改。</p><button class="btn sm" data-act="cwOff">不要標顏色</button>') + '</div>' : '') +
+    (P.uns.length ? '<p class="note warn">這幾' + u + '有寫顏色，但看不出是哪幾針，先照原文留著：' + P.uns.slice(0, 12).map(function (x) { var y = P.us[x.u]; return (P.us.length > 1 && y.name ? esc(y.name) : '') + '第 ' + x.no + ' ' + (y.unit || u); }).join('、') + (P.uns.length > 12 ? '…' : '') + '</p>' : '');
+}
+/* 檢查畫面的一圈：色點和分段的顏色 */
+function cwDot(P, x, no) { var k = P && x.d && x.d[no]; return k ? ' <span class="cdots">' + dot(colOf(P.w, k)) + '</span>' : ''; }
+function cwText(P, x, y) { return P && y.text.indexOf('〔') >= 0 ? rowText(y.text, { html: colHtml(y.text, P.w, y.no, 'cw' + x.cw) }) : rowText(y.text); }
+function cwFix(x, no) { return !(x.list || []).some(function (y) { return y.src && Math.abs(y.no - no) < 3; }); }   // 寫了顏色的圈，原文和做法不一樣，不能直接替換
+/* 存一圈：自己標過顏色、針法又一樣的，不蓋掉 */
+function cwRowSave(w, y) { var o = rowsOf(w)[y.no]; if (o && String(o.text).indexOf('〔') >= 0 && unCol(o.text) === unCol(y.text)) return; saveRow(w, y.no, y.src || (o && o.src) ? { text: y.text, src: y.src || '' } : { text: y.text }); }
+/* 已經標好的圈照舊，只補還沒標的 */
+function cwCr(w, p, d, top, go) {
+  var o = (w.cr || {})[p] || {}, t = Math.max(top, Object.keys(o).reduce(function (a, n) { return Math.max(a, +n); }, 0)), q = {}, last = '-', n, c;
+  for (n = 1; n <= Math.min(t + 1, 2000); n++) { c = colAt(w, n, p) || (n > top ? go : d[n]) || '-'; if (c !== last) { q[n] = c; last = c; } } return q;
+}
+function cwSaveCr(w, p, u) { w = work(w.id); if (!u.d || !Object.keys(u.d).length) return w; var all = clone(w.cr || {}); all[p] = cwCr(w, p, u.d, u.top, u.go); return JSON.stringify(all) === JSON.stringify(w.cr || {}) ? w : saveRec('works', { id: w.id, cr: all }); }
+function cwSaveCols(w, P) { if (!P || !P.names.some(function (n) { return P.key[n]; })) return w; var c = clone(work(w.id).cols || {}), ch = false; Object.keys(P.cols).forEach(function (k) { if (!c[k] || c[k].del) { if (!P.cols[k].del) { c[k] = P.cols[k]; ch = true; } } }); return ch ? saveRec('works', { id: w.id, cols: c }) : work(w.id); }
+
+/* 已經加入的做法，再認一次 */
+function cwScan(w) {
+  var ps = partsOf(w), us = (ps.length ? ps.filter(function (p) { return !p.text; }) : [{ id: '0', name: '', unit: '' }]).map(function (p) { var o = rowsOf(w, p.id); return { p: p.id, name: p.name, unit: p.unit || unit(w), list: Object.keys(o).filter(function (n) { return o[n].text; }).map(function (n) { return { no: +n, text: o[n].text, id: o[n].id }; }), memos: memosOf(w, p.id).map(function (m) { return { at: m.no, from: m.from, to: m.to, text: m.text }; }) }; });
+  var txt = us.map(function (u) { return u.list.concat(u.memos).map(function (x) { return x.text; }).join('\n'); }).join('\n') + '\n' + ps.map(function (p) { return p.note || ''; }).join('\n') + '\n' + patternsOf(w).map(function (p) { return p.text || ''; }).join('\n');
+  us.forEach(function (u) { u.hd = u.name; }); var P = cwPlan(w, us, draft && draft.cw, txt, true);
+  P.rows = []; P.us.forEach(function (u) { u.raw.forEach(function (x, i) { var y = u.list.find(function (z) { return z.no === x.no; }); if (y && y.text !== x.text) P.rows.push({ u: u, y: y, x: x }); }); });
+  P.new = P.rows.length > 0 || P.us.some(function (u) { return Object.keys(u.d).some(function (n) { return !colAt(w, +n, u.p); }); }); return P;
+}
+SHEETS.cwScan = ['做法裡寫的顏色', function () {
+  var w = hereWork(), P = draft.cwp = cwScan(w), u = unit(w);
+  return '<p class="muted">按「標上去」才會加上顏色。自己標過的圈不會被改掉，針數也不會變。</p>' + cwBox(P, w, true) + (P.rows.length ? '<h3>這幾' + u + '會變成這樣</h3><div class="bpv">' + P.rows.slice(0, 60).map(function (r) { return '<div class="bl"><b>' + (P.us.length > 1 && r.u.name ? esc(r.u.name) + ' ' : '') + '第 ' + r.y.no + ' ' + r.u.unit + '</b><div>' + cwText(P, r.u, r.y) + '<div class="small muted">原文：' + esc(r.x.text) + '</div></div></div>'; }).join('') + '</div>' : '') +
+    '<div class="act stick"><button class="btn" data-act="close">先不要</button><button class="btn pri" data-act="cwGo"' + (P.new ? '' : ' disabled') + '>' + (P.new ? '標上去' : '都標好了') + '</button></div>';
+}];
+Object.assign(ACT, {
+  cwTog: function (el) { var n = draft.cwp.names[el.dataset.v]; draft.cwo = draft.cwo === n ? '' : n; cwDraw(); },
+  cwSet: function (el) { var n = draft.cwp.names[el.dataset.i]; draft.cw = Object.assign({}, draft.cw); draft.cw[n] = el.dataset.v; draft.cwo = ''; if (draft.f) draft.dirty = true; cwDraw(); },
+  cwOff: function () { draft.f.nocol = !draft.f.nocol; cwDraw(); },
+  cwAsk: function () { var w = hereWork(), P; draft = {}; P = cwScan(w); if (!P.names.length && !P.uns.length) { draft = null; if (sheet === 'cols') drawSheet(); toast('做法裡沒有看到寫顏色的字'); return; } openSheet('cwScan'); },
+  cwGo: function () {
+    var w = hereWork(), P = draft.cwp, was = { cols: clone(w.cols || {}), cr: clone(w.cr || {}) }, rows = P.rows.map(function (r) { return { id: r.x.id, text: r.x.text }; });
+    w = cwSaveCols(w, P); P.us.forEach(function (u) { w = cwSaveCr(w, u.p, u); }); P.rows.forEach(function (r) { saveRec('steps', { id: r.x.id, text: r.y.text, src: r.y.src || r.x.text }); });
+    draft = null; closeSheet(); render(); undoToast('已標上顏色', function () { var c = clone(work(w.id).cols || {}); Object.keys(c).forEach(function (k) { if (!was.cols[k]) c[k].del = true; else c[k] = was.cols[k]; }); saveRec('works', { id: w.id, cols: c, cr: was.cr }); rows.forEach(function (r) { saveRec('steps', { id: r.id, text: r.text, src: '' }); }); render(); });
+  }
+});
+function cwDraw() { if (sheet === 'bulk' && $('#bprev')) $('#bprev').innerHTML = bulkPreview(); else drawSheet(true); }
 SAVERS.colEdit = 'colOk'; SHN.colEdit = '顏色';
 Object.assign(ACT, {
   cols: function () { draft = null; openSheet('cols'); },
@@ -5537,8 +5814,8 @@ Object.assign(ACT, {
 function colPrev() { var e = $('#cprev'); if (e && draft && draft.f) e.innerHTML = String(draft.f.text).indexOf('〔') < 0 ? '' : '<div class="panel pre">' + colHtml(draft.f.text, draft.w, draft.no) + '</div>'; }
 document.addEventListener('input', function (e) { if (sheet === 'rec' && e.target.dataset.f === 'text') { draft.f.text = e.target.value; colPrev(); } });
 function colRecBox() {   // 編輯一圈時：這一圈從哪裡開始換色
-  var w = draft.w; if (!w) return ''; if (!colsOf(w).length) return '<button class="btn sm" data-act="colHere" style="margin:0 8px 8px 0">' + ic('palette') + '標換色</button>';
-  return '<div id="cprev">' + (String(draft.f.text).indexOf('〔') < 0 ? '' : '<div class="panel pre">' + colHtml(draft.f.text, w, draft.no) + '</div>') + '</div><div class="small muted" style="margin:10px 0 6px">同一' + unit(w) + '裡換色：游標放在要換的地方，點顏色</div><div class="crb">' + colPick(w, 'colPut') + '</div>';
+  var w = draft.w; if (!w) return ''; var sr = (rowsOf(w)[draft.no] || {}).src; if (!colsOf(w).length) return '<button class="btn sm" data-act="colHere" style="margin:0 8px 8px 0">' + ic('palette') + '標換色</button>';
+  return '<div id="cprev">' + (String(draft.f.text).indexOf('〔') < 0 ? '' : '<div class="panel pre">' + colHtml(draft.f.text, w, draft.no) + '</div>') + '</div><div class="small muted" style="margin:10px 0 6px">同一' + unit(w) + '裡換色：游標放在要換的地方，點顏色</div><div class="crb">' + colPick(w, 'colPut') + '</div>' + (sr ? '<p class="small muted" style="margin:6px 0 10px">圖解原文：' + esc(sr) + '</p>' : '');
 }
 /* ---------- 12C 改每件預計用量 ----------
    用量存在材料庫的專案裡。小屋只送「從多少改成多少」，由材料庫核對後自己改；材料庫那邊也改過時會拒絕，不會蓋掉。
@@ -5588,7 +5865,7 @@ Object.assign(SHEETS, {
     function rows(pack) { last = null; return ls.filter(function (L) { return !!L.pack === pack; }).map(function (L) {
       var k = g.id + '|' + L.l, b = perBase(p, i, L), v = draft.f[k] === undefined ? b : draft.f[k], h = L.label !== last && L.label ? '<h3>' + esc(L.label) + '</h3>' : ''; last = L.label;
       var V = lvs().v[L.vid], al = perFollow(p, L);
-      return h + '<div class="pel">' + matPic(V && (V.photo || (lvs().m[V.mid] || {}).photo)) + '<div class="grow"><span class="nm">' + esc(lineName(L)) + '</span>' + (L.no ? '<br><span class="small hint">' + esc(L.no) + '</span>' : '<br><span class="small muted" data-pw="' + esc(k) + '">' + esc(perHint(v, b, L, al)) + '</span>') + '</div><label class="peq"><input type="number" min="0" step="any" inputmode="decimal" data-f="' + esc(k) + '" value="' + esc(v) + '" aria-label="' + esc((L.label ? L.label + '，' : '') + lineName(L)) + '每件用量"' + (L.no ? ' disabled' : '') + '><span>' + esc(L.unit) + '</span></label></div>';
+      return h + '<div class="pel">' + matPic(V && (V.photo || (lvs().m[V.mid] || {}).photo)) + '<div class="grow"><span class="nm">' + esc(lineName(L)) + '</span>' + (L.no ? '<br><span class="small hint">' + esc(L.no) + '</span>' : '<br><span class="small muted" data-pw="' + esc(k) + '">' + esc(perNote(k, v, b, L, al)) + '</span>' + (L.pack ? '' : lenBtn(L.vid).replace('<button class="btn sm', '<br><button class="btn sm lenb').replace('<button class="tlink', '<br><button class="tlink').replace(' data-act', ' data-k="' + esc(k) + '" data-act'))) + '</div>' + perField(k, L, v) + '</div>';
     }).join(''); }
     var a = rows(false), b = rows(true);
     return '<p class="small muted" style="margin-top:0">材料庫專案「' + esc(p.name) + '」</p><div class="chips" role="tablist">' + p.groups.map(function (x, j) { var me = mine.some(function (y) { return y.g === x.id; }); return '<button class="chip" role="tab" data-act="perTab" data-v="' + j + '" aria-selected="' + (j === i) + '" aria-pressed="' + (j === i) + '">' + esc(perTab(x.name)) + (me && p.groups.length > 1 ? '（這件作品）' : '') + '</button>'; }).join('') + '</div>' +
@@ -5599,12 +5876,82 @@ Object.assign(SHEETS, {
   }],
   perSure: ['確定要這樣改嗎？', function () {
     var p = projOf({ p: draft.p }), pl = perPlan(p).l;
-    return '<p class="note"><b>還沒有儲存。</b>按下面的「確定修改」才會送到材料庫。</p><p>材料庫專案「<b>' + esc(p.name) + '</b>」的每件用量會改成：</p>' + pl.map(function (x) { return '<h3>' + esc(perTab(x.g.name)) + '</h3><div class="list">' + x.es.map(function (e) { var al = perFollow(p, e.v); return '<div class="li"><div class="grow"><span class="nm">' + esc((e.v.label ? e.v.label + '・' : '') + lineName(e.v)) + '</span><br>' + (e.q === e.v.q ? '維持每件 <b>' + e.q + '</b> ' + esc(e.v.unit) + '，不跟著共用的改' : '每件 ' + e.v.q + ' → <b>' + e.q + '</b> ' + esc(e.v.unit)) + (al.length ? '<br><span class="small hint">也會一起改：' + esc(al.join('、')) + '</span>' : '') + '</div></div>'; }).join('') + '</div>'; }).join('') +
+    return '<p class="note"><b>還沒有儲存。</b>按下面的「確定修改」才會送到材料庫。</p><p>材料庫專案「<b>' + esc(p.name) + '</b>」的每件用量會改成：</p>' + pl.map(function (x) { return '<h3>' + esc(perTab(x.g.name)) + '</h3><div class="list">' + x.es.map(function (e) { var al = perFollow(p, e.v); return '<div class="li"><div class="grow"><span class="nm">' + esc((e.v.label ? e.v.label + '・' : '') + lineName(e.v)) + '</span><br>' + (e.q === e.v.q ? '維持每件 <b>' + e.q + '</b> ' + esc(e.v.unit) + '，不跟著共用的改' : '每件 ' + e.v.q + ' → <b>' + e.q + '</b> ' + esc(e.v.unit)) + (perLen(x.g.id + '|' + e.l, e.v, e.q) ? '（' + esc(perLen(x.g.id + '|' + e.l, e.v, e.q)) + '）' : '') + (al.length ? '<br><span class="small hint">也會一起改：' + esc(al.join('、')) + '</span>' : '') + '</div></div>'; }).join('') + '</div>'; }).join('') +
       '<p class="note">已經扣過的庫存、做好的件數都不會變，之後做的才用新的用量。</p><div class="act stick"><button class="btn" data-act="perBackTo">回去改</button><button class="btn pri" data-act="perSave">確定修改</button></div>';
   }]
 });
 SAVERS.perEdit = 'perNext'; SAVERS.perSure = 'perSave';
-function perSay(x) { return esc(x.g + '：' + x.n + (x.from === x.to ? ' 維持每件 ' : ' 每件 ' + x.from + ' → ') + x.to + ' ' + x.unit); }
+/* ---------- 用公分、公尺記用量 ----------
+   材料庫有寫長度的換算（例如 1 球＝150 公尺）就直接用；公尺和公分、公斤和克會自動互換，規則和材料庫一樣。
+   材料庫沒寫的不猜，請使用者看標籤填一次，只記在小屋：LIB.len（這台）和作品材料的單位 u（會同步）。
+   專案的每件用量仍用材料庫原本的單位存，小屋換算好才送，所以材料庫不用改。 */
+var UFAM = [{ '公尺': 1, '公分': .01 }, { '公斤': 1000, '克': 1, _only: '克' }];
+function lenU(n) { return n === '公尺' || n === '公分'; }
+function vOwn(v) { var m = lvs().m[v.mid] || {}, o = [{ n: vUnit(v), k: 1 }]; return v.unit && m.unit && v.unit !== m.unit ? o : o.concat((m.units || []).filter(function (u) { return u.unit && Number(u.factor) > 0; }).map(function (u) { return { n: String(u.unit), k: Number(u.factor) }; })); }
+function vDef(v) { var o = vOwn(v); return o[1] || o[0]; }
+function vUnits(v) {
+  var o = vOwn(v), l; UFAM.forEach(function (f) { var b = o.find(function (x) { return f[x.n]; }); if (!b) return;
+    Object.keys(f).forEach(function (n) { if (n === '_only' || (f._only && n !== f._only) || o.some(function (x) { return x.n === n; })) return; o.push({ n: n, k: r6(b.k * f[b.n] / f[n]) }); }); });
+  if (!o.some(function (x) { return lenU(x.n); }) && (l = lenOf(v.mid))) o.push({ n: '公尺', k: l, my: 1 }, { n: '公分', k: r6(l * 100), my: 1 }); return o;
+}
+function lenOf(mid) {   // 使用者自己填的：1 個庫存單位有幾公尺。還在做的作品優先，再看這台記的
+  var a = [], h = LIB && LIB.len && LIB.len[mid];
+  D.works.forEach(function (w) { if (w.deletedAt) return; Object.keys(w.mats || {}).forEach(function (k) { var m = w.mats[k]; if (m.mid === mid && m.u && lenU(m.u.n) && m.u.k > 0) a.push({ k: m.u.k * (m.u.n === '公分' ? .01 : 1), d: isDone(w) ? 1 : 0, t: String(w.updatedAt || '') }); }); });
+  a.sort(function (x, y) { return x.d - y.d || (x.t < y.t ? 1 : -1); }); return a[0] && !a[0].d ? r6(a[0].k) : h || (a[0] ? r6(a[0].k) : 0);
+}
+function lenRef(us, n) { return us.find(function (x) { return x.n === '克' && x.n !== n; }) || us.find(function (x) { return !lenU(x.n) && x.n !== n; }); }   // 換算給人看的單位：有克就用克
+function lenSay(q, u, us) { var r = lenU(u.n) && lenRef(us, u.n); return r && Number(q) > 0 ? '約 ' + short(q / u.k * r.k) + ' ' + r.n : ''; }
+function lenCan(v) { var us = v && vUnits(v); return !!us && !us.some(function (u) { return lenU(u.n); }) && (us.some(function (u) { return u.n === '克'; }) || !/^[個顆片對雙組隻枚張盒袋瓶]$/.test(us[0].n)); }
+function lenBtn(id) { var v = lvs().v[id], us = v && vUnits(v), my = us && us.find(function (u) { return u.my; }); return !v ? '' : lenCan(v) ? '<button class="btn sm" data-act="lenOpen" data-v="' + esc(id) + '">用公分、公尺記</button>' : my ? '<button class="tlink small" data-act="lenOpen" data-v="' + esc(id) + '">1 ' + esc(us[0].n) + '＝' + esc(short(my.k)) + ' 公尺・改</button>' : ''; }
+function matTo(w, id, u) { var o = (work(w.id).mats || {})[id]; if (!o || o.del || !o.u || (o.u.n === u.n && o.u.k === u.k)) return; function c(n) { return n === '' || n === undefined ? n : amt(n / (o.u.k || 1), u.k, 1 / (o.u.k || 1)); } saveMat(w, id, { u: { n: u.n, k: u.k }, plan: c(o.plan), used: c(o.used) }); }   // 換單位，數字跟著換算
+/* 改每件預計用量：draft.f 一直是專案原本的單位，用公分填的時候換算好再放進去 */
+function perUs(L) { var v = lvs().v[L.vid], us = v ? vUnits(v) : [], a = us.find(function (u) { return u.n === L.unit; }); return a && !L.pack ? [a].concat(us.filter(function (u) { return u !== a && (lenU(u.n) || (u.n === '克' && lenU(a.n))); })) : []; }
+function perU(k, L) {
+  var us = perUs(L), n = draft.pu && draft.pu[k], w = work(draft.w), m = w && (w.mats || {})[L.vid]; if (n === undefined) n = m && !m.del && m.u && lenU(m.u.n) ? m.u.n : L.unit;
+  return us.length > 1 && us.slice(1).find(function (u) { return u.n === n; }) || null;
+}
+function perLen(k, L, v) { var u = perU(k, L), n = perNum(v); return u && n === n ? short(amt(n / perUs(L)[0].k, u.k, 1 / perUs(L)[0].k)) + ' ' + u.n : ''; }
+function perSee(k, L, v) { var u = perU(k, L), x = draft.pv && draft.pv[k], n = perNum(v); if (!u) return v; if (x && x.q === String(v) && x.u === u.n) return x.s; return n === n ? short(amt(n / perUs(L)[0].k, u.k, 1 / perUs(L)[0].k)) : ''; }
+function perNote(k, v, b, L, al) { var u = perU(k, L), n = perNum(v), h = perHint(v, b, L, al); return u && n === n ? '約 ' + short(n) + ' ' + L.unit + (h ? '，' + h : '') : h; }
+function perField(k, L, v) {
+  var u = perU(k, L), us = perUs(L), nm = esc((L.label ? L.label + '，' : '') + lineName(L)); if (L.no) us = [];
+  return '<div class="peq"><input type="number" min="0" step="any" inputmode="decimal" ' + (u ? 'data-pl' : 'data-f') + '="' + esc(k) + '" value="' + esc(perSee(k, L, v)) + '" aria-label="' + nm + '每件用量"' + (L.no ? ' disabled' : '') + '>' +
+    (us.length > 1 ? '<select data-pu="' + esc(k) + '" aria-label="' + nm + '的單位">' + us.map(function (x) { return '<option' + ((u ? u.n : L.unit) === x.n ? ' selected' : '') + '>' + esc(x.n) + '</option>'; }).join('') + '</select>' : '<span>' + esc(L.unit) + '</span>') + '</div>';
+}
+function perAt(k) { var p = projOf({ p: draft.p }), g = p && p.groups[draft.t], L = g && perLines(p, draft.t).find(function (x) { return g.id + '|' + x.l === k; }); return L ? { p: p, L: L, b: perBase(p, draft.t, L) } : null; }
+document.addEventListener('input', function (e) {
+  if (!draft) return; var k = e.target.dataset.pl, x, us, u, s;
+  if (sheet === 'perEdit' && k) {
+    x = perAt(k); if (!x) return; us = perUs(x.L); u = perU(k, x.L); s = e.target.value; draft.f[k] = perNum(s) > 0 ? String(r6(perNum(s) / u.k * us[0].k)) : s === '' ? '' : s; draft.pv = draft.pv || {}; draft.pv[k] = { s: s, q: draft.f[k], u: u.n }; draft.dirty = true;
+    s = $('[data-pw="' + CSS.escape(k) + '"]'); if (s) s.textContent = perNote(k, draft.f[k], x.b, x.L, perFollow(x.p, x.L)); return;
+  }
+  if (sheet === 'matEdit' && (s = $('#lenh'))) s.textContent = lenHint();
+});
+document.addEventListener('change', function (e) { var k = e.target.dataset.pu; if (sheet !== 'perEdit' || !draft || !k) return; draft.pu = draft.pu || {}; draft.pu[k] = e.target.value; drawSheet(); });
+function lenHint() { var u = draft.us[+draft.f.ui], a = rawGet('plan'), b = rawGet('used'), x = planFix(work(arg), draft.id) ? '' : lenSay(a, u, draft.us), y = lenSay(b, u, draft.us); return [x && '預計' + x, y && '實際' + y].filter(Boolean).join('，'); }
+SHEETS.lenSet = ['公分、公尺怎麼換算', function () {
+  var x = draft.len, v = lvs().v[x.id], m = v && lvs().m[v.mid], us = v ? vUnits(v).filter(function (u) { return !lenU(u.n); }) : []; if (!m) return '<p>材料庫找不到這個材料。</p>';
+  return '<p style="margin-top:0"><b>' + esc(m.name) + '</b><br><span class="muted">看線材標籤上寫的重量和長度，填一次就好。例如「50 克＝150 公尺」。</span></p><div class="lens"><input type="number" id="lenA" min="0" step="any" inputmode="decimal" value="' + esc(x.a) + '" aria-label="多少">' +
+    (us.length > 1 ? '<select id="lenU" aria-label="單位">' + us.map(function (u, i) { return '<option value="' + i + '"' + (i === x.i ? ' selected' : '') + '>' + esc(u.n) + '</option>'; }).join('') + '</select>' : '<span>' + esc(us[0].n) + '</span>') +
+    '<b>＝</b><input type="number" id="lenM" min="0" step="any" inputmode="decimal" value="' + esc(x.m) + '" aria-label="幾公尺"><span>公尺</span></div><p class="small muted">這種線的每個顏色都會用這個換算。只記在小屋，不會改到材料庫。材料庫也想用公分的話，要到材料庫編輯這個材料，加上「公尺」這個使用單位。</p><div class="act stick"><button class="btn" data-act="lenBack">回去</button><button class="btn pri" data-act="lenOk">好了</button></div>';
+}];
+SAVERS.lenSet = 'lenOk';
+Object.assign(ACT, {
+  lenOpen: function (el) {
+    var id = el.dataset.v, v = lvs().v[id], us = vUnits(v), l = lenOf(v.mid), g = us.filter(function (u) { return !lenU(u.n); }), i = g.findIndex(function (u) { return u.n === '克'; }); if (l || i < 0) i = 0;
+    var d = draft, was = d.dirty; d.len = { id: id, k: el.dataset.k || '', to: sheet, i: i, a: i ? short(g[i].k) : 1, m: l ? short(l) : '', was: was, y: $('.sheet') ? $('.sheet').scrollTop : 0 }; openSheet('lenSet'); draft = d; drawSheet();
+  },
+  lenBack: function () { var d = draft, x = d.len; delete d.len; openSheet(x.to); draft = d; draft.dirty = x.was; drawSheet(); if ($('.sheet')) $('.sheet').scrollTop = x.y; },
+  lenOk: function () {
+    var x = draft.len, v = lvs().v[x.id], us = vUnits(v).filter(function (u) { return !lenU(u.n); }), a = Number($('#lenA').value), m = Number($('#lenM').value), u = us[$('#lenU') ? +$('#lenU').value : 0]; if (!(a > 0) || !(m > 0)) { toast('兩格都要填大於 0 的數字'); return; }
+    var k = r6(m / a * u.k), old = draft.us && draft.us[+draft.f.ui]; if (!(k > 0) || k > 1e6) { toast('這個長度好像不對，請再看一次標籤'); return; } LIB.len = LIB.len || {}; LIB.len[v.mid] = k; libSave();
+    D.works.forEach(function (w) { if (w.deletedAt || isDone(w)) return; Object.keys(w.mats || {}).forEach(function (id) { var o = w.mats[id], n; if (o.mid !== v.mid || o.del || !o.u || !lenU(o.u.n)) return; n = o.u.n === '公尺' ? k : r6(k * 100); if (n !== o.u.k) saveMat(w, id, { u: { n: o.u.n, k: n } }); }); });   // 更正換算：填過的公分不變
+    if (x.to === 'matEdit') { draft.us = vUnits(v); var at = draft.us.findIndex(function (y) { return y.n === old.n; }), j = draft.us.findIndex(function (y) { return y.n === '公分'; }); draft.f.ui = at < 0 ? 0 : at; if (!lenU(old.n)) ['plan', 'used'].forEach(function (f) { var n = rawGet(f); if (n !== '' && n === n) { rawSet(f, amt(n / old.k, draft.us[j].k, 1 / old.k)); draft.raw[f].o = { n: n, k: old.k }; } }); if (!lenU(old.n)) draft.f.ui = j; x.was = true; }
+    else { draft.pu = draft.pu || {}; if (x.k) draft.pu[x.k] = '公分'; draft.pv = {}; }
+    ACT.lenBack(); toast('好了，可以用公分、公尺填了');
+  }
+});
+function perSay(x) { return esc(x.g + '：' + x.n + (x.from === x.to ? ' 維持每件 ' : ' 每件 ' + x.from + ' → ') + x.to + ' ' + x.unit + (x.len ? '（' + x.len + '）' : '')); }
 function perPush(l) { LIB.eq = (LIB.eq || []).concat(l); render(); return libSave().then(libPush).then(function () { if ((LIB && LIB.eq || []).length) toast('已記下，連上材料庫後會自動送出'); }); }
 /* 送一筆。同一個編號重送不會改兩次；被拒絕的不再重送，同一批後面的也不送 */
 function perSend(me, x) {
@@ -5639,7 +5986,8 @@ Object.assign(ACT, {
   perSave: function () {
     var p = projOf({ p: draft.p }), w = work(draft.w), x = perPlan(p), b = uid(), t = Date.now(); if (!x.l.length || x.bad) return;
     if (draft.sig !== perSig(p)) { draft.sig = perSig(p); openSheet('perEdit'); draft.dirty = true; toast('材料庫的用量剛更新了，請再看一次'); return; }
-    var l = x.l.map(function (y, n) { return { id: uid(), b: b, p: p.id, g: y.g.id, w: w.id, wn: w.name, sentAt: new Date(t + n).toISOString(), edits: y.es.map(function (e) { return { l: e.l, was: e.was, q: e.q, also: e.also }; }), view: y.es.map(function (e) { return { g: perTab(y.g.name), n: e.v.label || lineName(e.v), from: e.v.q, to: e.q, unit: e.v.unit }; }) }; });
+    var l = x.l.map(function (y, n) { return { id: uid(), b: b, p: p.id, g: y.g.id, w: w.id, wn: w.name, sentAt: new Date(t + n).toISOString(), edits: y.es.map(function (e) { return { l: e.l, was: e.was, q: e.q, also: e.also }; }), view: y.es.map(function (e) { return { g: perTab(y.g.name), n: e.v.label || lineName(e.v), from: e.v.q, to: e.q, unit: e.v.unit, len: perLen(y.g.id + '|' + e.l, e.v, e.q) }; }) }; });
+    Object.keys(draft.pu || {}).forEach(function (k) { (p.groups || []).forEach(function (g) { var L = (libOf(w).gs || []).some(function (z) { return z.g === g.id; }) && g.lines.find(function (z) { return g.id + '|' + z.l === k; }); if (L) matTo(w, L.vid, perU(k, L) || perUs(L)[0]); }); });
     draft = null; closeSheet(); if (LIB.ee) delete LIB.ee[p.id]; return perPush(l);
   },
   perUndo: function () { var u = LIB && LIB.eu, b = uid(), t = Date.now(); if (!u) return; if (sheet) { draft = null; closeSheet(); } return perPush(u.ids.slice().reverse().map(function (id, n) { return { id: uid(), b: b, undo: id, p: u.p, w: u.w, wn: u.wn, sentAt: new Date(t + n).toISOString() }; })); },
@@ -5650,7 +5998,7 @@ Object.assign(ACT, {
 function perSig(p) { return JSON.stringify((p.groups || []).map(function (g) { return [g.id, (g.lines || []).map(function (L) { return [L.l, L.vid, L.q, L.unit, (L.also || []).map(function (x) { return x.id; }), L.no || '']; })]; })); }
 document.addEventListener('input', function (e) {   // 邊打邊顯示原本多少，不重畫，才不會跳出鍵盤
   if (sheet !== 'perEdit' || !draft || !e.target.dataset.f) return; var k = e.target.dataset.f, p = projOf({ p: draft.p }), i = draft.t, L = perLines(p, i).find(function (x) { return p.groups[i].id + '|' + x.l === k; }), s = L && $('[data-pw="' + CSS.escape(k) + '"]'); if (!s) return;
-  var b = perBase(p, i, L), al = perFollow(p, L); s.textContent = perHint(e.target.value, b, L, al);
+  var b = perBase(p, i, L), al = perFollow(p, L); s.textContent = perNote(k, e.target.value, b, L, al);
 });
 function libGot(w) { return (LIB && LIB.works && LIB.works[w.id] && LIB.works[w.id].done) || {}; }
 /* ---------- 12B 連到材料庫的作品專案 ----------
@@ -5683,7 +6031,7 @@ function perOf(p, gs) {   // 照專案設計算出的用量 { 規格: 數量（�
 function projMats(w, a, all) {
   var p = projOf(a), ms = clone(w.mats || {}), i = Object.keys(ms).reduce(function (n, k) { return Math.max(n, (ms[k].i || 0) + 1); }, 0), want = perOf(p, a.gs || []); if (!p) return ms;
   Object.keys(want).forEach(function (k) {
-    var v = lvs().v[k], m = v && lvs().m[v.mid], o = ms[k]; if (!v || (o && o.del && !all && o.pj !== 2)) return; var us = vUnits(v), on = o && !o.del, u = on && o.u ? o.u : us[1] || us[0];
+    var v = lvs().v[k], m = v && lvs().m[v.mid], o = ms[k]; if (!v || (o && o.del && !all && o.pj !== 2)) return; var on = o && !o.del, u = on && o.u ? o.u : vDef(v);
     ms[k] = Object.assign({ used: '', note: '' }, on ? o : { i: i++ }, { mid: v.mid, name: m.name, vname: vLabel(v), pic: v.photo || m.photo || '', u: u, plan: perIn(p, a.gs || [], k, u), del: false, pj: 1 });
   });
   Object.keys(ms).forEach(function (k) { var o = ms[k]; if (o.pj === 1 && !o.del && want[k] === undefined) { if (o.used || o.note) { o.plan = ''; } else { o.del = true; o.pj = 2; } } });   // 專案拿掉的材料；填過實際用量或備註的留著
@@ -5775,7 +6123,7 @@ Object.assign(SHEETS, {
       (n > 1 && l.length ? '<div class="f"><span>你填的預計用量是</span>' + fSeg('how', { all: n + ' 件一共', each: '每 1 件' }) + '</div>' : '') +
       (l.length ? '<h3>每件的預計用量</h3><div class="list">' + l.map(function (x) { return '<div class="li">' + matPic(x.m.pic) + '<span class="grow"><span class="nm">' + esc(x.m.name) + '</span> <span class="muted">' + esc(x.m.vname || '') + '</span></span><b>' + matAmt(x.m, x.q) + '</b></div>'; }).join('') + '</div>' : draft.add ? '' : '<p class="note small">還沒有選材料也可以先建，之後在「材料」選好，再加進專案。</p>') +
       (no.length ? '<p class="small muted" style="margin-top:10px">' + no.map(function (m) { return esc(m.name + (m.vname ? ' ' + m.vname : '')); }).join('、') + ' 還沒填預計用量，填好後再加進專案。</p>' : '') +
-      '<div class="act"><button class="btn" data-act="close">取消</button><button class="btn pri" data-act="mkOk"' + (draft.add && !l.length ? ' disabled' : '') + '>' + (draft.add ? '加進專案' : '建立專案') + '</button></div>';
+      '<div class="act stick"><button class="btn" data-act="close">取消</button><button class="btn pri" data-act="mkOk"' + (draft.add && !l.length ? ' disabled' : '') + '>' + (draft.add ? '加進專案' : '建立專案') + '</button></div>';
   }]
 });
 Object.assign(ACT, {
@@ -5884,9 +6232,9 @@ function rawSet(id, n, typed) { var s = n === '' || n === undefined ? '' : short
 function rawOf(id) { var r = draft.raw && draft.raw[id]; return r && String(draft.f[id]) === r.s ? r : null; }
 function rawGet(id) { var r = rawOf(id); return r ? r.n === '' ? '' : Number(r.n) : num0(draft.f[id]); }
 function perIn(p, gs, vid, u) {   // 專案設計裡 gs 這些件數要用多少，單位是 u；專案沒有這個材料時是 undefined
-  var st = perOf(p, gs)[vid], k = u.k || 1, v = lvs().v[vid], us = v ? vUnits(v) : [], c = 0, x = 0, ok = !!p.groups; if (st === undefined) return undefined;
-  if (p.groups) gs.forEach(function (y) { var g = grpOf(p, y.g), l = g && (g.lines || []).filter(function (L) { return L.vid === vid && !L.pack; }); if (!g || !y.n) return; c += Math.abs(y.n); if (!l.length) ok = false; l.forEach(function (L) { var a = us.find(function (z) { return z.n === L.unit; }); if (a) x += L.q * y.n / a.k; else ok = false; }); });
-  return ok && Math.abs(x - st) <= 1e-6 * (c + 1) ? r6(x * k) : amt(st, k, c);
+  var st = perOf(p, gs)[vid], k = u.k || 1, v = lvs().v[vid], us = v ? vUnits(v) : [], c = 0, x = 0, lo = 0, ok = !!p.groups; if (st === undefined) return undefined;
+  if (p.groups) gs.forEach(function (y) { var g = grpOf(p, y.g), l = g && (g.lines || []).filter(function (L) { return L.vid === vid && !L.pack; }); if (!g || !y.n) return; c += Math.abs(y.n); if (!l.length) ok = false; l.forEach(function (L) { var a = us.find(function (z) { return z.n === L.unit; }); if (a) { x += L.q * y.n / a.k; if (a.k !== k) lo = Math.max(lo, 1 / a.k); } else ok = false; }); });
+  return ok && Math.abs(x - st) <= 1e-6 * (c + 1) ? lo ? amt(x, k, lo * Math.max(1, c)) : r6(x * k) : amt(st, k, c);
 }
 function amtTol(w) { var n = 0, a = libOf(w); if (a) (a.gs || []).forEach(function (x) { n += ownOf(w, x.g) + ((draft && draft.c && draft.c[x.g]) || 0); }); return 2e-6 + n * .5e-6; }   // 分好幾次扣，每次最多差半個最小單位
 /* 照專案設計、使用者沒有另外改的材料。不送總量，讓材料庫照自己的設計扣，才不會每次多出 0.000002 球的差額紀錄 */
@@ -5911,7 +6259,7 @@ function mineScan() {
     if (ch) saveRec('works', { id: w.id, mats: ms });
   });
 }
-function matAmt(m, n) { return short(n) + ' ' + esc(m.u.n); }
+function matAmt(m, n) { var v = lenU(m.u.n) && lvs().v[m.id], s = v ? lenSay(n, m.u, vUnits(v)) : ''; return short(n) + ' ' + esc(m.u.n) + (s ? '（' + esc(s) + '）' : ''); }
 function matBody(w) {
   var l = matsOf(w), st = LIB && matState(w), d = LIB ? matDiff(w) : [], V = lvs().v, h = '', gh = LIB && perGhost(w), gn;
   if (!l.length && !LIB) return '<div class="empty">' + ic('library') + '<div class="grow"><p>連結材料庫後，可以直接選線材和顏色。</p><p style="margin-top:10px"><button class="btn pri" data-act="sheet" data-v="libLink">連結材料庫</button></p></div></div>';
@@ -5973,7 +6321,7 @@ Object.assign(SHEETS, {
     var us = draft.us, v = lvs().v[draft.id], n = us[+draft.f.ui].n;
     return (v ? '<p class="muted">庫存 ' + fnum(v.qty) + ' ' + esc(vUnit(v)) + (us.length > 1 && +draft.f.ui ? '，約 ' + fnum(v.qty * us[+draft.f.ui].k) + ' ' + esc(n) : '') + '</p>' : '') +
       (us.length > 1 ? '<h3>用哪個單位記</h3><div class="seg">' + us.map(function (u, i) { return '<button data-act="matUnit" data-v="' + i + '" aria-pressed="' + (+draft.f.ui === i) + '">' + esc(u.n) + '</button>'; }).join('') + '</div>' : '') +
-      (planFix(work(arg), draft.id) ? planBox(work(arg), draft.id, n) + '<div class="cols">' : '<div class="cols two">' + fInput('plan', '預計用量（' + esc(n) + '）', 'number', 'min="0" step="any" inputmode="decimal" placeholder="可以不填"')) + fInput('used', '實際用量（' + esc(n) + '）', 'number', 'min="0" step="any" inputmode="decimal" placeholder="鉤的時候再填"') + '</div>' + fInput('note', '備註', 'text', 'maxlength="60" placeholder="例如：頭和身體"') + '<p class="small muted">' + (planFix(work(arg), draft.id) ? '實際用量和備註' : '這裡') + '只記在小屋，不會扣庫存。</p><div class="act stick"><button class="btn bad" data-act="matDel">移除</button><button class="btn pri" data-act="matSave">儲存</button></div>';
+      (planFix(work(arg), draft.id) ? planBox(work(arg), draft.id, n) + '<div class="cols">' : '<div class="cols two">' + fInput('plan', '預計用量（' + esc(n) + '）', 'number', 'min="0" step="any" inputmode="decimal" placeholder="可以不填"')) + fInput('used', '實際用量（' + esc(n) + '）', 'number', 'min="0" step="any" inputmode="decimal" placeholder="鉤的時候再填"') + '</div><p class="small muted" id="lenh" style="margin:4px 0 10px">' + esc(lenHint()) + '</p>' + (v ? '<div style="margin:0 0 12px">' + lenBtn(draft.id) + '</div>' : '') + fInput('note', '備註', 'text', 'maxlength="60" placeholder="例如：頭和身體"') + '<p class="small muted">' + (planFix(work(arg), draft.id) ? '實際用量和備註' : '這裡') + '只記在小屋，不會扣庫存。</p><div class="act stick"><button class="btn bad" data-act="matDel">移除</button><button class="btn pri" data-act="matSave">儲存</button></div>';
   }],
   matSend: ['確認最終用量', function () {
     var w = work(arg), l = matsOf(w), lk = libOf(w);
@@ -6014,8 +6362,8 @@ Object.assign(ACT, {
   mcat: function (el) { ui.mc = el.dataset.v; drawSheet(); },
   matPick: function () { if (!LIB) { openSheet('libLink'); return; } ui.mq = ''; openSheet('matPick'); if (Date.now() - LB.at > 60000) libSync(); },
   matAdd: function (el) {
-    var w = work(arg), v = lvs().v[el.dataset.v], m = lvs().m[v.mid], old = (w.mats || {})[v.id], l = matsOf(w), us = vUnits(v);
-    if (old && !old.del) { if (old.plan || old.used || old.note) { toast('要移除已填用量的材料，請在作品裡點它'); return; } saveMat(w, v.id, { del: true }); } else saveMat(w, v.id, { i: l.length ? l[l.length - 1].i + 1 : 0, mid: m.id, name: m.name, vname: vLabel(v), pic: v.photo || m.photo || '', u: us[1] || us[0], plan: '', used: '', note: '', del: false });
+    var w = work(arg), v = lvs().v[el.dataset.v], m = lvs().m[v.mid], old = (w.mats || {})[v.id], l = matsOf(w);
+    if (old && !old.del) { if (old.plan || old.used || old.note) { toast('要移除已填用量的材料，請在作品裡點它'); return; } saveMat(w, v.id, { del: true }); } else saveMat(w, v.id, { i: l.length ? l[l.length - 1].i + 1 : 0, mid: m.id, name: m.name, vname: vLabel(v), pic: v.photo || m.photo || '', u: vDef(v), plan: '', used: '', note: '', del: false });
     render(); $('#mfound').innerHTML = pickList();
   },
   matEdit: function (el) {
