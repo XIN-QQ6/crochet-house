@@ -498,6 +498,10 @@ html.locked,html.locked body{overflow:hidden!important}html.locked #app,html.loc
 .cvt .backn .row{gap:6px}.cvh .mid{overflow-wrap:anywhere}
 .cva .chartb{border-top:1px solid var(--line);border-bottom:1px solid var(--line);max-height:calc(100dvh - 330px);min-height:220px}.cva .cvf{border-radius:0 0 var(--r) var(--r);bottom:0}
 @media(max-width:899px){.cvf{bottom:calc(67px + env(safe-area-inset-bottom))!important}.cva .chartb{max-height:calc(100dvh - 380px)}}
+html:not(.vz){touch-action:pan-x pan-y}
+.zcard{margin-top:16px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);box-shadow:var(--sh);overflow:hidden}.zcard .zin img{display:block;width:100%;height:auto}.zcard .pz{max-height:calc(100dvh - 150px);overscroll-behavior-x:contain}.zcard .zrow{margin:0;padding:8px;border-top:1px solid var(--line)}.zcard.low .pz{max-height:44dvh}.zcard.ocz .pz{max-height:42vh}.sheet .zcard .pz{max-height:58dvh}.sheet .zcard.low .pz{max-height:44dvh}.sheet .zcard.ocz .pz{max-height:42vh}
+.zcard.pbz{max-width:520px;margin:12px auto}.zcard.see{max-width:260px;margin:4px auto 12px}.pbz .pboard{margin:0!important;max-width:none!important;border:0;border-radius:0;box-shadow:none}.pbz .pboard .outl{max-width:none}.pbz .pboard img{width:100%}
+@media(max-width:899px){.zcard .pz{max-height:calc(100dvh - 215px)}}@media(max-height:480px){.zcard .pz{max-height:calc(100dvh - 120px);min-height:0}}
 .zb{overflow:auto;touch-action:pan-x pan-y;cursor:default!important}.vz .zb{touch-action:auto}.zin{width:calc(var(--z,1)*100%);font-size:calc(var(--z,1)*1em)}.zb.zd{cursor:grabbing!important}.zb img{-webkit-user-drag:none}.chartb .ctext{padding:1em 1.1em}
 .one.zb{max-height:62dvh}.one.zb .zin img{max-height:calc(62dvh*var(--z,1))}.one.pv{max-height:none;height:62dvh}.one.pv .zin img{max-height:none}.sheet:has(.one.zb){max-width:760px}
 .zc{display:inline-flex;align-items:center;flex:none;background:var(--soft);border-radius:18px}.zc button{height:36px;min-height:36px;min-width:36px;width:38px;border:0;background:none;color:var(--text);font:inherit;font-size:1.125rem;padding:0;touch-action:manipulation}.zc .zp{width:50px;font-size:.8125rem;font-variant-numeric:tabular-nums}.zc button:disabled{opacity:.4}.zrow{display:flex;justify-content:center;margin:0 0 6px}
@@ -555,8 +559,9 @@ setTimeout(function () { BOOT.show(); }, 8000);
 BOOT.step = '準備畫面';
 
 /* ---------- 1 版本與更新紀錄 ---------- */
-var VERSION = '1.20.0';
+var VERSION = '1.21.0';
 var CHANGELOG = [
+  { v: '1.21.0', d: '2026-12-26', items: ['「圖解」裡的圖片，兩指放大時只有圖片變大，選單和其他東西不會動，也不會另外開視窗', '圖片下面有放大縮小按鈕，連點兩下也可以；放大後一指拖著看，下次打開會停在上次的大小和位置', 'PDF 圖解、針法的圖片、每一圈的照片、組裝位置圖、從圖片讀做法的原圖，也都一樣', '整個畫面不會再被兩指一起放大。字太小可以到「外觀」調整字體大小'] },
   { v: '1.20.0', d: '2026-12-26', items: ['「點符號寫做法」在手機、平板、電腦，直的或橫的，下面的按鈕都看得到，不會再被切掉', '文字說明的部位、備註和步驟也可以點符號輸入，原本的文字會留著', '清單裡的每一圈多了「點符號」，不用先打開編輯'] },
   { v: '1.19.0', d: '2026-12-26', items: ['部位的鉤織順序可以自己排：按住拖到想要的位置，或按箭頭，按錯可以按「復原」', '「接著做」會照你排的順序，已經做完的部位會跳過；排在前面還沒做完的，最後也會提醒你回去做', '換順序不會動到每個部位的做法、進度、顏色和時間', '編輯部位改到一半關掉時，也會先問要不要儲存'] },
   { v: '1.18.0', d: '2026-12-26', items: ['看圖解的按鈕重新排過：主要按鈕自己一整排，部位名稱太長會用「…」，不再折成兩行', '復原、換色、「⋯」和放大縮小對齊，大小一致；字體調大也不會跑版', '部位做完時，只留「接著做」當主要按鈕，「開始計時」收進「⋯」', '編輯做法時，上面有「上一圈」「下一圈」：會先存好再換圈，鉤完的部位也能從第 1 圈開始檢查，不會動到進度和計時', '從看圖解的「⋯」，或鉤完的部位，都能直接打開「一圈一圈檢查做法」', '整件鉤好、問要不要補記時間的時候，按鈕也一起排整齊'] },
@@ -1612,7 +1617,7 @@ Object.assign(SHEETS, {
   rec: [function () { return draft.w && !draft.step ? recPager(draft.w, draft.no, draft.title) : draft.title; }, function () {
     var ph = draft.f.fileId && D.files.find(function (x) { return x.id === draft.f.fileId; });
     return '<label class="f"><span>' + (draft.step ? '步驟' : '做法') + '</span><textarea class="lo" data-f="text" placeholder="例如：(X, V)*6">' + esc(draft.f.text) + '</textarea></label><div id="rinfo">' + recInfo() + '</div>' + (draft.step ? symBtn('text') : colRecBox()) + (draft.step || draft.c && draft.c.kind !== 'round' && draft.c.kind !== 'row' ? '' : '<button class="btn sm" data-act="recPad">' + ic('stitches') + '點符號輸入</button>' + (draft.w ? '<button class="btn sm" data-act="memoHere" style="margin-left:8px">' + ic('note') + '在這' + unit(draft.w) + '後面加備註</button>' : '')) + '<label class="f"><span>' + (draft.step ? '備註' : '補充說明（鉤到這裡會一起顯示）') + '</span><textarea class="lo" data-f="note" placeholder="例如：塞棉花、斷線留 20 公分">' + esc(draft.f.note) + '</textarea></label>' +
-      (ph ? '<div class="one">' + img(ph) + '</div>' : '') + '<div class="row"><button class="btn sm" data-act="recPhoto" data-v="1">' + ic('camera') + '拍照</button><button class="btn sm" data-act="recPhoto">' + ic('picture') + '選照片</button>' + (ph ? '<button class="btn sm" data-act="recNoPhoto">移除照片</button>' : '') + '</div>' +
+      (ph ? zCard('_r' + ph.id, img(ph, true), 'low') : '') + '<div class="row"><button class="btn sm" data-act="recPhoto" data-v="1">' + ic('camera') + '拍照</button><button class="btn sm" data-act="recPhoto">' + ic('picture') + '選照片</button>' + (ph ? '<button class="btn sm" data-act="recNoPhoto">移除照片</button>' : '') + '</div>' +
       (histId() ? '<p><button class="btn sm" data-act="hist" data-s="' + (draft.c && !draft.w ? 'counterLogs' : 'steps') + '" data-v="' + esc(histId()) + '">' + ic('undo') + '以前的版本</button></p>' : '') + '<div class="act stick">' + (draft.step && draft.id ? '<button class="btn bad" data-act="delStep">刪除</button>' : '') + '<button class="btn pri" data-act="saveRecord">儲存</button></div>';
   }],
   time: ['製作時間', function () { return fInput('date', '日期', 'date') + '<div class="cols two">' + fInput('h', '小時', 'number', 'min="0" max="99" inputmode="numeric" placeholder="0"') + fInput('m', '分鐘', 'number', 'min="0" max="59" inputmode="numeric" placeholder="0"') + '</div>' + ptPick(work(draft.id ? (D.timeLogs.find(function (t) { return t.id === draft.id; }) || {}).workId || arg : arg)) + (draft.id && segsOf(autoRec(draft.id)).length ? '<p class="small muted">改了日期或總時間，這一筆就不再分成一段一段。只要改其中一段，請回上一頁點那一段。</p>' : '') + '<div class="act">' + (draft.id ? '<button class="btn bad" data-act="delTime">刪除</button>' : '') + '<button class="btn pri" data-act="saveTime">儲存</button></div>'; }],
@@ -2129,8 +2134,9 @@ function renderPattern() {
   var fs = filesOf(p), pics = fs.filter(function (f) { return !isPdf(f); }), u = webUrl(p.url || ''), ws = (p.workIds || []).map(work).filter(Boolean);
   return bar(esc(p.name), '<button class="ib" data-act="pstar" aria-label="收藏" aria-pressed="' + !!p.fav + '">' + ic(p.fav ? 'heartOn' : 'heart') + '</button><button class="ib" data-act="editPattern" aria-label="編輯">' + ic('edit') + '</button>', 'patterns') + '<main>' +
     (p.category ? '<p><span class="pill">' + esc(p.category) + '</span></p>' : '') + lookBar(ws) +
-    (u || fs.some(isPdf) ? '<div class="row" style="margin-top:14px">' + (u ? '<a class="btn pri" href="' + esc(u) + '" target="_blank" rel="noopener">打開教學網址</a>' : '') + fs.filter(isPdf).map(function (f) { return f.blob ? '<button class="btn" data-act="pdfView" data-v="' + esc(f.id) + '">' + ic('patterns') + esc(f.name) + '</button>' : '<button class="btn" data-act="openPdf" data-v="' + esc(f.id) + '">' + ic('cloud') + '下載 ' + esc(f.name) + '</button>'; }).join('') + '</div>' : '') +
-    pics.map(function (f) { return '<button class="chart" data-act="photo" data-v="' + f.id + '">' + img(f, true) + '</button>'; }).join('') +
+    (u || fs.some(function (f) { return isPdf(f) && !f.blob; }) ? '<div class="row" style="margin-top:14px">' + (u ? '<a class="btn pri" href="' + esc(u) + '" target="_blank" rel="noopener">打開教學網址</a>' : '') + fs.filter(isPdf).map(function (f) { return f.blob ? '' : '<button class="btn" data-act="openPdf" data-v="' + esc(f.id) + '">' + ic('cloud') + '下載 ' + esc(f.name) + '</button>'; }).join('') + '</div>' : '') +
+    fs.filter(function (f) { return isPdf(f) && f.blob; }).map(function (f) { return zCard('d' + f.id, '<div class="pdfv" data-pdf="' + esc(f.id) + '">' + pdfBody(f.id) + '</div>') + '<p class="small muted" style="margin:8px 6px 0;overflow-wrap:anywhere">' + esc(f.name) + '　<a href="' + imgUrl(f, true) + '" target="_blank" rel="noopener">用其他 APP 打開</a></p>'; }).join('') +
+    pics.map(function (f) { return zPic(f); }).join('') +
     '<div class="blocks">' + (p.text ? sec('文字圖解', '<div class="panel"><p class="pre">' + esc(p.text) + '</p><p style="margin-top:14px"><button class="btn pri" data-act="sheet" data-v="toWork">' + ic('works') + '放進作品的每一圈</button></p></div>') : '') + (p.note ? sec('備註', '<div class="panel pre">' + esc(p.note) + '</div>') : '') +
     (!p.text && fs.some(isPdf) ? sec('帶入作品', '<p><button class="btn pri" data-act="sheet" data-v="toWork">' + ic('works') + '放進作品的每一圈</button></p>') : '') + sec('使用這份圖解的作品', (ws.length ? '<div class="list">' + ws.map(function (w) { return workRow(w, false); }).join('') + '</div>' : '<p class="muted">還沒有連結作品。</p>'), '<button class="btn sm" data-act="sheet" data-v="linkWorks">' + ic('plus') + '連結作品</button>') + '</div></main>';
 }
@@ -2960,7 +2966,7 @@ Object.assign(SHEETS, {
     var s = stitch(draft.id); if (!s) return '<p>這個針法已經刪除。</p>';
     return '<div class="shero tone1">' + sicon(s, 'xl') + '<div>' + (s.symbol ? '<b class="mid">' + esc(s.symbol) + '</b>' : '') + '<div class="muted">' + esc(s.nameEn) + '</div><div class="small muted">' + countText(s) + '</div></div></div>' + (s.desc ? '<p class="pre" style="margin-top:14px">' + esc(s.desc) + '</p>' : '') +
       (s.steps ? '<h3>怎麼鉤</h3><ol class="steps">' + s.steps.split('\n').filter(Boolean).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>' : '') + (s.note ? '<h3>我的技巧</h3><p class="pre">' + esc(s.note) + '</p>' : '') +
-      filesOf(s).map(function (f) { return '<div class="one" style="margin-top:12px">' + img(f, true) + '</div>'; }).join('') +
+      filesOf(s).map(function (f) { return zPic(f, '_s'); }).join('') +
       '<div class="act stick"><button class="btn" data-act="sfav" aria-pressed="' + !!s.fav + '">' + ic(s.fav ? 'heartOn' : 'heart') + (s.fav ? '已收藏' : '收藏') + '</button><button class="btn pri" data-act="editStitch">' + ic('edit') + '編輯</button></div>';
   }],
   stitchForm: [function () { return draft.view === 'pick' ? '選圖案' : draft.view === 'draw' ? '自己畫圖案' : draft.id ? '編輯針法' : '新增針法'; }, function () {
@@ -3832,6 +3838,10 @@ var ZMAX = 6, ZV = {}, ZT = 0; try { ZV = JSON.parse(localStorage.getItem('ch_cz
 function zBox(k, inner, cls, attr) { return '<div class="zb ' + (cls || '') + '" data-z="' + esc(k) + '" ' + (attr || '') + ' style="--z:' + zAt(k).z + '"><div class="zin">' + inner + '</div></div>'; }
 function zAt(k) { var v = ZV[k]; return v && v.z >= 1 && v.z <= ZMAX ? v : { z: 1, x: 0, y: 0 }; }
 function zCtl(k) { var z = zAt(k).z; return '<span class="zc" role="group" aria-label="圖解大小"><button class="ib" data-act="zStep" data-v="-1" aria-label="圖解縮小"' + (z <= 1 ? ' disabled' : '') + '>−</button><button class="zp" data-act="zStep" data-v="0" aria-label="圖解回到原本大小"' + (z <= 1 ? ' disabled' : '') + '>' + Math.round(z * 100) + '%</button><button class="ib" data-act="zStep" data-v="1" aria-label="圖解放大"' + (z >= ZMAX ? ' disabled' : '') + '>+</button></span>'; }
+/* 圖片＋放大縮小鈕，直接放在畫面裡，不另外開視窗 */
+function zCard(k, inner, cls) { return '<div class="zcard ' + (cls || '') + '">' + zBox(k, inner, 'pz', 'aria-label="圖片，兩指或連點兩下可以放大縮小"') + '<div class="zrow">' + zCtl(k) + '</div></div>'; }
+function zPic(f, k) { return zCard((k || 'p') + f.id, img(f, true)) + (!f.blob && cloudy(f) ? '<p style="margin-top:8px"><button class="btn sm" data-act="picGet" data-v="' + esc(f.id) + '">' + ic('cloud') + '下載清楚的原圖</button></p>' : ''); }
+ACT.picGet = function (el) { el.disabled = true; return needFile(el.dataset.v).then(function () { if (sheet) drawSheet(); softRender(); toast('原圖下載好了'); }, function (e) { el.disabled = false; toast('原圖還沒下載：' + ((e && e.message) || e)); }); };
 function zKeep(b) {
   if (b._want) return; var k = b.dataset.z, w = b.firstElementChild.offsetWidth; if (!w) return;
   delete ZV[k]; ZV[k] = { z: zNow(b), x: b.scrollLeft / w, y: b.scrollTop / w }; clearTimeout(ZT); ZT = setTimeout(zWrite, 400);
@@ -3850,7 +3860,7 @@ function zSet(b, z, x, y, dx, dy) {
   if (x === undefined) { x = b.clientWidth / 2; y = zSeen(b) / 2; }
   r = z / o; var l = (b.scrollLeft + x) * r - x - (dx || 0), t = (b.scrollTop + y) * r - y - (dy || 0);
   b.style.setProperty('--z', z); b.scrollLeft = l; b.scrollTop = t; zKeep(b);
-  c = b.closest('.cvw,.sheet'); c = c && c.querySelector('.zc'); if (!c) return; c = c.children;
+  c = b.closest('.zcard,.cvw,.sheet'); c = c && c.querySelector('.zc'); if (!c) return; c = c.children;
   c[1].textContent = Math.round(z * 100) + '%'; c[0].disabled = c[1].disabled = z <= 1; c[2].disabled = z >= ZMAX;
 }
 function zAll(f) { [].forEach.call(document.querySelectorAll('.zb'), f); }
@@ -3871,16 +3881,16 @@ function zBind(b) {
   b.addEventListener('wheel', function (e) { b._want = null; if (!e.ctrlKey) return; e.preventDefault(); var r = b.getBoundingClientRect(); zSet(b, zNow(b) * Math.exp(-Math.max(-60, Math.min(60, e.deltaY)) / 200), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
   b.addEventListener('click', function (e) {   // 連點兩下：放大那裡，或回到原本大小
     var o = T, r = b.getBoundingClientRect(); T = { t: e.timeStamp, x: e.clientX, y: e.clientY }; if (M && M.mv) { T = null; return; }
-    if (o && T.t - o.t < 350 && Math.hypot(T.x - o.x, T.y - o.y) < 30) { T = null; zSet(b, zNow(b) > 1 ? 1 : 2.2, e.clientX - r.left, e.clientY - r.top); } });
+    if (o && !b.closest('.pbz') && T.t - o.t < 350 && Math.hypot(T.x - o.x, T.y - o.y) < 30) { T = null; zSet(b, zNow(b) > 1 ? 1 : 2.2, e.clientX - r.left, e.clientY - r.top); } });
   b.addEventListener('mousedown', function (e) { M = null; if (e.button || zNow(b) <= 1 || e.offsetX > b.clientWidth) return; e.preventDefault(); M = { x: e.clientX, y: e.clientY, l: b.scrollLeft, t: b.scrollTop }; b._want = null;
-    function mv(v) { if (!M.mv && Math.hypot(v.clientX - M.x, v.clientY - M.y) < 5) return; M.mv = 1; b.classList.add('zd'); b.scrollLeft = M.l - v.clientX + M.x; b.scrollTop = M.t - v.clientY + M.y; }
+    function mv(v) { if (!M.mv && Math.hypot(v.clientX - M.x, v.clientY - M.y) < 5) return; M.mv = 1; b._mv = Date.now(); b.classList.add('zd'); b.scrollLeft = M.l - v.clientX + M.x; b.scrollTop = M.t - v.clientY + M.y; }
     function end() { removeEventListener('mousemove', mv); removeEventListener('mouseup', end); b.classList.remove('zd'); }
     addEventListener('mousemove', mv); addEventListener('mouseup', end); });
 }
 window.addEventListener('resize', function () { zAll(function (b) { if (b._w !== b.clientWidth) { b._w = b.clientWidth; b._want = zAt(b.dataset.z); zPut(b); } }); });
 window.addEventListener('pagehide', zWrite);
 if (window.visualViewport) visualViewport.addEventListener('resize', function () { document.documentElement.classList.toggle('vz', visualViewport.scale > 1.02); });
-ACT.zStep = function (el) { var b = el.closest('.cvw,.sheet').querySelector('.zb'), v = +el.dataset.v; zSet(b, v ? zNow(b) * (v > 0 ? 1.25 : .8) : 1); };
+ACT.zStep = function (el) { var b = el.closest('.zcard,.cvw,.sheet').querySelector('.zb'), v = +el.dataset.v; zSet(b, v ? zNow(b) * (v > 0 ? 1.25 : .8) : 1); };
 ACT.pdfView = function (el) { form({}, el.dataset.v); openSheet('pdfView'); paintPdf(); };
 SHEETS.pdfView = [function () { var f = D.files.find(function (x) { return x.id === draft.id; }); return esc(f ? f.name : 'PDF'); }, function () {
   var f = D.files.find(function (x) { return x.id === draft.id; }); if (!f || !f.blob) return '<p>這份 PDF 還沒下載。</p>';
@@ -4941,7 +4951,7 @@ function repSug(list) {
   return l.length > 1 && l.every(function (x) { return x.k === l[0].k; }) ? l : [];
 }
 function repBtn(l, u, src) { var s = draft.img ? repSug(l) : []; return s.length ? '<div class="note"><p>第 ' + s[0].no + '～' + s[s.length - 1].no + ' ' + u + '只寫了一組。照針數算，可能每' + u + '都要重複 ' + s[0].k + ' 次，例如第 ' + s[0].no + ' ' + u + '是 (' + esc(s[0].text) + ')*' + s[0].k + '。圖上沒有寫，請你確認。</p><button class="btn sm" data-act="repAll" data-k="' + src + '" data-n="' + s[0].no + '-' + s[s.length - 1].no + '" data-t="' + s[0].k + '">改成重複 ' + s[0].k + ' 次</button></div>' : ''; }
-function imgHead() { var g = draft.img; return g ? '<details class="more9 ocv"' + (draft.open || innerWidth >= 700 ? ' open' : '') + '><summary>看原圖對照</summary><div class="ocim">' + g.urls.map(function (u, i) { return '<img src="' + u + '" alt="原圖 ' + (i + 1) + '" onerror="this.remove()">'; }).join('') + '</div></details>' : ''; }
+function imgHead() { var g = draft.img; return g ? '<details class="more9 ocv"' + (draft.open || innerWidth >= 700 ? ' open' : '') + '><summary>看原圖對照</summary>' + zCard('_ocr', g.urls.map(function (u, i) { return '<img src="' + u + '" alt="原圖 ' + (i + 1) + '" onerror="this.remove()">'; }).join(''), 'ocz') + '</details>' : ''; }
 function imgNote() {
   var g = draft.img; if (!g) return '';
   function li(t, l, c) { return l.length ? '<p class="note' + (c || '') + '"><b>' + t + '</b><br>' + l.map(function (x) { return esc(draft.zh && draft.zh.on ? zhT(x) : x); }).join('<br>') + '</p>' : ''; }
@@ -5690,7 +5700,8 @@ function pinDue(w) {   // 現在該裝的
 function outline(k) { return '<svg viewBox="0 0 300 300" class="outl" aria-hidden="true">' + (OUT[k] || OUT['o:ball'])[1] + '</svg>'; }
 function picFile(k) { return D.files.find(function (f) { return f.id === k; }); }
 function picHtml(k, big) { if (OUT[k]) return outline(k); var f = picFile(k); return f ? img(f, big) : ''; }
-function board(w, k, show, edit) {
+function board(w, k, show, edit) { var h = board1(w, k, show, edit); return h && zCard((edit ? 'b' : '_b') + w.id + '-' + k, h, 'pbz' + (edit ? '' : ' see')); }
+function board1(w, k, show, edit) {
   var all = pinsOf(w), h = picHtml(k, true); if (!h) return '';
   return '<div class="pboard' + (edit ? ' edit' : '') + '" data-pic="' + esc(k) + '">' + h + show.filter(function (x) { return x.pic === k; }).map(function (x) {
     var n = all.findIndex(function (y) { return y.id === x.id; }) + 1, s = ' style="left:' + x.x * 100 + '%;top:' + x.y * 100 + '%"', c = 'ppin' + (x.done ? ' ok' : '') + (ui.pmove === x.id ? ' mv' : '');
@@ -5726,7 +5737,7 @@ function pinForm(w, x, pic, px, py) {
   draft.pw = w.id; draft.pos = x ? null : { pic: pic || '', x: px || 0, y: py || 0 }; openSheet('pin');
 }
 document.addEventListener('click', function (e) {
-  var b = e.target.closest('.pboard.edit'), w = work(arg); if (!b || e.target.closest('.ppin') || page !== 'work' || !w) return;
+  var b = e.target.closest('.pboard.edit'), w = work(arg); if (!b || e.target.closest('.ppin') || page !== 'work' || !w || Date.now() - (b.closest('.zb')._mv || 0) < 300) return;   // 剛拖著看圖，不是要放標記
   var r = b.getBoundingClientRect(), x = Math.round(Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) * 1000) / 1000, y = Math.round(Math.min(1, Math.max(0, (e.clientY - r.top) / r.height)) * 1000) / 1000;
   if (ui.pmove) { var id = ui.pmove, o = D.steps.find(function (s) { return s.id === id; }), was = o && { id: id, pic: o.pic, x: o.x, y: o.y }; ui.pmove = ''; if (o) { saveRec('steps', { id: id, pic: b.dataset.pic, x: x, y: y }); undoToast('已移動「' + o.name + '」', function () { saveRec('steps', was); render(); }); } render(); return; }
   pinForm(w, null, b.dataset.pic, x, y);
