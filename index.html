@@ -501,6 +501,8 @@ html.locked,html.locked body{overflow:hidden!important}html.locked #app,html.loc
 #upb:empty{display:none}#upb{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--soft);border:1px solid var(--line);border-radius:22px;padding:8px 8px 8px 18px;margin:calc(10px + env(safe-area-inset-top)) 16px 10px}
 @media(min-width:900px){#upb{position:fixed;z-index:21;left:12px;bottom:16px;width:191px;margin:0;flex-direction:column;align-items:stretch;text-align:center;padding:14px}}html.locked #upb{visibility:hidden}body:has(.edl) #toast{bottom:92px}@media(max-width:899px){body:has(.edl) #toast{bottom:calc(186px + env(safe-area-inset-bottom))}}.edl{overflow:clip!important}.edl .rowtools{position:sticky;bottom:0;background:var(--card);z-index:4;border-top:1px solid var(--line)}@media(max-width:899px){.edl .rowtools{bottom:calc(67px + env(safe-area-inset-bottom))}}.ib.rd .ico{width:min(1.6rem,30px)!important;height:min(1.6rem,30px)!important}@media(max-width:380px){.quick button,.quick a{font-size:min(.8125rem,13.5px)!important;padding-left:1px;padding-right:1px}}
 #toast button{white-space:nowrap;flex:none}
+.cinfo>*{flex:none}.cinfo .finb,.bdone .finb{flex:none;width:100%}.bdone:has(.finb){position:static;box-shadow:none;background:none}.bigrow:has(+.bdone .finb) .end>[data-act=recFrom]{display:none}.cst>.cinfo{justify-content:safe center!important}@media(min-width:700px){.cinfo .finb{display:flex;flex-wrap:wrap}.cinfo .finb>*{flex:1 0 100%}.cinfo .finb>.btn{flex:1 1 15rem;width:auto}}@media(min-width:700px) and (max-height:900px){.bigrow:has(+.bdone .finb) .end>svg{display:none}.bigrow:has(+.bdone .finb){min-height:0}}
+.bdone .btn{min-height:52px;font-size:1.125rem;padding:6px 16px}.zs .bdone .btn{min-height:46px;font-size:1rem}.zl .bdone .btn{min-height:60px;font-size:1.25rem}.bdone{text-align:center}.bdone .btn{max-width:30rem;margin-inline:auto}.finb{justify-items:center}.finb>.btn{max-width:26rem;margin-inline:auto}.finb .btn,.bdone .finb .btn,.zs .bdone .finb .btn,.zl .bdone .finb .btn{min-height:46px;font-size:1rem}.finb .btn.pri,.bdone .finb .btn.pri,.zs .bdone .finb .btn.pri,.zl .bdone .finb .btn.pri{min-height:50px;font-size:1.0625rem}.bdone .finb .row .btn{width:auto;margin-inline:0}.bigrow:has(+.bdone .finb){min-height:0}.bigrow:has(+.bdone .finb) .end>svg{width:72px;height:72px}.cvx .btn,.ptext .act .btn{max-width:26rem;margin-inline:auto}.rowtools{justify-content:center}.rowtools .btn,.txtools .btn{max-width:12rem}.txtools{justify-content:center}.pbw:has(.pjn){flex-wrap:wrap}.pbw:has(.pjn) .pbar{flex:1 1 0}.pjn{flex:1 0 100%;display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;background:var(--soft);border-radius:18px;padding:10px 8px 10px 16px;margin-bottom:10px;text-align:left}.pjn .grow{flex:1 1 10rem;min-width:0}.pjn .pre{max-height:9em;overflow:auto}.pbw .pjn .ib,.pjn .ib{margin:0;background:none}.cvg{max-width:34rem;margin-inline:auto}.pm button{height:56px;font-size:1.625rem}.zs .pm button{height:48px}.zl .pm button{height:68px}.quick:not(.slim) button,.quick:not(.slim) a{min-height:68px}.quick:not(.slim) .ico{width:26px;height:26px}@media(min-width:700px){.quick:not(.slim) button,.quick:not(.slim) a{min-height:72px;gap:4px}.quick:not(.slim) .ico{width:28px;height:28px}.quick.slim button,.quick.slim a{min-height:46px}.nowb .btn.pri{max-width:30rem}.nowb{justify-content:center}}
 html:not(.vz){touch-action:pan-x pan-y}
 .zcard{margin-top:16px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);box-shadow:var(--sh);overflow:hidden}.zcard .zin img{display:block;width:100%;height:auto}.zcard .pz{max-height:calc(100dvh - 150px);overscroll-behavior-x:contain}.zcard .zrow{margin:0;padding:8px;border-top:1px solid var(--line)}.zcard.low .pz{max-height:44dvh}.zcard.ocz .pz{max-height:42vh}.sheet .zcard .pz{max-height:58dvh}.sheet .zcard.low .pz{max-height:44dvh}.sheet .zcard.ocz .pz{max-height:42vh}
 .zcard.pbz{max-width:520px;margin:12px auto}.zcard.see{max-width:260px;margin:4px auto 12px}.pbz .pboard{margin:0!important;max-width:none!important;border:0;border-radius:0;box-shadow:none}.pbz .pboard .outl{max-width:none}.pbz .pboard img{width:100%}
@@ -563,8 +565,9 @@ setTimeout(function () { BOOT.show(); }, 8000);
 BOOT.step = '準備畫面';
 
 /* ---------- 1 版本與更新紀錄 ---------- */
-var VERSION = '1.25.0';
+var VERSION = '1.25.1';
 var CHANGELOG = [
+  { v: '1.25.1', d: '2026-12-27', items: ['部位做完會直接跳到下一個，不再跳出視窗。有寫「做完後」的說明時，會留在部位下面，旁邊可以按「退回」；下一個部位鉤完一圈就自動收起來', '修正平板橫向時，計數器頁全部做完的畫面：按鈕太高、文字和按鈕疊在一起。大圖的畫面也一起修好', '太大的按鈕都改成適中：完成、接著做、收尾的按鈕、計數器的＋1，還有首頁的快速入口。平板和電腦上的按鈕也不再拉得很長'] },
   { v: '1.25.0', d: '2026-12-26', items: ['一個部位做完後，自動跳到下一個。可以選「跳過做好的」「不跳過」（照順序，方便檢查）或「留在原地」，在「自動計時」和「調整鉤織順序」裡都能改；部位有寫「做完後」的說明會先跳出來，按錯可以退回', '計數器頁：全部做完時，會出現還沒確認的部位和「整件作品完成了」，不會停在那裡沒有下一步'] },
   { v: '1.24.0', d: '2026-12-26', items: ['材料庫專案的件數排滿時，按「還要再做一件一樣的」可以直接幫專案加一件：先看到會從幾件變幾件，按錯可以退回', '直接在材料庫扣好的件數，作品會自動顯示「材料庫已經扣了幾件」，按一下就算進這件，不會再扣一次', '作品照片和材料庫的專案互相同步（不含圖解），在背景慢慢傳；一邊刪掉時會先問另一邊要不要刪', '可以從材料庫的專案直接打開小屋的作品', '選好圖片就先在背景上傳，儲存不用等；照片上傳時，文字和進度的同步不用排隊'] },
   { v: '1.23.0', d: '2026-12-26', items: ['按進度右上的鉛筆，或「編輯每一圈」（原本的「整理」），會換成一圈一列的編輯畫面：做法全部顯示，鉛筆和垃圾桶在旁邊。按「編輯好了」回到原本的進度', '沒寫一共幾圈時，自動列出的空白圈也有「刪除」，刪掉可以復原', '編輯的時候先不計時，編輯好了自動接著計；自己按的暫停不會被改動', '自己畫圖案：選的粗細就是最粗的地方，畫快或收筆會變細，不會比選的還粗', '「一圈一圈檢查做法」的鉛筆圖示恢復正常大小', '有部位還沒做完，或沒寫一共幾圈時，「整件作品完成了」上面會先列出來，可以按「做完了」或「去做這個部位」', '「有新版本」的提示不會再擋住按鈕：平板橫放和電腦在左邊選單下面，手機在最上面', '手機看圖解時，部位做完後的按鈕全部看得到；大字體時計數器的圖示不會超出按鈕', '材料庫的件數排滿時，提醒改成「不能再加做一件」，也寫明這件照樣能看、能完成'] },
@@ -2444,7 +2447,7 @@ function setVal(c, n, isUndo) {
 /* 還有下一圈（或下一個部位）才開始計時 */
 function autoNext(id, w, n) { var x = id && work(id); if (x) offerBack(x); if (x && S.partStop && w && total(w) && n >= total(w) && partNext(w)) partPause(x, partNow(w)); else if (x && !(w && total(w) && n >= total(w) && !partNext(w))) autoStart(x); else if (x && S.timer && S.timer.workId === x.id) stopTimer(true); }
 /* 一個部位的最後一圈完成後，自動換到下一個還沒做完的部位（設定裡可以改成留在原地）。
-   部位有寫「做完後」的說明時，先跳出來給使用者看，才不會被跳過去 */
+   部位有寫「做完後」的說明時，留在部位那一排下面（pjNote），不用按掉也能繼續；下一個部位鉤完一圈就收起來 */
 var PJ = null;
 /* 下一個要去的部位。todo＝略過打勾的；all＝照順序，打勾的也停下來讓人檢查，最後一個後面再回頭找漏掉的 */
 function partFol(w) { var l = partsOf(w), i = l.findIndex(function (x) { return x.id === pid(w); }); return S.partJump === 'all' && i >= 0 && l[i + 1] || partNext(w); }
@@ -2452,15 +2455,17 @@ function partSee(w) { var f = !partNext(w) && partFol(w); return f ? '<button cl
 function jumpSeg() { return '<h3>一個部位做完後</h3><div class="seg">' + [['todo', '跳過做好的'], ['all', '不跳過'], ['', '留在原地']].map(function (x) { return '<button data-act="partJumpSet" data-v="' + x[0] + '" aria-pressed="' + (S.partJump === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div><p class="small muted">' + ({ todo: '自動跳到下一個還沒做完的部位，打勾的會略過。', all: '自動跳到下一個部位，照順序走，打勾的也會停下來，方便檢查。做好的部位再按 +1 就到下一個。' }[S.partJump] || '不會自動跳，要自己按「接著做」。') + '</p>'; }
 function partJump(id, pp) {
   var w = work(id), p = w && partNow(w), n; if (!S.partJump || !p || p.text || p.id !== pp || ui.tidy === id || !partDone(w, p) || !(n = partFol(w))) return false;
-  goPart(w, n.id); PJ = { w: id, p: pp, n: n.id };
-  if (p.note) setTimeout(function () { $('#toast').className = ''; if (!sheet) openSheet('partSaid'); }, 100);
+  goPart(w, n.id); PJ = { w: id, p: pp, n: n.id, m: rowsMax(work(id), n.id) };
+  if (p.note) setTimeout(function () { $('#toast').className = ''; var e = $('.pjn'), y = e && e.getBoundingClientRect(); if (y && (y.top < 60 || y.bottom > innerHeight - 90)) scrollTo({ top: Math.max(0, scrollY + y.top - 130), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }, 95);
   else { ACT.undoLast = ACT.pjBack; setTimeout(function () { ACT.undoLast = ACT.pjBack; toast('「' + p.name + '」做完了，' + (S.timer && S.timer.pe ? '計時先暫停。' : '') + '接著「' + n.name + '」', 'undoLast', '退回'); }, 95); }
   return true;
 }
-SHEETS.partSaid = [function () { var p = PJ && partsOf(work(PJ.w)).find(function (x) { return x.id === PJ.p; }); return p ? p.name + '做完了' : '做完了'; }, function () {
-  var l = partsOf(work(PJ.w)), f = function (i) { return l.find(function (x) { return x.id === i; }) || {}; };
-  return '<div class="small muted">' + esc(f(PJ.p).name) + '做完後</div><div class="pre" style="margin:6px 0 14px">' + esc(f(PJ.p).note) + '</div><div class="act"><button class="btn" data-act="pjBack">退回</button><button class="btn pri" data-act="close">接著「' + esc(f(PJ.n).name) + '」</button></div>';
-}];
+function pjNote(w) {
+  if (!PJ || !w || PJ.w !== w.id || pid(w) !== PJ.n || rowsMax(w) > PJ.m) return '';
+  var p = partsOf(w).find(function (x) { return x.id === PJ.p; }); if (!p || !p.note) return '';
+  return '<div class="pjn" role="status"><div class="grow"><b>「' + esc(p.name) + '」做完後</b><div class="pre">' + esc(p.note) + '</div></div><button class="btn sm" data-act="pjBack">' + ic('undo') + '退回</button><button class="ib" data-act="pjHide" aria-label="收起說明">' + ic('x') + '</button></div>';
+}
+ACT.pjHide = function () { PJ = null; render(); };
 function goalOf(c) { var w = linked(c); return w ? total(w) : Number(c.target) || 0; }
 function bump(id, dir) {
   var c = counter(id), lw = c && linked(c); if (!c) return;
@@ -2513,7 +2518,7 @@ function cInfo(c) {
 /* 部位的畫面 */
 function partBar(w) {
   var l = partsOf(w), p = pid(w); if (!l.length) return '';
-  return '<div class="pbw"><div class="chips pbar">' + l.map(function (x) { var t = partState(w, x); return '<button class="chip" data-act="partGo" data-v="' + esc(x.id) + '" aria-pressed="' + (x.id === p) + '"' + (x.id === p ? ' title="再點一次可以改名稱"' : '') + '>' + (x.text ? ic('note') : '') + esc(x.name) + (t ? ' <span class="small">' + t + '</span>' : '') + '</button>'; }).join('') + '</div><button class="ib" data-act="partNew" aria-label="新增部位">' + ic('plus') + '</button>' + (l.length > 1 ? '<button class="ib poi" data-act="partOrd" aria-label="調整鉤織順序" title="調整鉤織順序">' + ic('swapv') + '</button>' : '') + '<button class="ib" data-act="partEdit" aria-label="編輯「' + esc((partNow(w) || {}).name) + '」">' + ic('edit') + '</button></div>';
+  return '<div class="pbw"><div class="chips pbar">' + l.map(function (x) { var t = partState(w, x); return '<button class="chip" data-act="partGo" data-v="' + esc(x.id) + '" aria-pressed="' + (x.id === p) + '"' + (x.id === p ? ' title="再點一次可以改名稱"' : '') + '>' + (x.text ? ic('note') : '') + esc(x.name) + (t ? ' <span class="small">' + t + '</span>' : '') + '</button>'; }).join('') + '</div><button class="ib" data-act="partNew" aria-label="新增部位">' + ic('plus') + '</button>' + (l.length > 1 ? '<button class="ib poi" data-act="partOrd" aria-label="調整鉤織順序" title="調整鉤織順序">' + ic('swapv') + '</button>' : '') + '<button class="ib" data-act="partEdit" aria-label="編輯「' + esc((partNow(w) || {}).name) + '」">' + ic('edit') + '</button>' + pjNote(w) + '</div>';
 }
 function nextBtn(w) { var n = partNext(w); if (n) n = partFol(w); return n ? '<button class="btn pri" data-act="partGo" data-go="1" data-v="' + esc(n.id) + '">接著做：' + esc(n.name) + ic('next') + '</button>' + pauseNote(w) : pauseNote(w); }
 /* 做到部位最後一圈後：顯示補充說明和下一個部位 */
@@ -2564,7 +2569,7 @@ function cvBox(w, c) {
   var B = CVLAY === 'b', bk = backNote(w), note = (c.note || '').replace(bk, '').replace(/・<button class="tlink" data-act="sheet" data-v="autoT">.*?<\/button>/, ''), on = S.timer && S.timer.workId === w.id, f = c.end && !c.nx ? finParts(w) : null;
   var main = c.nx ? '<button class="btn pri" data-act="partGo" data-go="1" data-v="' + esc(c.nx.id) + '" aria-label="接著做：' + esc(c.nx.name) + '"><span class="el">接著做：' + esc(c.nx.name) + '</span>' + ic('next') + '</button>' : f ? f.main : c.main;
   var head = '<div class="cvh"><div class="grow"><b class="mid">' + c.t + '</b>' + c.n + '</div>' + ((c.end || bk) && !on ? '' : timerBar(w, true)) + '</div>', tip = c.tip || c.col ? '<div class="cvt">' + (c.tip || '') + (/cchg/.test(c.tip) ? '' : c.col || '') + '</div>' : '';
-  var info = head + (bk ? '<div class="cvt">' + bk + '</div>' : '') + tip + (c.x || '') + (c.end && c.rows || f ? '<div class="cvx">' + (f ? f.info : '') + (c.end && c.rows ? '<button class="btn" data-act="recFrom">' + ic('edit') + '<span class="el">一' + unit(w) + '一' + unit(w) + '檢查做法</span></button>' : '') + (f ? f.more : '') + '</div>' : '');
+  var info = (page === 'work' ? '' : pjNote(w)) + head + (bk ? '<div class="cvt">' + bk + '</div>' : '') + tip + (c.x || '') + (c.end && c.rows || f ? '<div class="cvx">' + (f ? f.info : '') + (c.end && c.rows ? '<button class="btn" data-act="recFrom">' + ic('edit') + '<span class="el">一' + unit(w) + '一' + unit(w) + '檢查做法</span></button>' : '') + (f ? f.more : '') + '</div>' : '');
   var foot = '<div class="cvf' + (c.end ? ' cvl' : '') + '"><div class="cvg">' + (c.undo || '') + main + '<button class="btn cvi cvc" data-act="cols" aria-label="換色">' + ic('palette') + '<span>換色</span></button><button class="btn cvi" data-act="sheet" data-v="cvMore" aria-label="更多">' + ic('more') + '</button></div><div class="cvn"><div class="grow">' + note + '</div>' + zCtl(/data-z="([^"]*)"/.exec(c.pic)[1]) + '</div></div>';
   return B ? '<div class="cvw cvb' + (on || c.end ? '' : ' nohint') + '"><div class="cvp">' + c.pic + '</div><div class="cvs"><div class="cvu">' + info + '</div>' + foot + '</div></div>' : '<div class="cvw cva"><div class="cvu">' + info + '</div>' + c.pic + foot + '</div>';
 }
