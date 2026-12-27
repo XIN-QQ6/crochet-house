@@ -526,6 +526,20 @@ html:not(.vz){touch-action:pan-x pan-y}
 .cvb .cvn{flex-direction:column-reverse;align-items:stretch;gap:0;margin-top:8px}.cvb .cvn .tnote{text-align:center;padding-top:8px}.cvb .zc{display:flex;border-radius:999px}.cvb .zc button{flex:1 1 0;height:44px}.cvb .cvs{max-height:max(290px,min(calc(100dvh - 92px),var(--av,900px)))}.cvb .cvu{flex:0 1 auto;min-height:0}.cvb .cvf{flex:none}}
 .ptr{width:100%;border:0;background:none;font:inherit;color:inherit;text-align:left;min-height:44px;grid-template-columns:minmax(0,7em) 1fr auto 18px!important}.ptr>.ico{width:18px;height:18px;color:var(--muted)}
 .segh{display:flex;gap:10px;align-items:baseline;margin:16px 4px 6px}.segh .segt{margin-left:auto}.segr{padding:0 4px 0 0!important}.segb{flex:1;min-width:0;display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 6px 6px 16px;border:0;background:none;font:inherit;color:inherit;text-align:left;font-variant-numeric:tabular-nums}.segb .muted{white-space:nowrap}.segsum{margin:0 0 4px;font-size:1.125rem}
+.stp{margin-top:4px}.sgo{margin-left:auto;min-height:40px;font-size:.875rem;padding:4px 10px 4px 14px;gap:4px}.sgo .ico{width:1em!important;height:1em!important}
+.stn{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:8px!important}@media(max-width:699px){.stn{grid-template-columns:repeat(6,minmax(0,1fr))!important}.stn>div{grid-column:span 3}.stn>div:nth-child(1){grid-column:1/-1}.stn b{font-size:1.375rem}}
+.stm{margin:8px 4px 0}
+.stc,.stl{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:14px}
+.stb{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));align-items:end}
+.stb button{border:0;background:none;padding:6px 0 4px;color:inherit;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0;height:174px;border-radius:12px;font-size:.8125rem;line-height:1.3;cursor:pointer}
+.stb .sv{font-variant-numeric:tabular-nums;white-space:nowrap;padding-bottom:4px}.stb i{display:block;width:calc(100% - 4px);max-width:24px;border-radius:4px 4px 0 0;background:var(--primary);opacity:.5}.stb button[aria-pressed=true]{background:var(--soft)}.stb button[aria-pressed=true] i,.stb button:hover i{opacity:1}.stb button[aria-pressed=true] .sv{font-weight:700}
+.stb .sx{border-top:1px solid var(--line);width:100%;text-align:center;padding-top:5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}.stb small{display:block;font-size:.6875rem}.stb.thin .sv{font-size:.75rem}
+.std{border-top:1px solid var(--line);margin-top:8px;padding-top:10px}.std p{margin:2px 0 0;overflow-wrap:anywhere}
+.stl{padding:4px 14px}.sl{display:flex;align-items:center;gap:12px;width:100%;padding:10px 0;border:0;background:none;color:inherit;text-align:left;font:inherit;min-height:48px}.sl+.sl{border-top:1px solid var(--line)}.sl .grow{min-width:0}.si{flex:none;width:34px;text-align:center}.si .ico{width:28px;height:28px}
+.sh1{display:flex;align-items:baseline;gap:10px}.sh1 .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sh1 b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.sb1{display:block;height:10px;margin:5px 0 3px}.sb1 i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--primary)}.stpc .sb1{background:var(--soft);border-radius:4px}
+.stb.many .sv,.stb.many .sx{font-size:min(.8125rem,13px)}.stb.many small{font-size:min(.6875rem,11.5px)}@media(min-width:700px){.stb.many .sv,.stb.many .sx{font-size:min(.8125rem,15px)}.stb.many small{font-size:min(.6875rem,14px)}}
+@media(max-width:380px){.stb.many small{font-size:10px}}
 </style>
 </head>
 <body>
@@ -569,8 +583,9 @@ setTimeout(function () { BOOT.show(); }, 8000);
 BOOT.step = '準備畫面';
 
 /* ---------- 1 版本與更新紀錄 ---------- */
-var VERSION = '1.26.0';
+var VERSION = '1.27.0';
 var CHANGELOG = [
+  { v: '1.27.0', d: '2026-12-27', items: ['新的「統計」頁：每月完成幾件、每月製作時間、作品分類、常用針法、花最多時間的作品、完成率和進行中的進度', '可以選近 6 個月、近 12 個月、今年或全部；按圖上的直條，下面會寫出那個月的作品', '統計的每一塊都可以自己加入、移除、排序，也可以放到首頁', '首頁的「本月完成」和「每月完成」改成算件數，同一個作品做好 3 件就算 3 件'] },
   { v: '1.26.0', d: '2026-12-27', items: ['作品頁右上角多了垃圾桶，可以直接刪除；作品清單的垃圾桶可以勾選好幾件一起刪', '「已刪除的資料」改叫「垃圾桶」，可以勾選好幾筆一次復原或永久刪除', '在材料庫刪專案時選「一起刪」，小屋的作品會移到垃圾桶，可以復原；材料庫把專案還原，作品也會跟著復原（材料庫要更新到 2.8.0 和後台 27）', '可以在小屋直接增加或減少材料庫專案的件數：在作品的「件數」或「材料」裡按「改專案的件數」。不會動到庫存，也不能少於已經做好的（後台 27）', '選材料庫專案時，搜尋固定在上面；有好幾個配色的專案先收起來，點一下才展開', '修正黑色提示被拉成一長條、蓋住按鈕；現在固定一小條，放在下面空的地方', '修正在「圖解」頁搜尋時，清單會變成材料庫專案', '有視窗打不開時會顯示原因，不會整個卡住'] },
   { v: '1.25.2', d: '2026-12-27', items: ['針法「自己畫圖案」可以畫得更細：多了「極細」和「特細」，「細調」最細從 1 變成 0.2。以前畫的圖案不會變', '計數器：文字說明的部位（像鬍子），按 +1 的地方改成「完成」，按了直接跳下一個，按錯可以退回', '剛跳到下一個部位時，「上一步」也能退回', '黑色的提示改到畫面上面，不再蓋住「上一步」「記一筆」和「整件作品完成了」', '按 +1 或換部位時，+1 和部位那一排會停在同一個位置，不再上下跳；會出現又消失的說明都放進做法的卡片裡', '打開計數器時，會自動選正在鉤的那件作品；想換別件還是可以自己選', '新增作品時，「也在材料庫建一個專案」一開始就選好「一起建」，不要可以改成「不用」；專案沒有建成功時會跳出提示', '材料庫把專案刪掉或取消後，作品的「材料」會說明清楚，做法、進度和時間都留著，可以重新選專案或取消連結', '萬一有一頁打不開，會顯示原因代碼，其他頁照常可以用，不會整個卡住'] },
   { v: '1.25.1', d: '2026-12-27', items: ['部位做完會直接跳到下一個，不再跳出視窗。有寫「做完後」的說明時，會留在部位下面，旁邊可以按「退回」；下一個部位鉤完一圈就自動收起來', '修正平板橫向時，計數器頁全部做完的畫面：按鈕太高、文字和按鈕疊在一起。大圖的畫面也一起修好', '太大的按鈕都改成適中：完成、接著做、收尾的按鈕、計數器的＋1，還有首頁的快速入口。平板和電腦上的按鈕也不再拉得很長'] },
@@ -732,6 +747,7 @@ var DEFAULTS = {
   home: ['quick', 'nums', 'doing', 'progress', 'recent'],
   quick: ['works', 'counter', 'patterns', 'stitches', 'library'],
   nums: ['doing', 'done', 'rate'],
+  stats: ['sum', 'made', 'time', 'cats', 'sts', 'tops', 'prog'], statR: 'm6',
   statuses: [{ id: '尚未開始', n: '尚未開始', t: 'other' }, { id: '準備材料中', n: '準備材料中', t: 'other' }, { id: '進行中', n: '進行中', t: 'doing' }, { id: '暫停中', n: '暫停中', t: 'other' }, { id: '已完成', n: '已完成', t: 'done' }, { id: '已放棄', n: '已放棄', t: 'other' }],
   keyShow: ['icon', 'abbr', 'name'],
   rowShow: ['abbr', 'name', 'count'],
@@ -773,6 +789,7 @@ function cleanSettings(raw) {
   if (raw.home) o.home = only(raw.home, BLOCKS);
   if (raw.quick) o.quick = only(raw.quick, PAGES);
   if (raw.nums) o.nums = only(raw.nums, NUMS);
+  if (raw.stats) o.stats = only(raw.stats, STATS); if (SRNG[raw.statR]) o.statR = raw.statR;
   if (!o.nav.length) o.nav = ['home'];
   if (!raw.look && o.theme.font === 'system') o.theme.font = 'huninn';   // 1.1.0 起預設用圓體，之後可以自己換
   if (Array.isArray(raw.statuses)) {
@@ -1162,7 +1179,7 @@ var PAGES = {
   stitches: { n: '針法' },
   favorites: { n: '收藏' },
   search: { n: '搜尋' },
-  stats: { n: '統計', stage: '第六階段', soon: ['每月完成作品數和製作時數', '作品分類和常用針法', '自己選擇要看的統計'] },
+  stats: { n: '統計' },
   library: { n: '材料庫' },
   settings: { n: '設定' }
 };
@@ -1192,8 +1209,8 @@ var NUMS = {
   done: ['已完成', function () { return D.works.filter(isDone).length + ' 件'; }],
   all: ['全部作品', function () { return D.works.length + ' 件'; }],
   rate: ['完成率', function () { return D.works.length ? Math.round(D.works.filter(isDone).length / D.works.length * 100) + '%' : '—'; }],
-  month: ['本月完成', function () { var m = ymd(new Date()).slice(0, 7); return D.works.filter(function (w) { return isDone(w) && String(w.doneDate).slice(0, 7) === m; }).length + ' 件'; }],
-  hours: ['本月時數', function () { return Math.round(minutes(ymd(new Date()).slice(0, 7)) / 6) / 10 + ' 小時'; }]
+  month: ['本月完成', function () { var m = ymd(new Date()).slice(0, 7); return stMade().filter(function (x) { return x.d.slice(0, 7) === m; }).length + ' 件'; }],
+  hours: ['本月時間', function () { var m = ymd(new Date()).slice(0, 7); return hrs(stLogs().reduce(function (t, x) { return t + (x.d.slice(0, 7) === m ? x.m : 0); }, 0)); }]
 };
 function workRow(w, showBar) {
   var p = pct(w), t = [pcTag(w), progText(w)].filter(Boolean).join('・');
@@ -1216,13 +1233,13 @@ var BLOCKS = {
     var l = D.works.filter(function (w) { return w.dueDate && !isDone(w) && w.status !== '已放棄'; }).sort(function (a, b) { return a.dueDate < b.dueDate ? -1 : 1; }).slice(0, 5);
     return l.length ? '<div class="list">' + l.map(function (w) { return '<button class="li" data-act="go" data-v="work/' + esc(w.id) + '"><span class="grow nm">' + esc(w.name) + '</span><span>' + esc(w.dueDate) + '</span></button>'; }).join('') + '</div>' : '<div class="empty">' + ball(1, 'sleep') + '<p>目前沒有設定完成日期的作品。</p></div>';
   } },
-  months: { n: '每月完成作品', h: function () {
-    var now = new Date(), a = [5, 4, 3, 2, 1, 0].map(function (i) { var d = new Date(now.getFullYear(), now.getMonth() - i, 1), k = ymd(d).slice(0, 7); return [d.getMonth() + 1 + '月', D.works.filter(function (w) { return isDone(w) && String(w.doneDate).slice(0, 7) === k; }).length]; });
-    var m = Math.max.apply(null, a.map(function (x) { return x[1]; }).concat(1));
-    return '<div class="months">' + a.map(function (x) { return '<div><b>' + x[1] + '</b><i style="height:' + Math.round(x[1] / m * 70) + '%"></i>' + x[0] + '</div>'; }).join('') + '</div>';
-  } }
+  months: { n: '每月完成件數', h: function () { return STATS.made.h('m6'); } },
+  sHours: { n: '每月製作時間', h: function () { return STATS.time.h('m6'); } },
+  sCats: { n: '作品分類', h: function () { return STATS.cats.h('all'); } },
+  sTops: { n: '花最多時間的作品', h: function () { return STATS.tops.h('m6'); } },
+  sSts: { n: '常用針法', h: function () { return STATS.sts.h(); } }
 };
-var BICO = { quick: 'grid', nums: 'stats', doing: 'works', progress: 'rows', recent: 'star', due: 'note', months: 'stats' };
+var BICO = { quick: 'grid', nums: 'stats', doing: 'works', progress: 'rows', recent: 'star', due: 'note', months: 'stats', sHours: 'timer', sCats: 'grid', sTops: 'rows', sSts: 'stitches' };
 /* 更新後問一次要不要換成和材料庫一樣的配色；每台裝置各自決定，不會自動改掉原本的 */
 function skinNote() {
   var no; try { no = localStorage.getItem('ch_skin'); } catch (e) { no = 1; }
@@ -1233,7 +1250,7 @@ function renderHome() {
   return '<header class="hero">' + scene() + '<div class="in"><div class="t"><h1>' + esc(S.appName) + '</h1><p>' + hello() + '</p></div>' +
     cloudBtn() + '<button class="ib" data-act="go" data-v="search" aria-label="搜尋">' + ic('search') + '</button><button class="ib" data-act="sheet" data-v="home" aria-label="自訂首頁">' + ic('edit') + '</button><button class="ib" data-act="go" data-v="settings" aria-label="設定">' + ic('settings') + '</button></div></header>' +
     '<main>' + memNote() + cloudNote() + lostNote() + skinNote() + (hasSample() ? '<div class="note row"><span class="grow">現在顯示的是範例作品。</span><button class="btn" data-act="sampleOff">清除範例</button></div>' : '') +
-    '<div class="blocks">' + (S.home.length ? S.home.map(function (k) { return '<section class="blk' + (BLOCKS[k].wide ? ' wide' : '') + '"><h2>' + ic(BICO[k]) + BLOCKS[k].n + '</h2>' + BLOCKS[k].h() + '</section>'; }).join('') :
+    '<div class="blocks">' + (S.home.length ? S.home.map(function (k) { return '<section class="blk' + (BLOCKS[k].wide ? ' wide' : '') + '"><h2>' + ic(BICO[k]) + BLOCKS[k].n + (k === S.home.find(function (x) { return /^(nums|months|s[A-Z])/.test(x); }) ? '<button class="btn sm sgo" data-act="go" data-v="stats">看統計' + ic('next') + '</button>' : '') + '</h2>' + BLOCKS[k].h() + '</section>'; }).join('') :
       '<div class="empty blk wide">' + ic('edit') + '<p>首頁目前沒有區塊，按右上角的鉛筆加入。</p></div>') + '</div></main>';
 }
 function memNote() { return DB.isMemory() ? '<div class="note warn">這個瀏覽器目前不能儲存資料，關閉後內容會消失。請不要使用無痕視窗，或改用其他瀏覽器。</div>' : ''; }
@@ -1256,7 +1273,7 @@ function renderSettings() {
     '<section class="set"><h2>' + ic('book') + '說明</h2><div class="list">' + setRow('book', '使用教學', '', 'help') + setRow('info', '版本與更新紀錄', '版本 ' + VERSION, 'about') + '<button class="li" data-act="upNow">' + ic('restore') + '<span class="grow nm">檢查更新</span><span class="small muted">' + (SWNEW ? '有新版本，按一下更新' : '') + '</span></button></div></section></main>';
 }
 function drawPage() {
-  if (page === 'grid') renderGrid(); else $('#page').innerHTML = page === 'works' ? renderWorks() : page === 'work' ? renderWork() : page === 'counter' ? renderCounter() : page === 'stitches' ? renderStitches() : page === 'patterns' ? renderPatterns() : page === 'pattern' ? renderPattern() : page === 'favorites' ? renderFavorites() : page === 'search' ? renderSearch() : page === 'home' ? renderHome() : page === 'settings' ? renderSettings() : page === 'library' ? renderLibrary() : renderSoon(page);
+  if (page === 'grid') renderGrid(); else $('#page').innerHTML = page === 'works' ? renderWorks() : page === 'work' ? renderWork() : page === 'counter' ? renderCounter() : page === 'stitches' ? renderStitches() : page === 'patterns' ? renderPatterns() : page === 'pattern' ? renderPattern() : page === 'favorites' ? renderFavorites() : page === 'search' ? renderSearch() : page === 'home' ? renderHome() : page === 'settings' ? renderSettings() : page === 'library' ? renderLibrary() : page === 'stats' ? renderStats() : renderSoon(page);
 }
 /* 有一頁畫不出來時，說明清楚並留下原因，其他頁照常可以用；資料不會動到 */
 function pageErr(e) {
@@ -1342,7 +1359,7 @@ var SHEETS = {
       '<details><summary>使用計數器</summary><p>點毛線球或「+」都能加一。按「上一步」可以復原，點計數器的名字可以改數字、目標和每次增減的數量。</p></details>' +
       '<details><summary>符號鍵盤的小技巧</summary><p>連點兩次 X 會變成 2X。先按 6 再按 X 是 6X。按右括號後再按 6，會變成 *6。針數和上一圈對不起來時會提醒你。</p><p>到「針法」新增自己的針法並填符號，就會出現在鍵盤上。</p></details>' +
       '<details><summary>改變首頁的內容</summary><p>在首頁按右上角的鉛筆，可以加入、移除和調整區塊順序。</p></details>' +
-      '<details><summary>換顏色和字體</summary><p>到「設定」的「主題與字體」。按「匯入字型檔」可以用自己的字體，只套用在這台裝置。按「自訂配色卡」可以調出自己的顏色。</p></details>' +
+      '<details><summary>看統計</summary><p>在首頁「作品數字」旁邊按「看統計」。上面可以換時間範圍，按圖上的直條會寫出那個月的內容。按右上角的鉛筆，可以加入、移除和調整順序。</p><p>想放到下面的選單，到「設定」的「導覽列」加入「統計」。</p></details><details><summary>換顏色和字體</summary><p>到「設定」的「主題與字體」。按「匯入字型檔」可以用自己的字體，只套用在這台裝置。按「自訂配色卡」可以調出自己的顏色。</p></details>' +
       '<details><summary>沒有網路時使用</summary><p>有網路時先開啟過一次，之後沒有網路也能打開。「設定」的「儲存狀態」會顯示是否已準備好。</p></details>' +
       '<details><summary>手機、平板、電腦一起用</summary><p>到「設定」的「雲端同步」連線。之後在已連線的裝置按「加入其他裝置」，把連結傳到另一台打開就可以。首頁右上角的雲朵會顯示同步狀態。</p></details><details><summary>和材料庫一起用</summary><ol><li>到「設定」的「連結材料庫」，照畫面說明連結一次。</li><li>在作品按「選材料」，再點材料填預計用量。</li><li>鉤的時候隨時修改實際用量，這時不會扣庫存。</li><li>完成時按「確認用量並送出」，再到材料庫的「小屋請求」按「同意」。</li></ol><p>作品連到材料庫專案時，在「材料」按「改每件預計用量」，可以直接改專案裡每件要用多少。</p></details><details><summary>刪除某一圈</summary><p>按那一圈右邊的垃圾桶，後面的圈會自動往前補。刪錯可以馬上按「復原」，或到「垃圾桶」找回。</p></details><details><summary>看每個部位花多久</summary><p>作品有分部位時，計時會自動記到正在做的部位，換部位也會跟著換。在作品的「製作時間」可以看到總時間和每個部位的時間。縫合時按計時旁邊的部位名稱，選「縫合、收尾」。</p></details><details><summary>設定密碼和指紋</summary><ol><li>到「設定」的「APP 密碼」，按「設定密碼」，輸入 4～8 個數字。</li><li>按「啟用」，就能用手機登記的指紋或臉部解鎖。</li><li>選離開多久後要上鎖。</li></ol><p>每台裝置分開設定。忘記時在鎖住的畫面按「忘記密碼？」，資料不會被刪除。</p></details><details><summary>從圖片讀做法</summary><p>在作品按「加做法」再選「從圖片讀」，選打字的圖解圖片。讀到簡體字會自動轉成繁體，也可以按「改回原文」。讀完先對照原圖檢查，再加入。手繪的符號圖讀不了。</p></details><details><summary>認出圖解上寫的顏色</summary><p>用圖片、PDF 或文字帶入做法時，像「第 1-5 圈 紅色」「R6 換白色」「12X（紅），6X（白）」會自動標上顏色。加入前可以點顏色，選要對應哪一種線。</p><p>只能認寫出來的字。只用色塊或線的顏色表示、沒有寫字的圖解，要自己在「換色」標。</p></details><details><summary>新增作品時，也在材料庫建專案</summary><p>新增作品的畫面選「一起建」，材料庫就會有同名的專案，並自動連起來。已經有的作品，在「材料」按「在材料庫建專案」。</p><p>之後才選的材料，填好預計用量，再按「把材料加進專案」。建專案、加材料都不會扣庫存，做好並確認用量後才會扣。</p></details><details><summary>照格子色圖換線鉤</summary><ol><li>在作品的「圖解」或圖解頁按「加格子色圖」，選像素圖、照片，或自己畫。</li><li>線沒有對齊時，拖四個角或改格數，再按「做成格子圖」。</li><li>選短針來回、一圈一圈、對角線或豆豆針。</li><li>照著畫面鉤，鉤完一段按「這段好了」。</li></ol><p>按「改圖、換顏色」可以一格一格改，也能選材料庫的線，在毛線照片上點一下就會吸那裡的顏色。按「自動配材料庫的線」會幫每個顏色找最接近的線。自動讀照片要材料庫也更新才有；還沒更新時，先照顏色名稱猜。圖片只在這台裝置上處理。</p><p>按「估要用多少線」，先試鉤一小塊，填鉤了多少、用掉多少，就會估出每種顏色大約要用幾公克或幾公分。</p></details><details><summary>用自己畫的圖當計數器</summary><p>到「計數器設定」的「數字的樣式」，選「我的」再按「加自己的圖」。可以拖動位置、調大小，也可以放好幾張隨圈數換。</p></details><details><summary>備份資料</summary><p>連上雲端後，每天會自動備份，可以在「雲端同步」的「雲端備份與還原」換回以前的資料。沒有連雲端時，請到「設定」按「匯出備份檔」。</p></details>';
   }],
@@ -1895,7 +1912,7 @@ function readRow(text) {
     var ids = function (l) { return l.map(function (x) { return x.g ? ids(x.g) : x.s.id; }).join(); }, multi = function (l) { return l.some(function (x) { return x.g ? multi(x.g) : x.n > 1 && x.s.id !== 'b-skip' && Number(x.s.makes) > 0; }); };
     var words = function (l) { return l.map(function (x) { return x.g ? '（' + words(x.g) + '）' + (x.n > 1 ? '*' + x.n : '') + '、' : (x.n > 1 ? x.n + ' ' : '') + x.s.nameZh + (x.s.id === 'b-blo' || x.s.id === 'b-flo' ? ' ' : '、'); }).join('').replace(/[、 ]$/, ''); };
     var icons = function (l) { return l.map(function (x, i) { var sep = i < l.length - 1 && !(x.s && /^b-[bf]lo$/.test(x.s.id)) ? '，' : ''; return (x.g ? '（' + icons(x.g) + '）' + (x.n > 1 ? '*' + x.n : '') : (x.n > 1 ? x.n : '') + sicon(x.s, 'in')) + sep; }).join(''); };
-    var t = sum(tree); res = { uses: t.u, makes: t.m, loose: loose, skip: /b-skip/.test(ids(tree)) && multi(tree), words: (turn & 1 ? '翻面、' : '') + words(tree) + (turn & 2 ? '、翻面' : ''), icons: (turn & 1 ? '翻面，' : '') + icons(tree) + (turn & 2 ? '，翻面' : ''), say: say };
+    var t = sum(tree); res = { uses: t.u, makes: t.m, loose: loose, skip: /b-skip/.test(ids(tree)) && multi(tree), words: (turn & 1 ? '翻面、' : '') + words(tree) + (turn & 2 ? '、翻面' : ''), icons: (turn & 1 ? '翻面，' : '') + icons(tree) + (turn & 2 ? '，翻面' : ''), say: say, tree: tree };
   }
   return READ[text] = res;
 }
@@ -5525,6 +5542,116 @@ function qtyAsk(w, g, then) {
 }
 var QTY = false;
 /* 直接改專案的件數（只改這件作品的配色）。只改件數和預計用量，不動庫存；不能少於已經做好的 */
+/* ---------- 統計 ----------
+   只讀現有的紀錄算出來，不另外存。
+   「做好幾件」看每一件的完成日期（w.pcs 的 at，沒有就用作品的 doneDate）；時間看每一筆製作時間的日期；
+   常用針法數已經勾選完成的圈，看不懂的文字不算。有自己的作品時，範例作品不算進來。 */
+var SRNG = { m6: '近 6 個月', m12: '近 12 個月', y: '今年', all: '全部' };
+function stWorks() { var l = D.works.filter(function (w) { return !w.sample; }); return l.length ? l : D.works; }
+function stMade() {   // 做好的每一件：{ w, d 日期 }
+  return stWorks().reduce(function (a, w) {
+    var l = pcLogs(w), n = isDone(w) ? Math.max(0, pcSt(w).n - l.length) : 0, day = String(w.doneDate || '').slice(0, 10), i;
+    l.forEach(function (x) { a.push({ w: w, d: String(x.at || (isDone(w) ? day : '')).slice(0, 10) }); }); for (i = 0; i < n; i++) a.push({ w: w, d: day }); return a;
+  }, []);
+}
+function stLogs() { var o = {}; stWorks().forEach(function (w) { o[w.id] = w; }); return D.timeLogs.filter(function (t) { return o[t.workId] && Number(t.minutes) > 0; }).map(function (t) { return { w: o[t.workId], d: String(t.date || '').slice(0, 10), m: Number(t.minutes) }; }); }
+function stMon(y, m) { var d = new Date(y, m, 1); return { k: ymd(d).slice(0, 7), y: d.getFullYear(), m: d.getMonth() + 1 }; }
+/* 選好的時間範圍：每一格是一個月；「全部」超過 24 個月時一格是一年 */
+function stSpan(rg) {
+  var now = new Date(), y = now.getFullYear(), m = now.getMonth(), n = rg === 'm6' ? 6 : rg === 'm12' ? 12 : rg === 'y' ? m + 1 : 0, out = [], i;
+  if (!n) {
+    var ds = stMade().concat(stLogs()).map(function (x) { return x.d; }).filter(function (d) { return /^\d{4}-\d\d/.test(d); }).sort(), f = ds[0] || ymd(now);
+    n = Math.max(6, (y - +f.slice(0, 4)) * 12 + m - (+f.slice(5, 7) - 1) + 1);
+    if (n > 24) { for (i = +f.slice(0, 4); i <= y; i++) out.push({ k: String(i), y: i, m: 0 }); return { b: out, l: 4, all: true }; }
+  }
+  for (i = n - 1; i >= 0; i--) out.push(stMon(y, m - i));
+  return { b: out, l: 7, all: rg === 'all' };
+}
+function stIn(sp, d) { return sp.all || sp.b.some(function (b) { return b.k === d.slice(0, 7); }); }
+function stSay(b) { return b.m ? b.y + ' 年 ' + b.m + ' 月' : b.y + ' 年'; }
+function stNone(t) { return '<div class="empty">' + ball(2, 'sleep') + '<p>' + t + '</p></div>'; }
+/* 直條圖：每一條都能按，下面寫出那個月的內容（也給看不到圖的人用） */
+function stBars(id, rg, list, val, num, tell) {
+  var sp = stSpan(rg), v = sp.b.map(function (b) { return list.reduce(function (s, x) { return s + (x.d.slice(0, sp.l) === b.k ? val(x) : 0); }, 0); }), mx = Math.max.apply(null, v.concat(0)), at = -1, big = v.indexOf(mx);
+  if (!mx) return '';
+  sp.b.forEach(function (b, i) { if (ui.sb[id] === b.k) at = i; }); if (at < 0) v.forEach(function (x, i) { if (x) at = i; });
+  var many = sp.b.length > 7, thin = sp.b.length > 13, b0 = sp.b[at], l = list.filter(function (x) { return x.d.slice(0, sp.l) === b0.k; });
+  return '<div class="stc"><div class="stb' + (many ? ' many' : '') + (thin ? ' thin' : '') + '" style="--n:' + sp.b.length + '">' + sp.b.map(function (b, i) {
+    return '<button data-act="stBar" data-k="' + id + '" data-v="' + b.k + '" aria-pressed="' + (i === at) + '" aria-label="' + stSay(b) + '，' + num(v[i], 1) + '"><span class="sv">' + (v[i] && (i === at || (!thin && (id === 'made' || !many)) || i === big) ? num(v[i]) : '') + '</span><i class="' + (v[i] ? '' : 'no') + '" style="height:' + (v[i] ? Math.max(3, Math.round(v[i] / mx * 100)) : 0) + 'px"></i><span class="sx">' + (b.m ? (thin && i % 3 ? '&nbsp;' : b.m + (many ? '' : '月')) : b.y) + '<small>' + (b.m && (!i || b.m === 1) ? b.y : '&nbsp;') + '</small></span></button>';
+  }).join('') + '</div><div class="std" aria-live="polite"><b>' + stSay(b0) + '　' + num(v[at], 1) + '</b>' + (l.length ? '<p class="small">' + tell(l) + '</p>' : '') + '</div></div>';
+}
+function stSum(list, key, val) { var o = {}, k = []; list.forEach(function (x) { var i = key(x); if (!(i in o)) { o[i] = 0; k.push(i); } o[i] += val(x); }); return k.map(function (i) { return [i, o[i]]; }).sort(function (a, b) { return b[1] - a[1]; }); }
+/* 橫條：[名稱, 數量, 右邊的字, 小字, 圖, 按了去哪裡] */
+function stLines(l, top) {
+  var mx = top || Math.max.apply(null, l.map(function (x) { return x[1]; }).concat(0)) || 1;
+  return '<div class="stl">' + l.map(function (x) {
+    var t = x[5] ? 'button' : 'div';
+    return '<' + t + ' class="sl"' + (x[5] ? ' data-act="go" data-v="' + esc(x[5]) + '"' : '') + '>' + (x[4] ? '<span class="si">' + x[4] + '</span>' : '') + '<span class="grow"><span class="sh1"><span class="nm">' + esc(x[0]) + '</span><b>' + x[2] + '</b></span><span class="sb1"><i style="width:' + (x[1] ? Math.max(1.5, x[1] / mx * 100) : 0) + '%"></i></span>' + (x[3] ? '<span class="small muted">' + x[3] + '</span>' : '') + '</span></' + t + '>';
+  }).join('') + '</div>';
+}
+function stMore(l, n, txt) { return l.length > n ? '<p class="small muted stm">' + txt.replace('#', l.length - n) + '</p>' : ''; }
+function hrs(m) { return m < 60 ? Math.round(m) + ' 分' : (m < 6000 ? Math.round(m / 6) / 10 : Math.round(m / 60)) + ' 小時'; }
+/* 針法：每一圈的做法 × 做過幾件 */
+function stStitch() {
+  var ws = stWorks(), o = {}, miss = 0;
+  function walk(l, n) { l.forEach(function (x) { if (x.g) walk(x.g, n * x.n); else o[x.s.id] = (o[x.s.id] || 0) + n * x.n; }); }
+  var by = {}; D.steps.forEach(function (s) { if (isRow(s) && s.text) (by[s.workId] = by[s.workId] || []).push(s); });
+  ws.forEach(function (w) {
+    var l = by[w.id]; if (!l) return; var ks = {}; pcLogs(w).forEach(function (x) { ks[x.id] = 1; }); var cur = pcKey(w), full = Object.keys(ks).filter(function (k) { return k !== cur; }).length, end = isDone(w), more = end ? Math.max(0, pcSt(w).n - full - 1) : 0;
+    l.forEach(function (s) {
+      var now = end || ks[cur] || (s.done && (s.pn || 'p1') === cur), n = full + more + (now ? 1 : 0), r; if (!n) return;
+      var bad = false; String(plainT(s.text)).split('\n').forEach(function (t) { if (!t.trim()) return; r = readRow(t); if (r && r.tree) walk(r.tree, n); else bad = true; }); if (bad) miss++;
+    });
+  });
+  return { l: Object.keys(o).filter(function (k) { return k !== 'b-skip' && o[k] > 0; }).map(function (k) { return [stitch(k), o[k]]; }).filter(function (x) { return x[0]; }).sort(function (a, b) { return b[1] - a[1]; }), miss: miss };
+}
+function stNames(l) { return stSum(l, function (x) { return x.w.id; }, function () { return 1; }).slice(0, 6).map(function (x) { return esc(work(x[0]).name) + (x[1] > 1 ? ' ' + x[1] + ' 件' : ''); }).join('、') + (stSum(l, function (x) { return x.w.id; }, function () { return 1; }).length > 6 ? '…' : ''); }
+var STATS = {
+  sum: { n: '總覽', i: 'stats', wide: 1, h: function (rg) {
+    var sp = stSpan(rg), md = stMade().filter(function (x) { return stIn(sp, x.d); }), lg = stLogs().filter(function (x) { return stIn(sp, x.d); }), mm = lg.reduce(function (s, x) { return s + x.m; }, 0), days = stSum(lg, function (x) { return x.d; }, function () { return 1; }).length, ws = stWorks(), dn = ws.filter(isDone).length;
+    var av = ws.filter(isDone).map(function (w) { return [workMin(w), pcSt(w).n]; }).filter(function (x) { return x[0]; }), at = av.reduce(function (s, x) { return s + x[0]; }, 0), an = av.reduce(function (s, x) { return s + x[1]; }, 0);
+    return '<div class="nums stn">' + [[md.length + ' 件', '做好'], [hrs(mm), '製作時間'], [days + ' 天', '有記錄時間'], [an ? hrs(at / an) : '—', '平均做一件'], [ws.length ? Math.round(dn / ws.length * 100) + '%' : '—', '完成率']].map(function (x) { return '<div><b>' + x[0] + '</b><span class="small">' + x[1] + '</span></div>'; }).join('') + '</div><p class="small muted stm">「平均做一件」和「完成率」看全部作品，' + (ws.length ? ws.length + ' 個作品裡完成了 ' + dn + ' 個' : '還沒有作品') + '。</p>';
+  } },
+  made: { n: '每月完成件數', i: 'works', h: function (rg) {
+    var l = stMade(), no = l.filter(function (x) { return !x.d; }).length;
+    return (stBars('made', rg, l, function () { return 1; }, function (v, u) { return v + (u ? ' 件' : ''); }, stNames) || stNone('這段時間還沒有完成的作品。')) + (no ? '<p class="small muted stm">有 ' + no + ' 件沒有填完成日期，沒有算進圖裡。</p>' : '');
+  } },
+  time: { n: '每月製作時間', i: 'timer', h: function (rg) {
+    return stBars('time', rg, stLogs(), function (x) { return x.m; }, function (v, u) { return u ? hm(v) : v < 60 ? Math.round(v) + '分' : v < 600 ? Math.round(v / 6) / 10 + '時' : Math.round(v / 60) + '時'; }, function (l) {
+      var s = stSum(l, function (x) { return x.w.id; }, function (x) { return x.m; }); return s.slice(0, 5).map(function (x) { return esc(work(x[0]).name) + ' ' + hm(x[1]); }).join('、') + (s.length > 5 ? '…' : '');
+    }) || stNone('這段時間還沒有製作時間。用計時或自己填時間都會算進來。');
+  } },
+  cats: { n: '作品分類', i: 'grid', h: function (rg) {
+    var sp = stSpan(rg), c = function (x) { return x.w.category || '沒有分類'; }, a = stSum(stMade().filter(function (x) { return stIn(sp, x.d); }), c, function () { return 1; }), t = {}, o = {};
+    stSum(stLogs().filter(function (x) { return stIn(sp, x.d); }), c, function (x) { return x.m; }).forEach(function (x) { t[x[0]] = x[1]; }); a.forEach(function (x) { o[x[0]] = x[1]; }); Object.keys(t).forEach(function (k) { if (!(k in o)) { o[k] = 0; a.push([k, 0]); } });
+    return a.length ? stLines(a.slice(0, 8).map(function (x) { return [x[0], x[1], x[1] + ' 件', t[x[0]] ? '花了 ' + hm(t[x[0]]) : '']; })) + stMore(a, 8, '還有 # 個分類') : stNone('完成作品或記錄時間後，這裡會照分類整理。');
+  } },
+  tops: { n: '花最多時間的作品', i: 'rows', h: function (rg) {
+    var sp = stSpan(rg), a = stSum(stLogs().filter(function (x) { return stIn(sp, x.d); }), function (x) { return x.w.id; }, function (x) { return x.m; });
+    return a.length ? stLines(a.slice(0, 5).map(function (x) { var w = work(x[0]); return [w.name, x[1], hm(x[1]), esc([stOf(w.status).n, w.category].filter(Boolean).join('・')), '', 'work/' + w.id]; })) + stMore(a, 5, '還有 # 件作品有記錄時間') : stNone('這段時間還沒有製作時間。');
+  } },
+  sts: { n: '常用針法', i: 'stitches', all: 1, h: function () {
+    var r = stStitch(); return r.l.length ? stLines(r.l.slice(0, 8).map(function (x) { return [x[0].nameZh, x[1], x[1].toLocaleString('en-US') + ' 次', x[0].symbol ? esc(x[0].symbol) : '', sicon(x[0])]; })) + '<p class="small muted stm">從全部作品裡已經完成的圈數算出來，不分時間。' + (r.miss ? '有 ' + r.miss + ' 圈是文字說明或看不懂的寫法，可能沒有算到。' : '') + '</p>' : stNone('用符號寫做法，鉤完一圈後，這裡會算出最常用的針法。');
+  } },
+  prog: { n: '進行中的進度', i: 'rows', all: 1, h: function () {
+    var last = {}; stLogs().forEach(function (x) { if (!last[x.w.id] || last[x.w.id] < x.d) last[x.w.id] = x.d; });
+    var l = stWorks().filter(isDoing).sort(byNew('updatedAt'));
+    return l.length ? stLines(l.slice(0, 10).map(function (w) { var p = pct(w), m = workMin(w); return [w.name, p === null ? 0 : p, p === null ? '' : p + '%', esc([pcTag(w), progText(w), m ? '共 ' + hm(m) : '', last[w.id] ? '上次 ' + last[w.id].slice(5).replace('-', '/') : ''].filter(Boolean).join('・')), '', 'work/' + w.id]; }), 100).replace('class="stl"', 'class="stl stpc"') + stMore(l, 10, '還有 # 件進行中') : stNone('還沒有進行中的作品。');
+  } }
+};
+function stBlk(k, rg) { return STATS[k].h(rg); }
+function renderStats() {
+  var rg = S.statR, smp = !D.works.some(function (w) { return !w.sample; }) && D.works.length;
+  return bar('統計', '<button class="ib" data-act="sheet" data-v="statSet" aria-label="選擇要看的統計">' + ic('edit') + '</button>') + '<main>' + (smp ? '<div class="note">現在是用範例作品算的，新增自己的作品後就不會算進範例。</div>' : '') +
+    '<div class="chips" role="group" aria-label="時間範圍">' + Object.keys(SRNG).map(function (k) { return chip('stRng', k, SRNG[k], k === rg); }).join('') + '</div>' +
+    '<div class="blocks stp">' + (S.stats.length ? S.stats.map(function (k) { return '<section class="blk' + (STATS[k].wide ? ' wide' : '') + '"><h2>' + ic(STATS[k].i) + STATS[k].n + '</h2>' + stBlk(k, rg) + '</section>'; }).join('') : '<div class="empty blk wide">' + ic('edit') + '<p>目前沒有選統計，按右上角的鉛筆加入。</p></div>') + '</div></main>';
+}
+Object.assign(ui, { sb: {} });
+Object.assign(ACT, {
+  stRng: function (el) { ui.sb = {}; setS('statR', el.dataset.v); },
+  stBar: function (el) { var k = el.dataset.k, v = el.dataset.v; ui.sb[k] = v; render(); var b = $('[data-act=stBar][data-k="' + k + '"][data-v="' + v + '"]'); if (b) b.focus({ preventScroll: true }); }
+});
+SHEETS.statSet = ['選擇要看的統計', function () { return arrange('stats', STATS, '統計頁的內容') + '<p class="small muted" style="margin-top:10px">想放到首頁的話，到首頁按鉛筆，把「每月製作時間」「作品分類」「常用針法」等加進首頁區塊。</p>'; }];
 function pjqCan(w) { var a = libOf(w), p = projOf(a); return !!(qtyCan() && LIB.qty >= 2 && p && p.groups && (a.gs || []).some(function (x) { return grpOf(p, x.g); })); }
 function pjqMin(w, x, g) { return Math.max(1, g.made || 0, g.linked || 0, pcMade(w, x)); }
 function pjqBtn(w) { return pjqCan(w) ? (isDone(w) ? '' : '<p class="small muted" style="margin:10px 0">最多到專案的件數。要更多或更少，可以一起改專案。</p>') + '<p style="margin:10px 0"><button class="btn sm" data-act="pjQty">' + ic('edit') + '改專案的件數</button></p>' : ''; }
