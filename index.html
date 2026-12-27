@@ -395,6 +395,7 @@ html.locked,html.locked body{overflow:hidden!important}html.locked #app,html.loc
 .lkmsg{font-size:.875rem;color:var(--danger);min-height:1.5em;margin:0 0 8px}
 .keypad{display:grid;grid-template-columns:repeat(3,72px);justify-content:center;gap:14px 26px}.keypad button{width:72px;height:72px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:1.6rem;color:var(--text);display:grid;place-items:center;padding:0;font-variant-numeric:tabular-nums;touch-action:manipulation;user-select:none}.keypad button:active{background:var(--primary);color:var(--on-primary)}.keypad button:disabled{opacity:.4}.keypad .kfn{background:none;border-color:transparent;color:var(--ink)}.keypad .kfn.t{font-size:1rem}.keypad .kfn .ico{width:30px;height:30px}
 .lkfoot{margin-top:14px;display:flex;flex-direction:column;align-items:center;gap:8px}.lklink{border:0;background:none;color:var(--muted);text-decoration:underline;min-height:44px;padding:0 14px}
+.glb{display:inline-flex;align-items:center;gap:10px}.ggl{flex:none;background:#fff;border-radius:50%;padding:3px;box-sizing:content-box}
 .lockbox.lkh{max-width:460px;text-align:left}.lkh ol{padding-left:1.3em;margin:0}.lkh h3{margin:22px 0 6px}.lkh input{width:100%;min-height:46px;border:1px solid var(--line);border-radius:16px;padding:8px 14px;background:var(--card);color:var(--text);font:inherit}.lkab{margin-top:22px}.lkab summary{min-height:44px;display:flex;align-items:center;color:var(--ink);cursor:pointer}
 @media(max-height:760px) and (min-width:600px){.lockbox:not(.lkh){max-width:680px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:32px}.pindots{margin-top:0}}
 @media(max-height:460px){.keypad{grid-template-columns:repeat(3,58px);gap:8px 22px}.keypad button{width:58px;height:58px}.lockscreen{padding-top:10px;padding-bottom:10px}.lkfoot{margin-top:4px}}
@@ -586,8 +587,10 @@ setTimeout(function () { BOOT.show(); }, 8000);
 BOOT.step = '準備畫面';
 
 /* ---------- 1 版本與更新紀錄 ---------- */
-var VERSION = '1.32.0';
+var VERSION = '1.33.1';
 var CHANGELOG = [
+  { v: '1.33.1', d: '2026-12-27', items: ['匯出 Excel：已經放進作品的圖解，做法只列在「每一圈的做法」，圖解表不再重複；作品裡沒有的文字還是會留著'] },
+  { v: '1.33.0', d: '2026-12-27', items: ['可以用 Google 登入：在一台已經連線的裝置連結一次，之後換手機、平板或電腦，按「用 Google 登入」就會連到原本的作品，不用再找網址和配對碼', '登入時，同一台裝置的材料庫也會一起連好', '忘記這台的密碼時，可以用 Google 登入確認後關閉密碼', '原本的配對碼、加入其他裝置的連結、密碼和指紋都照舊', '使用教學加上 Google 登入的說明'] },
   { v: '1.32.0', d: '2026-12-27', items: ['標第幾圈用什麼顏色，改成點格子：先點顏色，再點要用的那幾圈，再點一次就拿掉，不用填範圍', '「幾個顏色輪流」：照順序點顏色，就會每圈輪流換，也可以每色鉤好幾圈，標好後還能一格一格改', '填範圍的方式還在，收在「一次標很多圈」裡，以前標好的顏色都不變'] },
   { v: '1.31.0', d: '2026-12-27', items: ['同一個顏色只會有一個代號：已經有的顏色不會再加一個，用到它的部位寫在同一格', '以前重複的顏色可以在「換色」按「合成一個」，標過的圈和做法會一起改，按錯可以復原', '「換色」的顏色改成並排的小卡片，手機一排 2 個，平板和電腦一排 3 個以上；作品狀態、針法、設定這些字短的清單，在寬的畫面也並排了', '「多加顏色」：任何一圈、部位、備註或步驟都可以再加好幾個顏色，不用填圈數，也不會多一圈；可以選縫、繡、同一行裡交替或自己寫，不選也可以', '鉤到那一圈或那個部位時會看到多加的顏色，匯出的 PDF 和 Excel 也有'] },
   { v: '1.30.0', d: '2026-12-27', items: ['預計完成日的提醒：快到了、當天、過期時會在首頁提醒，按「知道了」就收起來', '「設定」可以選提前幾天、過期要不要提醒，也可以全部關掉', '作品的「作品資料」多了「完成日和提醒」：改日期、這件不要提醒、加到 Google 日曆', '首頁「快到期的作品」會寫還有幾天', '編輯每一圈時，「同一圈裡換色」可以收起和打開，會記住；收起時標題旁有色點，看得出這圈有換色', '編輯圖解或針法時移除的圖片、PDF，會進到垃圾桶，復原後放回原本的地方', '設定的「資料」拿掉「找回照片」，刪掉的照片都從垃圾桶復原'] },
@@ -1260,7 +1263,7 @@ function hello() { var h = new Date().getHours(); return h < 5 ? '夜深了，�
 function renderHome() {
   return '<header class="hero">' + scene() + '<div class="in"><div class="t"><h1>' + esc(S.appName) + '</h1><p>' + hello() + '</p></div>' +
     cloudBtn() + '<button class="ib" data-act="go" data-v="search" aria-label="搜尋">' + ic('search') + '</button><button class="ib" data-act="sheet" data-v="home" aria-label="自訂首頁">' + ic('edit') + '</button><button class="ib" data-act="go" data-v="settings" aria-label="設定">' + ic('settings') + '</button></div></header>' +
-    '<main>' + memNote() + cloudNote() + lostNote() + dueNote() + skinNote() + (hasSample() ? '<div class="note row"><span class="grow">現在顯示的是範例作品。</span><button class="btn" data-act="sampleOff">清除範例</button></div>' : '') +
+    '<main>' + memNote() + glHome() + cloudNote() + lostNote() + dueNote() + skinNote() + (hasSample() ? '<div class="note row"><span class="grow">現在顯示的是範例作品。</span><button class="btn" data-act="sampleOff">清除範例</button></div>' : '') +
     '<div class="blocks">' + (S.home.length ? S.home.map(function (k) { return '<section class="blk' + (BLOCKS[k].wide ? ' wide' : '') + '"><h2>' + ic(BICO[k]) + BLOCKS[k].n + (k === S.home.find(function (x) { return /^(nums|months|s[A-Z])/.test(x); }) ? '<button class="btn sm sgo" data-act="go" data-v="stats">看統計' + ic('next') + '</button>' : '') + '</h2>' + BLOCKS[k].h() + '</section>'; }).join('') :
       '<div class="empty blk wide">' + ic('edit') + '<p>首頁目前沒有區塊，按右上角的鉛筆加入。</p></div>') + '</div></main>';
 }
@@ -1277,7 +1280,7 @@ function setRow(icon, name, sub, sheet) { return '<button class="li" data-act="s
 function renderSettings() {
   return bar('設定') + '<main>' + memNote() +
     '<section class="set"><h2>' + ic('color') + '外觀</h2>' + (CL ? '<p class="small muted" style="margin:-4px 4px 10px">配色、字體、文字大小、首頁和計數器樣式只套用在這台裝置。</p>' : '') + '<div class="list g2">' + setRow('color', '主題與字體', esc(palette().name) + '、' + MODES[S.theme.mode] + '、' + esc(UF.name() || FONTS[S.theme.font][0]), 'theme') + setRow('home', 'APP 名稱', esc(S.appName), 'name') + '</div></section>' +
-    '<section class="set"><h2>' + ic('lock') + '安全</h2><div class="list g2">' + setRow('lock', 'APP 密碼', lkTxt(), 'lock') + '</div></section>' +
+    '<section class="set"><h2>' + ic('lock') + '安全</h2><div class="list g2">' + setRow('lock', 'APP 密碼', lkTxt(), 'lock') + (glCan() ? '<button class="li" data-act="glOpen">' + GL.logo + '<span class="grow"><span class="nm">Google 登入</span><br><span class="small muted">' + glTxt() + '</span></span>' + ic('next') + '</button>' : '') + '</div></section>' +
     '<section class="set"><h2>' + ic('grid') + '版面</h2><div class="list g2">' + setRow('edit', '首頁區塊', S.home.length + ' 個區塊', 'home') + setRow('more', '導覽列', S.nav.map(function (k) { return PAGES[k].n; }).join('、'), 'nav') + setRow('library', '材料庫網址', S.libraryUrl ? '已設定' : '尚未設定', 'library') + setRow('library', '連結材料庫', LIB ? '已連結' : '尚未連結', 'libLink') + '</div></section>' +
     '<section class="set"><h2>' + ic('works') + '作品與計數器</h2><div class="list g2">' + setRow('works', '作品狀態', S.statuses.length + ' 種狀態', 'statuses') + setRow('stitches', '符號顯示方式', '鍵盤：' + S.keyShow.map(function (k) { return KSHOW[k]; }).join('、'), 'show') + setRow('counter', '計數器設定', esc(styleName()) + '、' + CSIZES[S.counter.size] + '按鈕', 'cset') + setRow('timer', '自動計時', autoTxt(), 'autoT') + setRow('sun', '螢幕保持亮著', wakeTxt(), 'wakeT') + setRow('note', '預計完成日提醒', dueTxt(), 'dueSet') + setRow('trash', '垃圾桶', binItems().length ? binItems().length + ' 筆' : '', 'trash') + '</div></section>' +
     '<section class="set"><h2>' + ic('disk') + '資料</h2><div class="list g2"><button class="li" id="clRow" data-act="sheet" data-v="cloud">' + clRow(cloudState()) + '</button>' + setRow('save', '匯出備份檔', S.backupAt ? '上次匯出：' + when(S.backupAt) : '還沒有匯出過', 'export') + setRow('grid', '匯出 Excel、PDF', '作品、做法、材料和統計', 'exp') + setRow('restore', '還原備份檔', '', 'import') + setRow('disk', '儲存狀態', '', 'storage') + '</div></section>' +
@@ -1369,7 +1372,8 @@ var SHEETS = {
       d('把 APP 放到手機主畫面', isIOS ? l('用 Safari 打開 APP 網址。', '按「分享」按鈕。', '選「加入主畫面」，再按「新增」。') : l('用 Chrome 打開 APP 網址。', '按右上角的「⋮」。', '選「加到主畫面」或「安裝應用程式」。')),
       d('更新到新版本', p('有新版本時，下面會出現提示，按「更新」就好。沒按也沒關係，下次打開或切回小屋時會自動換。', '想馬上確認，到「設定」按「檢查更新」。上傳新檔案後，可能要等幾分鐘才看得到。')),
       d('沒有網路時使用', p('有網路時先開啟過一次，之後沒有網路也能打開。「設定」的「儲存狀態」會顯示是否已準備好。')),
-      d('手機、平板、電腦一起用', p('到「設定」的「雲端同步」連線。之後在已連線的裝置按「加入其他裝置」，把連結傳到另一台打開就可以。首頁右上角的雲朵會顯示同步狀態。', '作品、圖解和針法會同步；配色、字體、密碼這些每台裝置分開設定。'))
+      d('手機、平板、電腦一起用', p('第一台到「設定」的「雲端同步」連線。之後其他裝置用 Google 登入最快（看下一項），也可以在已連線的裝置按「加入其他裝置」，把連結傳到另一台打開。首頁右上角的雲朵會顯示同步狀態。', '作品、圖解和針法會同步；配色、字體、密碼這些每台裝置分開設定。')),
+      d('用 Google 登入', l('在一台已經連線的裝置，到「設定」按「Google 登入」，再按「連結 Google 帳號」。只要做一次。', '在新的裝置打開小屋，按首頁或「設定」裡的「用 Google 登入」，選同一個帳號。') + p('材料庫也連結過的話，同一台裝置的材料庫會一起連好。每台裝置只要登入一次，平常打開還是用這台的密碼或指紋。', '能登入你 Google 帳號的人就能登入小屋，請開啟 Google 的兩步驟驗證。不想用了，可以按「停用」。'))
     ]) + g('作品和進度', [
       d('記錄一件作品', l('在「作品」按右上角的「＋」，輸入名稱後儲存。', '進度選「圈／行」時，按「加做法」再選「點符號寫」，點符號就能寫好一圈，再按「下一圈」。也可以從圖解帶入，或整段貼上文字圖解，會自動分成一圈一圈。', '按「開始鉤」，鉤完一圈就按「完成，下一圈」。')),
       d('換看法：列出來、大圖、看圖解鉤', p('「進度」右上角的小圖示可以切換三種看法。連結圖解後，才會有看著圖解鉤的那一個。', '看圖解時，兩指只會放大圖；旁邊的小圖示可以換「圖解放大」或「上下排」。')),
@@ -1395,7 +1399,7 @@ var SHEETS = {
       d('認出圖解上寫的顏色', p('用圖片、PDF 或文字帶入做法時，像「第 1-5 圈 紅色」「R6 換白色」「12X（紅），6X（白）」會自動標上顏色。加入前可以點顏色，選要對應哪一種線。', '只能認寫出來的字。只用色塊或線的顏色表示、沒有寫字的圖解，要自己在「換色」標。')),
       d('照格子色圖換線鉤', l('在作品的「圖解」或圖解頁按「加格子色圖」，選像素圖、照片，或自己畫。', '線沒有對齊時，拖四個角或改格數，再按「做成格子圖」。', '選短針來回、一圈一圈、對角線或豆豆針。', '照著畫面鉤，鉤完一段按「這段好了」。') + p('按「改圖、裁切、換顏色」可以一格一格改，也能選材料庫的線，在毛線照片上點一下就會吸那裡的顏色。按「自動配材料庫的線」會幫每個顏色找最接近的線。圖片只在這台裝置上處理。', '按「估要用多少線」，先試鉤一小塊，填鉤了多少、用掉多少，就會估出每種顏色大約要用幾公克或幾公分。'))
     ]) + g('和材料庫一起用', [
-      d('第一次連結', p('到「設定」的「連結材料庫」，照畫面說明做一次就好。')),
+      d('第一次連結', p('到「設定」的「連結材料庫」，照畫面說明做一次就好。用 Google 登入的新裝置，如果小屋和材料庫原本就連著，會自動連好。')),
       d('用材料庫已經有的專案', l('新增作品時選「從材料庫專案建立」，或在作品的「材料」按「選材料庫的專案」。', '選專案和配色，再選這次要做幾件。材料和用量會一起帶進來。', '完成時按「確認用量並扣庫存」，材料庫就會直接扣，不用再去按同意。') + p('扣錯可以按「退回庫存」。已經扣過的不會再扣一次；在材料庫扣好的件數，小屋也會顯示。')),
       d('新增作品時，也在材料庫建專案', p('新增作品的畫面已經先選好「一起建」，材料庫會有同名的專案，並自動連起來。不要的話改選「不用」。已經有的作品，在「材料」按「在材料庫建專案」。', '之後才選的材料，填好預計用量，再按「把材料加進專案」。建專案、加材料都不會扣庫存，做好並確認用量後才會扣。')),
       d('改每件要用多少', p('在「材料」按「改每件預計用量」，會連材料庫的專案一起改，已經扣過的庫存不變。可以用公克、公分或公尺填。')),
@@ -1404,7 +1408,7 @@ var SHEETS = {
     ]) + g('外觀和資料', [
       d('換顏色和字體', p('到「設定」的「主題與字體」。按「匯入字型檔」可以用自己的字體，只套用在這台裝置。按「自訂配色卡」可以調出自己的顏色。')),
       d('改變首頁和作品頁的排法', p('首頁按右上角的鉛筆，可以加入、移除和調整區塊順序。', '作品頁按「進度」旁邊的鎖頭，可以拖曳換區塊的位置，排好再鎖定。')),
-      d('設定密碼和指紋', l('到「設定」的「APP 密碼」，按「設定密碼」，輸入 4～8 個數字。', '按「啟用」，就能用手機登記的指紋或臉部解鎖。', '選離開多久後要上鎖。') + p('每台裝置分開設定。忘記時在鎖住的畫面按「忘記密碼？」，資料不會被刪除。')),
+      d('設定密碼和指紋', l('到「設定」的「APP 密碼」，按「設定密碼」，輸入 4～8 個數字。', '按「啟用」，就能用手機登記的指紋或臉部解鎖。', '選離開多久後要上鎖。') + p('每台裝置分開設定。忘記時在鎖住的畫面按「忘記密碼？」，連結過 Google 的話登入一次就能關掉密碼。資料不會被刪除。')),
       d('匯出 Excel、PDF', p('全部作品：到「設定」按「匯出 Excel、PDF」，統計頁右上角也有。Excel 有作品、每一圈的做法、材料用量、製作時間等表；PDF 是可以列印的作品清單。', '只要一件：打開作品，按右上角的「⋯」，再按「匯出這件作品」，可以選 PDF 要放哪些。', '匯出的檔案是拿來看和列印的，不能還原回小屋。')),
       d('預計完成日的提醒', p('作品填了預計完成日，快到期時首頁會提醒你，按「知道了」就收起來。每件只會說「快到了」「今天」「過期」這幾次。', '要提前幾天、過期要不要說，在「設定」的「預計完成日提醒」改。只有某一件不想被提醒，打開作品的「作品資料」，按「完成日和提醒」。', '小屋沒打開時不會跳通知。想在手機收到通知，可以在同一個地方按「加到 Google 日曆」。')),
       d('備份資料', p('連上雲端後，每天會自動備份，可以在「雲端同步」的「雲端備份與還原」換回以前的資料。沒有連雲端時，請到「設定」按「匯出備份檔」。'))
@@ -3813,7 +3817,7 @@ Object.assign(SHEETS, {
     if (framed) return '<p class="note">預覽版不能連接雲端。請在正式網址的 APP 使用。</p>';
     if (DB.isMemory()) return memNote();
     if (!CL || CL.out) {
-      var n = CLNEW || {}; return (CL ? '<p class="note warn">這台裝置已經登出。用新的配對碼重新連線，這台還沒上傳的修改會保留。</p>' : '<p>連線後，手機、平板和電腦會看到同一份資料。資料存在你自己的 Google 試算表和雲端硬碟。</p>') +
+      var n = CLNEW || {}; return (CL ? '<p class="note warn">這台裝置已經登出。用新的配對碼重新連線，這台還沒上傳的修改會保留。</p>' : '<p>連線後，手機、平板和電腦會看到同一份資料。資料存在你自己的 Google 試算表和雲端硬碟。</p>') + (glCan() && !n.invited ? (GL.load(), glMsg()) + '<p>' + glBtn('glIn', '用 Google 登入') + '</p><h3>或是用配對碼</h3>' : '') +
         (n.invited ? '<p class="note warn">只接受你自己在另一台裝置產生的連結。連線後，這台的資料會存到那個雲端。</p>' : '') +
         '<label class="f"><span>後台網址，或另一台裝置給的連結</span><input type="url" id="clUrl" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec" value="' + esc(n.url || (CL && CL.url) || '') + '"></label><label class="f"><span>配對碼</span><input type="text" id="clCode" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" value="' + esc(n.code || '') + '"></label>' +
         (D.works.some(function (w) { return !w.sample; }) ? '<p class="small muted">這台的 ' + D.works.filter(function (w) { return !w.sample; }).length + ' 件作品會和雲端的資料合併，不會被蓋掉。</p>' : '') +
@@ -3849,8 +3853,7 @@ Object.assign(ACT, {
     var u = gsUrl($('#clUrl').value), c = $('#clCode').value.trim().toUpperCase(); if (!u) { toast('網址要以 https://script.google.com/ 開頭、/exec 結尾'); return; } if (!c) { toast('請輸入配對碼'); return; }
     el.disabled = true; el.textContent = '連線中…'; CLNEW = { url: u, code: c, invited: CLNEW && CLNEW.invited };
     return api('pair', { url: u, code: c, name: deviceName(), token: '' }).then(function (r) {
-      var old = CL; CL = { id: 'cloud', url: u, token: r.token, dev: r.dev, db: r.db, cursor: old && old.db === r.db ? old.cursor : 0, at: '' }; CLNEW = null; SY.err = ''; STALE = false;
-      return (old && old.db === r.db ? mput(CL) : resetMeta(r.db)).then(function () { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {}); render(); drawSheet(); toast('已連線，開始同步'); return syncNow(); }).then(function () { if (sheet === 'cloud') drawSheet(); render(); });
+      return clJoin(u, r);
     }).catch(function (e) { fail(e); el.disabled = false; el.textContent = '連線'; });
   },
   invite: function () { INV = {}; return fetchTo(INV, 'invite', 'invite', function (r) { INV.code = r.code; INV.link = location.origin + location.pathname + '#link=' + btoa(JSON.stringify({ u: CL.url, c: r.code })).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }); },
@@ -3867,7 +3870,7 @@ Object.assign(ACT, {
   }); },
   getAll: function (el) { el.disabled = true; return getAll(function (i, n) { el.textContent = '下載中 ' + i + '／' + n; }).then(function (bad) { toast(bad ? '有 ' + bad + ' 份沒有下載成功，請稍後再試' : '附件都下載好了'); if (sheet === 'cloud') drawSheet(); render(); }); },
   unpair: function () { ask('這台裝置停止同步？', '這台和雲端的資料都會保留，之後的修改不會再互相更新。' + (missing().length ? '有 ' + missing().length + ' 份附件還沒下載，停止後在這台看不到原檔。' : ''), '停止同步', function () {
-    var c = CL; clearTimeout(KT); api('dropDevice', {}).catch(function () {}); CL = null; SY.err = ''; saveQ = saveQ.then(function () { return mdel('cloud'); }).catch(fail); if (c) closeSheet(); render(); tell(); toast('已停止同步'); }); },
+    var c = CL; clearTimeout(KT); api('dropDevice', {}).catch(function () {}); CL = null; clFlag(); SY.err = ''; saveQ = saveQ.then(function () { return mdel('cloud'); }).catch(fail); if (c) closeSheet(); render(); tell(); toast('已停止同步'); }); },
   openConf: function () { draft = null; openSheet('conf'); },
   pickConf: function (el) { draft.pick[el.dataset.k] = el.dataset.v; drawSheet(); },
   pickAll: function (el) { confNow().g.ask.forEach(function (k) { draft.pick[k] = el.dataset.v; }); drawSheet(); },
@@ -5808,7 +5811,7 @@ function expSheets(ws, all) {
   if (!all) return L;
   var sp = stSpan('all'), md = stMade(), lg = stLogs();
   L.push({ n: '統計', c: [['期間', 14], ['完成件數', 11], ['製作時間（小時）', 18, 'h']], r: sp.b.map(function (b) { var f = function (x) { return x.d.slice(0, sp.l) === b.k; }; return [b.m ? b.y + '/' + pad(b.m) : b.y + ' 年', md.filter(f).length, r6(lg.filter(f).reduce(function (s, x) { return s + x.m; }, 0) / 60)]; }) },
-    { n: '圖解', c: [['圖解', 28], ['分類', 14], ['網址', 40], ['連結的作品', 28], ['文字圖解', 60], ['備註', 30]], r: D.patterns.map(function (p) { return [p.name, p.category || '', p.url || '', (p.workIds || []).map(work).filter(Boolean).map(function (w) { return w.name; }).join('、'), p.text || '', p.note || '']; }) },
+    { n: '圖解', c: [['圖解', 28], ['分類', 14], ['網址', 40], ['連結的作品', 28], ['文字圖解', 60], ['備註', 30]], r: D.patterns.map(function (p) { return [p.name, p.category || '', p.url || '', (p.workIds || []).map(work).filter(Boolean).map(function (w) { return w.name; }).join('、'), pxText(p), p.note || '']; }) },
     { n: '針法', c: [['中文名稱', 18], ['英文名稱', 28], ['符號', 10], ['分類', 14], ['說明', 48], ['個人備註', 30], ['來源', 8]], r: D.stitches.map(function (x) { return [x.nameZh || '', x.nameEn || '', x.symbol || '', GROUP[x.group || 'o'] || '', x.desc || '', x.note || '', x.builtin ? '內建' : '自訂']; }) });
   return L;
 }
@@ -6136,6 +6139,160 @@ Object.assign(ACT, {
     cgPut(w, o); CG.pg = Math.floor((a - 1) / CGN); cgDraw(); toast('第 ' + a + '～' + b + ' ' + u + '標好了，要改就點上面的格子');
   }
 });
+/* ---------- 用 Google 登入（小屋和材料庫用同一段） ----------
+   Google 只負責確認你是誰。每個 APP 的後台網址和登入鑰匙，放在你自己 Google 雲端硬碟的「APP 專用隱藏資料夾」，
+   只有登入你的帳號、從這兩個 APP 才讀得到；APP 看不到雲端硬碟裡的其他檔案。
+   GID 是登入編號，不是密碼，可以公開。別人要用自己的一份時，換成自己的編號；留空白就不會出現 Google 登入。 */
+var GID = '148170451857-aaqnobac1jk45e506d5dqfsg41tca8bb.apps.googleusercontent.com';
+var GL = (function () {
+  var NAME = 'xin-crochet-login.json', SC = 'https://www.googleapis.com/auth/drive.appdata', API = 'https://www.googleapis.com/', run = null;
+  function err(m, c) { var e = new Error(m); e.gl = c || 1; return e; }
+  function ready() { return !!(window.google && google.accounts && google.accounts.oauth2); }
+  function load() {   // 要用到時才向 Google 下載登入程式，平常不會連
+    if (ready()) return Promise.resolve(); if (run) return run;
+    return run = new Promise(function (ok, no) {
+      var s = document.createElement('script'); s.src = 'https://accounts.google.com/gsi/client'; s.async = true;
+      s.onload = function () { if (ready()) ok(); else { run = null; no(err('Google 登入沒有準備好，請再按一次')); } };
+      s.onerror = function () { run = null; s.remove(); no(err(navigator.onLine === false ? '目前沒有網路，連上後再用 Google 登入' : '連不上 Google，請稍後再試')); };
+      document.head.appendChild(s);
+    });
+  }
+  var ALT = '如果登入視窗打不開，請改用 Chrome 打開這個 APP 的網址，登入一次，再回到主畫面的 APP。';
+  function token() {
+    return load().then(function () { return new Promise(function (ok, no) {
+      google.accounts.oauth2.initTokenClient({ client_id: GID, scope: SC, prompt: 'select_account',
+        callback: function (r) {
+          if (r.error) no(err(r.error === 'access_denied' ? '沒有按同意，所以還沒有登入' : 'Google 登入沒有完成（' + r.error + '）'));
+          else if (!google.accounts.oauth2.hasGrantedAllScopes(r, SC)) no(err('請再按一次，並在 Google 的畫面勾選允許，APP 才找得到你的資料'));
+          else ok(r.access_token);
+        },
+        error_callback: function (e) { no(err(e && e.type === 'popup_failed_to_open' ? '登入視窗被擋住了，請再按一次。' + ALT : 'Google 登入視窗關掉了，還沒有登入。' + ALT)); }
+      }).requestAccessToken();
+    }); });
+  }
+  function http(t, path, o) {
+    o = o || {}; o.headers = Object.assign({ Authorization: 'Bearer ' + t }, o.headers); o.credentials = 'omit'; o.cache = 'no-store';
+    return fetch(API + path, o).catch(function () { throw err('連不上 Google 雲端硬碟，請確認網路後再試'); }).then(function (r) { return r.text().then(function (x) {
+      if (r.ok) return x;
+      throw err(/accessNotConfigured|SERVICE_DISABLED/.test(x) ? 'Google Drive API 還沒有啟用，請照 Google 設定步驟的最後一步按「啟用」，等幾分鐘再試' : 'Google 雲端硬碟沒有順利回應（' + r.status + '），請稍後再試');
+    }); });
+  }
+  function read(h) {
+    return http(h.t, 'drive/v3/files?spaces=appDataFolder&orderBy=modifiedTime%20desc&pageSize=10&fields=files(id)&q=' + encodeURIComponent("name='" + NAME + "'")).then(function (x) {
+      var f = (JSON.parse(x).files || [])[0]; h.id = f ? f.id : ''; h.data = {};
+      return f ? http(h.t, 'drive/v3/files/' + f.id + '?alt=media').then(function (y) { try { h.data = JSON.parse(y) || {}; } catch (e) {} return h; }) : h;
+    });
+  }
+  /* 打開 Google 的登入視窗，讀回自己的登入資料。要從按鈕直接呼叫，不然瀏覽器會擋掉視窗 */
+  function open() {
+    if (navigator.onLine === false) return Promise.reject(err('目前沒有網路，連上後再用 Google 登入'));
+    return token().then(function (t) {
+      var h = { t: t, mail: '' };
+      return Promise.all([read(h), http(t, 'drive/v3/about?fields=user(emailAddress)').then(function (x) { h.mail = JSON.parse(x).user.emailAddress || ''; }).catch(function () {})]).then(function () { return h; });
+    });
+  }
+  /* 只改自己那一份（house 或 lib），另一個 APP 的不動 */
+  function save(h, part, val) {
+    return read(h).then(function () {
+      h.data.v = 1; h.data[part] = val;
+      return h.id || http(h.t, 'drive/v3/files?fields=id', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: NAME, parents: ['appDataFolder'] }) }).then(function (x) { return h.id = JSON.parse(x).id; });
+    }).then(function (id) { return http(h.t, 'upload/drive/v3/files/' + id + '?uploadType=media', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(h.data) }); })
+      .then(function () { return read(h); }).then(function () { if (!h.data[part] || h.data[part].key !== val.key) throw err('沒有存好，請再按一次'); note(h.mail, part); });
+  }
+  function url(u) { u = String(u || ''); return /^https:\/\/script\.google\.com\/(a\/[^\/]+\/)?macros\/s\/[\w-]+\/exec$/.test(u) ? u : ''; }
+  function part(h, k) { var x = h.data && h.data[k]; return x && url(x.url) && /^\w{40,}$/.test(x.key) ? x : null; }
+  /* 直接問另一個 APP 的後台（登入一次，兩個一起連好） */
+  function ask(u, body) {
+    return fetch(u, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), credentials: 'omit' }).then(function (r) { return r.json(); }).then(function (j) { if (!j.ok) throw new Error(j.error); return j.data; });
+  }
+  /* 這台裝置記住的：哪個帳號、上次什麼時候用（不含鑰匙） */
+  function info() { try { return JSON.parse(localStorage.getItem('xin_glog') || '{}') || {}; } catch (e) { return {}; } }
+  function note(mail, k, off) { var o = info(); if (off) delete o[k]; else { o.at = Date.now(); o.mail = mail || o.mail || ''; if (k) o[k] = 1; } try { localStorage.setItem('xin_glog', JSON.stringify(o)); } catch (e) {} }
+  function old() { var o = info(); return !!o.at && Date.now() - o.at > 150 * 86400000; }   // Google 會刪掉 6 個月沒人用的登入編號，先提醒
+  function put(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function take(k) { try { var v = JSON.parse(localStorage.getItem(k) || 'null'); localStorage.removeItem(k); return v; } catch (e) { return null; } }
+  function why(e, mail) { return e.message === 'GOOGLE_KEY' ? '這個 Google 登入已經停用或換新了。請到還能用的裝置，重新按「連結 Google 帳號」' : e.message; }
+  return { on: !!GID && !!window.fetch, load: function () { load().catch(function () {}); }, open: open, save: save, part: part, ask: ask, info: info, note: note, old: old, put: put, take: take, why: why,
+    logo: '<svg class="ggl" viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.700 1.200 9.200 3.600l6.900-6.900C35.900 2.400 30.500 0 24 0 14.600 0 6.500 5.400 2.600 13.200l8 6.200C12.400 13.700 17.700 9.500 24 9.500z"/><path fill="#4285F4" d="M47 24.500c0-1.600-.2-3.100-.4-4.500H24v9h12.900c-.6 3-2.200 5.500-4.800 7.200l7.700 6C44.400 38 47 31.800 47 24.500z"/><path fill="#FBBC05" d="M10.500 28.600c-.5-1.500-.8-3-.8-4.600s.3-3.100.8-4.600l-8-6.200C.900 16.500 0 20.100 0 24s.9 7.500 2.600 10.800z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.700-6c-2.200 1.500-4.900 2.300-8.200 2.300-6.300 0-11.600-4.200-13.500-9.900l-8 6.200C6.500 42.600 14.600 48 24 48z"/></svg>' };
+})();
+/* ---------- 用 Google 登入：小屋的畫面 ---------- */
+var GI = null, GLB = false, GLM = '';
+function glCan() { return GL.on && !framed && !DB.isMemory(); }
+function glTxt() { var o = GL.info(); return GL.old() ? '很久沒用了，請打開確認一次' : CL && !CL.out ? o.house ? '已連結' + (o.mail ? '：' + esc(o.mail) : '') : '換裝置、忘記密碼時用' : '用 Google 找回你的作品'; }
+function glBtn(act, t) { return '<button class="btn glb" data-act="' + act + '"' + (GLB ? ' disabled' : '') + '>' + GL.logo + '<span>' + (GLB ? '處理中…' : t) + '</span></button>'; }
+function glMsg() { return GLM ? '<p class="note warn" role="alert">' + esc(GLM) + '</p>' : ''; }
+function glHome() { return glCan() && (!CL || CL.out) && !D.works.some(function (w) { return !w.sample; }) ? '<div class="note row wrap"><span class="grow">在其他裝置用過小屋？登入就能看到原本的作品。</span>' + glBtn('glIn', '用 Google 登入') + '</div>' : ''; }
+function glDraw() { if (sheet === 'glog' || sheet === 'cloud') drawSheet(); else if (page === 'home') render(); if (LK && LK.view === 'help') lkDraw(); }
+SHEETS.glog = ['Google 登入', function () {
+  if (!glCan()) return '<p class="note">這裡不能用 Google 登入。請在正式網址的小屋使用，也不要用無痕視窗。</p>';
+  GL.load();
+  if (!CL || CL.out) return '<p>選你自己的 Google 帳號，就會連到原本的作品。不用再填後台網址和配對碼。</p>' + (D.works.some(function (w) { return !w.sample; }) ? '<p class="small muted">這台現有的作品會和雲端的合併，不會被蓋掉。</p>' : '') + glMsg() + '<div class="act">' + glBtn('glIn', '用 Google 登入') + '</div><p class="small muted">第一次要先在已經連線的裝置，到「設定」的「Google 登入」按「連結 Google 帳號」。</p>';
+  var o = GL.info(), h = GI || {};
+  return (GL.old() ? '<p class="note warn">這台很久沒用 Google 登入了。Google 會刪掉 6 個月都沒有人用的登入編號，按一次「重新連結」就會繼續保留。</p>' : '') +
+    (h.err ? '<p class="note warn">' + esc(h.err) + '</p>' : !GI ? '<p class="muted">讀取中…</p>' : h.on
+      ? '<div class="clst ok">' + ic('check') + '<div class="grow"><b>已經可以用 Google 登入</b><div class="small">' + (o.house && o.mail ? esc(o.mail) + '・' : '') + (h.at ? '連結於 ' + when(h.at) : '') + '</div></div></div><p style="margin-top:14px">換手機、平板或電腦時，打開小屋按「用 Google 登入」就好。</p>'
+      : '<p>在這台連結一次，之後換手機、平板或電腦，按「用 Google 登入」就會連到同一份作品。</p>') + glMsg() +
+    (GI && !h.err ? '<div class="act">' + (h.on ? '<button class="btn bad" data-act="glOff">停用</button>' : '') + glBtn('glOn', h.on ? '重新連結' : '連結 Google 帳號') + '</div>' : '') +
+    '<p class="small muted" style="margin-top:12px">後台網址和登入鑰匙會放在你 Google 雲端硬碟的隱藏資料夾，小屋看不到裡面其他的檔案。能登入你 Google 帳號的人就能登入小屋，請開啟 Google 的兩步驟驗證。</p>';
+}];
+function glInfo() { GI = null; return api('googleInfo').then(function (r) { GI = r; }, function (e) { GI = { err: /版本太舊/.test(e.message) ? '小屋的 Google 後台還沒更新到 1.5.0，更新後才能連結。' : e.message }; }).then(function () { if (sheet === 'glog') drawSheet(); }); }
+/* 連上雲端後的共同步驟（配對碼、Google 登入都用這個） */
+function clJoin(url, r) {
+  var old = CL; CL = { id: 'cloud', url: url, token: r.token, dev: r.dev, db: r.db, cursor: old && old.db === r.db ? old.cursor : 0, at: '' }; CLNEW = null; SY.err = ''; STALE = false; clFlag();
+  return (old && old.db === r.db ? mput(CL) : resetMeta(r.db)).then(function () { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {}); render(); drawSheet(); toast('已連線，開始同步'); return syncNow(); }).then(function () { if (sheet === 'cloud') drawSheet(); render(); });
+}
+function clFlag() { try { if (CL && !CL.out) localStorage.setItem('ch_cl', '1'); else localStorage.removeItem('ch_cl'); } catch (e) {} }
+/* 連上材料庫：原本就連著的不動 */
+function libJoin(c) {
+  return libCall('houseCatalog', {}, c).then(function (d) {
+    LIB = { id: 'lib', url: c.url, key: c.key, at: new Date().toISOString(), cats: d.cats, mats: d.mats, vars: d.vars, works: d.works || {}, projects: d.projects, edit: d.edit, make: d.make, qty: d.qty, ph: d.ph, q: {}, sent: {} }; LV = null; LB.err = ''; LB.at = Date.now();
+    return libSave();
+  });
+}
+function glRun(fn) {   // 要從按鈕直接呼叫，中間不能先等別的事
+  if (GLB) return Promise.resolve(); GLB = true; GLM = '';
+  var p = GL.open(); glDraw();
+  return p.then(fn).catch(function (e) { GLM = GL.why(e); if (sheet !== 'glog' && !(LK && LK.view === 'help')) toast(GLM); }).then(function () { GLB = false; glDraw(); });
+}
+/* 同一台裝置的材料庫也一起準備好：連結小屋和材料庫，再把材料庫的網址和這次的解鎖留給它 */
+function glLib(h) {
+  var x = GL.part(h, 'lib'), api0 = ''; if (!x) return Promise.resolve();
+  var a = LIB ? Promise.resolve() : GL.ask(x.url, { action: 'googleHouse', payload: { gkey: x.key } }).then(function (r) { return r.linked && !LIB ? libJoin({ url: x.url, key: r.key }) : null; });
+  try { api0 = localStorage.getItem('ml_api') || ''; } catch (e) {}
+  return a.catch(function () {}).then(function () { return api0 ? null : GL.ask(x.url, { action: 'googleUnlock', payload: { gkey: x.key } }).then(function (r) { if (!r.token) return; localStorage.setItem('ml_api', x.url); GL.note(h.mail, 'lib'); GL.put('ml_gtok', { t: r.token, at: Date.now(), u: x.url }); }); }).catch(function () {}).then(function () { render(); tell(); });
+}
+Object.assign(ACT, {
+  glOpen: function () { GLM = ''; openSheet('glog'); if (CL && !CL.out) return glInfo(); },
+  glIn: function () { return glRun(function (h) {
+    var x = GL.part(h, 'house'); if (!x) throw new Error((h.mail ? '「' + h.mail + '」' : '這個帳號') + '還沒有連結小屋。請確認選對帳號，或先到已經連線的裝置按「連結 Google 帳號」');
+    return api('pair', { url: x.url, gkey: x.key, name: deviceName(), token: '' }).then(function (r) { GL.note(h.mail, 'house'); if (sheet) closeSheet(); return clJoin(x.url, r); }).then(function () { return glLib(h); });
+  }); },
+  glOn: function () { return glRun(function (h) { var u = CL.url; return api('googleKey').then(function (r) { return GL.save(h, 'house', { url: u, key: r.key, at: new Date().toISOString() }); }).then(function () { toast('已連結，其他裝置可以用 Google 登入了'); return glInfo(); }); }); },
+  glOff: function () { ask('停用 Google 登入？', '之後不能再用 Google 登入小屋，已經連線的裝置不受影響。想用時可以重新連結。', '停用', function () { api('googleOff').then(function () { GL.note('', 'house', true); toast('已停用 Google 登入'); openSheet('glog'); return glInfo(); }).catch(fail); }); },
+  /* 忘記密碼：只向這台原本連線的後台確認，登入別的 Google 帳號沒有用 */
+  glLock: function () { var me = LK, db = CL && CL.db; if (!CL) return; return glRun(function (h) {
+    var x = GL.part(h, 'house'); if (!x) throw new Error('這個 Google 帳號沒有連結小屋，請確認選對帳號');
+    return api('pair', { url: CL.url, gkey: x.key, name: '重設密碼確認', token: '' }).then(function (r) { api('dropDevice', { token: r.token }).catch(function () {}); if (r.db !== db) throw new Error('這不是同一個雲端'); if (LK === me) lkOff('已關閉密碼，資料都在。要用的話可以重新設定'); });
+  }); }
+});
+/* 剛剛在材料庫用 Google 登入：這台的小屋也直接連好。小屋已經連線或已經有作品時不動 */
+function glBoot() {
+  clFlag(); var s = GL.take('ch_gtok'); if (!s || !gsUrl(s.url) || !s.token) return;
+  if (CL || !glCan() || D.works.some(function (w) { return !w.sample; })) { GL.ask(s.url, { action: 'dropDevice', token: s.token }).catch(function () {}); return; }
+  GL.note('', 'house'); clJoin(s.url, s).then(function () { return s.link && !LIB ? libJoin(s.link) : null; }).then(function () { render(); tell(); }).catch(function () {});
+}
+/* 匯出的圖解表：文字已經帶進作品做法的那幾行不再重複，只留作品裡找不到的，內容不會少 */
+function pxKey(s) {
+  return zhT(half(star(unCol(String(s || ''))))).toLowerCase().replace(/^\s*(?:第\s*)?(?:r(?:nd|ow|ound)?s?\.?\s*)?\d+\s*(?:[-~～–—至到]\s*(?:第|r)?\s*\d+)?\s*(?:[圈行排段]\s*[:.、)]?|[:.、)])\s*/, '').replace(/^\s*r(?:nd|ow|ound)?s?\.?\s*\d+(?:\s*[-~～–—]\s*r?\d+)?\s*/, '').replace(/[(\[]\s*共?\s*\d+\s*針?\s*[)\]]\s*$/, '').replace(/[^\da-z\u4e00-\u9fff*]/g, '');
+}
+function pxText(p) {
+  var t = String(p.text || ''), ws = (p.workIds || []).map(work).filter(Boolean), has = {}, big = [], all = 0, hit = 0, left; if (!t.trim() || !ws.length) return t;
+  function add(s) { String(s || '').split(/[\n／]/).forEach(function (x) { var k = pxKey(x); if (k) { has[k] = 1; big.push(k); } }); }
+  ws.forEach(function (w) { kids('steps', w).forEach(function (s) { add(s.text); add(s.src); add(s.note); }); partsOf(w).forEach(function (q) { add(q.name); add(q.note); }); });
+  left = t.split('\n').filter(function (l) { var k = pxKey(l), d = /\d/.test(k), ok; if (!l.trim()) return false; if (!k) return true; ok = has[k] || (k.length > 5 && big.some(function (b) { return b.indexOf(k) >= 0; })); if (d) { all++; if (ok) hit++; } return !ok; });
+  if (!hit || hit * 2 < all) return t;
+  return '做法在「每一圈的做法」那張表' + (left.length ? '。作品裡沒有的：\n' + left.join('\n') : '');
+}
 function pjqCan(w) { var a = libOf(w), p = projOf(a); return !!(qtyCan() && LIB.qty >= 2 && p && p.groups && !p.next && (a.gs || []).some(function (x) { return grpOf(p, x.g); })); }
 function pjqMin(w, x, g) { return Math.max(1, g.made || 0, g.linked || 0, pcMade(w, x)); }
 function pjqBtn(w) { return pjqCan(w) ? (isDone(w) ? '' : '<p class="small muted" style="margin:10px 0">最多到專案的件數。要更多或更少，可以一起改專案。</p>') + '<p style="margin:10px 0"><button class="btn sm" data-act="pjQty">' + ic('edit') + '改專案的件數</button></p>' : ''; }
@@ -7799,7 +7956,7 @@ document.addEventListener('input', function (e) { var t = e.target; if (t.id ===
 Object.assign(SHEETS, {
   libLink: ['連結材料庫', function () {
     if (LIB) return '<div class="clst">' + ic('library') + '<div class="grow"><b>已連結材料庫</b><div class="small">' + (LIB.mats || []).length + ' 種材料' + (LIB.at ? '・更新於 ' + when(LIB.at) : '') + '</div>' + (LB.err ? '<div class="small hint">' + esc(LB.err) + '</div>' : '') + '</div></div><p style="margin-top:14px">小屋只送出請求，庫存由材料庫自己改。連到專案的作品，完成確認後會直接扣；其他作品要到材料庫按「同意」才會扣。</p><div class="act"><button class="btn bad" data-act="libOff">取消連結</button><button class="btn pri" data-act="libNow">重新讀取</button></div>';
-    return (framed ? '<p class="note warn">預覽版不能連結，請在正式的小屋使用。</p>' : '') + '<ol style="padding-left:1.3em;margin:0"><li>打開「我的材料庫」，到「設定」按「我的鉤織小屋」。</li><li>按「產生連結碼」，再按「複製」。</li><li>回到這裡貼上，按「連結」。</li></ol><label class="f"><span>連結碼</span><textarea class="lo" id="libC" autocapitalize="off" spellcheck="false" placeholder="house1. 開頭"></textarea></label><p class="small muted">連結碼只存在這台裝置，不會放進備份檔。其他裝置也用同樣的連結碼各連結一次。</p><div class="act"><button class="btn pri" data-act="libOn">連結</button></div>';
+    return (framed ? '<p class="note warn">預覽版不能連結，請在正式的小屋使用。</p>' : '') + '<ol style="padding-left:1.3em;margin:0"><li>打開「我的材料庫」，到「設定」按「我的鉤織小屋」。</li><li>按「產生連結碼」，再按「複製」。</li><li>回到這裡貼上，按「連結」。</li></ol><label class="f"><span>連結碼</span><textarea class="lo" id="libC" autocapitalize="off" spellcheck="false" placeholder="house1. 開頭"></textarea></label><p class="small muted">連結碼只存在這台裝置，不會放進備份檔。其他裝置也用同樣的連結碼各連結一次，用 Google 登入的裝置會自動連好。</p><div class="act"><button class="btn pri" data-act="libOn">連結</button></div>';
   }],
   matPick: ['選材料', function () { return '<input type="search" id="mq" placeholder="搜尋名稱、顏色或色號" aria-label="搜尋材料" value="' + esc(ui.mq) + '">' + libChips('mcat', ui.mc) + '<div id="mfound">' + pickList() + '</div><div class="act stick"><button class="btn pri" data-act="close">完成</button></div>'; }],
   matEdit: [function () { return esc(draft.title); }, function () {
@@ -7836,10 +7993,7 @@ Object.assign(ACT, {
   libOn: function (el) {
     var c = libCode($('#libC').value); if (!c) { toast('連結碼不完整，請從材料庫重新複製'); return; } if (framed) { toast('預覽版不能連結'); return; }
     el.disabled = true; el.textContent = '連結中…';
-    return libCall('houseCatalog', {}, c).then(function (d) {
-      LIB = { id: 'lib', url: c.url, key: c.key, at: new Date().toISOString(), cats: d.cats, mats: d.mats, vars: d.vars, works: d.works || {}, projects: d.projects, edit: d.edit, make: d.make, qty: d.qty, ph: d.ph, q: {}, sent: {} }; LV = null; LB.err = ''; LB.at = Date.now();
-      return libSave().then(function () { closeSheet(); render(); tell(); toast('已連結材料庫'); });
-    }).catch(function (e) { el.disabled = false; el.textContent = '連結'; fail(e); });
+    return libJoin(c).then(function () { closeSheet(); render(); tell(); toast('已連結材料庫'); }).catch(function (e) { el.disabled = false; el.textContent = '連結'; fail(e); });
   },
   libOff: function () { var n = Object.keys(LIB.q || {}).length + (LIB.eq || []).length + Object.keys(LIB.mq || {}).length; ask('取消連結材料庫？', (n ? '<b>還有 ' + n + ' 筆請求沒送出，會一起取消。</b><br>' : '') + '作品裡記的材料和用量都會留著，兩個 APP 也能照常各自使用。', '取消連結', function () { LIB = null; LV = null; LB.err = ''; libSave(); closeSheet(); render(); tell(); toast('已取消連結'); }); },
   libNow: function () { if (LB.run) return LB.run; var p = libSync(); render(); drawSheet(); return p.then(function () { drawSheet(); toast(LB.err || '已更新材料'); }); },
@@ -8030,6 +8184,7 @@ function lkHelp(o) {
   var due = o.reset ? o.reset + 86400000 : 0, ok = due && Date.now() >= due;
   return '<div class="lockbox lkh"><h2>忘記密碼</h2><p>資料都還在這台裝置上。下面的方法只會關掉密碼，不會刪除任何資料。</p><p class="note warn">請不要清除瀏覽器資料，也不要移除小屋，那樣才會真的刪掉這台裝置上的資料。</p>' +
     (o.cred ? '<h3>用指紋或臉部進去</h3><p class="small muted">進去後到「設定」的「APP 密碼」按「變更密碼」，用指紋確認就能換新的。</p><p><button class="btn" data-act="lkBack2">' + ic('finger') + '用指紋／臉部解鎖</button></p>' : '') +
+    (CL && glCan() ? (GL.load(), '<h3>用 Google 登入確認</h3><p class="small muted">選連結小屋的那個 Google 帳號，確認後就會關閉這台的密碼。</p>') + glMsg() + '<p>' + glBtn('glLock', '用 Google 登入') + '</p>' : '') +
     (CL ? '<h3>用雲端配對碼確認</h3><ol><li>在另一台已經連線的裝置打開小屋。</li><li>到「設定」的「雲端同步」，按「加入其他裝置」。</li><li>把那個連結貼到這裡。</li></ol><p class="small muted">沒有其他裝置時，用電腦打開小屋的 Apps Script，執行 showCode，把執行紀錄裡的配對碼貼到這裡。</p><p><input type="text" id="lkCode" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="貼上連結或配對碼" aria-label="連結或配對碼"></p><p class="lkmsg" role="alert">' + esc(LK.msg) + '</p><p><button class="btn pri" data-act="lkCloud"' + (LK.busy ? ' disabled' : '') + '>' + (LK.busy ? '確認中…' : '確認並關閉密碼') + '</button></p>' : '') +
     '<h3>等 24 小時後重設</h3>' + (ok ? '<p>已經等滿 24 小時。</p><p><button class="btn pri" data-act="lkReset">關閉密碼並打開小屋</button></p>'
       : due ? '<p>已經申請。' + when(new Date(due).toISOString()) + ' 之後回到這裡，就能關閉密碼。這段時間用密碼或指紋進去，申請會自動取消。</p>'
@@ -8131,7 +8286,7 @@ DB.open().catch(function (e) { if (window.indexedDB && !framed && !(e && e.name 
   if (darkMq.addEventListener) darkMq.addEventListener('change', applyTheme);
   if (channel) channel.onmessage = function () { STALE = true; saveQ.then(function () { return STALE ? loadMeta() : null; }).then(function () { return LB.run ? null : libLoad().then(function () { LV = null; }); }).then(function () { return draft ? load() : refresh(); }).catch(function () {}); };
   if (S.look < 2) { DB.put('settings', { id: 'theme', value: clone(S.theme) }); DB.put('settings', { id: 'look', value: 2 }); S.look = 2; }
-  route(); if (lkOn()) lkDraw(); BOOT.ok = true; startSW(); readInfo(); if (CL && CL.fv !== 1) { CL.fv = 1; CL.cursor = 0; mput(CL); } startCloud(); libLoad().then(function () { LV = null; if (LIB) render(); startLib(); }); if (link && CLNEW) openSheet('cloud');
+  route(); if (lkOn()) lkDraw(); BOOT.ok = true; startSW(); readInfo(); if (CL && CL.fv !== 1) { CL.fv = 1; CL.cursor = 0; mput(CL); } startCloud(); libLoad().then(function () { LV = null; if (LIB) render(); startLib(); }).then(glBoot); if (link && CLNEW) openSheet('cloud');
 }).catch(function (e) { BOOT.err = String(e && e.message || e); BOOT.ok = false; BOOT.show(); startSW(); });
 </script>
 </body>
