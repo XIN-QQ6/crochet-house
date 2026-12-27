@@ -491,8 +491,9 @@ html.locked,html.locked body{overflow:hidden!important}html.locked #app,html.loc
 .el{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cvl .cvg{flex-wrap:wrap}.cvl .cvg .btn.pri{order:-1;flex:1 0 100%}.cvl .cvc{flex:1 1 0!important}.cvl .cvc span{display:inline}
 .cvx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12em),1fr));gap:8px;padding:0 14px 12px 18px}.cvx>.small{grid-column:1/-1}.cvx>.small:empty{display:none}.cvx .btn{min-width:0;min-height:46px;padding:4px 12px}
-.sh h2:has(.rpg){flex:1;min-width:0}.rpg{display:flex;align-items:center;gap:8px;margin-right:8px}.rpg .btn{flex:none;gap:2px;padding:4px 12px 4px 6px;font-weight:400}.rpg .btn:last-child{padding:4px 6px 4px 12px}.rpt{flex:1;min-width:0;text-align:center;line-height:1.25}.rpt b{display:block;font-size:1.125rem;white-space:nowrap}.rpt small{display:block;font-size:.8125rem;font-weight:400;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#rinfo{margin:-4px 2px 12px}#rinfo:empty{display:none}#rinfo p{margin:0 0 4px;overflow-wrap:anywhere}.rok .ico{width:16px;height:16px;vertical-align:-3px;margin-right:4px}
-@media(max-width:480px){.rpg{gap:4px;margin-right:4px}.rpg .btn,.rpg .btn:last-child{padding:4px 10px}.rpg .btn .ico{display:none}}
+.sh h2:has(.rpt){flex:1;min-width:0}.rgo{gap:2px;font-weight:400}.act .rgo{flex:0 1 auto;min-width:0;padding-inline:12px}.act:has(.rgo) .btn{white-space:nowrap}.rpt{display:block;min-width:0;line-height:1.25}.rpt b{display:block;font-size:1.125rem;white-space:nowrap}.rpt small{display:block;font-size:.8125rem;font-weight:400;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#rinfo{margin:-4px 2px 12px}#rinfo:empty{display:none}#rinfo p{margin:0 0 4px;overflow-wrap:anywhere}.rok .ico{width:16px;height:16px;vertical-align:-3px;margin-right:4px}
+@media(max-width:480px){.act:has(.rgo){gap:8px}.pad .act:has(.rgo) .btn .ico{display:none}.act .rgo{padding-inline:10px}}
+html.kbd .ov:has(.act.stick){padding-top:var(--vt);padding-bottom:var(--kb)}html.kbd .sheet:has(.act.stick){max-height:calc(var(--vh) - 12px)}
 @media(min-width:900px){.nohint .cvn>.grow{display:none}}.zc button.zp{width:auto;min-width:50px;padding:0 3px}.pord .li{gap:8px;padding-left:4px;padding-right:8px;background:var(--card)}.pord .li.now{background:var(--soft)}.pogrip{flex:none;width:44px;height:52px;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:grab;color:var(--muted)}.pon{flex:none;min-width:1.4em;text-align:center;font-weight:700;color:var(--primary)}.pord .nm{overflow-wrap:anywhere;min-width:0}.pord .ib{flex:none}.pord .hold{position:relative;z-index:3;box-shadow:0 6px 20px rgba(60,40,40,.22);border-radius:16px;cursor:grabbing}
 .sheet p .ico{vertical-align:-.25em}
 @media(max-width:599px){.poi{display:none}}
@@ -582,8 +583,9 @@ setTimeout(function () { BOOT.show(); }, 8000);
 BOOT.step = '準備畫面';
 
 /* ---------- 1 版本與更新紀錄 ---------- */
-var VERSION = '1.29.0';
+var VERSION = '1.29.1';
 var CHANGELOG = [
+  { v: '1.29.1', d: '2026-12-27', items: ['編輯每一圈時，「上一圈」「下一圈」移到底下，和「儲存」一起固定住', '打字時，固定在視窗底下的按鈕會移到鍵盤上面'] },
   { v: '1.29.0', d: '2026-12-27', items: ['匯出 Excel：全部作品、每一圈的做法、材料用量、製作時間、統計、圖解和針法，各一張表。在「設定」或統計頁右上角', '匯出 PDF：作品清單，或單一作品的做法、材料、組裝、時間和照片，可以列印。打開作品按「⋯」再按「匯出這件作品」', '材料庫的專案「再做一批」後，作品的「材料」會出現「做新的一批」：帶著做法和圖解，從 0 開始，原本的紀錄都留著（材料庫要更新到 2.9.0 和後台 28）', '設定的「資料」拿掉「範例資料」，原本的作品不受影響', '使用教學補上這幾項'] },
   { v: '1.28.0', d: '2026-12-27', items: ['統計的每一塊可以按標題收起或打開，收起時右邊會寫重點', '統計可以按右上角的鎖頭，拖曳換順序，排好再鎖定', '黑色提示和「有新版本」都改到畫面底下中間，樣子和材料庫一樣，停留的時間也變短；點一下提示就會先收起來', '修正更新後重開小屋，又跳出「有新版本」或又變回舊版', '材料庫專案的用量有改時，同一個修改只會說一次，重開不會再說', '「材料庫已經改好」的方框，重開之後就不再出現', '「使用教學」照現在的畫面重新寫過、分成幾類，補上統計、換色、部位順序、件數、垃圾桶、扣庫存等說明'] },
   { v: '1.27.0', d: '2026-12-27', items: ['新的「統計」頁：每月完成幾件、每月製作時間、作品分類、常用針法、花最多時間的作品、完成率和進行中的進度', '可以選近 6 個月、近 12 個月、今年或全部；按圖上的直條，下面會寫出那個月的作品', '統計的每一塊都可以自己加入、移除、排序，也可以放到首頁', '首頁的「本月完成」和「每月完成」改成算件數，同一個作品做好 3 件就算 3 件'] },
@@ -1752,7 +1754,7 @@ Object.assign(SHEETS, {
     var ph = draft.f.fileId && D.files.find(function (x) { return x.id === draft.f.fileId; });
     return '<label class="f"><span>' + (draft.step ? '步驟' : '做法') + '</span><textarea class="lo" data-f="text" placeholder="例如：(X, V)*6">' + esc(draft.f.text) + '</textarea></label><div id="rinfo">' + recInfo() + '</div>' + (draft.step ? symBtn('text') : colRecBox()) + (draft.step || draft.c && draft.c.kind !== 'round' && draft.c.kind !== 'row' ? '' : '<button class="btn sm" data-act="recPad">' + ic('stitches') + '點符號輸入</button>' + (draft.w ? '<button class="btn sm" data-act="memoHere" style="margin-left:8px">' + ic('note') + '在這' + unit(draft.w) + '後面加備註</button>' : '')) + '<label class="f"><span>' + (draft.step ? '備註' : '補充說明（鉤到這裡會一起顯示）') + '</span><textarea class="lo" data-f="note" placeholder="例如：塞棉花、斷線留 20 公分">' + esc(draft.f.note) + '</textarea></label>' +
       (ph ? zCard('_r' + ph.id, img(ph, true), 'low') : '') + '<div class="row"><button class="btn sm" data-act="recPhoto" data-v="1">' + ic('camera') + '拍照</button><button class="btn sm" data-act="recPhoto">' + ic('picture') + '選照片</button>' + (ph ? '<button class="btn sm" data-act="recNoPhoto">移除照片</button>' : '') + '</div>' +
-      (histId() ? '<p><button class="btn sm" data-act="hist" data-s="' + (draft.c && !draft.w ? 'counterLogs' : 'steps') + '" data-v="' + esc(histId()) + '">' + ic('undo') + '以前的版本</button></p>' : '') + '<div class="act stick">' + (draft.step && draft.id ? '<button class="btn bad" data-act="delStep">刪除</button>' : '') + '<button class="btn pri" data-act="saveRecord">儲存</button></div>';
+      (histId() ? '<p><button class="btn sm" data-act="hist" data-s="' + (draft.c && !draft.w ? 'counterLogs' : 'steps') + '" data-v="' + esc(histId()) + '">' + ic('undo') + '以前的版本</button></p>' : '') + '<div class="act stick">' + (draft.step && draft.id ? '<button class="btn bad" data-act="delStep">刪除</button>' : '') + (draft.w && !draft.step ? recBtn(draft.w, draft.no, -1) + '<button class="btn pri" data-act="saveRecord">儲存</button>' + recBtn(draft.w, draft.no, 1) : '<button class="btn pri" data-act="saveRecord">儲存</button>') + '</div>';
   }],
   time: ['製作時間', function () { return fInput('date', '日期', 'date') + '<div class="cols two">' + fInput('h', '小時', 'number', 'min="0" max="99" inputmode="numeric" placeholder="0"') + fInput('m', '分鐘', 'number', 'min="0" max="59" inputmode="numeric" placeholder="0"') + '</div>' + ptPick(work(draft.id ? (D.timeLogs.find(function (t) { return t.id === draft.id; }) || {}).workId || arg : arg)) + (draft.id && segsOf(autoRec(draft.id)).length ? '<p class="small muted">改了日期或總時間，這一筆就不再分成一段一段。只要改其中一段，請回上一頁點那一段。</p>' : '') + '<div class="act">' + (draft.id ? '<button class="btn bad" data-act="delTime">刪除</button>' : '') + '<button class="btn pri" data-act="saveTime">儲存</button></div>'; }],
   addPhoto: ['加照片', function () { return '<h3>這些照片是</h3>' + fSeg('group', GROUPS) + '<div class="act"><button class="btn" data-act="shoot" data-v="1">' + ic('camera') + '拍照</button><button class="btn pri" data-act="shoot">' + ic('picture') + '從相簿選</button></div><p class="note" style="margin-top:12px">選好就會自動儲存，不用再按儲存。</p><p class="small muted">照片會先縮小再儲存，相簿裡的照片不會改變。</p>'; }],
@@ -2712,11 +2714,15 @@ function finParts(w) {
     more: (ol.length ? asm : '') + (lf ? fin : '') + partSee(w) + (top === ag ? '' : ag) + (on || dn || s.log ? '' : '<button class="btn" data-act="tGo" data-v="' + esc(w.id) + '">' + ic('play') + '<span class="el">縫合收尾，繼續計時</span></button>') };
 }
 /* ---------- 編輯做法時一圈一圈檢查 ----------
-   上一圈、下一圈放在視窗最上面，鍵盤打開也按得到。換圈前先把改過的存好；只改做法，不動完成的勾選和計時。 */
+   上一圈、下一圈和儲存一起固定在視窗底下；鍵盤打開時整個視窗移到鍵盤上面（kbdFit），一樣按得到。換圈前先把改過的存好；只改做法，不動完成的勾選和計時。 */
 function recLast(w) { var t = total(w), rs = rowsOf(w); return t || Object.keys(rs).reduce(function (a, k) { return rs[k].text || rs[k].note || rs[k].done ? Math.max(a, +k) : a; }, 0) + 1; }
 function recPager(w, n, t) {
-  var u = unit(w), g = recLast(w), p = partNow(w), all = total(w);
-  return '<span class="rpg"><button class="btn sm" data-act="recGo" data-v="-1"' + (n <= 1 ? ' disabled' : '') + '>' + ic('back') + '上一' + u + '</button><span class="rpt"><b>' + t + '</b><small>' + (p && !(all && n >= all) ? esc(p.name) + (all ? '・' : '') : '') + (all && n >= all ? '最後一' + u + '・' : '') + (all ? '共 ' + all + ' ' + u : '') + '</small></span><button class="btn sm" data-act="recGo" data-v="1"' + (n >= g ? ' disabled' : '') + '>下一' + u + ic('next') + '</button></span>';
+  var u = unit(w), p = partNow(w), all = total(w);
+  return '<span class="rpt"><b>' + t + '</b><small>' + (p && !(all && n >= all) ? esc(p.name) + (all ? '・' : '') : '') + (all && n >= all ? '最後一' + u + '・' : '') + (all ? '共 ' + all + ' ' + u : '') + '</small></span>';
+}
+function recBtn(w, n, d) {   // 固定在底下那一列的上一圈（-1）、下一圈（1）
+  var off = d < 0 ? n <= 1 : n >= recLast(w);
+  return '<button class="btn rgo" data-act="recGo" data-v="' + d + '"' + (off ? ' disabled' : '') + '>' + (d < 0 ? ic('back') : '') + (d < 0 ? '上一' : '下一') + unit(w) + (d < 0 ? '' : ic('next')) + '</button>';
 }
 function recInfo() {
   if (!draft || !draft.w || draft.step) return ''; var rs = rowsOf(draft.w), n = draft.no, u = unit(draft.w), pv = (rs[n - 1] || {}).text || '', t = String(draft.f.text || '').trim();
@@ -2730,7 +2736,7 @@ ACT.recGo = function (el) {
 };
 ACT.padRow = function (el) { openPad(hereWork(), null, +el.dataset.n); };
 ACT.recFrom = function () { var w = hereWork(), v = rowsMax(w), t = total(w); ACT.rec({ dataset: { w: w.id, n: t && v >= t ? 1 : v + 1 } }); };
-document.addEventListener('mousedown', function (e) { if (e.target.closest('.rpg button')) e.preventDefault(); });   // 正在打字時換圈，鍵盤不要收掉
+document.addEventListener('mousedown', function (e) { if (e.target.closest('.rgo')) e.preventDefault(); });   // 正在打字時換圈，鍵盤不要收掉
 document.addEventListener('input', function (e) { if (sheet === 'rec' && e.target.dataset.f === 'text' && $('#rinfo')) { draft.f.text = e.target.value; $('#rinfo').innerHTML = recInfo(); } });
 /* ---------- 部位的鉤織順序 ----------
    按住拖曳把手，或按上下箭頭。只改每個部位的先後（parts[].i），做法、進度、顏色、時間都不動；「接著做」照這個順序找還沒做完的。 */
@@ -3147,7 +3153,7 @@ Object.assign(SHEETS, {
     return '<div class="pad"><div class="pa">' + (p ? '<div class="pprev">' + p + '</div>' : '') + '<div class="pbox' + (tg ? ' free' : '') + '">' + (tg ? '' : '<b>第 ' + n + ' ' + u + '</b>') + '<textarea id="pt" rows="2" ' + (tg ? 'aria-label="文字"' : 'maxlength="500" enterkeyhint="next" aria-label="第 ' + n + ' ' + u + '的做法"') + (draft.kb ? '' : ' inputmode="none"') + '>' + esc(draft.t) + '</textarea><button class="ib" data-act="padKb" aria-label="' + (draft.kb ? '收起鍵盤' : '用鍵盤打字') + '" aria-pressed="' + draft.kb + '">' + ic('keyboard') + '</button></div><div class="pinf"><div id="pinfo">' + padInfo() + '</div><button class="btn sm" data-act="padShow" aria-expanded="' + !!draft.show + '">' + ic('eye') + '顯示</button></div></div><div class="pst">' +
       padShow() + '<div class="chips ptabs">' + padTabs() + '</div><div class="pk st n' + S.keyShow.length + '">' + padKeys() + '</div></div><div class="pnb"><div class="pk nu">' + ['1', '2', '3', '4', '5', '(', '6', '7', '8', '9', '0', ')'].map(function (x) { return '<button data-act="pk" data-v="' + x + '">' + x + '</button>'; }).join('') + '</div>' +
       '<div class="pk fn"><button data-act="pk" data-v="*" aria-label="重複幾次">*</button><button data-act="pk" data-v=",">，</button>' + (tg ? '<button data-act="padLine">換行</button>' : '<button data-act="padSame"' + (n > 1 ? '' : ' disabled') + '>同上一' + u + '</button>') + '<button data-act="pk" data-v="del" aria-label="刪除一個">' + ic('del') + '</button></div>' + (u === '行' ? '<div class="row"><button class="btn sm" data-act="padTurn">' + ic('undo') + '翻面</button><span class="small muted">片鉤每行最後翻面時使用</span></div>' : '') + '</div>' +
-      '<div class="act">' + (tg ? '<button class="btn pri" data-act="padDone">' + ic('check') + (tg.back ? '寫好了' : '儲存') + '</button>' : '<button class="btn" data-act="padDone">完成</button><button class="btn pri" style="flex:2" data-act="padNext">' + (draft.w && total(draft.w) && n >= total(draft.w) ? ic('plus') + '再加一' + u : '下一' + u + ic('next')) + '</button>') + '</div></div>';
+      '<div class="act">' + (tg ? '<button class="btn pri" data-act="padDone">' + ic('check') + (tg.back ? '寫好了' : '儲存') + '</button>' : (draft.w ? recBtn(draft.w, n, -1) : '') + '<button class="btn" data-act="padDone">完成</button><button class="btn pri" style="flex:' + (draft.w ? '1 1 auto' : 2) + '" data-act="padNext">' + (draft.w && total(draft.w) && n >= total(draft.w) ? ic('plus') + '再加一' + u : '下一' + u + ic('next')) + '</button>') + '</div></div>';
   }],
   stitch: [function () { var s = stitch(draft.id); return s ? esc(s.nameZh) : '針法'; }, function () {
     var s = stitch(draft.id); if (!s) return '<p>這個針法已經刪除。</p>';
@@ -4135,6 +4141,13 @@ function zBind(b) {
 window.addEventListener('resize', function () { zAll(function (b) { if (b._w !== b.clientWidth) { b._w = b.clientWidth; b._want = zAt(b.dataset.z); zPut(b); } }); });
 window.addEventListener('pagehide', zWrite);
 if (window.visualViewport) visualViewport.addEventListener('resize', function () { document.documentElement.classList.toggle('vz', visualViewport.scale > 1.02); });
+/* 手機、平板的鍵盤會蓋住畫面下半部：把有固定按鈕的視窗移到鍵盤上面，儲存、上一圈、下一圈才按得到 */
+function kbdFit() {
+  var v = window.visualViewport, h = document.documentElement, a = document.activeElement, kb = Math.round(innerHeight - v.height - v.offsetTop), on = v.scale < 1.02 && innerHeight - v.height > 120, was = h.classList.contains('kbd');
+  if (on) { h.style.setProperty('--kb', Math.max(0, kb) + 'px'); h.style.setProperty('--vt', Math.round(v.offsetTop) + 'px'); h.style.setProperty('--vh', Math.round(v.height) + 'px'); }
+  h.classList.toggle('kbd', on); if (on && !was && a && a.matches && a.matches('#sheet textarea,#sheet input')) a.scrollIntoView({ block: 'center' });
+}
+if (window.visualViewport) ['resize', 'scroll'].forEach(function (n) { visualViewport.addEventListener(n, kbdFit); });
 ACT.zStep = function (el) { var b = el.closest('.zcard,.cvw,.sheet').querySelector('.zb'), v = +el.dataset.v; zSet(b, v ? zNow(b) * (v > 0 ? 1.25 : .8) : 1); };
 ACT.pdfView = function (el) { form({}, el.dataset.v); openSheet('pdfView'); paintPdf(); };
 SHEETS.pdfView = [function () { var f = D.files.find(function (x) { return x.id === draft.id; }); return esc(f ? f.name : 'PDF'); }, function () {
