@@ -563,6 +563,10 @@ html:not(.vz){touch-action:pan-x pan-y}
 @media(max-width:599px){.pcr{gap:4px;padding-right:4px}.pcr .sw{width:36px;height:36px;padding:6px}.pcg{width:30px}.pcr .ib{width:40px;min-width:40px}}
 .sheet:not(:has(>.pad)):not(:has(>.penb))>.sh{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}
 .pcr .sw{width:40px;height:40px;padding:7px}@media(max-width:599px){.pcr .sw{width:36px;height:36px;padding:6px}}
+.rin{position:static;flex:none}.rph{display:flex;align-items:center;gap:10px;min-width:0}.rph .rpt{flex:1}.sh h2:has(.rph){flex:1;min-width:0}
+.lk{font:inherit;color:var(--primary);text-decoration:underline;background:none;border:0;padding:0 4px;cursor:pointer}
+.insr{display:flex;align-items:center;gap:10px;margin:0 0 10px}.insl .li{gap:12px;min-width:0}.insl .li b{flex:none}.insl .cut{min-width:0;flex:1}.insb{color:var(--primary);width:100%;text-align:left}.insb .nm{color:var(--primary)}
+.sh:has(.rin) .rin{margin-right:8px}@media(max-width:599px){.edl .rw{gap:6px}.edl .rw>.ib{width:38px;min-width:38px;flex:none}}
 </style>
 </head>
 <body>
@@ -606,8 +610,9 @@ setTimeout(function () { BOOT.show(); }, 8000);
 BOOT.step = '準備畫面';
 
 /* ---------- 1 版本與更新紀錄 ---------- */
-var VERSION = '1.36.0';
+var VERSION = '1.37.0';
 var CHANGELOG = [
+  { v: '1.37.0', d: '2026-12-28', items: ['漏打一圈可以補在中間：寫做法時按上面的「加一圈」，選加在這一圈的上面或下面', '「進度」的鉛筆、「加做法」也都可以加；後面的圈自動往後排，完成記號、備註、換色和重複的段落都會跟著', '補在已經鉤過的地方，那一圈也算完成，進度不會倒退', '使用教學一併更新'] },
   { v: '1.36.0', d: '2026-12-27', items: ['同樣的步驟可以做好幾個：在「部位設定」填要做幾個（例如手 2 個），做法只寫一次，做完會自動從頭開始下一個', '也可以只有其中幾圈做好幾個，例如第 1～6 圈做 2 個，再從第 7 圈往下鉤；現在做第幾個只在最上面寫一次', '以前寫成備註的「重複鉤 2 個」，按一下就能改成自動的，沒按就不會變', '符號鍵盤的「常用」可以自己編輯：加入、拿掉、換順序、恢復預設；「針法」頁也能放進或拿出常用', '新增符號時，先選針法，再選加針或減針和幾針，名稱、符號和針數會自動填好', '同一件作品可以接著做同一個專案的其他配色，不用重建作品，也不用退回庫存；原本配色的件數、時間和庫存紀錄都不變', '使用教學一併更新'] },
   { v: '1.35.0', d: '2026-12-27', items: ['「設定」改回一排一個；想要並排時，按右上角的小圖示就能切換。作品狀態、針法這些清單跟著一起換，每台裝置各自記住', '作品清單的勾選框平常不顯示，按右上角的垃圾桶才出現；那裡也能看垃圾桶', '「換色」每一塊都可以收合；標顏色的方法改成分頁：點格子、輪流換、填範圍，會記住你上次用的', '「換色」的格子照這個部位實際的圈數或行數，不會多出一堆', '「換色」的格子按住再滑，一次標一整段；選「不標顏色」滑過就是清掉，「復原」一次退回整段', '新增部位時，可以按「儲存，去寫做法」；做完後的提醒收起來，和做法分清楚', '部位那一排的鉛筆改成「部位設定」，不會和每一圈的鉛筆搞混', '「點符號寫」的「常用」直接有短針、中長針、長針、長長針的加針和減針，一種一組排在一起', '加針、減針更好點：先點 T、F、E，再點 V 或 A，就會合成 TV、TA、FV、FA、EV、EA；要分開寫就先點「，」，合錯了旁邊可以按「分開」', '新增長長針的加針 EV、減針 EA，還有一針鉤三 EW、三針併一 EM', '「點符號寫」多了「全部清除」，按住退格鍵可以一直刪，按錯可以復原', '「點符號寫」可以直接加文字（例如連結手，不算針數）和這一圈的備註', '使用教學一併更新'] },
   { v: '1.34.0', d: '2026-12-27', items: ['作品清單每一件的右邊都有小垃圾桶，可以直接刪那一件', '作品清單左邊多了勾選框，可以一次勾好幾件一起刪；清單和卡片兩種排法都有', '刪除前一樣會先問，刪掉的在垃圾桶，可以復原；材料庫的專案和庫存不會變', '右上角的垃圾桶照舊，使用教學一併更新'] },
@@ -1400,6 +1405,7 @@ var SHEETS = {
     ]) + g('作品和進度', [
       d('記錄一件作品', l('在「作品」按右上角的「＋」，輸入名稱後儲存。', '進度選「圈／行」時，按「加做法」再選「點符號寫」，點符號就能寫好一圈，再按「下一圈」。也可以從圖解帶入，或整段貼上文字圖解，會自動分成一圈一圈。', '按「開始鉤」，鉤完一圈就按「完成，下一圈」。')),
       d('換看法：列出來、大圖、看圖解鉤', p('「進度」右上角的小圖示可以切換三種看法。連結圖解後，才會有看著圖解鉤的那一個。', '看圖解時，兩指只會放大圖；旁邊的小圖示可以換「圖解放大」或「上下排」。')),
+      d('漏打一圈，補在中間', p('寫做法時發現漏了一圈：按上面的「加一圈」，選加在這一圈的上面或下面，再寫做法。', '也可以在「進度」按右上角的鉛筆，每一圈旁邊的「＋」就是加一圈；或按「加做法」選「補漏掉的一圈」。', '後面的圈會自動往後排，完成記號、備註、換色和重複的段落都會跟著。補在已經鉤過的地方，那一圈也算完成，進度不會倒退。')),
       d('編輯、刪除某一圈', p('按「進度」右上角的鉛筆，會變成一圈一列，旁邊有鉛筆和垃圾桶。編輯時不計時，改完按「編輯好了」就回到原本的畫面。', '刪掉一圈後，後面的圈會自動往前補。刪錯可以馬上按「復原」，或到「垃圾桶」找回。')),
       d('分部位鉤，和換順序', p('頭、身體這些部位各自從第 1 圈開始。按部位那一排右邊的「＋」可以加部位，按「部位設定」可以改名稱、總共幾圈、做幾個和做完後的提醒。每一圈怎麼鉤，按「加做法」寫。', '部位做完後會自動跳到下一個。要不要跳過做好的、或留在原地，可以在「自動計時」裡選；要換先後，按「調整鉤織順序」。')),
       d('同樣的步驟做好幾個（兩隻手、兩隻腳）', p('整個部位都一樣，例如手做 2 個：按「部位設定」，在「同樣的做幾個」填 2。做法只要寫一次，做完第 1 個會自動從第 1 圈開始第 2 個，都做好才跳到下一個部位。', '只有前面幾圈要做好幾個，例如腳的第 1～6 圈做 2 個、再接在一起鉤：按「加做法」選「同樣的步驟做好幾個」，填從第幾圈到第幾圈、做幾個。', '最上面會寫「現在第 1 個」。不小心按過頭，按退回就會回到上一個的最後一圈。', '以前寫成備註的「第 1～6 圈　重複鉤 2 個」，鉤到那裡時會有按鈕，按一下就改成自動的。')),
@@ -2122,7 +2128,7 @@ function padGo(n, keep) { if (draft.tg || n < 1 || n > 2000) return; padCommit(k
 function padInfo() {
   var pv = draft.no > 1 ? (padGet(draft.no - 1) || {}).text : '', t = draft.t.trim();
   if (draft.tg) return '<div class="small muted">' + (t && !/\n/.test(t) && readRow(t) && !readRow(t).loose ? '' : '文字和符號可以混著寫，會照原樣保留。') + '</div>' + (t && !/\n/.test(t) && readRow(t) && !readRow(t).loose ? rowHint(t, '', true) : '');
-  return !t ? '<div class="small muted">點下面的符號，寫這一' + padUnit() + '的做法。</div>' : rowHint(t, pv, true) || (readRow(t) ? '' : '<div class="small muted">這段文字會照原樣保留。</div>');
+  return !t ? '<div class="small muted">' + (insNote(draft.no) || '點下面的符號，寫這一' + padUnit() + '的做法。') + '</div>' : rowHint(t, pv, true) || (readRow(t) ? '' : '<div class="small muted">這段文字會照原樣保留。</div>');
 }
 function endSym(s) { return voc().sym.find(function (y) { return s.slice(-y.length).toUpperCase() === y.toUpperCase(); }); }
 /* 按下一個鍵：自動補逗號；同一個符號連按會變成 2X、3X；括號後面的數字會變成 *6 */
@@ -2775,7 +2781,7 @@ function finParts(w) {
 function recLast(w) { var t = total(w), rs = rowsOf(w); return t || Object.keys(rs).reduce(function (a, k) { return rs[k].text || rs[k].note || rs[k].done || xcs(rs[k]).length ? Math.max(a, +k) : a; }, 0) + 1; }
 function recPager(w, n, t) {
   var u = unit(w), p = partNow(w), all = total(w);
-  return '<span class="rpt"><b>' + t + '</b><small>' + (p && !(all && n >= all) ? esc(p.name) + (all ? '・' : '') : '') + (all && n >= all ? '最後一' + u + '・' : '') + (all ? '共 ' + all + ' ' + u : '') + '</small></span>';
+  return '<span class="rph"><span class="rpt"><b>' + t + '</b><small>' + (p && !(all && n >= all) ? esc(p.name) + (all ? '・' : '') : '') + (all && n >= all ? '最後一' + u + '・' : '') + (all ? '共 ' + all + ' ' + u : '') + '</small></span><button class="btn sm rin" data-act="insAsk" aria-label="加漏掉的一' + u + '">' + ic('plus') + '加一' + u + '</button></span>';
 }
 function recBtn(w, n, d) {   // 固定在底下那一列的上一圈（-1）、下一圈（1）
   var off = d < 0 ? n <= 1 : n >= recLast(w);
@@ -2783,7 +2789,7 @@ function recBtn(w, n, d) {   // 固定在底下那一列的上一圈（-1）、�
 }
 function recInfo() {
   if (!draft || !draft.w || draft.step) return ''; var rs = rowsOf(draft.w), n = draft.no, u = unit(draft.w), pv = (rs[n - 1] || {}).text || '', t = String(draft.f.text || '').trim();
-  return (rs[n] && rs[n].done ? '<p class="small muted rok">' + ic('check') + '這一' + u + '鉤完了，改做法不會影響進度</p>' : '') + (pv ? '<p class="small muted">上一' + u + '：' + esc(plainT(pv)) + '</p>' : '') + (t ? rowHint(t, pv, true) : '');
+  return (!t && draft.ins === n ? '<p class="small muted">' + insNote(n) + '</p>' : '') + (rs[n] && rs[n].done ? '<p class="small muted rok">' + ic('check') + '這一' + u + '鉤完了，改做法不會影響進度</p>' : '') + (pv ? '<p class="small muted">上一' + u + '：' + esc(plainT(pv)) + '</p>' : '') + (t ? rowHint(t, pv, true) : '');
 }
 ACT.recGo = function (el) {
   var d = +el.dataset.v, w, n; if (!draft) return;
@@ -4113,7 +4119,7 @@ function rowLine(w, no, r, cur, prev) {
   var u = unit(w), t = '第 ' + no + ' ' + u, ed = ui.tidy === w.id, now = no === cur && !ed;
   var at = 'data-act="rec" data-w="' + esc(w.id) + '" data-n="' + no + '"', past = no < cur && r && r.done && !ed && !(r.note || r.fileId), body = past ? '' : recBody(r, prev);
   return '<div class="li rw' + (no === cur ? ' now' : '') + (r && r.done ? ' ok' : '') + '">' + tick('rowTick', no, r && r.done, t + '完成') + '<div class="grow"><div class="nm">' + t + (now ? '' : colBtn(w, r, no)) + (no === cur ? '<span class="pill">現在</span>' : past && r.text ? '<span class="pt">' + colRec(r) + '</span>' : '') + '</div>' + (now ? colNow(w, no) + colTips(w, no, rowsOf(w)) : '') + rangesAt(w, no).map(function (x) { return '<button class="rmemo" data-act="memo" data-v="' + esc(x.id) + '" aria-label="編輯範圍備註">' + ic('note') + '<span class="pre"><b>' + rangeTxt(x, u) + '</b>　' + esc(x.text) + xcIn(x) + '</span></button>'; }).join('') + (body || past ? body : no === cur ? '<button class="btn sm" ' + at + ' style="margin-top:6px">' + ic('edit') + '寫做法</button>' + (!ed && rowGhost(w, no) ? ' <button class="btn sm" data-act="delRow" data-v="' + no + '" aria-label="刪除' + t + '" style="margin-top:6px">' + ic('trash') + '刪除</button>' : '') : '<span class="small muted">還沒寫</span>') + (past ? '' : fixBtn(findFix(function (n) { return (RS9[n] || {}).text; }, no), u)) + '</div>' +
-    (ed ? '<button class="ib" ' + at + ' aria-label="編輯' + t + '">' + ic('edit') + '</button>' + (r || total(w) >= no || rowGhost(w, no) ? TRB('delRow', no, t) : '') : '<button class="ib go" ' + at + ' aria-label="打開' + t + '">' + ic('edit') + '</button>') +
+    (ed ? '<button class="ib" data-act="insAsk" data-n="' + no + '" aria-label="在' + t + '旁邊加一' + u + '">' + ic('plus') + '</button><button class="ib" ' + at + ' aria-label="編輯' + t + '">' + ic('edit') + '</button>' + (r || total(w) >= no || rowGhost(w, no) ? TRB('delRow', no, t) : '') : '<button class="ib go" ' + at + ' aria-label="打開' + t + '">' + ic('edit') + '</button>') +
     (now && hereIs('work') && rview(w) !== 'big' ? '<div class="nowb">' + (no > 1 || lapNew(w) ? '<button class="btn" data-act="wStep" data-v="-1" aria-label="退回一' + u + '">' + ic('undo') + '</button>' : '') + '<button class="btn pri" id="bdone" data-act="wDone">' + doneTxt(ofW(w)) + '</button>' + timeNote(w) + '</div>' : '') + '</div>';
 }
 function hereIs(p) { return page === p; }
@@ -4312,7 +4318,7 @@ ui.chart = {};
 Object.assign(SHEETS, {
   addRows: ['加做法', function () {
     var w = hereWork(); function li(a, v, i, n, s) { return '<button class="li" data-act="' + a + '"' + (v ? ' data-v="' + v + '"' : '') + '>' + ic(i) + '<span class="grow"><span class="nm">' + n + '</span><br><span class="small muted">' + s + '</span></span>' + ic('next') + '</button>'; }
-    var tx = isText(w); return '<div class="list">' + (tx ? li('partRows', '', 'rows', '用這段說明改成' + unit(w) + '數或行數', '先給你檢查，原文會留著') : '') + li('chartIn', '', 'patterns', '從圖解帶入', '讀連結圖解的文字、PDF 或圖片，先給你檢查') + li('ocrFile', '', 'camera', '從圖片讀', '選相簿裡的圖片，讀出打字的做法') + (tx ? '' : li('pad', '', 'stitches', '點符號寫', '一' + unit(w) + '一' + unit(w) + '點，自動算針數')) + li('sheet', 'bulk', 'copy', '貼上文字圖解', '自動分成每一' + unit(w) + '和部位') + (tx ? '' : li('memo', '', 'note', '加備註', '放在兩' + unit(w) + '之間，或從第幾' + unit(w) + '到第幾' + unit(w) + '，不算' + unit(w) + '數')) + li('lap', '', 'reset', '同樣的步驟做好幾個', '例如手做 2 個，或第 1～6 ' + unit(w) + '做 2 個再往下鉤') + li('partNew', '', 'plus', partNow(w) ? '新增部位' : '分部位', '例如頭、身體、耳朵') + '</div>';
+    var tx = isText(w); return '<div class="list">' + (tx ? li('partRows', '', 'rows', '用這段說明改成' + unit(w) + '數或行數', '先給你檢查，原文會留著') : '') + li('chartIn', '', 'patterns', '從圖解帶入', '讀連結圖解的文字、PDF 或圖片，先給你檢查') + li('ocrFile', '', 'camera', '從圖片讀', '選相簿裡的圖片，讀出打字的做法') + (tx ? '' : li('pad', '', 'stitches', '點符號寫', '一' + unit(w) + '一' + unit(w) + '點，自動算針數')) + li('sheet', 'bulk', 'copy', '貼上文字圖解', '自動分成每一' + unit(w) + '和部位') + (tx ? '' : li('insAsk', '', 'plus', '補漏掉的一' + unit(w), '插在中間，後面的' + unit(w) + '自動往後排')) + (tx ? '' : li('memo', '', 'note', '加備註', '放在兩' + unit(w) + '之間，或從第幾' + unit(w) + '到第幾' + unit(w) + '，不算' + unit(w) + '數')) + li('lap', '', 'reset', '同樣的步驟做好幾個', '例如手做 2 個，或第 1～6 ' + unit(w) + '做 2 個再往下鉤') + li('partNew', '', 'plus', partNow(w) ? '新增部位' : '分部位', '例如頭、身體、耳朵') + '</div>';
   }],
   inAsk: ['要帶入做法嗎？', function () {
     var p = pattern(ASKP.p), has = p.text || filesOf(p).length;
@@ -6735,6 +6741,38 @@ Object.assign(ACT, {
     drawSheet(); return QTY;
   }
 });
+/* ---------- 補漏掉的一圈 ----------
+   在某一圈的上面或下面插入空白的一圈。後面的圈、完成記號、備註、換色、重複的段落、計數器都跟著往後一格；插在已經鉤過的地方，新的一圈也算完成，進度不會倒退。 */
+function rowIns(w, no) {
+  w = work(w.id); var rs = rowsOf(w), p = pid(w), cr = ((w.cr || {})[p] || {})[1], dn = no <= rowsMax(w), i;
+  if (Object.keys(rs).some(function (k) { return +k >= 2000; }) || total(w) >= 2000) { toast('最多 2000 ' + unit(w)); return false; }
+  shiftMemos(w, no, 1); shiftRows(w, no, 1); colShift(w, no, 1); lapShift(work(w.id), no, 1);
+  if (no === 1 && cr) { i = clone(work(w.id).cr); i[p][1] = cr; saveRec('works', { id: w.id, cr: i }); }
+  saveRow(work(w.id), no, Object.assign({ text: '', kept: true }, dn ? { done: true } : {}));
+  if (total(w)) setTotal(work(w.id), total(w) + 1); rowCounters(work(w.id), no, 1); return true;
+}
+function insNote(n) { return draft && draft.ins === n ? '<span class="insn">剛加的一' + unit(draft.w) + (draft.insd ? '，算已經鉤好。' : '。') + '<button class="lk" data-act="insNo">不加了</button></span>' : ''; }
+SHEETS.rowIns = [function () { return '加漏掉的一' + unit(work(draft.id)); }, function () {
+  var w = work(draft.id), u = unit(w), n = draft.no, rs = rowsOf(w), t = recLast(w);
+  function li(k) { var r = rs[k]; return '<div class="li' + (k === n ? ' now' : '') + '"><b>第 ' + k + ' ' + u + '</b><span class="cut">' + (r && r.text ? colRec(r) : '<span class="muted">' + (r && r.note ? esc(r.note) : '還沒寫') + '</span>') + '</span></div>'; }
+  function add(k, s) { return '<button class="li insb" data-act="insGo" data-v="' + k + '">' + ic('plus') + '<span class="grow nm">在第 ' + n + ' ' + u + s + '加一' + u + '</span></button>'; }
+  return '<p class="muted">後面的' + u + '會自動往後排，完成記號、備註和換色都會跟著。</p><div class="insr"><span class="grow nm">漏在哪一' + u + '旁邊？</span>' + lapStep('insN', '', n, 1, t, '第幾' + u) + '</div><div class="list insl">' + (n > 1 ? li(n - 1) : '') + add(n, '上面') + li(n) + add(n + 1, '下面') + (n < t && rs[n + 1] ? li(n + 1) : '') + '</div><div class="act stick"><button class="btn" data-act="insX">取消</button></div>';
+}];
+function insOpen(w, no, ret) { draft = { id: w.id, no: Math.max(1, no), ret: ret || '' }; edited = false; openSheet('rowIns'); }
+Object.assign(ACT, {
+  insAsk: function (el) {
+    var w, n, k = ''; if (sheet && draft && draft.w && (sheet === 'pad' || sheet === 'rec')) { w = draft.w; n = draft.no; k = sheet; if (k === 'pad') padCommit(); else if (dirty()) ACT.saveRecord(true); dropDraft(); }
+    else { w = hereWork(); n = el.dataset.n ? +el.dataset.n : Math.min(rowsMax(w) + 1, recLast(w)); }
+    insOpen(work(w.id), n, k);
+  },
+  insN: function (el) { draft.no = Math.max(1, Math.min(recLast(work(draft.id)), draft.no + +el.dataset.n)); drawSheet(); },
+  insX: function () { var d = draft, w = work(d.id); if (d.ret === 'pad') { openPad(w, null, d.no); render(); } else if (d.ret === 'rec') ACT.rec({ dataset: { w: w.id, n: d.no } }); else closeSheet(); },
+  insGo: function (el) {
+    var d = draft, no = +el.dataset.v, w = work(d.id), dn = no <= rowsMax(w); if (!rowIns(w, no)) return; w = work(d.id); render();
+    if (d.ret === 'rec') ACT.rec({ dataset: { w: w.id, n: no } }); else openPad(w, null, no); draft.ins = no; draft.insd = dn; drawSheet();
+  },
+  insNo: function () { var w = draft.w, n = draft.ins; dropDraft(); edited = false; closeSheet(); delRow(work(w.id), n); }
+});
 function pjqCan(w) { var a = libOf(w), p = projOf(a); return !!(qtyCan() && LIB.qty >= 2 && p && p.groups && !p.next && (a.gs || []).some(function (x) { return grpOf(p, x.g); })); }
 function pjqMin(w, x, g) { return Math.max(1, g.made || 0, g.linked || 0, pcMade(w, x)); }
 function pjqBtn(w) { return pjqCan(w) ? (isDone(w) ? '' : '<p class="small muted" style="margin:10px 0">最多到專案的件數。要更多或更少，可以一起改專案。</p>') + '<p style="margin:10px 0"><button class="btn sm" data-act="pjQty">' + ic('edit') + '改專案的件數</button></p>' : ''; }
@@ -6936,7 +6974,7 @@ ACT.pcWaste = function () { var w = work(arg); matsOf(w).forEach(function (m) { 
 function rowMini(w, no, r, cur, prev) {
   var u = unit(w), t = '第 ' + no + ' ' + u, on = ui.ro === w.id + ':' + no, rg = rangesAt(w, no), hint = r && r.text ? rowHint(r.text, prev) : '', bad = hint.indexOf('class="hint') >= 0 || /hint/.test(hint);
   return '<div class="li rw cp' + (no === cur ? ' now' : '') + (r && r.done ? ' ok' : '') + (on ? ' on' : '') + '">' + tick('rowTick', no, r && r.done, t + '完成') + '<button class="rl" data-act="rowOpen" data-v="' + no + '" aria-expanded="' + on + '"><b>' + t + '</b>' + colDot(w, r, no) + '<span class="pt cut">' + (r && r.text ? colRec(r) : '<span class="muted">' + (r && r.note ? esc(r.note) : '還沒寫') + '</span>') + '</span>' + (bad ? '<span class="rbad" title="針數要再確認">!</span>' : '') + ((r && r.text && r.note) || rg.length ? ic('note') : '') + (r && r.fileId ? ic('picture') : '') + ic('down') + '</button>' +
-    (on ? '<div class="rx">' + xcRow(w, r, no) + rg.map(function (x) { return rmemo(x, u); }).join('') + (recBody(r, prev) || '<p class="muted">還沒寫做法</p>') + fixBtn(findFix(function (n) { return (RS9[n] || {}).text; }, no), u) + '<div class="row"><button class="btn sm pri" data-act="rec" data-w="' + esc(w.id) + '" data-n="' + no + '" aria-label="編輯' + t + '">' + ic('edit') + '改這' + u + '</button><button class="btn sm" data-act="padRow" data-n="' + no + '">' + ic('stitches') + '點符號</button>' + (colsOf(w).length ? '<button class="btn sm" data-act="colRow" data-n="' + no + '">' + ic('palette') + '顏色</button>' : '') + '<button class="btn sm" data-act="xc" data-t="row" data-v="' + no + '">' + ic('plus') + '多加顏色</button>' + (r || total(w) >= no || rowGhost(w, no) ? '<button class="btn sm" data-act="delRow" data-v="' + no + '" aria-label="刪除' + t + '">' + ic('trash') + '刪除</button>' : '') + '</div></div>' : '') + '</div>';
+    (on ? '<div class="rx">' + xcRow(w, r, no) + rg.map(function (x) { return rmemo(x, u); }).join('') + (recBody(r, prev) || '<p class="muted">還沒寫做法</p>') + fixBtn(findFix(function (n) { return (RS9[n] || {}).text; }, no), u) + '<div class="row"><button class="btn sm pri" data-act="rec" data-w="' + esc(w.id) + '" data-n="' + no + '" aria-label="編輯' + t + '">' + ic('edit') + '改這' + u + '</button><button class="btn sm" data-act="padRow" data-n="' + no + '">' + ic('stitches') + '點符號</button><button class="btn sm" data-act="insAsk" data-n="' + no + '">' + ic('plus') + '加一' + u + '</button>' + (colsOf(w).length ? '<button class="btn sm" data-act="colRow" data-n="' + no + '">' + ic('palette') + '顏色</button>' : '') + '<button class="btn sm" data-act="xc" data-t="row" data-v="' + no + '">' + ic('plus') + '多加顏色</button>' + (r || total(w) >= no || rowGhost(w, no) ? '<button class="btn sm" data-act="delRow" data-v="' + no + '" aria-label="刪除' + t + '">' + ic('trash') + '刪除</button>' : '') + '</div></div>' : '') + '</div>';
 }
 function rmemo(x, u) { return '<button class="rmemo" data-act="memo" data-v="' + esc(x.id) + '" aria-label="編輯範圍備註">' + ic('note') + '<span class="pre"><b>' + rangeTxt(x, u) + '</b>　' + esc(x.text) + xcIn(x) + '</span></button>'; }
 function lapPct2(w, t) { var c = lapCnt(w, pid(w), t, rowsDone(w).length); return c[1] / c[0] * 100; }
