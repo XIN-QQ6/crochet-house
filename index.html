@@ -576,6 +576,7 @@ html:not(.vz){touch-action:pan-x pan-y}
 @media(min-width:700px) and (min-height:521px){.chips.lc{flex-wrap:wrap}}
 .sheet:has(>#mfound){display:flex;flex-direction:column;overflow:hidden;height:min(92dvh,46rem);padding-bottom:0}.sheet:has(>#mfound)>*{flex:none}.sheet:has(>#mfound)>#mfound{flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0 -16px;padding:4px 16px 12px}.sheet:has(>#mfound)>.chips{padding:10px 16px}.sheet:has(>#mfound)>.act.stick{position:static;margin:0;padding:10px 0 calc(14px + env(safe-area-inset-bottom))}@media(min-width:700px){.sheet:has(>#mfound){height:min(88vh,46rem)}}html.kbd .sheet:has(>#mfound){height:calc(var(--vh) - 12px)}
 .mpt{display:inline-flex;align-items:center;gap:6px;min-width:0}.mpt>span{min-width:0;overflow-wrap:anywhere}.mpn{text-align:right;flex:none}.mvg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,46%),1fr));gap:8px}.mvc{display:flex;flex-direction:column;align-items:stretch;gap:6px;position:relative;padding:8px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:inherit;font:inherit;text-align:left;min-width:0}.mvc .sw.mp{width:100%;height:auto;aspect-ratio:4/3;border-radius:12px}.mvc .nm{overflow-wrap:anywhere;line-height:1.35}.mvc[aria-pressed=true]{border-color:var(--primary);box-shadow:inset 0 0 0 1px var(--primary)}.mvc .pill{position:absolute;top:14px;right:14px}
+.amb{margin:0 0 12px;gap:8px}.ama{padding:14px 0;border-bottom:1px solid var(--line);display:grid;gap:8px}.amf{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px 14px;align-items:end}.amf .f{margin:0;min-width:0}.amf .peq input{flex:1;min-width:0;width:80px}.amf .f>span{display:block}
 </style>
 </head>
 <body>
@@ -619,8 +620,9 @@ setTimeout(function () { BOOT.show(); }, 8000);
 BOOT.step = '準備畫面';
 
 /* ---------- 1 版本與更新紀錄 ---------- */
-var VERSION = '1.41.0';
+var VERSION = '1.42.0';
 var CHANGELOG = [
+  { v: '1.42.0', d: '2026-12-29', items: ['在小屋選了材料庫專案裡沒有的材料，可以按「也加進材料庫專案」，填每件用量、選用在哪個部位。在材料庫建好的專案也可以', '加進去時不會扣庫存，已經做好的件數也不會補扣。加錯了可以按「復原」', '只想自己記的材料，可以選「只留在小屋」', '這個功能要先把材料庫後台更新到 30'] },
   { v: '1.41.0', d: '2026-12-29', items: ['點開一圈的按鈕變少：「改這圈」裡可以打字或點符號，會記住上次用的；「上面」「下面」連在一起；「顏色」按了才展開整圈換顏色和多加一色', '「加做法」變短：從圖解、從圖片、貼上文字，收在「帶入現成的做法」裡', '補漏掉的一圈：點開那一圈，按「上面」或「下面」。新增部位：按部位那一排的「＋」', '「選材料」改成和材料庫一樣：先列出材料，點進去再選顏色、樣式。視窗大小固定，切分類時不會忽大忽小', '修正：「選材料」的分類很多時，電腦沒辦法往右滑。平板和電腦改成全部顯示，手機左右滑，選到的分類一定看得到', '使用教學一併更新'] },
   { v: '1.40.0', d: '2026-12-29', items: ['部位順序更好調：按部位那一排的「⇅」，就在原地展開，直接拖曳換位置，不用再打開視窗。換錯了可以按「復原」', '調整順序的時候先不計時，按「好了」會接著計'] },
   { v: '1.39.0', d: '2026-12-29', items: ['新裝置用 Google 登入一次，雲端同步、連結材料庫、材料庫網址會一起設定好', '「連結材料庫」可以按「用 Google 登入」，不用再貼連結碼', '材料庫網址會自動帶入，不用自己填'] },
@@ -1446,7 +1448,8 @@ var SHEETS = {
     ]) + g('和材料庫一起用', [
       d('第一次連結', p('到「設定」的「連結材料庫」，照畫面說明做一次就好。連好後，到「設定」的「Google 登入」按「連結 Google 帳號」（按過的話按「重新連結」），之後其他裝置用 Google 登入就會自動連好。', '材料庫網址會自動帶入，不用自己填。')),
       d('用材料庫已經有的專案', l('新增作品時選「從材料庫專案建立」，或在作品的「材料」按「選材料庫的專案」。', '選專案和配色，再選這次要做幾件。材料和用量會一起帶進來。', '完成時按「確認用量並扣庫存」，材料庫就會直接扣，不用再去按同意。') + p('扣錯可以按「退回庫存」。已經扣過的不會再扣一次；在材料庫扣好的件數，小屋也會顯示。')),
-      d('新增作品時，也在材料庫建專案', p('新增作品的畫面已經先選好「一起建」，材料庫會有同名的專案，並自動連起來。不要的話改選「不用」。已經有的作品，在「材料」按「在材料庫建專案」。', '之後才選的材料，填好預計用量，再按「把材料加進專案」。建專案、加材料都不會扣庫存，做好並確認用量後才會扣。')),
+      d('新增作品時，也在材料庫建專案', p('新增作品的畫面已經先選好「一起建」，材料庫會有同名的專案，並自動連起來。不要的話改選「不用」。已經有的作品，在「材料」按「在材料庫建專案」。', '建專案不會扣庫存，做好並確認用量後才會扣。')),
+      d('專案裡沒有的材料，也加進專案', l('在作品按「選材料」選好，「材料」裡會出現「也加進材料庫專案」。', '填每 1 件用多少，再選用在哪個部位（例如頭、身體），也可以寫新的部位。', '按「加進專案」，材料庫的專案就會多這個材料。') + p('這時不會扣庫存。已經做好的件數不會補扣，從下一件開始算。只想自己記的話，按「只留在小屋」。', '要材料庫後台 30 以上。在材料庫建好的專案也可以加。')),
       d('改每件要用多少', p('在「材料」按「改每件預計用量」，會連材料庫的專案一起改，已經扣過的庫存不變。可以用公克、公分或公尺填。')),
       d('不連專案，只記用量', p('在作品按「選材料」，先點材料，再選顏色或樣式（可以選好幾種），按「完成」。再填預計和實際用量，這時不會扣庫存。完成時按「確認用量並送出」，再到材料庫的「小屋請求」按「同意」才會扣。')),
       d('作品照片和刪除', p('作品照片會和材料庫的專案互相同步，圖解不會。', '在材料庫刪專案時，會問要不要連小屋的作品一起刪。選一起刪的作品會移到垃圾桶，可以復原。'))
@@ -6868,6 +6871,98 @@ Object.assign(ACT, {
   mpOut: function () { mpBack(); },
   mcat: function (el) { var sc = [$('#sheet .chips').scrollLeft]; ui.mc = el.dataset.v; [].forEach.call(document.querySelectorAll('#sheet [data-act=mcat]'), function (b) { b.setAttribute('aria-pressed', b.dataset.v === ui.mc); }); $('#mfound').innerHTML = pickList(); $('#mfound').scrollTop = 0; chipsSee(sc); }
 });
+/* ---------- 把小屋選的材料加進材料庫的專案 ----------
+   小屋建的、材料庫建的專案都可以，要材料庫後台 30（LIB.add）。只改專案的預計用量，不扣庫存；已經做好的件數不會補扣。
+   和建專案共用 LIB.mq 排隊：am＝1，{ id, p, gs, lines, keep 原本的預計用量 }；離線時先留著，同一筆重送只會加一次。
+   材料的 hs＝1：使用者選了「只留在小屋」，不再提醒。 */
+function amCan(w) {   // 可以加：回傳專案
+  var a = LIB && LIB.add && !framed && libOf(w), p = a && projOf(a); if (!p || !p.groups || /^已/.test(p.status)) return null;
+  return p.groups.some(function (g) { return g.parts && (!(a.gs || []).length || a.gs.some(function (x) { return x.g === g.id; })) && g.qty > g.made; }) ? p : null;
+}
+function amLoose(w) { return matsOf(w).filter(function (m) { return m.pj !== 1 && lvs().v[m.id]; }); }
+function amBox(w) {
+  var p = amCan(w), l = p ? amLoose(w).filter(function (m) { return !m.hs; }) : []; if (!l.length) return '';
+  return '<div class="note row wrap amb"><span class="grow small"><b>' + esc(l[0].name) + (l.length > 1 ? '等 ' + l.length + ' 種材料' : '') + '</b>只在小屋，材料庫的專案還沒有。</span><button class="btn sm" data-act="amAsk">' + ic('plus') + '也加進材料庫專案</button></div>';
+}
+function amGs(w, p) {   // 這次要加的配色
+  var a = libOf(w), k = draft.f.g; return (k === '*' ? p.groups : p.groups.filter(function (g) { return g.id === k; })).filter(function (g) { return g.parts; });
+}
+function amParts(gs) { return !gs.length ? [] : gs[0].parts.filter(function (x) { return gs.every(function (g) { return g.parts.some(function (y) { return y.id === x.id && y.o === x.o; }); }); }); }
+function zGs(w, p, gs, id) {   // 後來才加的材料：這件作品前面做好的幾件沒有用到，預計用量不算進去
+  return gs.map(function (x) { var g = grpOf(p, x.g), m = g && (g.mats || []).find(function (y) { return y.vid === id; }), z = m && m.z ? Math.min(m.z, ownOf(w, x.g), x.n) : 0; return z ? Object.assign({}, x, { n: x.n - z }) : x; });
+}
+SHEETS.amAdd = ['加進材料庫專案', function () {
+  var w = work(draft.w), p = amCan(w); if (!p) return '<p>這個專案現在不能加材料，請重新讀取材料庫再試。</p>';
+  var a = libOf(w), many = p.groups.length > 1, gs = amGs(w, p), ps = amParts(gs), mk = gs.filter(function (g) { return g.made > 0; }), V = lvs().v;
+  return '<p style="margin-top:0">會加到材料庫專案「<b>' + esc(p.name) + '</b>」。<b>現在不會扣庫存</b>，做好、確認用量後才會扣。</p>' +
+    (many ? '<h3>哪個配色要用</h3><div class="chips in">' + (a.gs || []).map(function (x) { return grpOf(p, x.g) ? '<button class="chip" data-act="fset" data-k="g" data-v="' + esc(x.g) + '" aria-pressed="' + (draft.f.g === x.g) + '">' + esc(x.name) + '</button>' : ''; }).join('') + '<button class="chip" data-act="fset" data-k="g" data-v="*" aria-pressed="' + (draft.f.g === '*') + '">每個配色都加</button></div>' : '') +
+    (mk.length ? '<p class="note small">' + (many ? mk.map(function (g) { return '「' + esc(g.name) + '」'; }).join('') : '') + '已經做好的件數不會補扣，從下一件開始算。</p>' : '') +
+    draft.ids.map(function (id) {
+      var v = V[id], m = v && lvs().m[v.mid], us = v ? vUnits(v) : [], t = draft.f['t|' + id], n = esc(m ? m.name + (vLabel(v) ? ' ' + vLabel(v) : '') : ''); if (!m) return '';
+      if (t && t !== '+' && !ps.some(function (x) { return x.id + '|' + x.o === t; })) t = draft.f['t|' + id] = '';
+      return '<div class="ama"><div class="row">' + matPic(v.photo || m.photo) + '<span class="grow"><span class="nm">' + esc(m.name) + '</span><br><span class="small muted">' + esc(vLabel(v)) + '</span></span></div>' +
+        '<div class="amf"><div class="f"><span>每 1 件用多少</span><div class="peq"><input type="number" min="0" step="any" inputmode="decimal" data-f="q|' + esc(id) + '" value="' + esc(draft.f['q|' + id]) + '" aria-label="' + n + '每件用量">' +
+        (us.length > 1 ? '<select data-amu="' + esc(id) + '" aria-label="' + n + '的單位">' + us.map(function (u) { return '<option' + (u.n === draft.f['u|' + id] ? ' selected' : '') + '>' + esc(u.n) + '</option>'; }).join('') + '</select>' : '<span>' + esc(us[0].n) + '</span>') + '</div></div>' +
+        '<label class="f"><span>用在哪個部位</span><select data-amt="' + esc(id) + '"><option value="">不分部位</option>' + ps.map(function (x) { var k = x.id + '|' + x.o; return '<option value="' + esc(k) + '"' + (t === k ? ' selected' : '') + '>' + esc(x.name) + '</option>'; }).join('') + '<option value="+"' + (t === '+' ? ' selected' : '') + '>新的部位…</option></select></label>' +
+        (t === '+' ? '<label class="f"><span>新部位的名稱</span><input type="text" maxlength="30" data-f="nt|' + esc(id) + '" value="' + esc(draft.f['nt|' + id] || '') + '" placeholder="例如：填充"></label>' : '') + '</div>' +
+        (draft.say[id] ? '<p class="small muted" style="margin:0">' + esc(draft.say[id]) + '</p>' : '') + '</div>';
+    }).join('') + (draft.ids.length > 1 ? '<p class="small muted">用量空著的這次先不加。</p>' : '') +
+    '<div class="act stick"><button class="btn" data-act="amStay">只留在小屋</button><button class="btn pri" data-act="amOk">加進專案</button></div>';
+}];
+SAVERS.amAdd = 'amOk'; SHN.amAdd = '加進材料庫專案';
+document.addEventListener('change', function (e) {
+  if (sheet !== 'amAdd' || !draft) return; var id = e.target.dataset.amu, t = e.target.dataset.amt, us, a, b, n;
+  if (id) {
+    us = vUnits(lvs().v[id]); a = us.find(function (u) { return u.n === draft.f['u|' + id]; }) || us[0]; b = us.find(function (u) { return u.n === e.target.value; }); n = num0(draft.f['q|' + id]);
+    if (n > 0) { var o = draft.o[id]; if (!o || short(o.n / o.k * a.k) !== short(n)) o = draft.o[id] = { n: n, k: a.k }; draft.f['q|' + id] = short(o.k === b.k ? o.n : amt(o.n / o.k, b.k, 1 / o.k)); } draft.f['u|' + id] = b.n; draft.dirty = true; drawSheet();
+  } else if (t) { draft.f['t|' + t] = e.target.value; draft.dirty = true; drawSheet(); if (e.target.value === '+' && (n = document.querySelector('#sheet [data-f="nt|' + CSS.escape(t) + '"]'))) n.focus({ preventScroll: false }); }
+});
+function amPut(w, o) {
+  LIB.mq = LIB.mq || {}; LIB.mq[w.id] = Object.assign({ id: uid(), am: 1, add: 1, name: w.name, sentAt: new Date().toISOString() }, o); render(); return libSave().then(libPush);
+}
+function amSend(me, k, q) {
+  return libCall('houseAdd', { id: q.id, undo: q.undo, workId: k, workName: q.name, p: q.p, gs: q.gs, lines: q.lines, device: deviceName(), sentAt: q.sentAt }, me).then(function (r) {
+    if (LIB !== me) return;
+    if (r.project) me.projects = (me.projects || []).map(function (p) { return p.id === r.project.id ? r.project : p; });
+    if (!r.ok) { if (q.undo) { delete me.mq[k]; softRender(); toast(r.message || '沒有復原成功'); return; } q.err = r.message || '材料庫沒有加成功'; softRender(); toast('材料沒有加成功，請看作品的「材料」'); return; }
+    libPing(); if (me.mq[k] === q) delete me.mq[k]; var w = work(k), a = w && libOf(w), ms; if (!w || !a || a.p !== q.p || !r.project) return;
+    if (q.undo) { ms = clone(w.mats || {}); Object.keys(q.keep || {}).forEach(function (id) { if (ms[id]) ms[id] = Object.assign({}, ms[id], { pj: 0, plan: q.keep[id].plan, u: q.keep[id].u, del: false }); }); }
+    else ms = projMats(w, a);
+    saveRec('works', { id: k, mats: ms }); softRender();
+    if (q.undo) toast('已從材料庫的專案拿掉，小屋的材料還在');
+    else if (r.message) toast(r.message); else undoToast('已加進材料庫的專案', function () { var w2 = work(k); if (!w2 || mkQ(w2) || (LIB.q || {})[k]) { toast('還有請求在處理，請稍後再試'); return; } amPut(w2, { undo: q.id, p: q.p, keep: q.keep }); });
+  }, function (e) { if (e.net || e.code === 'HOUSE_KEY') throw e; q.err = e.message; softRender(); toast('材料沒有加成功，請看作品的「材料」'); });
+}
+Object.assign(ACT, {
+  amAsk: function (el) {
+    var w = work(arg), one = el && el.dataset.v, back = mkQ(w) && mkQ(w).err && mkQ(w).am && mkQ(w), p, a, n;
+    if (one && sheet === 'matEdit' && draft.dirty) { ACT.matSave(true); w = work(arg); if (draft.dirty && (rawGet('plan') !== rawGet('plan') || rawGet('used') !== rawGet('used'))) return; }
+    if (mkQ(w) && !back) { toast('正在處理專案，好了再加'); return; } if ((LIB.q || {})[w.id]) { toast('還有用量沒送出，送好後再加'); return; }
+    p = amCan(w); if (!p) { toast('這個專案現在不能加材料'); return; } a = libOf(w); n = (a.gs || []).reduce(function (s, x) { return s + (Number(x.n) || 0); }, 0) || 1;
+    var ids = one ? [one] : amLoose(w).filter(function (m) { return !m.hs; }).map(function (m) { return m.id; }), f = { g: p.groups.length < 2 ? p.groups[0].id : (a.gs || []).length === 1 ? a.gs[0].g : '*' }, say = {};
+    ids.forEach(function (id) {
+      var m = w.mats[id], v = lvs().v[id], us = vUnits(v), u = us.find(function (x) { return m.u && x.n === m.u.n; }) || vDef(v), q = Number(m.plan) > 0 ? amt(m.plan / n / (m.u.k || 1), u.k, 1) : '';
+      f['q|' + id] = q === '' ? '' : short(q); f['u|' + id] = u.n; f['t|' + id] = ''; if (q !== '' && n > 1) say[id] = '你填的預計 ' + short(m.plan) + ' ' + m.u.n + '，分給 ' + n + ' 件。';
+    });
+    if (back) { ids = back.ids || ids; Object.assign(f, back.f || {}); say = {}; }
+    form(f, ''); draft.w = w.id; draft.ids = ids.filter(function (id) { return lvs().v[id]; }); draft.say = say; draft.o = {}; openSheet('amAdd');
+  },
+  amStay: function () { var w = work(draft.w), ms = clone(w.mats || {}); draft.ids.forEach(function (id) { if (ms[id]) ms[id].hs = 1; }); if (mkQ(w) && mkQ(w).am) { delete LIB.mq[w.id]; libSave(); } dropDraft(); closeSheet(); saveRec('works', { id: w.id, mats: ms }); render(); toast('只留在小屋。之後想加，點那個材料就可以'); },
+  amOk: function () {
+    var w = work(draft.w), p = amCan(w), l = [], bad = '', keep = {}, f = draft.f, ids = draft.ids, gs; if (!p) { toast('這個專案現在不能加材料'); return; } gs = amGs(w, p);
+    ids.forEach(function (id) {
+      var s = String(f['q|' + id]).trim(), n = Number(s), v = lvs().v[id], us, u, x, t = f['t|' + id], nt = String(f['nt|' + id] || '').trim(); if (s === '' || bad) return; if (!(n > 0)) { bad = '用量要填大於 0 的數字'; return; }
+      if (t === '+' && !nt) { bad = '請填新部位的名稱'; return; }
+      us = vUnits(v); u = us.find(function (y) { return y.n === f['u|' + id]; }) || us[0]; x = { vid: id, s: r6(n / u.k), q: n, unit: u.n };
+      if (u.my) { u = lenRef(us, u.n) || us[0]; x.q = amt(x.s, u.k, 1); x.unit = u.n; x.s = r6(x.q / u.k); }   // 自己填的公尺換算，材料庫不認得：改用原本的單位送
+      if (t === '+') x.nt = nt; else if (t) { x.pt = t.split('|')[0]; x.o = t.split('|')[1]; }
+      l.push(x); keep[id] = { plan: w.mats[id] ? w.mats[id].plan : '', u: w.mats[id] ? w.mats[id].u : vDef(v) };
+    });
+    if (bad) { toast(bad); return; } if (!l.length) { toast('請填每 1 件用多少'); return; } if (mkQ(w) && !mkQ(w).err) { toast('正在處理專案，好了再加'); return; }
+    dropDraft(); closeSheet(); toast(navigator.onLine ? '正在加進材料庫的專案' : '已記下，連上網路後會自動加');
+    return amPut(w, { p: p.id, gs: gs.map(function (g) { return g.id; }), lines: l, keep: keep, ids: ids, f: f });
+  }
+});
 function pjqCan(w) { var a = libOf(w), p = projOf(a); return !!(qtyCan() && LIB.qty >= 2 && p && p.groups && !p.next && (a.gs || []).some(function (x) { return grpOf(p, x.g); })); }
 function pjqMin(w, x, g) { return Math.max(1, g.made || 0, g.linked || 0, pcMade(w, x)); }
 function pjqBtn(w) { return pjqCan(w) ? (isDone(w) ? '' : '<p class="small muted" style="margin:10px 0">最多到專案的件數。要更多或更少，可以一起改專案。</p>') + '<p style="margin:10px 0"><button class="btn sm" data-act="pjQty">' + ic('edit') + '改專案的件數</button></p>' : ''; }
@@ -7628,7 +7723,7 @@ function perGhost(w) {
     var n = L.per * e.q / L.q; m.n = r6(m.n + n - L.per); L.per = n; L.q = e.q;
   }); }); }); return p;
 }
-function perSoon(w, gh, m) { var n = gh && m.pj === 1 ? perIn(gh, libOf(w).gs || [], m.id, m.u) : undefined; return n === undefined || short(n) === short(m.plan) ? null : n; }
+function perSoon(w, gh, m) { var n = gh && m.pj === 1 ? perIn(gh, zGs(w, gh, libOf(w).gs || [], m.id), m.id, m.u) : undefined; return n === undefined || short(n) === short(m.plan) ? null : n; }
 /* 先送出還沒送的請求，再讀最新的材料和結果。讀到之前送出的請求不會漏掉 */
 function libSync(quiet) {
   mineScan();
@@ -7637,7 +7732,7 @@ function libSync(quiet) {
   if (!navigator.onLine) { LB.err = '目前沒有網路'; return Promise.resolve(); }
   var me = LIB, R = {}, same = false; quiet = quiet === true; LB.err = ''; LB.at = Date.now();
   function flush() {
-    var k = Object.keys(me.q || {}).filter(function (x) { return !me.q[x].err; }).sort(function (a, b) { return me.q[a].sentAt < me.q[b].sentAt ? -1 : 1; })[0], e = (me.eq || [])[0], z = Object.keys(me.mq || {}).filter(function (x) { return !me.mq[x].err; })[0]; if (z) return mkSend(me, z, me.mq[z]).then(kept).then(flush); if (!k && !e) return Promise.resolve();
+    var k = Object.keys(me.q || {}).filter(function (x) { return !me.q[x].err; }).sort(function (a, b) { return me.q[a].sentAt < me.q[b].sentAt ? -1 : 1; })[0], e = (me.eq || [])[0], z = Object.keys(me.mq || {}).filter(function (x) { return !me.mq[x].err; })[0]; if (z) return (me.mq[z].am ? amSend : mkSend)(me, z, me.mq[z]).then(kept).then(flush); if (!k && !e) return Promise.resolve();
     if (e && (!k || e.sentAt <= me.q[k].sentAt)) return perSend(me, e).then(kept).then(flush);   // 照使用者按的先後送
     var q = me.q[k];
     return libCall('houseRequest', { id: q.id, workId: k, workName: q.workName, sentAt: q.sentAt, device: deviceName(), finished: !!q.finished, lines: q.lines, link: q.link }, me).then(function (res) { libPing(); if (q.link) { if (q.take && res.status === '已同意') toast('「' + q.workName + '」已經算進去，庫存沒有再扣'); else if (res.direct) linkSay(q.workName, res); } if (me.q[k] === q) delete me.q[k]; me.sent = me.sent || {}; me.sent[k] = q.id; }, function (e) { if (e.net || e.code === 'HOUSE_KEY') throw e; q.err = e.message; }).then(kept).then(flush);
@@ -7645,7 +7740,7 @@ function libSync(quiet) {
   function kept() { if (LIB === me) return libSave(); }   // 送好一筆就先記下，馬上關掉再開也不會重送、重說
   var pv = PHS.ver; LB.run = flush().then(function () { pv = PHS.ver; if (!R.dead) LB.cat = R; return libCall('houseCatalog', me.stamp && me.sv === VERSION && me.mats ? { since: me.stamp } : {}, me); }).then(function (d) {
     if (LIB !== me || R.dead) return; if (d.same) { same = quiet; me.at = new Date().toISOString(); return; } me.stamp = d.stamp || ''; me.sv = VERSION; same = quiet && JSON.stringify([me.cats, me.mats, me.vars, me.works, me.projects, me.edit, me.make, me.qty, me.ph, me.gone || {}]) === JSON.stringify([d.cats, d.mats, d.vars, d.works || {}, d.projects, d.edit, d.make, d.qty, d.ph, d.gone || {}]); if (same) { me.at = new Date().toISOString(); return; } var old = me.works || {};
-    me.cats = d.cats; me.mats = d.mats; me.vars = d.vars; me.works = d.works || {}; me.projects = d.projects; me.edit = d.edit; me.make = d.make; me.qty = d.qty; me.ph = d.ph; me.gone = d.gone || {}; if (pv !== PHS.ver) me.stamp = ''; me.at = new Date().toISOString(); LV = null;
+    me.cats = d.cats; me.mats = d.mats; me.vars = d.vars; me.works = d.works || {}; me.projects = d.projects; me.edit = d.edit; me.make = d.make; me.add = d.add; me.qty = d.qty; me.ph = d.ph; me.gone = d.gone || {}; if (pv !== PHS.ver) me.stamp = ''; me.at = new Date().toISOString(); LV = null;
     Object.keys(me.works).forEach(function (k) { var a = me.works[k].last, b = (old[k] || {}).last, w = work(k); if (w && a && b && a.id === b.id && a.status !== b.status && /^(已同意|不同意|失敗)$/.test(a.status)) toast('「' + w.name + '」的材料請求：' + ST_LIB[a.status][0]); });
     projRefresh();
   }).catch(function (e) { if (!R.dead) LB.err = e.message; }).then(function () { if (R.dead) return; LB.cat = null; LB.run = null; if (LIB === me && !same) return libSave(); }).then(function () { if (R.dead) return; goneRun(); if (!same || page === 'library') libPaint(); perTold(); });
@@ -8210,7 +8305,7 @@ function libDone(w) {
 function libName(a) { var gs = a.gs || []; return a.name + (gs.length === 1 ? '・' + gs[0].name : gs.length ? '（' + gs.length + ' 個配色）' : ''); }
 function grpLine(p, x) { var g = grpOf(p, x.g); return esc(x.name) + (g ? ' 已做 ' + fnum(g.made) + '／' + fnum(g.qty) + ' 件' : ' <span class="hint">專案裡已經沒有這個配色</span>'); }
 function projGone(w) { var a = libOf(w); return !!(a && LIB && LIB.at && LIB.projects && LIB.projects.length < 300 && !projOf(a) && !mkQ(w)); }   // 材料庫最多回傳 300 個專案，滿了就不能確定
-function matWarn(w) { var q = LIB && mkQ(w), t = projGone(w) ? (LIB.gone || {})[libOf(w).p] ? '' : '專案不見了' : q ? q.err ? '專案沒建成功' : navigator.onLine && !LB.err ? '正在建專案' : '專案還沒送出' : ''; return t ? '<span class="pill">' + t + '</span> ' : ''; }   // 「材料」收起來時也看得到
+function matWarn(w) { var q = LIB && mkQ(w), t = projGone(w) ? (LIB.gone || {})[libOf(w).p] ? '' : '專案不見了' : q ? q.err ? q.add ? '材料沒加成功' : '專案沒建成功' : navigator.onLine && !LB.err ? q.add ? '正在加材料' : '正在建專案' : q.add ? '材料還沒送出' : '專案還沒送出' : ''; return t ? '<span class="pill">' + t + '</span> ' : ''; }   // 「材料」收起來時也看得到
 function goneBox(w) {
   var a = libOf(w), on = linkOn(w), kp = (LIB.gone || {})[a.p];
   return '<div class="note gone" style="margin-bottom:12px" role="status"><b>材料庫' + (kp ? '的專案「' + esc(a.name) + '」已經刪掉，作品留著' : '已經沒有專案「' + esc(a.name) + '」') + '</b><div class="small" style="margin:4px 0 10px">' + (kp ? '在材料庫把專案還原，就會自動連回來。' : '可能被刪掉或取消了。') + '這件作品的做法、進度、時間和用量都還在，可以照常鉤。' + (on ? '之前扣的庫存沒有退回；要退回的話，請先到材料庫的回收桶把專案還原。' : '') + '</div><div class="row wrap">' + (on || !LIB.projects.length ? '' : '<button class="btn sm" data-act="projPick">' + ic('library') + '重新選專案</button>') + '<button class="btn sm" data-act="projOff">取消連結</button><button class="btn sm" data-act="libNow">' + ic('reset') + '重新讀取</button></div></div>';
@@ -8231,7 +8326,7 @@ function projMats(w, a, all) {
   var p = projOf(a), ms = clone(w.mats || {}), i = Object.keys(ms).reduce(function (n, k) { return Math.max(n, (ms[k].i || 0) + 1); }, 0), want = perOf(p, a.gs || []); if (!p) return ms;
   Object.keys(want).forEach(function (k) {
     var v = lvs().v[k], m = v && lvs().m[v.mid], o = ms[k]; if (!v || (o && o.del && !all && o.pj !== 2)) return; var on = o && !o.del, u = on && o.u ? o.u : vDef(v);
-    ms[k] = Object.assign({ used: '', note: '' }, on ? o : { i: i++ }, { mid: v.mid, name: m.name, vname: vLabel(v), pic: v.photo || m.photo || '', u: u, plan: perIn(p, a.gs || [], k, u), del: false, pj: 1 });
+    ms[k] = Object.assign({ used: '', note: '' }, on ? o : { i: i++ }, { mid: v.mid, name: m.name, vname: vLabel(v), pic: v.photo || m.photo || '', u: u, plan: perIn(p, zGs(w, p, a.gs || [], k), k, u), del: false, pj: 1 });
   });
   Object.keys(ms).forEach(function (k) { var o = ms[k]; if (o.pj === 1 && !o.del && want[k] === undefined) { if (o.used || o.note) { o.plan = ''; } else { o.del = true; o.pj = 2; } } });   // 專案拿掉的材料；填過實際用量或備註的留著
   return ms;
@@ -8337,8 +8432,10 @@ function mkSend(me, k, q) {
 }
 function mkBox(w) {   // 「材料」裡的狀態和按鈕
   var q = mkQ(w), g, n, wait = q && !q.err && LB.err && navigator.onLine ? '還沒送出：' + LB.err : '';
-  if (q) return '<div class="clst" style="margin-bottom:12px" role="status">' + ic(q.err ? 'info' : 'library') + '<div class="grow"><b>' + (q.err ? q.add ? '材料沒有加成功' : '專案沒有建成功' : q.add ? '正在把材料加進專案' : '正在材料庫建專案') + '</b><div class="small">' + (q.err ? esc(q.err) : wait ? esc(wait) : navigator.onLine ? '好了會自動連起來。' : '現在沒有網路，連上後會自動送出。') + '</div></div></div><div class="act" style="margin:0 0 12px;justify-content:flex-start">' + (q.err || wait ? '<button class="btn sm" data-act="mkAgain">再試一次</button>' : '') + '<button class="btn sm" data-act="mkOff">' + (q.err ? '不用了' : '取消') + '</button></div>';
+  if (q) return '<div class="clst" style="margin-bottom:12px" role="status">' + ic(q.err ? 'info' : 'library') + '<div class="grow"><b>' + (q.err ? q.add ? '材料沒有加成功' : '專案沒有建成功' : q.undo ? '正在復原' : q.add ? '正在把材料加進專案' : '正在材料庫建專案') + '</b><div class="small">' + (q.err ? esc(q.err) : wait ? esc(wait) : navigator.onLine ? q.am ? '好了會告訴你，庫存不會變。' : '好了會自動連起來。' : '現在沒有網路，連上後會自動送出。') + '</div></div></div><div class="act" style="margin:0 0 12px;justify-content:flex-start">' + (q.err && q.am ? '<button class="btn sm" data-act="amAsk">改好再加</button>' : q.err || wait ? '<button class="btn sm" data-act="mkAgain">再試一次</button>' : '') + '<button class="btn sm" data-act="mkOff">' + (q.err ? '不用了' : '取消') + '</button></div>';
+  if (LIB.add && libOf(w)) return amBox(w);
   if (!mkCan() || !libOf(w)) return ''; g = mkOpen(w); n = g ? matsOf(w).filter(function (m) { return m.pj !== 1; }).length : 0;
+  if (!g && LIB.at && (projOf(libOf(w)) || {}).groups && !/^已/.test(projOf(libOf(w)).status) && amLoose(w).some(function (m) { return !m.hs; })) return '<p class="small muted" style="margin:0 0 12px">有材料只在小屋。材料庫後台更新到 30 後，可以在這裡加進專案。</p>';
   return n ? '<div class="act" style="margin:0 0 12px;justify-content:flex-start"><button class="btn sm" data-act="mkAsk">' + ic('plus') + '把 ' + n + ' 種材料加進專案</button></div>' : '';
 }
 Object.assign(SHEETS, {
@@ -8493,7 +8590,7 @@ function matBody(w) {
   h += libBox(w);
   if (l.length) h += '<div class="list">' + l.map(function (m) {
     var v = V[m.id], none = LIB && LIB.at && !v;
-    return '<button class="li" data-act="matEdit" data-v="' + esc(m.id) + '">' + matPic((v && (v.photo || (lvs().m[v.mid] || {}).photo)) || m.pic) + '<span class="grow"><span class="nm">' + esc(m.name) + '</span>' + (m.vname ? ' <span class="muted">' + esc(m.vname) + '</span>' : '') + '<br><span class="small muted">預計 ' + ((gn = perSoon(w, gh, m)) !== null ? '<b>' + matAmt(m, gn) + '</b>（存檔中）' : m.plan ? matAmt(m, m.plan) : '未填') + '・實際 ' + (m.used ? matAmt(m, m.used) : '未填') + '</span>' + (m.note ? '<br><span class="small muted">' + esc(m.note) + '</span>' : '') +
+    return '<button class="li" data-act="matEdit" data-v="' + esc(m.id) + '">' + matPic((v && (v.photo || (lvs().m[v.mid] || {}).photo)) || m.pic) + '<span class="grow"><span class="nm">' + esc(m.name) + '</span>' + (m.vname ? ' <span class="muted">' + esc(m.vname) + '</span>' : '') + '<br><span class="small muted">預計 ' + ((gn = perSoon(w, gh, m)) !== null ? '<b>' + matAmt(m, gn) + '</b>（存檔中）' : m.plan ? matAmt(m, m.plan) : '未填') + '・實際 ' + (m.used ? matAmt(m, m.used) : '未填') + '</span>' + (m.note ? '<br><span class="small muted">' + esc(m.note) + '</span>' : '') + (LIB && LIB.add && m.pj !== 1 && v && (projOf(libOf(w)) || {}).groups ? '<br><span class="small muted">只在小屋，不在材料庫的專案</span>' : '') +
       (none ? '<br><span class="small hint">材料庫已經沒有這個材料</span>' : v ? '<br><span class="small muted">庫存 ' + fnum(v.qty) + ' ' + esc(vUnit(v)) + '</span>' + (m.plan && m.plan / m.u.k - (libDone(w)[m.id] || 0) > v.qty + 1e-6 ? ' <span class="small hint">可能不夠</span>' : '') : '') + '</span>' + ic('next') + '</button>';
   }).join('') + '</div>';
   else h += '<p class="muted">還沒有選材料。</p>';
@@ -8542,7 +8639,7 @@ Object.assign(SHEETS, {
     var us = draft.us, v = lvs().v[draft.id], n = us[+draft.f.ui].n;
     return (v ? '<p class="muted">庫存 ' + fnum(v.qty) + ' ' + esc(vUnit(v)) + (us.length > 1 && +draft.f.ui ? '，約 ' + fnum(v.qty * us[+draft.f.ui].k) + ' ' + esc(n) : '') + '</p>' : '') +
       (us.length > 1 ? '<h3>用哪個單位記</h3><div class="seg">' + us.map(function (u, i) { return '<button data-act="matUnit" data-v="' + i + '" aria-pressed="' + (+draft.f.ui === i) + '">' + esc(u.n) + '</button>'; }).join('') + '</div>' : '') +
-      (planFix(work(arg), draft.id) ? planBox(work(arg), draft.id, n) + '<div class="cols">' : '<div class="cols two">' + fInput('plan', '預計用量（' + esc(n) + '）', 'number', 'min="0" step="any" inputmode="decimal" placeholder="可以不填"')) + fInput('used', '實際用量（' + esc(n) + '）', 'number', 'min="0" step="any" inputmode="decimal" placeholder="鉤的時候再填"') + '</div><p class="small muted" id="lenh" style="margin:4px 0 10px">' + esc(lenHint()) + '</p>' + (v ? '<div style="margin:0 0 12px">' + lenBtn(draft.id) + '</div>' : '') + fInput('note', '備註', 'text', 'maxlength="60" placeholder="例如：頭和身體"') + '<p class="small muted">' + (planFix(work(arg), draft.id) ? '實際用量和備註' : '這裡') + '只記在小屋，不會扣庫存。</p><div class="act stick"><button class="btn bad" data-act="matDel">移除</button><button class="btn pri" data-act="matSave">儲存</button></div>';
+      (planFix(work(arg), draft.id) ? planBox(work(arg), draft.id, n) + '<div class="cols">' : '<div class="cols two">' + fInput('plan', '預計用量（' + esc(n) + '）', 'number', 'min="0" step="any" inputmode="decimal" placeholder="可以不填"')) + fInput('used', '實際用量（' + esc(n) + '）', 'number', 'min="0" step="any" inputmode="decimal" placeholder="鉤的時候再填"') + '</div><p class="small muted" id="lenh" style="margin:4px 0 10px">' + esc(lenHint()) + '</p>' + (v ? '<div style="margin:0 0 12px">' + lenBtn(draft.id) + '</div>' : '') + (v && ((work(arg).mats || {})[draft.id] || {}).pj !== 1 && !mkQ(work(arg)) && amCan(work(arg)) ? '<div style="margin:0 0 12px"><button class="btn sm" data-act="amAsk" data-v="' + esc(draft.id) + '">' + ic('plus') + '也加進材料庫專案</button></div>' : '') + fInput('note', '備註', 'text', 'maxlength="60" placeholder="例如：頭和身體"') + '<p class="small muted">' + (planFix(work(arg), draft.id) ? '實際用量和備註' : '這裡') + '只記在小屋，不會扣庫存。</p><div class="act stick"><button class="btn bad" data-act="matDel">移除</button><button class="btn pri" data-act="matSave">儲存</button></div>';
   }],
   matSend: ['確認最終用量', function () {
     var w = work(arg), l = matsOf(w), lk = libOf(w);
@@ -8579,7 +8676,7 @@ Object.assign(ACT, {
   lcat: function (el) { ui.lc = el.dataset.v; render(); },
   matAdd: function (el) {
     var w = work(arg), v = lvs().v[el.dataset.v], m = lvs().m[v.mid], old = (w.mats || {})[v.id], l = matsOf(w);
-    if (old && !old.del) { if (old.plan || old.used || old.note) { toast('要移除已填用量的材料，請在作品裡點它'); return; } saveMat(w, v.id, { del: true }); } else saveMat(w, v.id, { i: l.length ? l[l.length - 1].i + 1 : 0, mid: m.id, name: m.name, vname: vLabel(v), pic: v.photo || m.photo || '', u: vDef(v), plan: '', used: '', note: '', del: false });
+    if (old && !old.del) { if (old.plan || old.used || old.note) { toast('要移除已填用量的材料，請在作品裡點它'); return; } saveMat(w, v.id, { del: true }); } else saveMat(w, v.id, { i: l.length ? l[l.length - 1].i + 1 : 0, mid: m.id, name: m.name, vname: vLabel(v), pic: v.photo || m.photo || '', u: vDef(v), plan: '', used: '', note: '', del: false, hs: 0, pj: 0 });
     render(); $('#mfound').innerHTML = pickList();
   },
   matEdit: function (el) {
