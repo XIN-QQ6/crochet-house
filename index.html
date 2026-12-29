@@ -568,7 +568,7 @@ html:not(.vz){touch-action:pan-x pan-y}
 .list>.li.insl{padding:3px 12px;min-height:38px;width:100%;justify-content:center;background:none;cursor:pointer}.li.insl span{display:inline-flex;align-items:center;gap:4px;padding:3px 14px;border:1px dashed var(--line);border-radius:999px;color:var(--primary);font-size:.875rem;font-weight:600}.li.insl .ico{width:16px;height:16px}.rtap{cursor:pointer}
 @media(max-width:599px){.edl .rw{gap:6px}.edl .rw>.ib{width:38px;min-width:38px;flex:none}}
 .psb{margin:0 0 12px;padding:10px 12px 12px;background:var(--card);border:1px solid var(--line);border-radius:22px}.pst0{display:flex;align-items:center;gap:6px;margin-bottom:8px}.pst0 .grow{min-width:0;line-height:1.3}.pst0 small{display:block;font-size:.8125rem;color:var(--muted)}.psl{display:flex;flex-wrap:wrap;gap:8px}.psc{display:inline-flex;align-items:center;gap:6px;flex:none;max-width:100%;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}.psc .ico{width:1.1em;height:1.1em;opacity:.55}.psc[aria-pressed=true] .psn{color:var(--primary)}.psn{display:inline-grid;place-items:center;min-width:1.5em;height:1.5em;border-radius:999px;background:var(--soft);font-size:.8125rem;font-weight:700;color:var(--text)}.psc.hold{position:relative;z-index:9;box-shadow:0 8px 22px rgba(0,0,0,.22);cursor:grabbing}
-@media(max-width:599px){.pbw{gap:4px}.pbw>.ib{width:40px;min-width:40px;height:40px;min-height:40px}.btn.sm.pset{width:44px;min-height:40px}}
+@media(max-width:599px){.pbw{gap:4px}.pbw>.ib{width:40px;min-width:40px;height:40px;min-height:40px}}
 .sg2{display:inline-flex;flex:none}.sg2 .btn{border-radius:0;margin:0}.sg2 .btn:first-child{border-radius:999px 0 0 999px;padding-right:12px}.sg2 .btn:last-child{border-radius:0 999px 999px 0;margin-left:-1px;padding-left:12px}.sg2 .btn:focus-visible{position:relative;z-index:1}
 .rx .rxc{margin-top:8px;padding:8px;border-radius:16px;background:var(--soft)}.rxb .ico:last-child{transition:transform .15s}.rxb[aria-expanded=true] .ico:last-child{transform:rotate(180deg)}
 .rtop{position:relative}.rtop>.btn{position:absolute;right:0;top:-8px;z-index:1}.rtop>.f>span{min-height:32px;display:block}
@@ -577,6 +577,10 @@ html:not(.vz){touch-action:pan-x pan-y}
 .sheet:has(>#mfound){display:flex;flex-direction:column;overflow:hidden;height:min(92dvh,46rem);padding-bottom:0}.sheet:has(>#mfound)>*{flex:none}.sheet:has(>#mfound)>#mfound{flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0 -16px;padding:4px 16px 12px}.sheet:has(>#mfound)>.chips{padding:10px 16px}.sheet:has(>#mfound)>.act.stick{position:static;margin:0;padding:10px 0 calc(14px + env(safe-area-inset-bottom))}@media(min-width:700px){.sheet:has(>#mfound){height:min(88vh,46rem)}}html.kbd .sheet:has(>#mfound){height:calc(var(--vh) - 12px)}
 .mpt{display:inline-flex;align-items:center;gap:6px;min-width:0}.mpt>span{min-width:0;overflow-wrap:anywhere}.mpn{text-align:right;flex:none}.mvg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,46%),1fr));gap:8px}.mvc{display:flex;flex-direction:column;align-items:stretch;gap:6px;position:relative;padding:8px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:inherit;font:inherit;text-align:left;min-width:0}.mvc .sw.mp{width:100%;height:auto;aspect-ratio:4/3;border-radius:12px}.mvc .nm{overflow-wrap:anywhere;line-height:1.35}.mvc[aria-pressed=true]{border-color:var(--primary);box-shadow:inset 0 0 0 1px var(--primary)}.mvc .pill{position:absolute;top:14px;right:14px}
 .amb{margin:0 0 12px;gap:8px}.ama{padding:14px 0;border-bottom:1px solid var(--line);display:grid;gap:8px}.amf{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px 14px;align-items:end}.amf .f{margin:0;min-width:0}.amf .peq input{flex:1;min-width:0;width:80px}.amf .f>span{display:block}
+.helps .hg{border:0;background:none;padding:0;margin:0 0 10px}.helps .hg>summary{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 16px;font-weight:700;background:var(--soft);border-radius:16px}.helps .hg>summary .small{margin-left:auto;font-weight:400}.helps .hg>div{padding:8px 0 2px 10px}.ama>.row>.btn{flex:none}
+.pbt{flex:none;display:flex;margin-bottom:8px;border-radius:99px;background:var(--soft)}.pbw .pbt .ib{width:40px;min-width:40px;height:40px;min-height:40px;margin:0;padding:0;border:0;background:none}.pbw .pbt .ico{width:19px;height:19px}
+.pbw .pbar{padding-right:20px}
+.ltn{display:block;margin-top:4px;color:var(--main);font-weight:700}
 </style>
 </head>
 <body>
@@ -620,8 +624,9 @@ setTimeout(function () { BOOT.show(); }, 8000);
 BOOT.step = '準備畫面';
 
 /* ---------- 1 版本與更新紀錄 ---------- */
-var VERSION = '1.42.0';
+var VERSION = '1.43.0';
 var CHANGELOG = [
+  { v: '1.43.0', d: '2026-12-29', items: ['「也加進材料庫專案」的每件用量可以先空著，晚點再補（材料庫後台要更新到 31）', '補的方法：到「改每件預計用量」填，或做好後填實際用量。空著又沒填時，扣庫存前會提醒一次', '一次加好幾種材料時，可以選哪幾種這次不加', '部位那一排右邊的按鈕只留小圖示，部位名稱有更多位置；選到的部位會整個露出來', '使用教學的分類也可以收起、打開，內容照現在的畫面重新檢查過'] },
   { v: '1.42.0', d: '2026-12-29', items: ['在小屋選了材料庫專案裡沒有的材料，可以按「也加進材料庫專案」，填每件用量、選用在哪個部位。在材料庫建好的專案也可以', '加進去時不會扣庫存，已經做好的件數也不會補扣。加錯了可以按「復原」', '只想自己記的材料，可以選「只留在小屋」', '這個功能要先把材料庫後台更新到 30'] },
   { v: '1.41.0', d: '2026-12-29', items: ['點開一圈的按鈕變少：「改這圈」裡可以打字或點符號，會記住上次用的；「上面」「下面」連在一起；「顏色」按了才展開整圈換顏色和多加一色', '「加做法」變短：從圖解、從圖片、貼上文字，收在「帶入現成的做法」裡', '補漏掉的一圈：點開那一圈，按「上面」或「下面」。新增部位：按部位那一排的「＋」', '「選材料」改成和材料庫一樣：先列出材料，點進去再選顏色、樣式。視窗大小固定，切分類時不會忽大忽小', '修正：「選材料」的分類很多時，電腦沒辦法往右滑。平板和電腦改成全部顯示，手機左右滑，選到的分類一定看得到', '使用教學一併更新'] },
   { v: '1.40.0', d: '2026-12-29', items: ['部位順序更好調：按部位那一排的「⇅」，就在原地展開，直接拖曳換位置，不用再打開視窗。換錯了可以按「復原」', '調整順序的時候先不計時，按「好了」會接著計'] },
@@ -1342,7 +1347,7 @@ function render() {
   try { drawPage(); } catch (e) { pageErr(e); }
   [].forEach.call(document.querySelectorAll('#page .chips'), function (x, i) { x.scrollLeft = sc[i] || 0; });
   cvFit(); zAll(zBind); paintPdf();
-  var pb = $('.pbar'), pc = pb && pb.querySelector('[aria-pressed=true]'); if (pc && (pc.offsetLeft < pb.scrollLeft + 12 || pc.offsetLeft + pc.offsetWidth > pb.scrollLeft + pb.clientWidth - 16)) pb.scrollLeft = pc.offsetLeft - 28;
+  pbFit();
   var here = page === 'work' ? 'works' : page === 'pattern' || page === 'grid' ? 'patterns' : page;
   function nb(k, cls) { return '<button class="' + (cls || '') + '" data-act="go" data-v="' + k + '"' + (k === here ? ' aria-current="page"' : '') + '>' + ic(k) + PAGES[k].n + '</button>'; }
   var fold = S.nav.length > 5, rest = S.nav.slice(4);
@@ -1409,8 +1414,8 @@ var SHEETS = {
     function d(t, h) { return '<details><summary>' + t + '</summary>' + h + '</details>'; }
     function p() { return [].map.call(arguments, function (x) { return '<p>' + x + '</p>'; }).join(''); }
     function l() { return '<ol>' + [].map.call(arguments, function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol>'; }
-    function g(t, a) { return '<h3>' + t + '</h3>' + a.join(''); }
-    return '<div class="helps">' + g('開始使用', [
+    function g(t, a) { return '<details class="hg"><summary>' + t + '<span class="small muted">' + a.length + ' 項</span></summary><div>' + a.join('') + '</div></details>'; }
+    return '<p class="small muted" style="margin:0 0 10px">點分類打開，再點要看的項目。再點一次就收起來。</p><div class="helps">' + g('開始使用', [
       d('把 APP 放到手機主畫面', isIOS ? l('用 Safari 打開 APP 網址。', '按「分享」按鈕。', '選「加入主畫面」，再按「新增」。') : l('用 Chrome 打開 APP 網址。', '按右上角的「⋮」。', '選「加到主畫面」或「安裝應用程式」。')),
       d('更新到新版本', p('有新版本時，下面會出現提示，按「更新」就好。沒按也沒關係，下次打開或切回小屋時會自動換。', '想馬上確認，到「設定」按「檢查更新」。上傳新檔案後，可能要等幾分鐘才看得到。')),
       d('沒有網路時使用', p('有網路時先開啟過一次，之後沒有網路也能打開。「設定」的「儲存狀態」會顯示是否已準備好。')),
@@ -1421,8 +1426,8 @@ var SHEETS = {
       d('換看法：列出來、大圖、看圖解鉤', p('「進度」右上角的小圖示可以切換三種看法。連結圖解後，才會有看著圖解鉤的那一個。', '看圖解時，兩指只會放大圖；旁邊的小圖示可以換「圖解放大」或「上下排」。')),
       d('漏打一圈，補在中間', p('按「進度」右上角的鉛筆，點開旁邊那一圈，再按「上面」或「下面」，就會加好一圈，直接寫做法。加錯了按「不加了」。', '想少按一下：到「設定」的「補漏掉的一圈」選「每一圈中間都有」，編輯時中間就會出現「加一圈」。這個設定只套用在這台裝置。', '後面的圈會自動往後排，完成記號、備註、換色和重複的段落都會跟著。補在已經鉤過的地方，那一圈也算完成，進度不會倒退。')),
       d('編輯、刪除某一圈', p('按「進度」右上角的鉛筆，會變成一圈一列，旁邊有鉛筆和垃圾桶。編輯時不計時，改完按「編輯好了」就回到原本的畫面。', '刪掉一圈後，後面的圈會自動往前補。刪錯可以馬上按「復原」，或到「垃圾桶」找回。')),
-      d('分部位鉤，和換順序', p('頭、身體這些部位各自從第 1 圈開始。按部位那一排右邊的「＋」可以加部位，按「部位設定」可以改名稱、總共幾圈、做幾個和做完後的提醒。每一圈怎麼鉤，按「加做法」寫。', '部位做完後會自動跳到下一個。要不要跳過做好的、或留在原地，可以在「自動計時」裡選。', '要換先後，按部位那一排的「⇅」，那一排會在原地展開，直接拖曳換位置，好了按「好了」。也可以點一下部位，再按左右箭頭。做法、進度和時間都不會變。')),
-      d('同樣的步驟做好幾個（兩隻手、兩隻腳）', p('整個部位都一樣，例如手做 2 個：按「部位設定」，在「同樣的做幾個」填 2。做法只要寫一次，做完第 1 個會自動從第 1 圈開始第 2 個，都做好才跳到下一個部位。', '只有前面幾圈要做好幾個，例如腳的第 1～6 圈做 2 個、再接在一起鉤：按「加做法」選「同樣的步驟做好幾個」，填從第幾圈到第幾圈、做幾個。', '最上面會寫「現在第 1 個」。不小心按過頭，按退回就會回到上一個的最後一圈。', '以前寫成備註的「第 1～6 圈　重複鉤 2 個」，鉤到那裡時會有按鈕，按一下就改成自動的。')),
+      d('分部位鉤，和換順序', p('頭、身體這些部位各自從第 1 圈開始。按部位那一排右邊的「＋」可以加部位，按最右邊的' + ic('settings') + '（部位設定）可以改名稱、總共幾圈、做幾個和做完後的提醒。每一圈怎麼鉤，按「加做法」寫。', '部位做完後會自動跳到下一個。要不要跳過做好的、或留在原地，可以在「自動計時」裡選。', '要換先後，按部位那一排的「⇅」，那一排會在原地展開，直接拖曳換位置，好了按「好了」。也可以點一下部位，再按左右箭頭。做法、進度和時間都不會變。')),
+      d('同樣的步驟做好幾個（兩隻手、兩隻腳）', p('整個部位都一樣，例如手做 2 個：按部位那一排最右邊的' + ic('settings') + '（部位設定），在「同樣的做幾個」填 2。做法只要寫一次，做完第 1 個會自動從第 1 圈開始第 2 個，都做好才跳到下一個部位。', '只有前面幾圈要做好幾個，例如腳的第 1～6 圈做 2 個、再接在一起鉤：按「加做法」選「同樣的步驟做好幾個」，填從第幾圈到第幾圈、做幾個。', '最上面會寫一共做幾個、現在做到第幾個。不小心按過頭，按退回就會回到上一個的最後一圈。', '以前寫成備註的「第 1～6 圈　重複鉤 2 個」，鉤到那裡時會有按鈕，按一下就改成自動的。')),
       d('標換色', p('在作品按「換色」，先加顏色，再點顏色、點要用的那幾圈，格子就會變成那個顏色，再點一次就拿掉。連續好幾圈同一色，按住一格不放、再滑過去，就會一次標好；用電腦直接按著拖過去。滑錯了按「復原」。標的方法有三種，按上面的分頁換：「點格子」、「輪流換」（照順序點顏色，每圈輪流）、「填範圍」（很多圈同一色）。每一塊按標題可以收起來。', '同一圈裡要換色，就編輯那一圈，把游標放在要換的地方點顏色。那一塊按標題可以收起來。', '同一種線只會有一個代號，用到它的部位會寫在同一格。以前重複加的，按「合成一個」就會合起來，標過的圈不會不見。', '鉤到要換的地方會提醒。')),
       d('多加顏色（縫、繡、同一行好幾色）', p('不是照圈數換的顏色，用「多加顏色」。按「看全部」點開那一圈，按「顏色」再選「這圈多加一色」；編輯那一圈的畫面、文字說明的部位、備註、步驟按「多加顏色」；整個部位都會用到的，在「換色」最下面加。', '可以一次點好幾個顏色，再選縫、繡、同一行裡交替，或自己寫，不選也可以。圈數、針數和進度都不會變。', '有加的那一圈旁邊會有＋和方形的色點，圓形的是換色。')),
       d('眼睛、耳朵的位置和縫合', p('在作品的「組裝與位置」按「選圖放標記」，在圖上點一下就能放標記。可以選鉤到第幾圈時裝，或全部鉤完再裝，時間到了會提醒。')),
@@ -1438,7 +1443,8 @@ var SHEETS = {
       d('讓螢幕保持亮著', p('在作品的「製作時間」或「設定」選「螢幕保持亮著」，可以決定多久沒碰才變暗，不用改手機的設定。')),
       d('看統計', p('在首頁「作品數字」旁邊按「看統計」。上面可以換時間範圍，按圖上的直條會寫出那個月的內容。', '按每一塊的標題可以收起或打開。按右上角的鎖頭，可以拖曳換順序，排好再按「排好了，鎖定」。要加入或移除哪幾塊，按鉛筆。', '想放到下面的選單，到「設定」的「導覽列」加入「統計」。'))
     ]) + g('圖解和針法', [
-      d('符號鍵盤的小技巧', p('加針、減針：「常用」裡直接有 V、A、TV、TA、FV、FA、EV、EA，點一下就好；也可以先點針法再點 V 或 A。T 再點 V 就是 TV（中長針加針），F 再點 A 就是 FA（長針減針），長長針 E 也一樣；想分開寫，中間先點「，」。短針加針、減針直接點 V、A。')+p('「加文字」可以把「連結手」這類說明放進做法中間，不算針數；「這圈備註」會顯示在做法下面。按住退格鍵會一直刪，「全部清除」清掉整圈，按錯可以復原。', '連點兩次 X 會變成 2X。先按 6 再按 X 是 6X。按右括號後再按 6，會變成 *6。針數和上一圈對不起來時會提醒你。', '到「針法」新增自己的針法並填符號，就會出現在鍵盤上。')),
+      d('符號鍵盤的小技巧', p('加針、減針：「常用」裡直接有 V、A、TV、TA、FV、FA、EV、EA，點一下就好；也可以先點針法再點 V 或 A。T 再點 V 就是 TV（中長針加針），F 再點 A 就是 FA（長針減針），長長針 E 也一樣；想分開寫，中間先點「，」。短針加針、減針直接點 V、A。')+p('「加文字」可以把「連結手」這類說明放進做法中間，不算針數；按「這圈備註」寫的字會顯示在做法下面。按住退格鍵會一直刪，「全部清除」清掉整圈，按錯可以復原。', '連點兩次 X 會變成 2X。先按 6 再按 X 是 6X。按右括號後再按 6，會變成 *6。針數和上一圈對不起來時會提醒你。', '到「針法」新增自己的針法並填符號，就會出現在鍵盤上。')),
+      d('看圖案、縮寫還是中文名稱', p('到「設定」的「符號顯示方式」，鍵盤的按鍵和每一圈的做法可以分開選，也可以好幾種一起顯示。')),
       d('自己編輯鍵盤的「常用」', p('在符號鍵盤的「常用」最後面按「編輯常用」，或在「針法」頁按「編輯鍵盤的常用」。可以加入任何針法、拖曳換順序，按 × 拿掉。拿掉只是不放在常用，針法還在。', '想換回原本的，按「恢復預設」。三台裝置會一起換。')),
       d('新增加針、減針的符號', p('按「新增符號」後，先選是哪一種針法，再選加針或減針、幾針，名稱、符號和針數會自動填好，也可以自己改。已經有的會告訴你，直接放進常用就好。')),
       d('自己畫針法的圖案', p('編輯針法時選「自己畫圖案」。上面可以選筆的粗細，「細調」可以調得更細。打開「粗細跟著筆觸變」時，畫慢會粗、畫快會細。')),
@@ -1447,11 +1453,11 @@ var SHEETS = {
       d('照格子色圖換線鉤', l('在作品的「圖解」或圖解頁按「加格子色圖」，選像素圖、照片，或自己畫。', '線沒有對齊時，拖四個角或改格數，再按「做成格子圖」。', '選短針來回、一圈一圈、對角線或豆豆針。', '照著畫面鉤，鉤完一段按「這段好了」。') + p('按「改圖、裁切、換顏色」可以一格一格改，也能選材料庫的線，在毛線照片上點一下就會吸那裡的顏色。按「自動配材料庫的線」會幫每個顏色找最接近的線。圖片只在這台裝置上處理。', '按「估要用多少線」，先試鉤一小塊，填鉤了多少、用掉多少，就會估出每種顏色大約要用幾公克或幾公分。'))
     ]) + g('和材料庫一起用', [
       d('第一次連結', p('到「設定」的「連結材料庫」，照畫面說明做一次就好。連好後，到「設定」的「Google 登入」按「連結 Google 帳號」（按過的話按「重新連結」），之後其他裝置用 Google 登入就會自動連好。', '材料庫網址會自動帶入，不用自己填。')),
-      d('用材料庫已經有的專案', l('新增作品時選「從材料庫專案建立」，或在作品的「材料」按「選材料庫的專案」。', '選專案和配色，再選這次要做幾件。材料和用量會一起帶進來。', '完成時按「確認用量並扣庫存」，材料庫就會直接扣，不用再去按同意。') + p('扣錯可以按「退回庫存」。已經扣過的不會再扣一次；在材料庫扣好的件數，小屋也會顯示。')),
+      d('用材料庫已經有的專案', l('新增作品時選「從材料庫專案建立」，或在作品的「材料」按「選材料庫的專案」。', '選專案和配色，再選這次要做幾件。材料和用量會一起帶進來。', '做好後按「確認用量並扣庫存」，選這次做好幾件，再填到目前為止一共用了多少，按「扣庫存」，材料庫就會直接扣，不用再去按同意。') + p('扣錯可以按「退回庫存」。已經扣過的不會再扣一次；在材料庫扣好的件數，小屋也會顯示。')),
       d('新增作品時，也在材料庫建專案', p('新增作品的畫面已經先選好「一起建」，材料庫會有同名的專案，並自動連起來。不要的話改選「不用」。已經有的作品，在「材料」按「在材料庫建專案」。', '建專案不會扣庫存，做好並確認用量後才會扣。')),
-      d('專案裡沒有的材料，也加進專案', l('在作品按「選材料」選好，「材料」裡會出現「也加進材料庫專案」。', '填每 1 件用多少，再選用在哪個部位（例如頭、身體），也可以寫新的部位。', '按「加進專案」，材料庫的專案就會多這個材料。') + p('這時不會扣庫存。已經做好的件數不會補扣，從下一件開始算。只想自己記的話，按「只留在小屋」。', '要材料庫後台 30 以上。在材料庫建好的專案也可以加。')),
+      d('專案裡沒有的材料，也加進專案', l('在作品按「選材料」選好，「材料」裡會出現「也加進材料庫專案」。', '填每 1 件用多少，再選用在哪個部位（例如頭、身體），也可以寫新的部位。還不確定用多少，可以先空著。', '按「加進專案」，材料庫的專案就會多這個材料。') + p('這時不會扣庫存。已經做好的件數不會補扣，從下一件開始算。只想自己記的話，按「只留在小屋」。', '先空著的話，之後有兩種補法：到「改每件預計用量」填；或做好後按「確認用量並扣庫存」，填到目前為止實際用了多少。兩種都沒填就不會扣，扣之前會提醒一次。', '加材料要後台 30 以上，用量先空著要後台 31。在材料庫建好的專案也可以加。')),
       d('改每件要用多少', p('在「材料」按「改每件預計用量」，會連材料庫的專案一起改，已經扣過的庫存不變。可以用公克、公分或公尺填。')),
-      d('不連專案，只記用量', p('在作品按「選材料」，先點材料，再選顏色或樣式（可以選好幾種），按「完成」。再填預計和實際用量，這時不會扣庫存。完成時按「確認用量並送出」，再到材料庫的「小屋請求」按「同意」才會扣。')),
+      d('不連專案，只記用量', p('在作品按「選材料」，先點材料，再選顏色或樣式（可以選好幾種），按「完成」。再填預計和實際用量，這時不會扣庫存。完成時按「確認用量並送出」，再打開材料庫，在首頁點「小屋有幾筆用量等你同意」，按「同意」才會扣。')),
       d('作品照片和刪除', p('作品照片會和材料庫的專案互相同步，圖解不會。', '在材料庫刪專案時，會問要不要連小屋的作品一起刪。選一起刪的作品會移到垃圾桶，可以復原。'))
     ]) + g('外觀和資料', [
       d('換顏色和字體', p('到「設定」的「主題與字體」。按「匯入字型檔」可以用自己的字體，只套用在這台裝置。按「自訂配色卡」可以調出自己的顏色。')),
@@ -2727,9 +2733,14 @@ function cInfo0(c) {
   return mb + '<div class="nm">接著鉤第 ' + n + ' ' + u + (g ? '<span class="muted">（共 ' + g + ' ' + u + '）</span>' : '') + '</div>' + recBody(r, (pv || {}).text);
 }
 /* 部位的畫面 */
+function pbFit() {   // 選到的部位捲到整個看得到
+  var pb = $('.pbar'), c = pb && pb.querySelector('[aria-pressed=true]'); if (!c) return; var l = c.offsetLeft, r = l + c.offsetWidth, v = pb.clientWidth;
+  if (l < pb.scrollLeft + 12 || r > pb.scrollLeft + v - 18) pb.scrollLeft = Math.min(l - 14, Math.max(l - 40, r - v + 20));
+}
+function pbDraw(w) { var o = $('.pbw,.psb'), b = $('.pbar'), x = b ? b.scrollLeft : 0; if (!o) return; o.outerHTML = partBar(w); b = $('.pbar'); if (b) { b.scrollLeft = x; pbFit(); } }
 function partBar(w) {
   var l = partsOf(w), p = pid(w); if (!l.length) return ''; if (ui.pso === w.id && l.length > 1) return psBar(w);
-  return '<div class="pbw"><div class="chips pbar">' + l.map(function (x) { var t = partState(w, x); return '<button class="chip" data-act="partGo" data-v="' + esc(x.id) + '" aria-pressed="' + (x.id === p) + '"' + (x.id === p ? ' title="再點一次可以改名稱"' : '') + '>' + (x.text ? ic('note') : '') + esc(x.name) + (t ? ' <span class="small">' + t + '</span>' : '') + '</button>'; }).join('') + '</div><button class="ib" data-act="partNew" aria-label="新增部位">' + ic('plus') + '</button>' + (l.length > 1 ? '<button class="ib poi" data-act="psOn" data-v="1" aria-label="調整鉤織順序" title="調整鉤織順序">' + ic('swapv') + '</button>' : '') + '<button class="btn sm pset" data-act="partEdit" aria-label="「' + esc((partNow(w) || {}).name) + '」的部位設定">' + ic('settings') + '部位設定</button>' + (page === 'work' && rview(w) !== 'big' ? pjNote(w) : '') + '</div>';
+  return '<div class="pbw"><div class="chips pbar">' + l.map(function (x) { var t = partState(w, x); return '<button class="chip" data-act="partGo" data-v="' + esc(x.id) + '" aria-pressed="' + (x.id === p) + '"' + (x.id === p ? ' title="再點一次可以改名稱"' : '') + '>' + (x.text ? ic('note') : '') + esc(x.name) + (t ? ' <span class="small">' + t + '</span>' : '') + '</button>'; }).join('') + '</div><span class="pbt"><button class="ib" data-act="partNew" aria-label="新增部位" title="新增部位">' + ic('plus') + '</button>' + (l.length > 1 ? '<button class="ib poi" data-act="psOn" data-v="1" aria-label="調整鉤織順序" title="調整鉤織順序">' + ic('swapv') + '</button>' : '') + '<button class="ib" data-act="partEdit" aria-label="「' + esc((partNow(w) || {}).name) + '」的部位設定" title="部位設定">' + ic('settings') + '</button></span>' + (page === 'work' && rview(w) !== 'big' ? pjNote(w) : '') + '</div>';
 }
 function nextBtn(w) { var n = partNext(w); if (n) n = partFol(w); return n ? '<button class="btn pri" data-act="partGo" data-go="1" data-v="' + esc(n.id) + '">接著做：' + esc(n.name) + ic('next') + '</button>' + pauseNote(w) : pauseNote(w); }
 /* 做到部位最後一圈後：顯示補充說明和下一個部位 */
@@ -3168,8 +3179,8 @@ function paint(id, dir) {   // 只更新數字，連續點擊時按鈕不會重�
   if (!a || !$('#cv')) return; if (bigView(a) !== !!$('#big')) { render(); return; } if ($('#cv.txv')) return; var v = $('#cv'), x = String(a.value);
   if (v.textContent !== x) { var ow = faceOf(S.counter.style), of1 = ow && $('.count .face .ownf'); if (of1 && +of1.dataset.fr !== frameAt(ow, a)) of1.outerHTML = face(); if ((BLOOMS[S.counter.style] || {}).grows && $('.count .face>svg')) $('.count .face>svg').outerHTML = face(); v.textContent = x; v.className = digits(a.value); void v.offsetWidth; v.classList.add(dir < 0 ? 'dn' : 'up'); }
   if ($('#big') && $('#blist')) {
-    var foc = document.activeElement && document.activeElement.id === 'bdone'; $('#bigw').innerHTML = cNotes(a, bigCard(ofC(a), 'doneRow')); $('#big').classList.add(dir < 0 ? 'pv' : 'nx'); if (foc) $('#bdone').focus({ preventScroll: true }); $('#blist').innerHTML = bigList(a); if ($('.pbw,.psb')) $('.pbw,.psb').outerHTML = partBar(linked(a));
-  } else { $('#cinfo').innerHTML = cInfo(a); if ($('.pbw,.psb')) $('.pbw,.psb').outerHTML = partBar(linked(a)); } $('#cundo').disabled = !(a.undo || []).length && !pjNow(linked(a)) && !(linked(a) && lapNew(linked(a)));
+    var foc = document.activeElement && document.activeElement.id === 'bdone'; $('#bigw').innerHTML = cNotes(a, bigCard(ofC(a), 'doneRow')); $('#big').classList.add(dir < 0 ? 'pv' : 'nx'); if (foc) $('#bdone').focus({ preventScroll: true }); $('#blist').innerHTML = bigList(a); pbDraw(linked(a));
+  } else { $('#cinfo').innerHTML = cInfo(a); pbDraw(linked(a)); } $('#cundo').disabled = !(a.undo || []).length && !pjNow(linked(a)) && !(linked(a) && lapNew(linked(a)));
 }
 function onoff(k, name, sub) { return '<button class="li" data-act="cswitch" data-v="' + k + '" role="switch" aria-checked="' + S.counter[k] + '"><span class="grow"><span class="nm">' + name + '</span>' + (sub ? '<br><span class="small muted">' + sub + '</span>' : '') + '</span><i class="sws"></i></button>'; }
 var CGROUPS = { g: ['花草', ['nature', 'vine', 'sprig', 'straw']], y: ['毛線', ['cute', 'balls', 'wind', 'hat', 'basket', 'rope']], o: ['其他', ['cloud', 'rainbow', 'donut', 'mug', 'cottage', 'simple']], u: ['我的', []] };
@@ -6875,6 +6886,7 @@ Object.assign(ACT, {
    小屋建的、材料庫建的專案都可以，要材料庫後台 30（LIB.add）。只改專案的預計用量，不扣庫存；已經做好的件數不會補扣。
    和建專案共用 LIB.mq 排隊：am＝1，{ id, p, gs, lines, keep 原本的預計用量 }；離線時先留著，同一筆重送只會加一次。
    材料的 hs＝1：使用者選了「只留在小屋」，不再提醒。 */
+function amLate() { return !!(LIB && LIB.add > 1); }   // 每件用量可以先空著
 function amCan(w) {   // 可以加：回傳專案
   var a = LIB && LIB.add && !framed && libOf(w), p = a && projOf(a); if (!p || !p.groups || /^已/.test(p.status)) return null;
   return p.groups.some(function (g) { return g.parts && (!(a.gs || []).length || a.gs.some(function (x) { return x.g === g.id; })) && g.qty > g.made; }) ? p : null;
@@ -6900,13 +6912,13 @@ SHEETS.amAdd = ['加進材料庫專案', function () {
     draft.ids.map(function (id) {
       var v = V[id], m = v && lvs().m[v.mid], us = v ? vUnits(v) : [], t = draft.f['t|' + id], n = esc(m ? m.name + (vLabel(v) ? ' ' + vLabel(v) : '') : ''); if (!m) return '';
       if (t && t !== '+' && !ps.some(function (x) { return x.id + '|' + x.o === t; })) t = draft.f['t|' + id] = '';
-      return '<div class="ama"><div class="row">' + matPic(v.photo || m.photo) + '<span class="grow"><span class="nm">' + esc(m.name) + '</span><br><span class="small muted">' + esc(vLabel(v)) + '</span></span></div>' +
-        '<div class="amf"><div class="f"><span>每 1 件用多少</span><div class="peq"><input type="number" min="0" step="any" inputmode="decimal" data-f="q|' + esc(id) + '" value="' + esc(draft.f['q|' + id]) + '" aria-label="' + n + '每件用量">' +
+      return '<div class="ama"><div class="row">' + matPic(v.photo || m.photo) + '<span class="grow"><span class="nm">' + esc(m.name) + '</span><br><span class="small muted">' + esc(vLabel(v)) + '</span></span>' + (draft.ids.length > 1 ? '<button class="btn sm" data-act="amSkip" data-v="' + esc(id) + '" aria-pressed="' + !draft.f['x|' + id] + '">' + (draft.f['x|' + id] ? '這次不加' : ic('check') + '要加') + '</button>' : '') + '</div>' +
+        (draft.f['x|' + id] ? '</div>' : '<div class="amf"><div class="f"><span>每 1 件用多少</span><div class="peq"><input type="number" min="0" step="any" inputmode="decimal" data-f="q|' + esc(id) + '" value="' + esc(draft.f['q|' + id]) + '" placeholder="' + (amLate() ? '晚點填' : '') + '" aria-label="' + n + '每件用量">' +
         (us.length > 1 ? '<select data-amu="' + esc(id) + '" aria-label="' + n + '的單位">' + us.map(function (u) { return '<option' + (u.n === draft.f['u|' + id] ? ' selected' : '') + '>' + esc(u.n) + '</option>'; }).join('') + '</select>' : '<span>' + esc(us[0].n) + '</span>') + '</div></div>' +
         '<label class="f"><span>用在哪個部位</span><select data-amt="' + esc(id) + '"><option value="">不分部位</option>' + ps.map(function (x) { var k = x.id + '|' + x.o; return '<option value="' + esc(k) + '"' + (t === k ? ' selected' : '') + '>' + esc(x.name) + '</option>'; }).join('') + '<option value="+"' + (t === '+' ? ' selected' : '') + '>新的部位…</option></select></label>' +
         (t === '+' ? '<label class="f"><span>新部位的名稱</span><input type="text" maxlength="30" data-f="nt|' + esc(id) + '" value="' + esc(draft.f['nt|' + id] || '') + '" placeholder="例如：填充"></label>' : '') + '</div>' +
-        (draft.say[id] ? '<p class="small muted" style="margin:0">' + esc(draft.say[id]) + '</p>' : '') + '</div>';
-    }).join('') + (draft.ids.length > 1 ? '<p class="small muted">用量空著的這次先不加。</p>' : '') +
+        (draft.say[id] ? '<p class="small muted" style="margin:0">' + esc(draft.say[id]) + '</p>' : '') + '</div>');
+    }).join('') + '<p class="small muted">' + (amLate() ? '還不確定用多少可以先空著，之後到「改每件預計用量」補，或做好時填實際用量。' : '想先空著、晚點再填用量，請把材料庫後台更新到 31。') + '</p>' +
     '<div class="act stick"><button class="btn" data-act="amStay">只留在小屋</button><button class="btn pri" data-act="amOk">加進專案</button></div>';
 }];
 SAVERS.amAdd = 'amOk'; SHN.amAdd = '加進材料庫專案';
@@ -6947,18 +6959,19 @@ Object.assign(ACT, {
     if (back) { ids = back.ids || ids; Object.assign(f, back.f || {}); say = {}; }
     form(f, ''); draft.w = w.id; draft.ids = ids.filter(function (id) { return lvs().v[id]; }); draft.say = say; draft.o = {}; openSheet('amAdd');
   },
+  amSkip: function (el) { var k = 'x|' + el.dataset.v; draft.f[k] = draft.f[k] ? '' : 1; draft.dirty = true; drawSheet(); },
   amStay: function () { var w = work(draft.w), ms = clone(w.mats || {}); draft.ids.forEach(function (id) { if (ms[id]) ms[id].hs = 1; }); if (mkQ(w) && mkQ(w).am) { delete LIB.mq[w.id]; libSave(); } dropDraft(); closeSheet(); saveRec('works', { id: w.id, mats: ms }); render(); toast('只留在小屋。之後想加，點那個材料就可以'); },
   amOk: function () {
     var w = work(draft.w), p = amCan(w), l = [], bad = '', keep = {}, f = draft.f, ids = draft.ids, gs; if (!p) { toast('這個專案現在不能加材料'); return; } gs = amGs(w, p);
     ids.forEach(function (id) {
-      var s = String(f['q|' + id]).trim(), n = Number(s), v = lvs().v[id], us, u, x, t = f['t|' + id], nt = String(f['nt|' + id] || '').trim(); if (s === '' || bad) return; if (!(n > 0)) { bad = '用量要填大於 0 的數字'; return; }
+      var s = String(f['q|' + id]).trim(), n = Number(s), v = lvs().v[id], us, u, x, t = f['t|' + id], nt = String(f['nt|' + id] || '').trim(); if (bad || f['x|' + id]) return; if (s === '' ? !amLate() : !(n > 0)) { bad = s === '' ? '請填每 1 件用多少' : '用量要填大於 0 的數字'; return; }
       if (t === '+' && !nt) { bad = '請填新部位的名稱'; return; }
-      us = vUnits(v); u = us.find(function (y) { return y.n === f['u|' + id]; }) || us[0]; x = { vid: id, s: r6(n / u.k), q: n, unit: u.n };
-      if (u.my) { u = lenRef(us, u.n) || us[0]; x.q = amt(x.s, u.k, 1); x.unit = u.n; x.s = r6(x.q / u.k); }   // 自己填的公尺換算，材料庫不認得：改用原本的單位送
+      us = vUnits(v); u = us.find(function (y) { return y.n === f['u|' + id]; }) || us[0]; x = s === '' ? { vid: id, s: '', q: '', unit: u.n } : { vid: id, s: r6(n / u.k), q: n, unit: u.n };
+      if (u.my) { u = lenRef(us, u.n) || us[0]; x.unit = u.n; if (s !== '') { x.q = amt(x.s, u.k, 1); x.s = r6(x.q / u.k); } }   // 自己填的公尺換算，材料庫不認得：改用原本的單位送
       if (t === '+') x.nt = nt; else if (t) { x.pt = t.split('|')[0]; x.o = t.split('|')[1]; }
       l.push(x); keep[id] = { plan: w.mats[id] ? w.mats[id].plan : '', u: w.mats[id] ? w.mats[id].u : vDef(v) };
     });
-    if (bad) { toast(bad); return; } if (!l.length) { toast('請填每 1 件用多少'); return; } if (mkQ(w) && !mkQ(w).err) { toast('正在處理專案，好了再加'); return; }
+    if (bad) { toast(bad); return; } if (!l.length) { toast('請至少選一種要加的材料'); return; } if (mkQ(w) && !mkQ(w).err) { toast('正在處理專案，好了再加'); return; }
     dropDraft(); closeSheet(); toast(navigator.onLine ? '正在加進材料庫的專案' : '已記下，連上網路後會自動加');
     return amPut(w, { p: p.id, gs: gs.map(function (g) { return g.id; }), lines: l, keep: keep, ids: ids, f: f });
   }
@@ -8118,7 +8131,7 @@ function perBase(p, i, L) {
 function perPlan(p) {   // 要送出的修改。共用的先送，其他配色再照改過後的數字核對
   var out = [], bad = null;
   (p.groups || []).forEach(function (g, i) { var es = [], sh = false; perLines(p, i).forEach(function (L) {
-    var k = g.id + '|' + L.l; if (draft.f[k] === undefined || L.no) return; var n = perNum(draft.f[k]), was = perBase(p, i, L); if (n !== n) { bad = bad || { i: i, l: L }; return; } if (n === was) return;
+    var k = g.id + '|' + L.l; if (draft.f[k] === undefined || L.no) return; var n = perNum(draft.f[k]), was = perBase(p, i, L); if (!was && String(draft.f[k]).trim() === '') return; if (n !== n) { bad = bad || { i: i, l: L }; return; } if (n === was) return;
     if ((L.also || []).length) sh = true; es.push({ l: L.l, was: { q: was, unit: L.unit, vid: L.vid }, q: n, also: (L.also || []).map(function (x) { return x.id; }), v: L, own: was !== L.q });
   }); if (es.length) out.push({ g: g, i: i, sh: sh, es: es }); });
   out.sort(function (a, b) { return a.sh === b.sh ? a.i - b.i : a.sh ? -1 : 1; }); return { l: out, bad: bad };
@@ -8127,7 +8140,10 @@ function perFollow(p, L) {   // 真的會跟著變的配色：這次自己也改
   return (L.also || []).filter(function (x) { var k = x.id + '|' + L.l, n = perNum(draft.f[k]); return !(draft.f[k] !== undefined && n === n); }).map(function (x) { return x.name; });
 }
 function lineName(L) { var v = lvs().v[L.vid], m = v && lvs().m[v.mid]; return m ? m.name + (vLabel(v) ? ' ' + vLabel(v) : '') : L.label || '材料'; }
-function perHint(v, b, L, al) { var n = perNum(v); return n !== n ? '要填大於 0 的數字' : (n !== b ? '原本 ' + b + ' ' + L.unit : '') + (al.length ? (n !== b ? '，' : '') + '一起改：' + al.join('、') : ''); }
+function perHint(v, b, L, al) { var n = perNum(v); return n !== n ? b || String(v).trim() !== '' ? '要填大於 0 的數字' : perUsed(L) : (n !== b ? b ? '原本 ' + b + ' ' + L.unit : '原本沒填' : '') + (al.length ? (n !== b ? '，' : '') + '一起改：' + al.join('、') : ''); }
+function perUsed(L) {   // 還沒填每件用量時，把實際用過的給使用者參考
+  var w = draft && work(draft.w), m = w && (w.mats || {})[L.vid], a = libOf(w), n = a ? (a.gs || []).reduce(function (s, x) { return s + ownOf(w, x.g); }, 0) : 0; return m && Number(m.used) > 0 ? '到目前' + (n ? '做好 ' + n + ' 件，' : '') + '實際用了 ' + short(m.used) + ' ' + m.u.n : '';
+}
 function perTab(n) { return n || '沒有命名的配色'; }
 /* 最近一次改的用量：材料庫收到了沒，現在是不是還是那個數字 */
 function perSeen(p) {
@@ -8135,7 +8151,7 @@ function perSeen(p) {
   function tm(t) { var x = new Date(t); return (x.getMonth() + 1) + '/' + x.getDate() + ' ' + String(x.getHours()).padStart(2, '0') + ':' + String(x.getMinutes()).padStart(2, '0'); }
   if (d) return '<div class="note row wrap" role="status" style="margin:0 0 12px"><span class="grow small"><b>已復原每件用量</b>（' + tm(d.at) + '）<br>材料庫改回原本的數字了。</span>' + ok + '</div>';
   if (!u) return '';
-  u.ck.forEach(function (c) { var g = grpOf(p, c.g), L = g && (g.lines || []).find(function (x) { return x.l === c.l; }); if (L && L.q !== c.q) bad.push((L.label ? L.label + '・' : '') + lineName(L) + ' 現在是每件 ' + L.q + ' ' + L.unit + '，不是你改的 ' + c.q + ' ' + L.unit); });
+  u.ck.forEach(function (c) { var g = grpOf(p, c.g), L = g && (g.lines || []).find(function (x) { return x.l === c.l; }); if (L && L.q !== c.q) bad.push((L.label ? L.label + '・' : '') + lineName(L) + ' 現在' + (L.q ? '是每件 ' + L.q + ' ' + L.unit : '沒有填用量') + '，不是你改的 ' + c.q + ' ' + L.unit); });
   if (bad.length) return '<div class="note warn row wrap" role="alert" style="margin:0 0 12px"><span class="grow small"><b>材料庫的用量後來又變了</b><br>' + bad.map(esc).join('<br>') + '<br>可能是在材料庫按了復原，或在別的地方改過。</span>' + ok + '</div>';
   return '<div class="note row wrap" role="status" style="margin:0 0 12px"><span class="grow small"><b>材料庫已經改好</b>（' + tm(u.at) + '）<br>' + u.view.map(perSay).join('<br>') + '</span>' + ok + '</div>';
 }
@@ -8150,7 +8166,7 @@ Object.assign(SHEETS, {
     var p = projOf({ p: draft.p }), i = draft.t, g = p && (p.groups || [])[i]; if (!g) return '<p>材料庫找不到這個專案。</p>';
     var ls = perLines(p, i), shared = ls.some(function (L) { return (L.also || []).length; }), mine = (libOf(work(draft.w)) || {}).gs || [], last = null, u = LIB.eu && LIB.eu.p === p.id && LIB.eu;
     function rows(pack) { last = null; return ls.filter(function (L) { return !!L.pack === pack; }).map(function (L) {
-      var k = g.id + '|' + L.l, b = perBase(p, i, L), v = draft.f[k] === undefined ? b : draft.f[k], h = L.label !== last && L.label ? '<h3>' + esc(L.label) + '</h3>' : ''; last = L.label;
+      var k = g.id + '|' + L.l, b = perBase(p, i, L), v = draft.f[k] === undefined ? b || '' : draft.f[k], h = L.label !== last && L.label ? '<h3>' + esc(L.label) + '</h3>' : ''; last = L.label;
       var V = lvs().v[L.vid], al = perFollow(p, L);
       return h + '<div class="pel">' + matPic(V && (V.photo || (lvs().m[V.mid] || {}).photo)) + '<div class="grow"><span class="nm">' + esc(lineName(L)) + '</span>' + (L.no ? '<br><span class="small hint">' + esc(L.no) + '</span>' : '<br><span class="small muted" data-pw="' + esc(k) + '">' + esc(perNote(k, v, b, L, al)) + '</span>' + (L.pack ? '' : lenBtn(L.vid).replace('<button class="btn sm', '<br><button class="btn sm lenb').replace('<button class="tlink', '<br><button class="tlink').replace(' data-act', ' data-k="' + esc(k) + '" data-act'))) + '</div>' + perField(k, L, v) + '</div>';
     }).join(''); }
@@ -8163,7 +8179,7 @@ Object.assign(SHEETS, {
   }],
   perSure: ['確定要這樣改嗎？', function () {
     var p = projOf({ p: draft.p }), pl = perPlan(p).l;
-    return '<p class="note"><b>還沒有儲存。</b>按下面的「確定修改」才會送到材料庫。</p><p>材料庫專案「<b>' + esc(p.name) + '</b>」的每件用量會改成：</p>' + pl.map(function (x) { return '<h3>' + esc(perTab(x.g.name)) + '</h3><div class="list">' + x.es.map(function (e) { var al = perFollow(p, e.v); return '<div class="li"><div class="grow"><span class="nm">' + esc((e.v.label ? e.v.label + '・' : '') + lineName(e.v)) + '</span><br>' + (e.q === e.v.q ? '維持每件 <b>' + e.q + '</b> ' + esc(e.v.unit) + '，不跟著共用的改' : '每件 ' + e.v.q + ' → <b>' + e.q + '</b> ' + esc(e.v.unit)) + (perLen(x.g.id + '|' + e.l, e.v, e.q) ? '（' + esc(perLen(x.g.id + '|' + e.l, e.v, e.q)) + '）' : '') + (al.length ? '<br><span class="small hint">也會一起改：' + esc(al.join('、')) + '</span>' : '') + '</div></div>'; }).join('') + '</div>'; }).join('') +
+    return '<p class="note"><b>還沒有儲存。</b>按下面的「確定修改」才會送到材料庫。</p><p>材料庫專案「<b>' + esc(p.name) + '</b>」的每件用量會改成：</p>' + pl.map(function (x) { return '<h3>' + esc(perTab(x.g.name)) + '</h3><div class="list">' + x.es.map(function (e) { var al = perFollow(p, e.v); return '<div class="li"><div class="grow"><span class="nm">' + esc((e.v.label ? e.v.label + '・' : '') + lineName(e.v)) + '</span><br>' + (e.q === e.v.q ? '維持每件 <b>' + e.q + '</b> ' + esc(e.v.unit) + '，不跟著共用的改' : '每件 ' + (e.v.q || '沒填') + ' → <b>' + e.q + '</b> ' + esc(e.v.unit)) + (perLen(x.g.id + '|' + e.l, e.v, e.q) ? '（' + esc(perLen(x.g.id + '|' + e.l, e.v, e.q)) + '）' : '') + (al.length ? '<br><span class="small hint">也會一起改：' + esc(al.join('、')) + '</span>' : '') + '</div></div>'; }).join('') + '</div>'; }).join('') +
       '<p class="note">已經扣過的庫存、做好的件數都不會變，之後做的才用新的用量。</p><div class="act stick"><button class="btn" data-act="perBackTo">回去改</button><button class="btn pri" data-act="perSave">確定修改</button></div>';
   }]
 });
@@ -8238,7 +8254,7 @@ Object.assign(ACT, {
     ACT.lenBack(); toast('好了，可以用公分、公尺填了');
   }
 });
-function perSay(x) { return esc(x.g + '：' + x.n + (x.from === x.to ? ' 維持每件 ' : ' 每件 ' + x.from + ' → ') + x.to + ' ' + x.unit + (x.len ? '（' + x.len + '）' : '')); }
+function perSay(x) { return esc(x.g + '：' + x.n + (x.from === x.to ? ' 維持每件 ' : ' 每件 ' + (x.from || '沒填') + ' → ') + (x.to || '沒填') + ' ' + x.unit + (x.len ? '（' + x.len + '）' : '')); }
 function perPush(l) { LIB.eq = (LIB.eq || []).concat(l); render(); return libSave().then(libPush).then(function () { if ((LIB && LIB.eq || []).length) toast('已記下，連上材料庫後會自動送出'); }); }
 /* 送一筆。同一個編號重送不會改兩次；被拒絕的不再重送，同一批後面的也不送 */
 function perSend(me, x) {
@@ -8476,7 +8492,8 @@ function cntInit(w, o) { o = o || {};   // 決定預設件數和每種材料的�
   var ng = gs.map(function (x) { return { g: x.g, n: c[x.g] - ((B && B[x.g]) || 0) }; }), P = p && p.groups;
   matsOf(w).forEach(function (m) {
     var u = m.used === undefined ? '' : m.used, ad = (P && perIn(p, ng, m.id, m.u)) || 0, pl = m.plan === undefined ? '' : m.plan;
-    if (!P || m.pj !== 1) f[m.id] = u === '' ? pl : u;
+    if (P && m.pj === 1 && !ad && u === '') f[m.id] = '';
+    else if (!P || m.pj !== 1) f[m.id] = u === '' ? pl : u;
     else if (!B) f[m.id] = u === '' ? ad : u;
     else f[m.id] = Math.max(0, r6((Number(u) || 0) + ad));
   });
@@ -8494,6 +8511,11 @@ function cntSay(w) {   // 確認區的件數和包材
   (a.gs || []).forEach(function (x) { var n = draft.c[x.g] - ownOf(w, x.g), g = grpOf(p, x.g); if (!n || !g) return; h += '<div style="margin-top:6px"><b>' + esc(x.name) + '</b>：' + (n > 0 ? '做好 ' + n : '退回 ' + -n) + ' 件</div>'; (g.pack || []).forEach(function (m) { pk[m.vid] = r6((pk[m.vid] || 0) + m.n * n); }); });
   Object.keys(pk).forEach(function (k) { var v = lvs().v[k]; if (!pk[k]) return; h += '<div style="margin-top:6px">包材 ' + esc(v ? (lvs().m[v.mid] || {}).name + ' ' + vLabel(v) : '') + '：' + (pk[k] > 0 ? '扣 ' : '退回 ') + short(Math.abs(pk[k])) + ' ' + esc(v ? vUnit(v) : '') + (v && pk[k] > v.qty + 1e-6 ? '<br><span class="hint small">庫存只有 ' + fnum(v.qty) + '，不夠時全部都不會扣</span>' : '') + '</div>'; });
   return h;
+}
+function lateUse(w) {   // 專案沒填每件用量、這次也沒填實際用量的材料
+  var a = libOf(w), p = projOf(a), done = libDone(w), up; if (!p || !p.groups || !draft || !draft.c || draft.drop) return [];
+  up = (a.gs || []).filter(function (x) { return draft.c[x.g] > ownOf(w, x.g); }).map(function (x) { return grpOf(p, x.g); }).filter(Boolean);
+  return matsOf(w).filter(function (m) { var n = rawGet(m.id); return m.pj === 1 && n === n && up.some(function (g) { return g.mats.some(function (y) { return y.vid === m.id && !(y.n > 0); }); }) && Math.abs((Number(n) || 0) / (m.u.k || 1) - (done[m.id] || 0)) < 2e-6; });
 }
 function cntMoved(w) { return !!(draft.c && (libOf(w).gs || []).some(function (x) { return draft.c[x.g] !== ownOf(w, x.g); })); }
 function cntNone(w) { var p = projOf(libOf(w)); return !!(p && p.groups && draft.c && !linkOn(w) && !cntMoved(w)); }   // 還沒扣過，也沒有選件數
@@ -8518,7 +8540,7 @@ Object.assign(ACT, {
   projN: function (el) { var w = hereWork(), a = clone(libOf(w)); a.gs.forEach(function (x) { if (x.g === el.dataset.v) x.n = Math.max(0, x.n + Number(el.dataset.n)); }); saveRec('works', { id: w.id, lib: a, mats: projMats(w, a) }); drawSheet(); render(); },
   cntN: function (el) {
     var w = work(arg), g = el.dataset.v, d = Number(el.dataset.n), p = projOf(libOf(w)); draft.c[g] += d; draft.dirty = true;
-    matsOf(w).forEach(function (m) { var ad = perIn(p, [{ g: g, n: d }], m.id, m.u), o = rawOf(m.id), n = rawGet(m.id); if (ad === undefined || n !== n) return; rawSet(m.id, Math.max(0, r6((Number(n) || 0) + ad)), !o || o.t); }); drawSheet();
+    matsOf(w).forEach(function (m) { var ad = perIn(p, [{ g: g, n: d }], m.id, m.u), o = rawOf(m.id), n = rawGet(m.id); if (!ad || n !== n) return; rawSet(m.id, Math.max(0, r6((Number(n) || 0) + ad)), !o || o.t); }); drawSheet();
   },
   projAgain: function () { var w = work(arg), a = libOf(w); if (!projOf(a)) { toast('材料庫找不到這個專案'); return; } saveRec('works', { id: w.id, mats: projMats(w, a, true) }); closeSheet(); render(); toast('已重新帶入預計用量'); },
   projOff: function () { var w = work(arg); if (LIB && LIB.q && LIB.q[w.id]) { toast('還有請求沒送出，請先取回'); return; } saveRec('works', { id: w.id, lib: (libOf(w) || {}).c ? { c: libOf(w).c } : null, pcn: pcSt(w).n }); closeSheet(); render(); toast('已取消連到專案'); },
@@ -8644,8 +8666,8 @@ Object.assign(SHEETS, {
   matSend: ['確認最終用量', function () {
     var w = work(arg), l = matsOf(w), lk = libOf(w);
     var ps = pcSt(w);
-    return (draft.fin ? '<p class="note"><b>第 ' + ps.no + ' 件做好了！</b>確認用量後就接著做下一件。</p>' : draft.drop ? '<p class="note"><b>第 ' + draft.no + ' 件作廢</b><br>材料還能用，按「加回庫存」。材料已經用掉，按「材料用掉了」，庫存不會變，重做時會再扣新的用量。</p>' : '') + (lk ? '<p><b>' + esc(lk.name) + '</b><br><span class="small muted">按「扣庫存」後，材料庫會直接扣，不用再按同意。</span></p>' + cntRows(w) + '<h3>到目前為止總共用了多少</h3>' : '<p>填好到目前為止<b>總共用了多少</b>。送出後，到材料庫按「同意」才會扣庫存。</p>') + l.map(function (m) { return '<label class="f"><span>' + esc(m.name) + ' ' + esc(m.vname) + '（' + esc(m.u.n) + '）' + (m.plan ? '<span class="small muted" style="display:inline">　預計 ' + short(m.plan) + '</span>' : '') + '</span><input type="number" min="0" step="any" inputmode="decimal" placeholder="0" data-f="' + esc(m.id) + '" value="' + esc(draft.f[m.id]) + '"></label>'; }).join('') +
-      '<div id="msum">' + sendSum(w) + '</div><div class="act stick">' + (draft.drop ? '<button class="btn" data-act="pcWaste">材料用掉了</button>' : '<button class="btn" data-act="matKeep">' + (draft.fin ? '先不扣，做下一件' : '只記用量') + '</button>') + '<button class="btn pri" data-act="matGo"' + (lk && cntNone(w) ? ' disabled' : '') + '>' + (draft.drop ? '加回庫存' : lk ? draft.fin ? '扣庫存，做下一件' : '扣庫存' : '送出請求') + '</button></div>';
+    return (draft.fin ? '<p class="note"><b>第 ' + ps.no + ' 件做好了！</b>確認用量後就接著做下一件。</p>' : draft.drop ? '<p class="note"><b>第 ' + draft.no + ' 件作廢</b><br>材料還能用，按「加回庫存」。材料已經用掉，按「材料用掉了」，庫存不會變，重做時會再扣新的用量。</p>' : '') + (lk ? '<p><b>' + esc(lk.name) + '</b><br><span class="small muted">按「扣庫存」後，材料庫會直接扣，不用再按同意。</span></p>' + cntRows(w) + '<h3>到目前為止總共用了多少</h3>' : '<p>填好到目前為止<b>總共用了多少</b>。送出後，到材料庫按「同意」才會扣庫存。</p>') + l.map(function (m) { return '<label class="f"><span>' + esc(m.name) + ' ' + esc(m.vname) + '（' + esc(m.u.n) + '）' + (m.plan ? '<span class="small muted" style="display:inline">　預計 ' + short(m.plan) + '</span>' : '') + '</span><input type="number" min="0" step="any" inputmode="decimal" placeholder="0" data-f="' + esc(m.id) + '" value="' + esc(draft.f[m.id]) + '">' + (draft.late && draft.late.split(',').indexOf(m.id) >= 0 && lateUse(w).some(function (y) { return y.id === m.id; }) ? '<small class="ltn" role="status">還沒填這次用了多少，不填就不會扣</small>' : '') + '</label>'; }).join('') +
+      '<div id="msum">' + sendSum(w) + '</div><div class="act stick">' + (draft.drop ? '<button class="btn" data-act="pcWaste">材料用掉了</button>' : '<button class="btn" data-act="matKeep">' + (draft.fin ? '先不扣，做下一件' : '只記用量') + '</button>') + '<button class="btn pri" data-act="matGo"' + (lk && cntNone(w) ? ' disabled' : '') + '>' + (draft.drop ? '加回庫存' : lk ? draft.late && lateUse(w).length ? '先不填，照樣扣' : draft.fin ? '扣庫存，做下一件' : '扣庫存' : '送出請求') + '</button></div>';
   }]
 });
 function sendSum(w) {
@@ -8692,6 +8714,7 @@ Object.assign(ACT, {
   matKeep: function () { var tk = pcTake(work(arg)); if (readUse(work(arg))) { closeSheet(); render(); toast('已記下用量'); pcSettle(tk); } },
   matGo: function () {
     var a = libOf(work(arg)); if (a && LIB.at && !LIB.projects) { toast('材料庫還沒有更新，暫時不能直接扣'); return; } if (a && linkNow(work(arg)) && !linkOn(work(arg))) { toast('這件已經扣在另一個專案，請先退回'); return; } if (a && cntNone(work(arg))) { toast('請先選這次做好幾件'); return; }
+    var lu = a ? lateUse(work(arg)) : [], lk = lu.map(function (m) { return m.id; }).join(); if (lu.length && draft.late !== lk) { draft.late = lk; drawSheet(); var le = $('#sheet [data-f="' + CSS.escape(lu[0].id) + '"]'); if (le) le.scrollIntoView({ block: 'center' }); return; }
     var tk = pcTake(work(arg)), as = asPlan(work(arg)), w = readUse(work(arg)); if (!w) return; if (!matDiff(w).length && !(a && (!linkOn(w) || cntMoved(w)))) { closeSheet(); render(); toast('用量沒有變，不用再送'); pcSettle(tk); return; }
     var ls = matsOf(w).map(function (m) { return { vid: m.id, total: r6((Number(m.used) || 0) / (m.u.k || 1)), text: short(m.used) + ' ' + m.u.n, name: m.name }; }).filter(function (x) { return x.total || libDone(w)[x.vid]; }), pj = a && projOf(a), inP = {};
     // 專案裡有、但作品沒有用到的材料，明確告訴材料庫用了 0，才不會照設計多扣
