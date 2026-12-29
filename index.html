@@ -322,7 +322,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--primary)}
 @media(min-width:700px){.sheet{border-radius:24px}.nums b{font-size:1.75rem}}
 @media(min-width:700px) and (max-width:899px){.sheet{border-radius:24px 24px 0 0}}
 @media(min-width:900px){nav{border-radius:0;box-shadow:none;border-right:1px solid var(--line)}nav button{border-radius:12px}.set .li>.ico:first-child{width:36px;height:36px}}
-.skin .grow{flex:1 0 100%}.skin{justify-content:flex-end}.sheet p+input[type=search]{margin-top:10px}.nums b{overflow-wrap:anywhere;line-height:1.2}.sh h2:focus,.sh h2:focus-visible{outline:none}
+.sheet p+input[type=search]{margin-top:10px}.nums b{overflow-wrap:anywhere;line-height:1.2}.sh h2:focus,.sh h2:focus-visible{outline:none}
 .lcv{position:relative;display:block;width:100%;height:100%}.lcv img{position:absolute!important;inset:0;width:100%!important;height:100%!important;margin:0!important;object-fit:cover}.cov .lcv{display:grid;place-items:center}.li .cn b{font-size:1.25rem;min-width:1.6em}.li .cn .ib{width:40px;height:40px}
 /* 1.8.0：件數、變短的進度、整理、點符號視窗 */
 .sheet .note+p{margin-top:14px}
@@ -610,8 +610,10 @@ setTimeout(function () { BOOT.show(); }, 8000);
 BOOT.step = '準備畫面';
 
 /* ---------- 1 版本與更新紀錄 ---------- */
-var VERSION = '1.38.0';
+var VERSION = '1.38.2';
 var CHANGELOG = [
+  { v: '1.38.2', d: '2026-12-29', items: ['首頁不再詢問要不要換成跟材料庫一樣的配色。配色維持原本的，想換的話到「主題與字體」選'] },
+  { v: '1.38.1', d: '2026-12-29', items: ['修正：計時跨過半夜，暫停再繼續時，數字會突然變少（例如 45 分變成 31 分）。時間本來就有完整記下來，只是畫面只算了今天的；現在會接著原本的數字算'] },
   { v: '1.38.0', d: '2026-12-28', items: ['加一圈更快：編輯時點開那一圈，按「上面」或「下面」就加好，直接寫做法，不用再選位置', '編輯做法時，點那一圈的文字就能打開，不用對準鉛筆', '「設定」新增「補漏掉的一圈」：可以改成每一圈中間都有「加一圈」，平常不顯示', '使用教學一併更新'] },
   { v: '1.37.1', d: '2026-12-28', items: ['設定裡「Google 登入」和「連結 Google 帳號」的圖示，改成和其他圖示同一個風格，會跟著配色變', '「Google 登入」下面的「換裝置、忘記密碼時用」拿掉了'] },
   { v: '1.37.0', d: '2026-12-28', items: ['漏打一圈可以補在中間：寫做法時按上面的「加一圈」，選加在這一圈的上面或下面', '「進度」的鉛筆、「加做法」也都可以加；後面的圈自動往後排，完成記號、備註、換色和重複的段落都會跟著', '補在已經鉤過的地方，那一圈也算完成，進度不會倒退', '使用教學一併更新'] },
@@ -849,7 +851,7 @@ function cleanSettings(raw) {
   if (c.rows === 'big' || c.rows === 'chart') o.counter.rows = c.rows;
   ['sound', 'vibrate', 'wake'].forEach(function (k) { if (typeof c[k] === 'boolean') o.counter[k] = c[k]; });
   if (raw.cur && typeof raw.cur.ctx === 'string' && raw.cur.act && typeof raw.cur.act === 'object') o.cur = { ctx: raw.cur.ctx, act: Object.assign({}, raw.cur.act), at: typeof raw.cur.at === 'string' ? raw.cur.at : '' };
-  var tm = raw.timer; if (tm && typeof tm.workId === 'string' && tm.acc >= 0 && (!tm.at || !isNaN(Date.parse(tm.at)))) o.timer = { workId: tm.workId, at: tm.at || '', acc: Number(tm.acc) }; if (o.timer && tm.auto) o.timer.auto = true; if (o.timer) ['pn', 'pt', 'seen'].forEach(function (k) { if (typeof tm[k] === 'string') o.timer[k] = tm[k]; });
+  var tm = raw.timer; if (tm && typeof tm.workId === 'string' && tm.acc >= 0 && (!tm.at || !isNaN(Date.parse(tm.at)))) o.timer = { workId: tm.workId, at: tm.at || '', acc: Number(tm.acc) }; if (o.timer && tm.auto) o.timer.auto = true; if (o.timer && tm.pre > 0) { o.timer.pre = Number(tm.pre); o.timer.pi = Array.isArray(tm.pi) ? tm.pi.map(String).slice(-60) : []; } if (o.timer) ['pn', 'pt', 'seen', 'day'].forEach(function (k) { if (typeof tm[k] === 'string') o.timer[k] = tm[k]; });
   if (Array.isArray(raw.yarnCats)) o.yarnCats = raw.yarnCats.filter(function (x) { return typeof x === 'string'; }); o.mkd = raw.mkd !== false;
   if ([0, 1, 3, 5, 10, -1].indexOf(raw.autoMin) >= 0) o.autoMin = raw.autoMin; if (raw.autoMin % 1 === 0 && raw.autoMin >= 1 && raw.autoMin <= 1440) o.autoMin = raw.autoMin; if ([0, 10, 20, 30].indexOf(raw.lookMin) >= 0) o.lookMin = raw.lookMin; o.partStop = raw.partStop === true; o.rowGap = raw.rowGap === true; if (raw.partJump === 'all' || raw.partJump === '') o.partJump = raw.partJump; if (raw.wakeMin % 1 === 0 && raw.wakeMin >= -1 && raw.wakeMin <= 1440) o.wakeMin = raw.wakeMin; else if (raw.counter && raw.counter.wake === false) o.wakeMin = 0;
   o.look = raw.look || 0;
@@ -1284,16 +1286,11 @@ var BLOCKS = {
   sSts: { n: '常用針法', h: function () { return STATS.sts.h(); } }
 };
 var BICO = { quick: 'grid', nums: 'stats', doing: 'works', progress: 'rows', recent: 'star', due: 'note', months: 'stats', sHours: 'timer', sCats: 'grid', sTops: 'rows', sSts: 'stitches' };
-/* 更新後問一次要不要換成和材料庫一樣的配色；每台裝置各自決定，不會自動改掉原本的 */
-function skinNote() {
-  var no; try { no = localStorage.getItem('ch_skin'); } catch (e) { no = 1; }
-  return no || S.theme.id === 'library' || !(LIB || S.libraryUrl) ? '' : '<div class="note row skin"><span class="grow"><b>想換成跟材料庫一樣的配色嗎？</b><br><span class="small">只會換這台裝置，之後可以在「主題與字體」換回來。</span></span><button class="btn" data-act="skin" data-v="">不用</button><button class="btn pri" data-act="skin" data-v="1">套用</button></div>';
-}
 function hello() { var h = new Date().getHours(); return h < 5 ? '夜深了，鉤完這圈就休息吧' : h < 11 ? '早安，今天想鉤什麼？' : h < 18 ? '午安，來鉤幾針吧' : '晚安，放鬆鉤一下吧'; }
 function renderHome() {
   return '<header class="hero">' + scene() + '<div class="in"><div class="t"><h1>' + esc(S.appName) + '</h1><p>' + hello() + '</p></div>' +
     cloudBtn() + '<button class="ib" data-act="go" data-v="search" aria-label="搜尋">' + ic('search') + '</button><button class="ib" data-act="sheet" data-v="home" aria-label="自訂首頁">' + ic('edit') + '</button><button class="ib" data-act="go" data-v="settings" aria-label="設定">' + ic('settings') + '</button></div></header>' +
-    '<main>' + memNote() + glHome() + cloudNote() + lostNote() + dueNote() + skinNote() + (hasSample() ? '<div class="note row"><span class="grow">現在顯示的是範例作品。</span><button class="btn" data-act="sampleOff">清除範例</button></div>' : '') +
+    '<main>' + memNote() + glHome() + cloudNote() + lostNote() + dueNote() + (hasSample() ? '<div class="note row"><span class="grow">現在顯示的是範例作品。</span><button class="btn" data-act="sampleOff">清除範例</button></div>' : '') +
     '<div class="blocks">' + (S.home.length ? S.home.map(function (k) { return '<section class="blk' + (BLOCKS[k].wide ? ' wide' : '') + '"><h2>' + ic(BICO[k]) + BLOCKS[k].n + (k === S.home.find(function (x) { return /^(nums|months|s[A-Z])/.test(x); }) ? '<button class="btn sm sgo" data-act="go" data-v="stats">看統計' + ic('next') + '</button>' : '') + '</h2>' + BLOCKS[k].h() + '</section>'; }).join('') :
       '<div class="empty blk wide">' + ic('edit') + '<p>首頁目前沒有區塊，按右上角的鉛筆加入。</p></div>') + '</div></main>';
 }
@@ -1422,7 +1419,7 @@ var SHEETS = {
     ]) + g('計數器和計時', [
       d('使用計數器', p('打開後會自動選正在鉤的那件作品。按「＋1」加一，按「上一步」退回，點計數器的名字可以改數字、目標和每次增減的數量。', '用文字寫的部位，＋1 會變成「完成」。')),
       d('用自己畫的圖當計數器', p('到「計數器設定」的「數字的樣式」，選「我的」再按「加自己的圖」。可以拖動位置、調大小，也可以放好幾張隨圈數換。')),
-      d('自動計時、暫停、補記', p('按「開始鉤」或「完成」就會計時，太久沒動靜會自動停。多久才停，在「自動計時」裡設定。不小心按到停止，可以馬上按「復原」接著計時。', '忘記開始的話，完成時會問要不要補記時間。')),
+      d('自動計時、暫停、補記', p('按「開始鉤」或「完成」就會計時，太久沒動靜會自動停。多久才停，在「自動計時」裡設定。不小心按到停止，可以馬上按「復原」接著計時。','按暫停再按繼續，會接著原本的數字算，過了半夜也一樣。紀錄會照日期分開記。', '忘記開始的話，完成時會問要不要補記時間。')),
       d('看每個部位花多久、修改時間', p('在作品的「製作時間」可以看到總時間和每個部位的時間。點部位會列出每一段，記錯的可以單獨改或刪除。', '縫合時按計時旁邊的部位名稱，選「縫合、收尾」。')),
       d('讓螢幕保持亮著', p('在作品的「製作時間」或「設定」選「螢幕保持亮著」，可以決定多久沒碰才變暗，不用改手機的設定。')),
       d('看統計', p('在首頁「作品數字」旁邊按「看統計」。上面可以換時間範圍，按圖上的直條會寫出那個月的內容。', '按每一塊的標題可以收起或打開。按右上角的鎖頭，可以拖曳換順序，排好再按「排好了，鎖定」。要加入或移除哪幾塊，按鉛筆。', '想放到下面的選單，到「設定」的「導覽列」加入「統計」。'))
@@ -1713,11 +1710,13 @@ function progressBody(w) {
   return rowsList(w);
 }
 function timerSec() { var t = S.timer; return t ? t.acc + (t.at ? Math.max(0, (Date.now() - Date.parse(t.at)) / 1000) : 0) : 0; }
+/* 畫面上的數字：紀錄照日期分開存，過了半夜 acc 只有今天的，之前的放在 pre，看起來才會接著算 */
+function timerShow() { return timerSec() + ((S.timer || {}).pre || 0); }
 function clock(s) { s = Math.floor(s); return (s >= 3600 ? Math.floor(s / 3600) + ':' : '') + pad(Math.floor(s / 60) % 60) + ':' + pad(s % 60); }
 function timerBar(w, small) {
   var t = S.timer && S.timer.workId === w.id ? S.timer : null;
   if (!t) return '<button class="btn' + (small ? '' : ' pri') + '" data-act="' + 'tGo' + '" data-v="' + esc(w.id) + '">' + ic('play') + (small ? '開始鉤' : '開始計時') + '</button>';
-  return '<span class="timer' + (t.at ? ' run' : '') + '"><button class="ib" data-act="' + (t.at ? 'tPause' : 'tResume') + '" aria-label="' + (t.at ? '暫停' : '繼續') + '計時">' + ic(t.at ? 'pause' : 'play') + '</button><b class="tclock">' + clock(timerSec()) + '</b><button class="ib" data-act="tStop" aria-label="結束計時">' + ic('stop') + '</button></span>';
+  return '<span class="timer' + (t.at ? ' run' : '') + '"><button class="ib" data-act="' + (t.at ? 'tPause' : 'tResume') + '" aria-label="' + (t.at ? '暫停' : '繼續') + '計時">' + ic(t.at ? 'pause' : 'play') + '</button><b class="tclock">' + clock(timerShow()) + '</b><button class="ib" data-act="tStop" aria-label="結束計時">' + ic('stop') + '</button></span>';
 }
 function timeBody(w) {
   var l = kids('timeLogs', w).sort(function (a, b) { return a.date === b.date ? byNew('createdAt')(a, b) : a.date < b.date ? 1 : -1; }), all = ui.allLogs[w.id];
@@ -2489,7 +2488,6 @@ var ACT = {
   rm: function (el) { var a = S[el.dataset.k].slice(); a.splice(+el.dataset.i, 1); setS(el.dataset.k, a); },
   add: function (el) { setS(el.dataset.k, S[el.dataset.k].concat(el.dataset.v)); },
   th: function (el) { var o = {}; o[el.dataset.k] = el.dataset.k === 'size' ? +el.dataset.v : el.dataset.v; setS('theme', Object.assign({}, S.theme, o)); },
-  skin: function (el) { try { localStorage.setItem('ch_skin', '1'); } catch (e) {} if (el.dataset.v) { setS('theme', Object.assign({}, S.theme, { id: 'library' })); toast('已換成跟材料庫一樣的配色'); } else render(); },
   pal: function (el) { setS('theme', Object.assign({}, S.theme, { id: el.dataset.v })); },
   newPal: function () { draft = { id: '', name: '我的配色', c: palette().c.slice() }; openSheet('pal'); },
   editPal: function () { draft = clone(palette()); openSheet('pal'); },
@@ -3495,7 +3493,7 @@ window.addEventListener('popstate', function () {
   if (sheet && !(history.state && history.state.sheet) && tryClose()) pushSheet();
 });
 document.addEventListener('visibilitychange', wake);
-setInterval(function () { var l = document.querySelectorAll('.tclock'); if (l.length && S.timer) l.forEach(function (x) { x.textContent = clock(timerSec()); }); }, 1000);
+setInterval(function () { var l = document.querySelectorAll('.tclock'); if (l.length && S.timer) l.forEach(function (x) { x.textContent = clock(timerShow()); }); }, 1000);
 function route() {
   if (takeLink()) { setTimeout(function () { if (CLNEW) openSheet('cloud'); }, 0); }
   var k = location.hash.replace(/^#p-/, ''), i = k.indexOf('/'), id = i < 0 ? '' : k.slice(i + 1); if (i >= 0) k = k.slice(0, i);
@@ -4269,10 +4267,10 @@ var LASTSTOP = null;
 /* 按鈕下面的一行小字：計時中、為什麼停了、怎麼開始 */
 function timeNote(w) {
   var t = S.timer, on = t && t.workId === w.id && t.at, b = '<button class="tlink" data-act="sheet" data-v="autoT">', h = '';
-  if (on) h = '<span class="tdot"></span>計時中 <b class="tclock">' + clock(timerSec()) + '</b>' + (ptLink(w) ? '・' + ptLink(w) : '') + (S.autoMin > 0 ? '・' + b + dur(idleMin()) + '沒動靜會停</button>' : '');
-  else if (t && t.workId === w.id && t.ed) h = '編輯時先不計時 <b>' + clock(timerSec()) + '</b>，編輯好了會接著計';
+  if (on) h = '<span class="tdot"></span>計時中 <b class="tclock">' + clock(timerShow()) + '</b>' + (ptLink(w) ? '・' + ptLink(w) : '') + (S.autoMin > 0 ? '・' + b + dur(idleMin()) + '沒動靜會停</button>' : '');
+  else if (t && t.workId === w.id && t.ed) h = '編輯時先不計時 <b>' + clock(timerShow()) + '</b>，編輯好了會接著計';
   else if (t && t.workId === w.id && t.pe) h = '「' + esc(ptName(w, t.pe)) + '」做完了，計時先暫停・<button class="tlink" data-act="tResume">繼續計時</button>';
-  else if (t && t.workId === w.id) h = '已暫停 <b>' + clock(timerSec()) + '</b>・<button class="tlink" data-act="tResume">繼續計時</button>';
+  else if (t && t.workId === w.id) h = '已暫停 <b>' + clock(timerShow()) + '</b>・<button class="tlink" data-act="tResume">繼續計時</button>';
   else if (isDone(w)) return '';
   else if (!S.autoMin) h = b + '自動計時已關閉，按這裡打開</button>';
   else if (LASTSTOP && LASTSTOP.w === w.id) h = dur(LASTSTOP.idle || idleMin()) + '沒動靜，計時停在 ' + clock(LASTSTOP.sec) + '・' + b + '改停止時間</button>' + (LASTSTOP.idle >= 10 && LASTSTOP.ids.length ? '<br><button class="tlink" data-act="cutIdle">扣掉沒動靜的 ' + dur(LASTSTOP.idle) + '</button>' : '');
@@ -4311,7 +4309,7 @@ function partBackOn() { var t = S.timer, w = t && !t.at && t.pe && work(t.workId
 function autoTick() {
   if (timerFollow() && !sheet) render();
   var t = S.timer; if (!t || !t.at || (!t.auto && !(S.autoMin > 0))) return; try { USEAT = Math.max(USEAT, Number(localStorage.getItem('ch_use')) || 0); } catch (e) {}   // 開著兩個小屋時，看最後用的那一個
-  var end = Math.max(USEAT, Date.parse(t.at)) + (S.autoMin > 0 ? idleMin() * 60000 : 6 * 3600000); if (Date.now() >= end) { LASTSTOP = { w: t.workId, sec: t.acc + (end - Date.parse(t.at)) / 1000, idle: S.autoMin > 0 ? idleMin() : 0, ids: [] }; LOOKW = looking() ? t.workId : null; autoStop(end); }
+  var end = Math.max(USEAT, Date.parse(t.at)) + (S.autoMin > 0 ? idleMin() * 60000 : 6 * 3600000); if (Date.now() >= end) { LASTSTOP = { w: t.workId, sec: (t.pre || 0) + t.acc + (end - Date.parse(t.at)) / 1000, idle: S.autoMin > 0 ? idleMin() : 0, ids: [] }; LOOKW = looking() ? t.workId : null; autoStop(end); }
 }
 function used9(now) { autoTick(); if (!now) lookBack(); USEAT = Date.now(); if (now || USEAT - USESAVE > 5000) { USESAVE = USEAT; try { localStorage.setItem('ch_use', USEAT); } catch (e) {} } }
 ['pointerdown', 'keydown', 'wheel', 'touchmove'].forEach(function (e) { window.addEventListener(e, function () { used9(); }, { passive: true, capture: true }); });
@@ -6999,7 +6997,7 @@ function finBtns(w) {
   var u = unit(w), s = pcSt(w), many = s.n > 1, all = workMin(w), m = many ? pcMin(w, pcKey(w)) : all, on = S.timer && S.timer.workId === w.id, dn = isDone(w), op = partsLeft(w), lf = endLeft(w) || op, tx = (partNow(w) || {}).text;
   var main = dn ? '<div class="small muted">這件作品已完成' + (many ? '，一共 ' + s.n + ' 件' : '') + '</div>' : s.log && s.left ? '<div class="small muted">第 ' + s.no + ' 件做好了，還有 ' + s.left + ' 件</div><button class="btn pri" data-act="pcGo">開始第 ' + (s.d + 1) + ' 件' + ic('next') + '</button>'
     : s.left ? '<button class="btn' + (lf ? '' : ' pri') + '" data-act="pcFin">' + ic('check') + '第 ' + s.no + ' 件做好了，接著做下一件</button>' : '<button class="btn' + (lf ? '' : ' pri') + '" data-act="finDone">' + ic('check') + (many ? '最後一件也好了，' : '') + '整件作品完成了</button>';
-  return '<div class="finb">' + (page === 'counter' ? '' : backNote(w)) + op + (endLeft(w) ? '<button class="btn' + (op ? '' : ' pri') + '" data-act="asmGo">' + ic('asm') + '還有 ' + endLeft(w) + ' 項要裝，看清單</button>' : '') + (m || on ? '<div class="small muted">' + (m ? (many ? '這件 ' + hm(m) + (all > m ? '，全部 ' + hm(all) : '') : '製作時間一共 ' + hm(m)) : '') + (on ? (m ? '，' : '') + '正在計時 <b class="tclock">' + clock(timerSec()) + '</b>' + (ptLink(w) ? '・' + ptLink(w) : '') : '') + '</div>' : '') + main +
+  return '<div class="finb">' + (page === 'counter' ? '' : backNote(w)) + op + (endLeft(w) ? '<button class="btn' + (op ? '' : ' pri') + '" data-act="asmGo">' + ic('asm') + '還有 ' + endLeft(w) + ' 項要裝，看清單</button>' : '') + (m || on ? '<div class="small muted">' + (m ? (many ? '這件 ' + hm(m) + (all > m ? '，全部 ' + hm(all) : '') : '製作時間一共 ' + hm(m)) : '') + (on ? (m ? '，' : '') + '正在計時 <b class="tclock">' + clock(timerShow()) + '</b>' + (ptLink(w) ? '・' + ptLink(w) : '') : '') + '</div>' : '') + main +
     partSee(w) + (s.left ? '' : '<button class="btn" data-act="pcMore">' + ic('plus') + '還要再做一件一樣的</button>') + cwBtn(w) +
     '<div class="row wrap">' + (on ? '<button class="btn" data-act="tStop">' + ic('stop') + '停止計時</button>' : dn || s.log ? '' : '<button class="btn" data-act="tGo" data-v="' + esc(w.id) + '">' + ic('play') + '縫合收尾，繼續計時</button>') + (tx ? '' : '<button class="btn" data-act="wStep" data-v="-1">' + ic('undo') + '退回一' + u + '</button><button class="btn" data-act="recFrom">' + ic('edit') + '一' + u + '一' + u + '檢查做法</button>') + '</div></div>';
 }
@@ -7188,7 +7186,7 @@ function segTimer(t, end) {   // 手動計時：暫停前的各段＋最後一�
 function mapSec(o, s) { var n = Object.keys(o).reduce(function (m, k) { return m + (o[k].x ? 0 : o[k].s); }, 0); return Math.max(n, Math.round(s)); }
 function minOf(sec) { return Math.max(1, Math.round(sec / 60)); }
 function timerRid() { var t = S.timer; return t && t.auto ? autoRid(t.workId, t.at ? ymd(new Date(t.at)) : t.day || '', t.pn, t.pt) : ''; }
-function timerAdj(id, d) { if (d && id === timerRid()) setS('timer', Object.assign({}, S.timer, { acc: Math.max(0, S.timer.acc + d) })); }
+function timerAdj(id, d) { var t = S.timer; if (d && t && t.pre && (t.pi || []).indexOf(id) >= 0) { setS('timer', Object.assign({}, t, { pre: Math.max(0, t.pre + d) })); return; } if (d && id === timerRid()) setS('timer', Object.assign({}, S.timer, { acc: Math.max(0, S.timer.acc + d) })); }
 /* 拿掉一段。k 空白＝沒有分段的時間 */
 function segTake(id, k) {
   var r = autoRec(id), l = segsOf(r), x = k ? l.find(function (y) { return y.id === k; }) : { s: segRest(r) }, o, n; if (!r || !x || !x.s) return null;
@@ -7270,11 +7268,13 @@ var STOPREC = '', STOPUI = false;
 Object.assign(ACT, {
   tPause: function () {
     var t = S.timer; if (!t || !t.at) return; if (!t.auto) { setS('timer', Object.assign({}, t, { at: '', acc: timerSec(), sg: (t.sg || []).concat({ a: Date.parse(t.at), b: Date.now(), s: Math.round((Date.now() - Date.parse(t.at)) / 1000) }) })); return; }
-    var now = Date.now(), pn = t.pn === undefined ? (work(t.workId) || {}).pc || '' : t.pn, sec = timerSec(); if (sec >= 10) autoSave(t, now); setSince(t.workId, now); setS('timer', Object.assign({}, t, { at: '', acc: sec, pn: pn, day: ymd(new Date(now)) }));
+    var now = Date.now(), pn = t.pn === undefined ? (work(t.workId) || {}).pc || '' : t.pn, sec = timerSec(), ids = sec >= 10 ? autoSave(t, now) : [], pre = t.pre || 0, pi = t.pi || []; setSince(t.workId, now);
+    if (ids.length > 1) { pre += sec - recSec(autoRec(ids[ids.length - 1])); sec = recSec(autoRec(ids[ids.length - 1])); pi = pi.concat(ids.slice(0, -1)); }   // 跨過半夜，已經分成兩天記
+    setS('timer', Object.assign({}, t, { at: '', acc: sec, pn: pn, day: ymd(new Date(now)), pre: pre, pi: pi }));
   },
   tResume: function () {
     var t = S.timer, w = t && work(t.workId), d = ymd(new Date()); $('#toast').className = ''; if (!t || t.at) return; used9(true); OFFER = null; setSince(t.workId, Date.now()); LASTSTOP = null;
-    var r = t.auto && autoRec(autoRid(t.workId, d, t.pn, t.pt)), acc = !t.auto ? t.acc : r ? recSec(r) : t.day === d && t.acc < 10 ? t.acc : 0; setS('timer', { workId: t.workId, at: new Date().toISOString(), acc: acc, sg: t.auto ? undefined : t.sg, auto: t.auto, pn: t.pn, pt: t.pt || '', seen: t.seen }); if (w) begin(w.id);
+    var r = t.auto && autoRec(autoRid(t.workId, d, t.pn, t.pt)), acc = !t.auto ? t.acc : r ? recSec(r) : t.day === d && t.acc < 10 ? t.acc : 0, nx = t.auto && t.day && t.day !== d, pre = !t.auto ? 0 : (t.pre || 0) + (nx ? Math.max(0, t.acc - acc) : 0), pi = (t.pi || []).concat(nx && t.acc >= 10 ? autoRid(t.workId, t.day, t.pn, t.pt) : []); setS('timer', { workId: t.workId, at: new Date().toISOString(), acc: acc, pre: pre, pi: pi, sg: t.auto ? undefined : t.sg, auto: t.auto, pn: t.pn, pt: t.pt || '', seen: t.seen }); if (w) begin(w.id);
   },
   /* 不小心按到停止：復原後就像沒停過，中間這幾秒也算進去 */
   tStop: function () {
