@@ -624,8 +624,9 @@ setTimeout(function () { BOOT.show(); }, 8000);
 BOOT.step = '準備畫面';
 
 /* ---------- 1 版本與更新紀錄 ---------- */
-var VERSION = '1.43.0';
+var VERSION = '1.44.0';
 var CHANGELOG = [
+  { v: '1.44.0', d: '2026-12-29', items: ['沒連結材料庫時，作品、材料頁和搜尋都不再出現連結的按鈕和提醒，要連結到「設定」按「連結材料庫」就好', '沒連結時，作品的「材料」可以直接按「寫線材與顏色」用文字記'] },
   { v: '1.43.0', d: '2026-12-29', items: ['「也加進材料庫專案」的每件用量可以先空著，晚點再補（材料庫後台要更新到 31）', '補的方法：到「改每件預計用量」填，或做好後填實際用量。空著又沒填時，扣庫存前會提醒一次', '一次加好幾種材料時，可以選哪幾種這次不加', '部位那一排右邊的按鈕只留小圖示，部位名稱有更多位置；選到的部位會整個露出來', '使用教學的分類也可以收起、打開，內容照現在的畫面重新檢查過'] },
   { v: '1.42.0', d: '2026-12-29', items: ['在小屋選了材料庫專案裡沒有的材料，可以按「也加進材料庫專案」，填每件用量、選用在哪個部位。在材料庫建好的專案也可以', '加進去時不會扣庫存，已經做好的件數也不會補扣。加錯了可以按「復原」', '只想自己記的材料，可以選「只留在小屋」', '這個功能要先把材料庫後台更新到 30'] },
   { v: '1.41.0', d: '2026-12-29', items: ['點開一圈的按鈕變少：「改這圈」裡可以打字或點符號，會記住上次用的；「上面」「下面」連在一起；「顏色」按了才展開整圈換顏色和多加一色', '「加做法」變短：從圖解、從圖片、貼上文字，收在「帶入現成的做法」裡', '補漏掉的一圈：點開那一圈，按「上面」或「下面」。新增部位：按部位那一排的「＋」', '「選材料」改成和材料庫一樣：先列出材料，點進去再選顏色、樣式。視窗大小固定，切分類時不會忽大忽小', '修正：「選材料」的分類很多時，電腦沒辦法往右滑。平板和電腦改成全部顯示，手機左右滑，選到的分類一定看得到', '使用教學一併更新'] },
@@ -1452,6 +1453,7 @@ var SHEETS = {
       d('認出圖解上寫的顏色', p('用圖片、PDF 或文字帶入做法時，像「第 1-5 圈 紅色」「R6 換白色」「12X（紅），6X（白）」會自動標上顏色。加入前可以點顏色，選要對應哪一種線。', '只能認寫出來的字。只用色塊或線的顏色表示、沒有寫字的圖解，要自己在「換色」標。')),
       d('照格子色圖換線鉤', l('在作品的「圖解」或圖解頁按「加格子色圖」，選像素圖、照片，或自己畫。', '線沒有對齊時，拖四個角或改格數，再按「做成格子圖」。', '選短針來回、一圈一圈、對角線或豆豆針。', '照著畫面鉤，鉤完一段按「這段好了」。') + p('按「改圖、裁切、換顏色」可以一格一格改，也能選材料庫的線，在毛線照片上點一下就會吸那裡的顏色。按「自動配材料庫的線」會幫每個顏色找最接近的線。圖片只在這台裝置上處理。', '按「估要用多少線」，先試鉤一小塊，填鉤了多少、用掉多少，就會估出每種顏色大約要用幾公克或幾公分。'))
     ]) + g('和材料庫一起用', [
+      d('不連結，只用小屋', p('不連結材料庫也可以用小屋。作品、進度、圖解、計數器都一樣，材料在作品的「材料」按「寫線材與顏色」用文字記。', '想連結時，到「設定」按「連結材料庫」。想分開時，在同一個地方按「取消連結」，作品裡記的材料和用量都會留著。')),
       d('第一次連結', p('到「設定」的「連結材料庫」，照畫面說明做一次就好。連好後，到「設定」的「Google 登入」按「連結 Google 帳號」（按過的話按「重新連結」），之後其他裝置用 Google 登入就會自動連好。', '材料庫網址會自動帶入，不用自己填。')),
       d('用材料庫已經有的專案', l('新增作品時選「從材料庫專案建立」，或在作品的「材料」按「選材料庫的專案」。', '選專案和配色，再選這次要做幾件。材料和用量會一起帶進來。', '做好後按「確認用量並扣庫存」，選這次做好幾件，再填到目前為止一共用了多少，按「扣庫存」，材料庫就會直接扣，不用再去按同意。') + p('扣錯可以按「退回庫存」。已經扣過的不會再扣一次；在材料庫扣好的件數，小屋也會顯示。')),
       d('新增作品時，也在材料庫建專案', p('新增作品的畫面已經先選好「一起建」，材料庫會有同名的專案，並自動連起來。不要的話改選「不用」。已經有的作品，在「材料」按「在材料庫建專案」。', '建專案不會扣庫存，做好並確認用量後才會扣。')),
@@ -1814,7 +1816,7 @@ Object.assign(SHEETS, {
       '<div class="cols two">' + (gs ? '<div class="f"><span>做幾件</span><p style="padding:10px 0">' + pcSt(ow).n + ' 件<br><span class="small muted">在作品上方的件數改</span></p></div>' : fInput('pcn', '做幾件一樣的', 'number', 'min="1" max="999" inputmode="numeric"')) + fInput('dueDate', '預計完成', 'date') + (stOf(f.status).t === 'done' ? fInput('doneDate', '實際完成', 'date') : '') + '</div>' +
       '<details class="more9"' + (draft.open ? ' open' : '') + '><summary>更多資料' + (nm ? ' <span class="small muted">已填 ' + nm + ' 項</span>' : '') + '</summary>' +
       (draft.id ? '<div class="f"><span>進度怎麼記</span>' + fSeg('mode', MODE_N) + '</div>' : '') + fInput('startDate', '開始日期', 'date') + fInput('category', '分類', 'text', 'maxlength="20" placeholder="例如：玩偶、包包"') + fChips('category', uniq('category')) +
-      fInput('hooks', '鉤針尺寸', 'text', 'placeholder="例如：5/0、3.0mm"') + '<label class="f"><span>線材與顏色</span><textarea class="lo" data-f="yarn" placeholder="可以用文字記；連結材料庫後也能直接選">' + esc(f.yarn) + '</textarea></label>' + fInput('source', '教學來源（網址或書名）') +
+      fInput('hooks', '鉤針尺寸', 'text', 'placeholder="例如：5/0、3.0mm"') + '<label class="f"><span>線材與顏色</span><textarea class="lo" data-f="yarn" placeholder="例如：棉線 米白、咖啡">' + esc(f.yarn) + '</textarea></label>' + fInput('source', '教學來源（網址或書名）') +
       fInput('tags', '標籤（用頓號或逗號分開）') + fChips('tags', uniq('tags'), true) + fInput('folder', '資料夾', 'text', 'maxlength="20"') + fChips('folder', uniq('folder')) +
       '<label class="f"><span>備註</span><textarea class="lo" data-f="note">' + esc(f.note) + '</textarea></label><div class="f"><span>自訂欄位</span>' + f.custom.map(function (c, i) { return '<div class="cu"><input type="text" data-cu="' + i + ':k" placeholder="名稱" aria-label="欄位名稱" value="' + esc(c.k) + '"><input type="text" data-cu="' + i + ':v" placeholder="內容" aria-label="欄位內容" value="' + esc(c.v) + '"><button class="ib" data-act="cuDel" data-i="' + i + '" aria-label="移除欄位">' + ic('x') + '</button></div>'; }).join('') +
       '<button class="btn sm" data-act="cuAdd">' + ic('plus') + '加欄位</button></div></details><div class="act stick"><button class="btn pri" data-act="saveWork">儲存</button></div>';
@@ -2413,7 +2415,7 @@ function around(texts, q) {   // 找到的那一小段，讓人知道為什麼�
 }
 function searchBody() {
   var q = ui.gq.trim().toLowerCase(), since = ui.gd === 'm' ? daysAgo(30) : ui.gd === 'y' ? ymd(new Date()).slice(0, 4) + '-01-01' : '';
-  if (!q && !ui.gc && !ui.gt && !since) return '<div class="soon">' + ball(1) + '<h2>想找什麼？</h2><p class="muted">可以找作品、每一圈的做法、圖解文字、針法和備註。連結材料庫後，也能找材料。</p></div>';
+  if (!q && !ui.gc && !ui.gt && !since) return '<div class="soon">' + ball(1) + '<h2>想找什麼？</h2><p class="muted">可以找作品、每一圈的做法、圖解文字、針法和備註。</p></div>';
   function get(k, l, f) { return ui.gk && ui.gk !== k ? [] : seen(l, q, f).filter(function (x) { return (!ui.gc || x.category === ui.gc) && (!ui.gt || (x.tags || []).indexOf(ui.gt) >= 0) && (!since || String(x.updatedAt || '').slice(0, 10) >= since); }).sort(byNew('updatedAt')).slice(0, 50); }
   var out = [['work', D.works, wText, 'name'], ['pattern', D.patterns, pText, 'name'], ['stitch', D.stitches, sText, 'nameZh']].map(function (g) {
     var l = get(g[0], g[1], g[2]); if (!l.length) return '';
@@ -4077,7 +4079,7 @@ function renderWork() {
     sec('進度', blkIn(PB = { pc: pcBar(w), part: rows ? partBar(w) : '', due: rows ? dueBox(w) : '', body: rows && tidyOn(w) ? '<div class="tdl">' + rowsList(w) + '</div>' : rows && v === 'big' ? rowsBig(w) : rows && v === 'chart' ? rowsChart(w) : progressBody(w) }), '<span class="row hdr">' + blkBtn() + (rows && v === 'chart' ? cvBtn() : '') + (rows ? '<button class="ib" data-act="tidy" aria-pressed="' + tidyOn(w) + '" aria-label="編輯每一' + unit(w) + '">' + ic(tidyOn(w) ? 'check' : 'edit') + '</button><button class="ib" data-act="sheet" data-v="show" aria-label="符號顯示方式">' + ic('eye') + '</button><span class="sw2" role="group" aria-label="顯示方式">' + views.map(function (k) { return '<button data-act="rview" data-v="' + k[0] + '" aria-pressed="' + (k[0] === v) + '" aria-label="' + k[2] + '" title="' + k[2] + '">' + ic(k[1]) + '</button>'; }).join('') + '</span>' : '') + '</span>'), chart:
     fold('chart', 'patterns', '圖解', pl.length ? esc(pl[0].name) + (pl.length > 1 ? ' 等 ' + pl.length + ' 份' : '') : '還沒連結', patternBody(w), '<button class="btn sm" data-act="sheet" data-v="linkPatterns">' + ic('plus') + '連結圖解</button><button class="btn sm" data-act="gxAdd">' + ic('grid') + '加格子色圖</button>' + (rows && pl.some(function (p) { return !gxOk(p.grid); }) ? '<button class="btn sm" data-act="chartIn">' + ic('rows') + '帶入做法</button>' : '')), asm:
     fold('asm', 'asm', '組裝與位置', asmSum(w), asmBody(w), '<button class="btn sm" data-act="sheet" data-v="asmPic">' + ic('picture') + (asmPics(w).length ? '加另一張圖' : '選圖放標記') + '</button><button class="btn sm" data-act="pinNew">' + ic('plus') + '只加到清單</button>'), mat:
-    fold('mat', 'library', '材料', matWarn(w) + (ms.length ? ms.length + ' 種' : esc(w.yarn || '').split('\n')[0] || '還沒選'), matBody(w), LIB ? '<button class="btn sm" data-act="matPick">' + ic('plus') + '選材料</button>' : ''), photo:
+    fold('mat', 'library', '材料', matWarn(w) + (ms.length ? ms.length + ' 種' : esc(w.yarn || '').split('\n')[0] || (LIB ? '還沒選' : '還沒寫')), matBody(w), LIB ? '<button class="btn sm" data-act="matPick">' + ic('plus') + '選材料</button>' : '<button class="btn sm" data-act="yarnW">' + ic('edit') + '寫線材與顏色</button>'), photo:
     fold('photo', 'camera', '照片', ps.length ? ps.length + ' 張' : '還沒有', photoBody(w), '<button class="btn sm" data-act="addPhoto">' + ic('plus') + '加照片</button>'), time:
     fold('time', 'timer', '製作時間', min ? hm(min) : '還沒記錄', timeBody(w), '<button class="btn sm" data-act="sheet" data-v="autoT">自動計時：' + autoTxt() + '</button><button class="btn sm" data-act="sheet" data-v="wakeT">螢幕：' + wakeTxt() + '</button>'), info:
     fold('info', 'note', '作品資料', esc([(w.hooks || []).join('、'), w.dueDate ? w.dueDate.slice(5).replace('-', '／') + ' 前完成' : ''].filter(Boolean).join('・')) || (info ? '' : '還沒填'), '<div class="panel">' + (info || '<p class="muted">還沒有填其他資料。</p>') + '</div>', '<button class="btn sm" data-act="editWork">' + ic('edit') + '編輯資料</button><button class="btn sm" data-act="dueW">' + ic('note') + '完成日和提醒</button>') }, PB) + '</main>';
@@ -6300,6 +6302,11 @@ function glBtn(act, t) { return '<button class="btn glb" data-act="' + act + '"'
 function glMsg() { return GLM ? '<p class="note warn" role="alert">' + esc(GLM) + '</p>' : ''; }
 function glHome() { return glCan() && (!CL || CL.out) && !D.works.some(function (w) { return !w.sample; }) ? '<div class="note row wrap"><span class="grow">在其他裝置用過小屋？登入就能看到原本的作品。</span>' + glBtn('glIn', '用 Google 登入') + '</div>' : ''; }
 function glDraw() { if (sheet === 'glog' || (sheet === 'libLink' && !LIB) || sheet === 'cloud') drawSheet(); else if (page === 'home') render(); if (LK && LK.view === 'help') lkDraw(); }
+SHEETS.yarnW = ['線材與顏色', function () { return '<label class="f"><span>用了哪些線、什麼顏色</span><textarea data-f="yarn" rows="5" placeholder="例如：棉線 米白、咖啡">' + esc(draft.f.yarn) + '</textarea></label><div class="act stick"><button class="btn pri" data-act="yarnOk">儲存</button></div>'; }];
+Object.assign(ACT, {
+  yarnW: function () { var w = work(arg); if (!w) return; form({ yarn: w.yarn || '' }, w.id); openSheet('yarnW'); },
+  yarnOk: function () { var id = draft.id, v = draft.f.yarn.trim(); closeSheet(); saveRec('works', { id: id, yarn: v }); render(); toast('已儲存'); }
+});
 SHEETS.glog = ['Google 登入', function () {
   if (!glCan()) return '<p class="note">這裡不能用 Google 登入。請在正式網址的小屋使用，也不要用無痕視窗。</p>';
   GL.load();
@@ -6349,7 +6356,7 @@ Object.assign(ACT, {
   glOpen: function () { GLM = ''; openSheet('glog'); if (CL && !CL.out) return glInfo(); },
   glIn: function () { return glRun(function (h) {
     var x = GL.part(h, 'house'); if (!x) throw new Error((h.mail ? '「' + h.mail + '」' : '這個帳號') + '還沒有連結小屋。請確認選對帳號，或先到已經連線的裝置按「連結 Google 帳號」');
-    return api('pair', { url: x.url, gkey: x.key, name: deviceName(), token: '' }).then(function (r) { GL.note(h.mail, 'house'); if (sheet) closeSheet(); return clJoin(x.url, r); }).then(function () { return glLib(h); }).then(function () { toast(LIB ? '雲端和材料庫都連好了' : '雲端連好了，材料庫還沒有。請到「設定」按「連結材料庫」'); });
+    return api('pair', { url: x.url, gkey: x.key, name: deviceName(), token: '' }).then(function (r) { GL.note(h.mail, 'house'); if (sheet) closeSheet(); return clJoin(x.url, r); }).then(function () { return glLib(h); }).then(function () { toast(LIB ? '雲端和材料庫都連好了' : '雲端連好了'); });
   }); },
   /* 小屋已經連雲端，只差材料庫 */
   glLibIn: function () { return glRun(function (h) { return glLib(h).then(function () {
@@ -7072,7 +7079,7 @@ ACT.freeOth = function () { useOpen(FREEQ.w, { fin: FREEQ.g }); };
 function libGoWork(pid) {
   var l = D.works.filter(function (w) { return !w.deletedAt && libOf(w) && libOf(w).p === pid; }).sort(byNew('updatedAt'));
   if (l.length === 1) return 'work/' + l[0].id; LIBW = l.map(function (w) { return w.id; });
-  setTimeout(function no() { if (!l.length && !LIBUP) { setTimeout(no, 200); return; } if (l.length) openSheet('libWorks'); else if (LIB) ask('還沒有作品連到這個專案', '要用這個專案建一件作品嗎？圖解和進度會記在小屋，材料和件數照專案的。', '從材料庫專案建立', function () { closeSheet(); ACT.projNew(); }, 1); else ask('還沒有作品連到這個專案', '請先在「材料」頁連結材料庫。', ''); }, 60);
+  setTimeout(function no() { if (!l.length && !LIBUP) { setTimeout(no, 200); return; } if (l.length) openSheet('libWorks'); else if (LIB) ask('還沒有作品連到這個專案', '要用這個專案建一件作品嗎？圖解和進度會記在小屋，材料和件數照專案的。', '從材料庫專案建立', function () { closeSheet(); ACT.projNew(); }, 1); else ask('還沒有作品連到這個專案', '小屋要先到「設定」按「連結材料庫」，才看得到材料庫的專案。', ''); }, 60);
   return l.length ? 'works' : 'library';
 }
 var LIBW = [], LIBUP = false;
@@ -7498,7 +7505,7 @@ Object.assign(ACT, {
    打開編輯畫面，或在「編輯每一圈」裡，正在跑的計時先暫停；編輯完自動接著計。原本沒在計時的不會因為編輯而開始。
    timer.ed＝因為編輯而暫停的。自己按的暫停沒有這個記號，不會自己又開始。 */
 var EDS = {}, EDSKIP = false, EDW = 0, QUIET = false;
-'work workMore ptext rec pad part partOrd memo bulk addRows inAsk inNo inWhich ocr cols colEdit colRow cwScan pin asmPic stitch stitchForm patternForm faceEd gxAdd gxBlank zhWork addPhoto find findTo linkPatterns linkWorks lenSet matEdit matPick perEdit perSure cedit statuses stEdit'.split(' ').forEach(function (k) { EDS[k] = 1; });
+'work workMore ptext rec pad part partOrd memo bulk addRows inAsk inNo inWhich ocr cols colEdit colRow cwScan pin asmPic stitch stitchForm patternForm faceEd gxAdd gxBlank zhWork addPhoto find findTo linkPatterns linkWorks lenSet matEdit matPick yarnW perEdit perSure cedit statuses stEdit'.split(' ').forEach(function (k) { EDS[k] = 1; });
 function tidyOn(w) { return !!w && ui.tidy === w.id && !(partNow(w) || {}).text; }
 function edNow() { if (psOpen()) return true; if (sheet && EDS[sheet === 'ask' ? ASK.back : sheet]) return true; return page === 'work' && !!arg && tidyOn(work(arg)); }
 function edWatch() { clearTimeout(EDW); EDW = setTimeout(edSync, 0); }   // 視窗換來換去時，等停下來再看，不會切成好幾段
@@ -8608,15 +8615,15 @@ function mineScan() {
 function matAmt(m, n) { var v = lenU(m.u.n) && lvs().v[m.id], s = v ? lenSay(n, m.u, vUnits(v)) : ''; return short(n) + ' ' + esc(m.u.n) + (s ? '（' + esc(s) + '）' : ''); }
 function matBody(w) {
   var l = matsOf(w), st = LIB && matState(w), d = LIB ? matDiff(w) : [], V = lvs().v, h = '', gh = LIB && perGhost(w), gn;
-  if (!l.length && !LIB) return '<div class="empty">' + ic('library') + '<div class="grow"><p>連結材料庫後，可以直接選線材和顏色。</p><p style="margin-top:10px"><button class="btn pri" data-act="sheet" data-v="libLink">連結材料庫</button></p></div></div>';
+  if (!LIB && w.yarn) h += '<div class="panel"><p style="white-space:pre-wrap;overflow-wrap:anywhere;margin:0">' + esc(w.yarn) + '</p></div>';
   h += libBox(w);
   if (l.length) h += '<div class="list">' + l.map(function (m) {
     var v = V[m.id], none = LIB && LIB.at && !v;
     return '<button class="li" data-act="matEdit" data-v="' + esc(m.id) + '">' + matPic((v && (v.photo || (lvs().m[v.mid] || {}).photo)) || m.pic) + '<span class="grow"><span class="nm">' + esc(m.name) + '</span>' + (m.vname ? ' <span class="muted">' + esc(m.vname) + '</span>' : '') + '<br><span class="small muted">預計 ' + ((gn = perSoon(w, gh, m)) !== null ? '<b>' + matAmt(m, gn) + '</b>（存檔中）' : m.plan ? matAmt(m, m.plan) : '未填') + '・實際 ' + (m.used ? matAmt(m, m.used) : '未填') + '</span>' + (m.note ? '<br><span class="small muted">' + esc(m.note) + '</span>' : '') + (LIB && LIB.add && m.pj !== 1 && v && (projOf(libOf(w)) || {}).groups ? '<br><span class="small muted">只在小屋，不在材料庫的專案</span>' : '') +
       (none ? '<br><span class="small hint">材料庫已經沒有這個材料</span>' : v ? '<br><span class="small muted">庫存 ' + fnum(v.qty) + ' ' + esc(vUnit(v)) + '</span>' + (m.plan && m.plan / m.u.k - (libDone(w)[m.id] || 0) > v.qty + 1e-6 ? ' <span class="small hint">可能不夠</span>' : '') : '') + '</span>' + ic('next') + '</button>';
   }).join('') + '</div>';
-  else h += '<p class="muted">還沒有選材料。</p>';
-  if (!LIB) return h + '<p class="note row"><span class="grow">這台裝置還沒連結材料庫，看不到庫存。</span><button class="btn" data-act="sheet" data-v="libLink">連結</button></p>';
+  else if (LIB || !w.yarn) h += '<p class="muted">' + (LIB ? '還沒有選材料。' : '還沒有寫線材。') + '</p>';
+  if (!LIB) return h;   // 沒連結：不提醒，要連結到「設定」
   if (st) h += '<div class="clst" style="margin-top:12px" role="status">' + ic(st.s === '已同意' ? 'check' : st.s === '待確認' || st.s === '待送出' ? 'library' : 'info') + '<div class="grow"><b>' + esc(st.t) + '</b>' + (st.m ? '<div class="small">' + esc(st.m) + '</div>' : '') + (st.s === '待確認' ? '<div class="small">打開材料庫，在首頁點「小屋有用量等你同意」，按同意後才會扣庫存。</div>' : st.at ? '<div class="small muted">' + when(st.at) + '</div>' : '') + '</div></div>' +
     (st.s === '待確認' || st.q || (st.s === '失敗' && !st.direct) ? '<div class="act" style="margin-top:10px"><button class="btn" data-act="matBack">取回請求</button>' + (libHome() && !st.q ? '<a class="btn" href="' + esc(libHome()) + '" target="_blank" rel="noopener">打開材料庫</a>' : '') + '</div>' : '');
   if (LB.err) h += '<p class="small muted" style="margin-top:10px">' + esc(LB.err) + (LIB.at ? '。目前顯示的是 ' + when(LIB.at) + ' 的庫存。' : '') + '</p>';
@@ -8645,7 +8652,7 @@ function libList() {
 }
 function renderLibrary() {
   var open = libHome() ? '<a class="btn' + (LIB ? '' : ' pri') + '" href="' + esc(libHome()) + '" target="_blank" rel="noopener">打開材料庫</a>' : '';
-  if (!LIB) return bar('材料庫') + '<main><div class="soon">' + ball(1) + '<h2>和「我的材料庫」連結</h2><p class="muted">連結後可以在這裡看材料和庫存，也能在作品裡選材料、記用量。</p><p style="margin-top:18px"><button class="btn pri" data-act="sheet" data-v="libLink">連結材料庫</button></p><p style="margin-top:12px">' + open + ' <button class="btn" data-act="sheet" data-v="library">' + (libHome() ? '修改網址' : '設定網址') + '</button></p></div></main>';
+  if (!LIB) return bar('材料庫') + '<main><div class="soon">' + ball(1) + '<h2>我的材料庫</h2><p class="muted">材料和庫存在「我的材料庫」裡看。</p><p style="margin-top:18px">' + (open || '<button class="btn" data-act="sheet" data-v="library">設定網址</button>') + '</p></div></main>';
   return bar('材料庫', '<button class="ib" data-act="libNow" aria-label="重新讀取">' + ic('reset') + '</button><button class="ib" data-act="sheet" data-v="libLink" aria-label="連結設定">' + ic('settings') + '</button>') + '<main><input type="search" id="lq" placeholder="搜尋名稱、顏色或色號" aria-label="搜尋材料" value="' + esc(ui.lq) + '">' + libChips('lcat', ui.lc) + (LIB.projects && LIB.projects.length ? '<div class="row" style="margin:4px 0 10px"><button class="btn" data-act="projNew">' + ic('plus') + '從專案建立作品</button></div>' : '') +
     '<div class="row" style="margin-top:4px"><span class="grow small muted" role="status">' + (LB.run ? '正在讀取…' : (LB.err ? esc(LB.err) + '。' : '') + (LIB.at ? '更新於 ' + when(LIB.at) : '')) + '</span>' + open + '</div><div id="lfound" style="margin-top:18px">' + libList() + '</div></main>';
 }
