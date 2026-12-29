@@ -581,6 +581,26 @@ html:not(.vz){touch-action:pan-x pan-y}
 .pbt{flex:none;display:flex;margin-bottom:8px;border-radius:99px;background:var(--soft)}.pbw .pbt .ib{width:40px;min-width:40px;height:40px;min-height:40px;margin:0;padding:0;border:0;background:none}.pbw .pbt .ico{width:19px;height:19px}
 .pbw .pbar{padding-right:20px}
 .ltn{display:block;margin-top:4px;color:var(--main);font-weight:700}
+html.mini{overflow:hidden}html.mini #nav,html.mini header.top{display:none}html.mini body{padding:0}
+html.mini .mnv{position:fixed;inset:0;margin:0;max-width:none;padding:calc(6px + env(safe-area-inset-top)) 8px 8px;display:flex;flex-direction:column;gap:6px;overflow:hidden;background:var(--bg);border:0;border-radius:0;box-shadow:none}
+.mnh{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px}.mnn{flex:1 1 100px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:1.0625rem}.mnn small{font-weight:400;opacity:.75}
+.mnb{flex:0 0 auto;display:flex;align-items:center;gap:4px;margin-left:auto}.mnv .ib{flex:none;width:38px;min-width:38px;height:38px;min-height:38px;padding:0;margin:0}.mnb .btn.sm{min-height:38px;padding:0 10px;margin:0;gap:4px;white-space:nowrap}.mnt.run{border-color:var(--primary)}
+.mnc{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:6px}.mnv .mnz{flex:1 1 0;min-height:0!important;aspect-ratio:auto!important;height:auto;max-height:none;margin:0;width:100%;border-radius:12px}.mnx{flex:1 1 0;min-height:0;overflow:auto;overscroll-behavior:contain;font-size:1.0625rem}.mnv.mnq .mnx{flex:0 1 auto;max-height:34%;font-size:1rem}.mnx>:first-child{margin-top:0}.mnx p{margin:0 0 4px}
+.mnf{flex:none;display:flex;gap:6px;align-items:center}.mnf .btn{flex:1 1 0;min-width:0;min-height:44px;margin:0;max-width:none}.mnf .el{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mnf .ib{width:44px;height:44px;min-height:44px;background:var(--soft)}
+.mnum{margin:auto;font-size:min(34vh,28vw);line-height:1}.mnon{margin:4px 0 10px}
+@media(max-height:330px) and (min-width:460px){html.mini .mnv.mnq{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;column-gap:8px}.mnv.mnq .mnc{display:contents}.mnv.mnq .mnz{grid-column:1;grid-row:1/4;height:100%}.mnv.mnq .mnh{grid-column:2;grid-row:1}.mnv.mnq .mnx{grid-column:2;grid-row:2;max-height:none}.mnv.mnq .mnf{grid-column:2;grid-row:3}}
+@media(max-height:240px){html.mini .mnv{gap:4px;padding:4px 6px 6px}.mnf .btn{min-height:40px}.mnf .ib{height:40px;min-height:40px}}
+@media(max-width:459px) and (max-height:330px){.mnv.mnq .mnx{display:none}}
+.mnn button{display:inline;padding:0;border:0;background:none;font:inherit;color:inherit;min-height:38px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}.mnn .ico{width:16px;height:16px;vertical-align:-2px;opacity:.7}.mnx .mbox,.mnx .cnow{margin:0 0 6px}.mnx .pre{font-size:1.5rem;font-weight:700;line-height:1.35}.mnx .mnq .mnx .pre{font-size:1.0625rem;line-height:1.4}.mnx .memo .pre,.mnx .ptail .pre{font-size:1rem;font-weight:400}.mnl.pre{font-weight:600!important;font-size:1.0625rem!important}.mnu{border-top:1px solid var(--line);padding-top:6px;margin-top:6px!important}
+.mnx .mnlg .pre{font-size:1.1875rem}.mnx .mnum{display:block;text-align:center;font-size:min(30vh,30vw)}
+.mnx .muted,.mnx .muted .pre,.mnx .pre.muted{font-size:1rem;font-weight:400}@media(max-width:340px){.mnb .btn.sm{padding:0 8px}.mnb{gap:2px}}
+.mnn button{display:flex!important;align-items:center;gap:2px;width:fit-content}.mnn button span{min-width:0;overflow:hidden;text-overflow:ellipsis}.mnn button .ico{flex:none}
+html.mnl #nav{display:none}
+.mnl header.top .bar{min-height:44px;padding-block:2px}.mnl header.top h1{font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mnl header.top .ib{width:38px;height:38px;min-width:38px;min-height:38px}.mnl main{padding:4px 8px 6px}.mnl .gx-go{gap:6px;grid-template-columns:minmax(0,1fr)}.mnl .gx-over{display:none}.mnl .gx-go>div{gap:6px}.mnl .gx-head .ib{width:38px;height:38px;min-width:38px;min-height:38px}.mnl .gx-now{padding:4px 12px;border-radius:16px;gap:8px}.mnl .gx-now .gx-sw{width:34px;height:34px;border-radius:12px;font-size:1rem}.mnl .gx-now b,.mnl .gx-now b em{font-size:1.125rem}.mnl .gx-btns{position:sticky;bottom:6px;z-index:3;grid-template-columns:44px 44px minmax(0,1fr) 44px}.mnl .gx-btns .btn{min-height:44px;background:var(--card)}.mnl .gx-btns .btn.pri{background:var(--primary)}.mnl .gx-btns small{display:none}
+@media(max-height:300px){.mnl header.top{display:none}}
+.mnl .gx-zoom{height:clamp(84px,calc(100vh - 252px),178px)}@media(max-height:300px){.mnl .gx-zoom{height:clamp(70px,calc(100vh - 170px),178px)}.mnl .gx-now>div:last-child br{display:none}}
+.lapx{display:flex;align-items:center;gap:12px;margin:2px 0 10px;color:var(--muted);font-size:.9375rem;line-height:1.5}.lapx svg{flex:none;width:60px;height:52px;fill:color-mix(in srgb,var(--accent) 26%,var(--card));stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.lapx svg .d{fill:none;stroke-width:1.5;opacity:.55}
+.lapw{display:flex;gap:10px;align-items:flex-start;background:color-mix(in srgb,var(--accent) 22%,var(--card));border-radius:20px;padding:12px 14px;margin:0 0 14px}.lapw .ico{flex:none;width:26px;height:26px}.lapw b{display:block}.lapw span{display:block;font-size:.9375rem;line-height:1.5;margin-top:2px}
 </style>
 </head>
 <body>
@@ -624,8 +644,10 @@ setTimeout(function () { BOOT.show(); }, 8000);
 BOOT.step = '準備畫面';
 
 /* ---------- 1 版本與更新紀錄 ---------- */
-var VERSION = '1.44.0';
+var VERSION = '1.46.0';
 var CHANGELOG = [
+  { v: '1.46.0', d: '2026-12-29', items: ['「同樣的步驟做好幾個」加上小圖和短註解，分清楚「整個做好幾個」和「只有其中幾圈做好幾個」', '兩邊都填的時候，會用圓圈驚嘆號提醒總共會做幾次、要改哪裡', '使用教學一併更新'] },
+  { v: '1.45.0', d: '2026-12-29', items: ['把小屋縮成小視窗時，會自動換成精簡畫面，計時、現在這一圈、「完成」和圖解都看得到、按得到，拉大就恢復', '作品、計數器和圖解頁都可以用；圖解可以單獨放大', '使用教學多一則「邊看影片邊用小屋」'] },
   { v: '1.44.0', d: '2026-12-29', items: ['沒連結材料庫時，作品、材料頁和搜尋都不再出現連結的按鈕和提醒，要連結到「設定」按「連結材料庫」就好', '沒連結時，作品的「材料」可以直接按「寫線材與顏色」用文字記'] },
   { v: '1.43.0', d: '2026-12-29', items: ['「也加進材料庫專案」的每件用量可以先空著，晚點再補（材料庫後台要更新到 31）', '補的方法：到「改每件預計用量」填，或做好後填實際用量。空著又沒填時，扣庫存前會提醒一次', '一次加好幾種材料時，可以選哪幾種這次不加', '部位那一排右邊的按鈕只留小圖示，部位名稱有更多位置；選到的部位會整個露出來', '使用教學的分類也可以收起、打開，內容照現在的畫面重新檢查過'] },
   { v: '1.42.0', d: '2026-12-29', items: ['在小屋選了材料庫專案裡沒有的材料，可以按「也加進材料庫專案」，填每件用量、選用在哪個部位。在材料庫建好的專案也可以', '加進去時不會扣庫存，已經做好的件數也不會補扣。加錯了可以按「復原」', '只想自己記的材料，可以選「只留在小屋」', '這個功能要先把材料庫後台更新到 30'] },
@@ -1208,6 +1230,7 @@ IC.home = '<path d="M3.5 11 12 4.2l8.5 6.8"/><path d="M5.8 9.6v9.6a1 1 0 0 0 1 1
 IC.library = '<circle class="f" cx="12" cy="11.2" r="7.4"/><circle cx="12" cy="11.2" r="7.4"/><path d="M5.6 7.6c4-.9 8.9.4 12.1 4.4M4.7 12.3c4.2-.6 8.6 1.2 11.1 5.3M9.6 4.2c2.9 1.8 5.4 5.4 6.2 10.4M12 18.6c-.4 1.6.6 2.4 2.2 2.2 1.3-.2 2.3.4 2.8 1"/>';
 // 封閉的圖示加一層淡色填充，和材料庫的畫法一樣
 ['cloud', 'heart', 'favorites', 'works', 'counter', 'patterns', 'picture', 'camera', 'note', 'bigc', 'color', 'book', 'star', 'disk', 'info', 'edit', 'grid', 'pin', 'copy'].forEach(function (k) { if (IC[k]) IC[k] = IC[k].replace(/^<(\w+) /, function (a, t) { return IC[k].slice(0, IC[k].indexOf('>') + 1).replace('<' + t, '<' + t + ' class="f"') + a; }); });
+IC.bang = '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.6v5.2M12 16v.2"/>';
 function ic(n) { return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">' + IC[n] + '</svg>'; }
 function $(s, el) { return (el || document).querySelector(s); }
 function scene() {
@@ -1334,7 +1357,9 @@ function renderSettings() {
     '<section class="set"><h2>' + ic('book') + '說明</h2><div class="list g2">' + setRow('book', '使用教學', '', 'help') + setRow('info', '版本與更新紀錄', '版本 ' + VERSION, 'about') + '<button class="li" data-act="upNow">' + ic('restore') + '<span class="grow nm">檢查更新</span><span class="small muted">' + (SWNEW ? '有新版本，按一下更新' : '') + '</span></button></div></section></main>';
 }
 function drawPage() {
+  var mn = mnPage(); document.documentElement.classList.toggle('mini', !!mn); document.documentElement.classList.toggle('mnl', MN && page === 'grid'); if (mn) { $('#page').innerHTML = mn; return; }
   if (page === 'grid') renderGrid(); else $('#page').innerHTML = page === 'works' ? renderWorks() : page === 'work' ? renderWork() : page === 'counter' ? renderCounter() : page === 'stitches' ? renderStitches() : page === 'patterns' ? renderPatterns() : page === 'pattern' ? renderPattern() : page === 'favorites' ? renderFavorites() : page === 'search' ? renderSearch() : page === 'home' ? renderHome() : page === 'settings' ? renderSettings() : page === 'library' ? renderLibrary() : page === 'stats' ? renderStats() : renderSoon(page);
+  if (MN && MNOFF && /^(work|counter|pattern)$/.test(page) && $('#page main')) $('#page main').insertAdjacentHTML('afterbegin', '<button class="btn sm mnon" data-act="mnOn">' + ic('timer') + '回到精簡畫面</button>');
 }
 /* 有一頁畫不出來時，說明清楚並留下原因，其他頁照常可以用；資料不會動到 */
 function pageErr(e) {
@@ -1428,7 +1453,7 @@ var SHEETS = {
       d('漏打一圈，補在中間', p('按「進度」右上角的鉛筆，點開旁邊那一圈，再按「上面」或「下面」，就會加好一圈，直接寫做法。加錯了按「不加了」。', '想少按一下：到「設定」的「補漏掉的一圈」選「每一圈中間都有」，編輯時中間就會出現「加一圈」。這個設定只套用在這台裝置。', '後面的圈會自動往後排，完成記號、備註、換色和重複的段落都會跟著。補在已經鉤過的地方，那一圈也算完成，進度不會倒退。')),
       d('編輯、刪除某一圈', p('按「進度」右上角的鉛筆，會變成一圈一列，旁邊有鉛筆和垃圾桶。編輯時不計時，改完按「編輯好了」就回到原本的畫面。', '刪掉一圈後，後面的圈會自動往前補。刪錯可以馬上按「復原」，或到「垃圾桶」找回。')),
       d('分部位鉤，和換順序', p('頭、身體這些部位各自從第 1 圈開始。按部位那一排右邊的「＋」可以加部位，按最右邊的' + ic('settings') + '（部位設定）可以改名稱、總共幾圈、做幾個和做完後的提醒。每一圈怎麼鉤，按「加做法」寫。', '部位做完後會自動跳到下一個。要不要跳過做好的、或留在原地，可以在「自動計時」裡選。', '要換先後，按部位那一排的「⇅」，那一排會在原地展開，直接拖曳換位置，好了按「好了」。也可以點一下部位，再按左右箭頭。做法、進度和時間都不會變。')),
-      d('同樣的步驟做好幾個（兩隻手、兩隻腳）', p('整個部位都一樣，例如手做 2 個：按部位那一排最右邊的' + ic('settings') + '（部位設定），在「同樣的做幾個」填 2。做法只要寫一次，做完第 1 個會自動從第 1 圈開始第 2 個，都做好才跳到下一個部位。', '只有前面幾圈要做好幾個，例如腳的第 1～6 圈做 2 個、再接在一起鉤：按「加做法」選「同樣的步驟做好幾個」，填從第幾圈到第幾圈、做幾個。', '最上面會寫一共做幾個、現在做到第幾個。不小心按過頭，按退回就會回到上一個的最後一圈。', '以前寫成備註的「第 1～6 圈　重複鉤 2 個」，鉤到那裡時會有按鈕，按一下就改成自動的。')),
+      d('同樣的步驟做好幾個（兩隻手、兩隻腳）', p('整個部位都一樣，例如手做 2 個：按部位那一排最右邊的' + ic('settings') + '（部位設定），在「同樣的做幾個」填 2。做法只要寫一次，做完第 1 個會自動從第 1 圈開始第 2 個，都做好才跳到下一個部位。', '只有前面幾圈要做好幾個，例如腳的第 1～6 圈做 2 個、再接在一起鉤：按「加做法」選「同樣的步驟做好幾個」，填從第幾圈到第幾圈、做幾個。', '兩種只要填一種。兩邊都填會相乘，例如 2 × 2 會做 4 次；這時視窗裡會出現' + ic('bang') + '，寫總共會做幾次、要改哪裡。', '最上面會寫一共做幾個、現在做到第幾個。不小心按過頭，按退回就會回到上一個的最後一圈。', '以前寫成備註的「第 1～6 圈　重複鉤 2 個」，鉤到那裡時會有按鈕，按一下就改成自動的。')),
       d('標換色', p('在作品按「換色」，先加顏色，再點顏色、點要用的那幾圈，格子就會變成那個顏色，再點一次就拿掉。連續好幾圈同一色，按住一格不放、再滑過去，就會一次標好；用電腦直接按著拖過去。滑錯了按「復原」。標的方法有三種，按上面的分頁換：「點格子」、「輪流換」（照順序點顏色，每圈輪流）、「填範圍」（很多圈同一色）。每一塊按標題可以收起來。', '同一圈裡要換色，就編輯那一圈，把游標放在要換的地方點顏色。那一塊按標題可以收起來。', '同一種線只會有一個代號，用到它的部位會寫在同一格。以前重複加的，按「合成一個」就會合起來，標過的圈不會不見。', '鉤到要換的地方會提醒。')),
       d('多加顏色（縫、繡、同一行好幾色）', p('不是照圈數換的顏色，用「多加顏色」。按「看全部」點開那一圈，按「顏色」再選「這圈多加一色」；編輯那一圈的畫面、文字說明的部位、備註、步驟按「多加顏色」；整個部位都會用到的，在「換色」最下面加。', '可以一次點好幾個顏色，再選縫、繡、同一行裡交替，或自己寫，不選也可以。圈數、針數和進度都不會變。', '有加的那一圈旁邊會有＋和方形的色點，圓形的是換色。')),
       d('眼睛、耳朵的位置和縫合', p('在作品的「組裝與位置」按「選圖放標記」，在圖上點一下就能放標記。可以選鉤到第幾圈時裝，或全部鉤完再裝，時間到了會提醒。')),
@@ -1441,6 +1466,7 @@ var SHEETS = {
       d('用自己畫的圖當計數器', p('到「計數器設定」的「數字的樣式」，選「我的」再按「加自己的圖」。可以拖動位置、調大小，也可以放好幾張隨圈數換。')),
       d('自動計時、暫停、補記', p('按「開始鉤」或「完成」就會計時，太久沒動靜會自動停。多久才停，在「自動計時」裡設定。不小心按到停止，可以馬上按「復原」接著計時。','按暫停再按繼續，會接著原本的數字算，過了半夜也一樣。紀錄會照日期分開記。', '忘記開始的話，完成時會問要不要補記時間。')),
       d('看每個部位花多久、修改時間', p('在作品的「製作時間」可以看到總時間和每個部位的時間。點部位會列出每一段，記錯的可以單獨改或刪除。', '縫合時按計時旁邊的部位名稱，選「縫合、收尾」。')),
+      d('邊看影片邊用小屋', l('在三星平板或手機先打開小屋，再按下面的「最近使用」（三條線）。', '點小屋上面的小圖示，選「以彈出視窗檢視開啟」。', '拖曳視窗上面可以移到角落，拉邊角可以放大縮小，再打開影片就好。', '在作品頁、計數器或圖解頁縮小，會自動換成精簡畫面：計時、現在這一圈、「完成」和圖解。') + p('按' + ic('picture') + '看圖解，按' + ic('rows') + '只看做法；圖解用兩指或連點兩下放大。拉大視窗，或按右上角的' + ic('full') + '，就是原本的畫面。', '計時會繼續算。太久沒碰小屋會自動停，影片比較長時，可以到「自動計時」把停止時間設長一點。選項的字會因為系統版本有點不同。')),
       d('讓螢幕保持亮著', p('在作品的「製作時間」或「設定」選「螢幕保持亮著」，可以決定多久沒碰才變暗，不用改手機的設定。')),
       d('看統計', p('在首頁「作品數字」旁邊按「看統計」。上面可以換時間範圍，按圖上的直條會寫出那個月的內容。', '按每一塊的標題可以收起或打開。按右上角的鎖頭，可以拖曳換順序，排好再按「排好了，鎖定」。要加入或移除哪幾塊，按鉛筆。', '想放到下面的選單，到「設定」的「導覽列」加入「統計」。'))
     ]) + g('圖解和針法', [
@@ -6599,12 +6625,21 @@ function lapShift(w, no, d) {   // 插入或刪除一圈時，範圍跟著移
 }
 function lapInt(v) { return Math.floor(Number(v) || 0); }
 function lapStep(id, v, k, lo, hi, nm) { return '<span class="cn"><button class="ib rd" data-act="' + id + '" data-v="' + esc(v) + '" data-n="-1" aria-label="' + nm + '減一"' + (k <= lo ? ' disabled' : '') + '>−</button><b>' + k + '</b><button class="ib rd plus" data-act="' + id + '" data-v="' + esc(v) + '" data-n="1" aria-label="' + nm + '加一"' + (k >= hi ? ' disabled' : '') + '>+</button></span>'; }
+/* 兩種「做好幾個」的小圖和短註解；兩邊都填會相乘，只提醒、不改 */
+function lapPic(k, t) {
+  return '<div class="lapx"><svg viewBox="0 0 60 52" aria-hidden="true">' + (k ? '<path d="M10 45V32C10 13 18 6 30 6s20 7 20 26v13a5 5 0 0 1-5 4h-6a5 5 0 0 1-5-5v-7a4 4 0 0 0-8 0v7a5 5 0 0 1-5 5h-6a5 5 0 0 1-5-4z"/><path class="d" d="M10.500 28h39"/>' : '<rect x="9" y="5" width="17" height="42" rx="8.500"/><rect x="34" y="5" width="17" height="42" rx="8.500"/><path class="d" d="M9.500 36h16M34.500 36h16"/>') + '</svg><span>' + t + '</span></div>';
+}
+function lapWarn(w) {
+  var N = lapN(w), l = lapL(w), p = partNow(w), u = unit(w), t = total(w); if (N < 2 || !l.length || !p || isText(w)) return '';
+  function rg(x) { return '第 ' + x.a + (x.b > x.a ? '～' + x.b : '') + ' ' + u; }
+  return '<div class="lapw" role="note">' + ic('bang') + '<div>' + l.map(function (x) { return '<b>' + rg(x) + '總共會做 ' + N * x.n + ' 次（' + N + ' × ' + x.n + '）</b>'; }).join('') + '<span>兩邊都填會相乘。如果只是要做 ' + N + ' 個「' + esc(p.name) + '」，把下面那一段拿掉就好。</span>' + (l.length === 1 && t !== l[0].b ? '<span>如果只有' + rg(l[0]) + '要做 ' + l[0].n + ' 個，把上面改成 1。</span>' : '') + '</div></div>';
+}
 SHEETS.lap = ['同樣的步驟做好幾個', function () {
   var w = hereWork(), u = unit(w), p = partNow(w), tx = isText(w), l = lapL(w), N = lapN(w), k = lapK(w, 0, 'w'), nm = p ? '「' + esc(p.name) + '」' : '';
   function now(id, k, n) { return '<div class="row lapn"><span class="grow small muted">現在做第幾個</span>' + lapStep('lapK', id, k + 1, 1, n, '現在第幾個') + '</div>'; }
   return '<p class="muted">做法只要寫一次。做完一個會自動從頭開始下一個，都做好才往下走。</p>' +
-    (!p ? '<p class="small muted">整件作品要做好幾件，請用<button class="tlink" data-act="sheet" data-v="pcs">「做幾件」</button>。</p>' : '<h3>' + nm + '整個要做幾個</h3><div class="panel lapp"><div class="row"><span class="grow">一共做幾個</span>' + lapStep('lapN', 'w', N, 1, 50, '一共幾個') + '</div>' + (N > 1 ? now('w', k, N) : '') + (N > 1 && !tx && !total(w) ? '<p class="small hint">還不知道總共幾' + u + '，請先到「部位設定」填總' + u + '數，或鉤到最後按「到這裡就做完了」。</p>' : '') + '</div>') +
-    (tx ? '' : '<h3>只有其中幾' + u + '要做好幾個</h3><p class="small muted">例如腳：第 1～6 ' + u + '做 2 個，再從第 7 ' + u + '接在一起鉤。</p>' + l.map(function (x) { return '<div class="panel lapp"><div class="row"><b class="grow">第 ' + x.a + (x.b > x.a ? '～' + x.b : '') + ' ' + u + '</b>' + TRB('lapDel', x.id, '這一段') + '</div><div class="row"><span class="grow">一共做幾個</span>' + lapStep('lapN', x.id, x.n, 2, 50, '一共幾個') + '</div>' + now(x.id, lapK(w, 0, x.id), x.n) + '</div>'; }).join('') +
+    (!p ? '<p class="small muted">整件作品要做好幾件，請用<button class="tlink" data-act="sheet" data-v="pcs">「做幾件」</button>。</p>' : '<h3>' + nm + '整個要做幾個</h3>' + lapPic(0, '做好幾個一樣的，各自分開。例如左手、右手。') + '<div class="panel lapp"><div class="row"><span class="grow">一共做幾個</span>' + lapStep('lapN', 'w', N, 1, 50, '一共幾個') + '</div>' + (N > 1 ? now('w', k, N) : '') + (N > 1 && !tx && !total(w) ? '<p class="small hint">還不知道總共幾' + u + '，請先到「部位設定」填總' + u + '數，或鉤到最後按「到這裡就做完了」。</p>' : '') + '</div>' + lapWarn(w)) +
+    (tx ? '' : '<h3>只有其中幾' + u + '要做好幾個</h3>' + lapPic(1, '前面先做好幾個，後面接在一起鉤。例如兩隻腳接成身體。') + l.map(function (x) { return '<div class="panel lapp"><div class="row"><b class="grow">第 ' + x.a + (x.b > x.a ? '～' + x.b : '') + ' ' + u + '</b>' + TRB('lapDel', x.id, '這一段') + '</div><div class="row"><span class="grow">一共做幾個</span>' + lapStep('lapN', x.id, x.n, 2, 50, '一共幾個') + '</div>' + now(x.id, lapK(w, 0, x.id), x.n) + '</div>'; }).join('') +
       '<div class="cgn">' + fInput('la', '從第幾' + u, 'number', 'min="1" max="2000" inputmode="numeric"') + fInput('lb', '到第幾' + u, 'number', 'min="1" max="2000" inputmode="numeric"') + fInput('ln', '做幾個', 'number', 'min="2" max="50" inputmode="numeric"') + '</div><button class="btn" data-act="lapAdd">' + ic('plus') + '加這一段</button>') +
     '<div class="act stick"><button class="btn pri" data-act="lapOk">完成</button></div>';
 }];
@@ -7538,7 +7573,7 @@ function timerFollow() { var t = S.timer, w = t && work(t.workId); if (w && (t.s
 
 /* 看圖解時的停止時間可以另外設長一點；自動停下後，回來碰螢幕就問要不要補記 */
 var LOOKW = null;
-function looking() { return page === 'pattern' || page === 'grid' || ((page === 'work' || page === 'counter') && hereWork() && mode(hereWork()) === 'rows' && rview(hereWork()) === 'chart'); }
+function looking() { return page === 'pattern' || page === 'grid' || ((page === 'work' || page === 'counter') && hereWork() && mode(hereWork()) === 'rows' && rview(hereWork()) === 'chart' || !!$('.mnv.mnq')); }
 function idleMin() { return S.autoMin > 0 && looking() ? Math.max(S.autoMin, S.lookMin) : S.autoMin; }
 function lookBack() {
   var id = LOOKW; if (!id) return; LOOKW = null;
@@ -8981,6 +9016,66 @@ window.addEventListener('pagehide', function () { try { if (lkGet() && !lkOn()) 
   try { document.documentElement.style.cssText = localStorage.getItem('ch_lkcss') || ''; } catch (e) {}
   lkOpen({ kind: 'lock' }); lkAuto();
 })();
+/* ---------- 小視窗（彈出視窗、分割畫面縮得很小時）----------
+   自動換成精簡畫面：計時、現在這一圈和「完成」、圖解。視窗拉大就回到原本的畫面。
+   打字時鍵盤會讓畫面變矮，那時不換；全螢幕的手機不管直的橫的都不會換。 */
+var MN = false, MNOFF = false, MNP = '1', MNT = 0; try { MNP = localStorage.getItem('ch_mnp') === '0' ? '0' : '1'; } catch (e) {}
+IC.full = '<path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/>';
+function mnSmall() {
+  var w = innerWidth, h = innerHeight, sw = window.screen && screen.width || w;
+  return w <= 340 && h <= 620 || w <= 600 && h <= 440 || w <= 720 && h <= 270 || w < sw * .92 && w <= 480 && h <= 640;
+}
+window.addEventListener('resize', function () { if (page !== 'grid' || !mnSmall() && !MN) return; setTimeout(function () { var z = $('#gx-zoom'); if (z) { z.style.height = ''; GX.refresh(); } }, 160); });
+function mnTyping() { var a = document.activeElement; return !!(a && a.matches && a.matches('input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea')); }
+function mnFit() { clearTimeout(MNT); MNT = setTimeout(function () { if (mnTyping()) return; var on = mnSmall(); if (!on) MNOFF = false; if (on === MN) return; MN = on; if (!DRAG && BOOT.ok) render(); }, 120); }
+window.addEventListener('resize', mnFit); document.addEventListener('focusout', function () { if (MN !== mnSmall()) setTimeout(mnFit, 400); });
+function mnWork() {   // 圖解頁：正在計時的那件，不然就是還沒做完的第一件
+  if (page !== 'pattern') return hereWork(); var p = pattern(arg), l = ((p && p.workIds) || []).map(work).filter(function (w) { return w && !w.deletedAt; }), t = S.timer;
+  return l.find(function (w) { return t && t.workId === w.id; }) || l.find(function (w) { return !isDone(w); }) || l[0];
+}
+/* 這一頁現在要不要用精簡畫面，要的話回傳內容 */
+function mnPage() {
+  if (!MN || MNOFF) return ''; var w, p, c;
+  if (page === 'work') { w = work(arg); return w && !tidyOn(w) && !(ui.pso === w.id) ? mnBody(w) : ''; }
+  if (page === 'counter') { c = activeCounter(); w = c && linked(c); return w && ui.pso !== w.id ? mnBody(w) : c ? mnCount(c) : ''; }
+  if (page === 'pattern') { p = pattern(arg); return p && (filesOf(p).length || p.text) ? mnBody(mnWork(), p) : ''; }
+  return '';
+}
+function mnTimer(w) {
+  var t = S.timer && S.timer.workId === w.id ? S.timer : null; if (!t) return isDone(w) ? '' : '<button class="btn sm" data-act="tGo" data-v="' + esc(w.id) + '">' + ic('play') + (innerWidth <= 340 ? '開始' : '開始鉤') + '</button>';
+  return '<button class="btn sm mnt' + (t.at ? ' run' : '') + '" data-act="' + (t.at ? 'tPause' : 'tResume') + '" aria-label="' + (t.at ? '暫停' : '繼續') + '計時">' + ic(t.at ? 'pause' : 'play') + '<b class="tclock">' + clock(timerShow()) + '</b></button>';
+}
+function mnHead(t, w, more) { return '<div class="mnh"><b class="mnn">' + t + '</b><span class="mnb">' + (w ? mnTimer(w) : '') + (more || '') + '<button class="ib" data-act="mnFull" aria-label="看完整畫面" title="看完整畫面">' + ic('full') + '</button></span></div>'; }
+function mnPic(p) { return zBox('c' + p.id, filesOf(p).map(function (f) { return isPdf(f) ? '<div class="pdfv" data-pdf="' + esc(f.id) + '">' + pdfBody(f.id) + '</div>' : img(f, true); }).join('') + (p.text ? '<div class="pre ctext">' + esc(p.text) + '</div>' : ''), 'mnz', 'aria-label="圖解，兩指或連點兩下可以放大縮小"'); }
+function mnBody(w, p) {
+  var rows = w && mode(w) === 'rows', l = p ? [p] : w ? chartsOf(w) : [], at = p || !l.length ? 0 : Math.min(ui.chart[w.id] || 0, l.length - 1), q = l[at], pic = q && (p || MNP === '1');
+  if (!rows) return '<main class="mnv">' + mnHead(esc(p ? p.name : w.name), w) + '<div class="mnc">' + (q ? mnPic(q) : '<div class="mnx">' + progressBody(w) + '</div>') + '</div></main>';
+  var x = ofW(w), u = x.u, pn = partNow(w), tx = pn && pn.text, n = x.v + 1, r = x.o[n], end = tx ? !!pn.done : !!(x.g && x.v >= x.g), nx = end && pn && partNext(w) && partFol(w), fin = end && !nx ? finParts(w) : null, t, b, m;
+  var nt = x.o[n + 1], len = r && r.text ? plainT(r.text).length : 0;
+  t = tx ? esc(pn.name) : (end ? (pn ? esc(pn.name) + ' ' : '') + '都完成了' : '第 ' + n + ' ' + u + (pn ? '<small>・' + esc(pn.name) + '</small>' : '') + (x.g ? '<small>　共 ' + x.g + ' ' + u + '</small>' : ''));
+  b = tx ? textNote(pn) + colPartTip(w) + colNow(w, 1) : end ? (fin ? fin.info : '') : lapBand(w, n, 1) + (colNow(w, n) || '') + (r && r.text ? '<div class="' + (len > 24 ? 'mnlg' : '') + '">' + recBody(r, (x.o[n - 1] || {}).text) + '</div>' : pic ? '' : '<b class="mnum d1">' + x.v + '</b>') + (colTips(w, n, x.o) || '') + rangesAt(w, n).map(memoLine).join('');
+  b += tx ? '' : memosAt(w, x.v, end).map(memoLine).join('') + (!end && !pic && nt && nt.text ? '<p class="small muted mnu">下一' + u + '　' + colRec(nt) + '</p>' : '');
+  m = nx ? '<button class="btn pri" data-act="partGo" data-go="1" data-v="' + esc(nx.id) + '"><span class="el">接著做：' + esc(nx.name) + '</span>' + ic('next') + '</button>' : fin ? fin.main : '<button class="btn pri" id="bdone" data-act="' + (tx ? 'mnTick' : 'mnDone') + '">' + ic('check') + '<span class="el">' + (tx ? lapTxt(w, pn) || '完成這一段' : innerWidth < 270 || innerHeight <= 330 && innerWidth < 560 ? '完成' : doneTxt(x).replace(ic('check'), '')) + '</span></button>';
+  var back = tx ? (pn.done ? '<button class="ib" data-act="mnTick" aria-label="還沒做完">' + ic('undo') + '</button>' : '') : x.v || lapNew(w) ? '<button class="ib" data-act="mnBack" aria-label="退回一' + u + '">' + ic('undo') + '</button>' : '';
+  var tool = (pic && l.length > 1 ? '<button class="ib" data-act="mnNext" data-v="' + esc(w.id) + '" aria-label="換下一份圖解">' + ic('next') + '</button>' : '') + (q && !p ? '<button class="ib" data-act="mnSw" aria-label="' + (pic ? '只看做法' : '看圖解') + '" title="' + (pic ? '只看做法' : '看圖解') + '">' + ic(pic ? 'rows' : 'picture') + '</button>' : '');
+  return '<main class="mnv' + (pic ? ' mnq' : '') + '">' + mnHead(partsOf(w).length > 1 ? '<button data-act="sheet" data-v="mnParts" aria-label="換部位"><span>' + t + '</span>' + ic('down') + '</button>' : t, w, tool) + '<div class="mnc">' + (pic ? mnPic(q) : '') + '<div class="mnx">' + (page === 'pattern' && !p ? '' : backNote(w)) + b + '</div></div><div class="mnf">' + back + m + '</div></main>';
+}
+function mnCount(c) {
+  var w = work(c.workId); return '<main class="mnv">' + mnHead(esc(c.name), w) + '<div class="mnc"><b class="mnum ' + digits(c.value) + '" aria-live="polite">' + c.value + '</b></div><div class="mnf"><button class="ib" data-act="mnInc" data-k="dec" data-v="' + esc(c.id) + '" aria-label="減 ' + (c.dec || 1) + '">−</button><button class="btn pri" id="bdone" data-act="mnInc" data-k="inc" data-v="' + esc(c.id) + '">+' + (c.inc || 1) + '</button></div></main>';
+}
+Object.assign(ACT, {
+  mnFull: function () { MNOFF = true; render(); window.scrollTo(0, 0); },
+  mnOn: function () { MNOFF = false; render(); },
+  mnSw: function () { MNP = MNP === '1' ? '0' : '1'; try { localStorage.setItem('ch_mnp', MNP); } catch (e) {} render(); },
+  mnNext: function (el) { var w = work(el.dataset.v); ui.chart[w.id] = ((ui.chart[w.id] || 0) + 1) % chartsOf(w).length; render(); },
+  mnDone: function () { var t = Date.now(); if (t - DONEAT < 400) return; DONEAT = t; var w = mnWork(); if (w) stepRow(w, 1); },
+  mnBack: function () { var w = mnWork(); if (w) stepRow(w, -1); },
+  mnTick: function () { var w = mnWork(); if (w) tickText(w); },
+  mnInc: function (el) { ACT[el.dataset.k](el); render(); }
+});
+SHEETS.mnParts = ['換部位', function () { var w = mnWork(), k = pid(w); return '<div class="list">' + partsOf(w).map(function (p) { var t = partState(w, p); return '<button class="li" data-act="mnGo" data-v="' + esc(p.id) + '"><span class="grow"><span class="nm">' + esc(p.name) + '</span>' + (t ? ' <span class="small muted">' + t + '</span>' : '') + '</span>' + (p.id === k ? ic('check') : '') + '</button>'; }).join('') + '</div>'; }];
+ACT.mnGo = function (el) { var w = mnWork(); closeSheet(); goPart(w, el.dataset.v); render(); };
+MN = mnSmall();
 BOOT.step = '打開資料';
 DB.open().catch(function (e) { if (window.indexedDB && !framed && !(e && e.name === 'SecurityError')) throw e; BOOT.err = String(e && e.message || e); DB.useMemory(); })   // 資料庫暫時打不開時不能裝作是空的小屋
   .then(function () { BOOT.step = '讀取資料'; return load(); }).then(loadSnap).then(loadMeta).then(findLost).then(function () {
