@@ -346,7 +346,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--primary)}
 @media(min-width:700px) and (max-height:480px){.pad{grid-template-areas:"pa pst" "act pst" "pn pst"}.pad>.act{position:static;padding:4px 0 6px}.pad .pinf .btn{min-height:34px}.pad .pbox{padding:2px 4px 2px 12px}.pad .pnb{padding-bottom:8px}.pad .pk button{min-height:34px}.pad .act .btn{min-height:38px}.sheet:has(>.pad)>.sh{padding:2px 0}.pad .pbox.free textarea{height:2em}.pad>.pst{overscroll-behavior:auto}}
 @media(max-width:400px){.pad .pk.st b{font-size:.9375rem}.pad .pk.st .ico{width:1.1rem;height:1.1rem}.pad .pk.st button{gap:0 2px}}
 .sheet>.act:last-child:not(.stick){position:sticky;z-index:2;bottom:calc(-20px - env(safe-area-inset-bottom));background:var(--bg);padding:10px 0 calc(20px + env(safe-area-inset-bottom));margin-bottom:calc(-20px - env(safe-area-inset-bottom))}
-.more9>summary{min-height:48px;display:flex;align-items:center;gap:8px;font-weight:700;cursor:pointer;margin-top:6px}.more9>summary:before{content:"＋";color:var(--ink)}.more9[open]>summary:before{content:"−"}.more9>summary .small{font-weight:400}
+.pcnl>.li>b{white-space:nowrap;font-variant-numeric:tabular-nums}.pcnl>.li{gap:10px}.pcoh{display:flex;align-items:center;width:100%;min-height:48px;margin-top:8px;padding:4px 2px;border:0;background:none;color:inherit;font:inherit;font-weight:700;text-align:left;cursor:pointer}.pcoh>.ico{color:var(--muted);transition:transform .15s}.pcoh[aria-expanded=true]>.ico{transform:rotate(180deg)}.li.pjm{border-top:0;padding-top:0;margin-top:-4px}#pcEd{margin-right:8px}#pcEd[aria-pressed=true]{background:var(--primary);color:var(--on,#fff)}.more9>summary{min-height:48px;display:flex;align-items:center;gap:8px;font-weight:700;cursor:pointer;margin-top:6px}.more9>summary:before{content:"＋";color:var(--ink)}.more9[open]>summary:before{content:"−"}.more9>summary .small{font-weight:400}
 [data-sort]>*{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}[data-sort] img{pointer-events:none;-webkit-user-drag:none}.photos .moving{opacity:.3;outline:3px dashed var(--primary);outline-offset:-3px}.photos.ghosts{display:block;position:static}.photos .ghost{position:fixed;z-index:90;pointer-events:none;box-shadow:0 10px 26px rgba(35,22,18,.35);transform:scale(1.06);margin:0}.phmv{justify-content:center;gap:14px;margin-top:10px}
 @media(max-width:699px){.pprev button:first-child:nth-last-child(2){display:none}}
 /* 計數器：這一圈的做法放大，加減按鈕縮小 */
@@ -656,8 +656,9 @@ setTimeout(function () { BOOT.show(); }, 8000);
 BOOT.step = '準備畫面';
 
 /* ---------- 1 版本與更新紀錄 ---------- */
-var VERSION = '1.59.0';
+var VERSION = '1.60.0';
 var CHANGELOG = [
+  { v: '1.60.0', d: '2026-12-30', items: ['「做幾件」平常只看「做好 1／5 件」，件數照材料庫的專案；要改時按右上角的鉛筆', '「做幾件」直接點配色，就能換成現在做的那件；每一件的紀錄收起來', '材料庫專案的件數改了，小屋要做的件數會自動跟著變；好幾件作品共用同一個專案時，會多寫「這件作品做其中幾件」', '「材料庫的專案」裡和「做幾件」重複的拿掉，改件數和加配色都在「做幾件」', '「新增作品」只留名稱、從材料庫專案建立和做幾件，其他收進「更多」', '作品頁的編輯和刪除各留一個：編輯在上面那一排，刪除是右上角的垃圾桶', '「製作時間」拿掉「自動計時」和「螢幕」兩顆按鈕，要改到「設定」', '「設定」的「材料庫網址」收進「連結材料庫」；備份、還原、匯出和儲存狀態收進「備份和匯出」', '首頁的「進行中的作品」和「作品進度」合成一塊，有進度條，也能直接開計數器', '圖解的分類可以自己編輯：在「圖解」頁按「編輯分類」，可以新增、改名、換順序、刪除，或一次把好幾份圖解放進來'] },
   { v: '1.59.0', d: '2026-12-30', items: ['作品最上面的進度分成「全部件數」和「這一件」，兩條不同顏色；只有 1 件的作品只有一條', '按旁邊的小圖示，可以改成只寫數字，再按一次換回進度條，每台裝置各自記住', '作品已完成後，不再寫 0%，只寫已完成和做好幾件；原本勾的圈不會動，改回進行中就會恢復', '收起最上面那一塊時，照片會留著', '作品清單和首頁一起改：已完成的作品不再有空的進度條'] },
   { v: '1.58.0', d: '2026-12-30', items: ['自動帶入的顏色可以自己調：「多加顏色」每個顏色右邊有小鉛筆，「換色」點顏色進去就能改', '可以用色盤、輸入色號，毛線有照片時可以在照片上點一下取色，也可以恢復自動', '調過的顏色會跟著那一種線，換色、進度、其他作品和其他裝置都一樣；材料庫的資料不會動', '開始鉤時，連結的材料庫專案會自動從「尚未開始」改成「製作中」；件數全部做滿會自動改成「已完成」，按錯可以復原（要材料庫後台 37）', '刪除一圈不再先問，按了就刪；連續刪好幾圈，也能一直按「復原」一個一個找回', '「點符號」多了「( )」鍵，按一下出現一對括號，接著打的都在裡面；裡面打完按「)」就跳到外面。原本的「(」「)」還在，只打單邊', '自動帶入的顏色分得更細，淺棕、咖啡、深咖啡不再是同一個顏色', '作品的「圖解」每一份右邊可以直接取消連結，圖解和已經帶進作品的做法都會留著，按錯可以復原'] },
   { v: '1.57.0', d: '2026-12-30', items: ['作品的「進度」更簡單：編輯說明、點符號、換色、多加顏色、加做法、編輯每一圈，都收進「編輯」，點了才展開', '完成後只留一行「已完成・3 小時 7 分」，點它可以改回還沒完成，按錯可以復原', '「還要再做一件一樣的」改成「再做一件」；作品完成後，「開始鉤」變小', '還沒完成時，「完成」和計時都留在原本的地方', '進度裡的備註，右邊直接有鉛筆和垃圾桶，不用先點開；刪錯可以復原'] },
@@ -858,12 +859,12 @@ var DEFAULTS = {
   theme: { id: 'house', mode: 'light', size: 16, font: 'huninn' },
   palettes: [], palOv: {}, faces: [],
   nav: ['home', 'works', 'counter', 'patterns', 'settings'],
-  home: ['quick', 'nums', 'doing', 'progress', 'recent'],
+  home: ['quick', 'nums', 'doing', 'recent'],
   quick: ['works', 'counter', 'patterns', 'stitches', 'library'],
   nums: ['doing', 'done', 'rate'],
   stats: ['sum', 'made', 'time', 'cats', 'sts', 'tops', 'prog'], statR: 'm6',
   statuses: [{ id: '尚未開始', n: '尚未開始', t: 'other' }, { id: '準備材料中', n: '準備材料中', t: 'other' }, { id: '進行中', n: '進行中', t: 'doing' }, { id: '暫停中', n: '暫停中', t: 'other' }, { id: '已完成', n: '已完成', t: 'done' }, { id: '已放棄', n: '已放棄', t: 'other' }],
-  padC: null, stg: null, stn: null, keyShow: ['icon', 'abbr', 'name'],
+  padC: null, stg: null, stn: null, ptg: null, ptn: null, keyShow: ['icon', 'abbr', 'name'],
   rowShow: ['abbr', 'name', 'count'],
   worksView: 'card', cols2: false,
   counter: { view: 'num', rows: 'list', text: 'm', style: 'cute', size: 'm', sound: false, vibrate: true, wake: true },
@@ -901,7 +902,7 @@ function cleanSettings(raw) {
   if (SIZES[t.size]) o.theme.size = Number(t.size);
   if (FONTS[t.font]) o.theme.font = t.font;
   if (raw.nav) o.nav = only(raw.nav, PAGES);
-  if (raw.home) o.home = only(raw.home, BLOCKS);
+  if (raw.home) o.home = only(Array.isArray(raw.home) ? raw.home.map(function (k) { return k === 'progress' ? 'doing' : k; }) : raw.home, BLOCKS);   // 1.60.0 起「作品進度」併進「進行中的作品」
   if (raw.quick) o.quick = only(raw.quick, PAGES);
   if (raw.nums) o.nums = only(raw.nums, NUMS);
   if (raw.stats) o.stats = only(raw.stats, STATS); if (SRNG[raw.statR]) o.statR = raw.statR;
@@ -912,7 +913,7 @@ function cleanSettings(raw) {
     if (['進行中', '已完成'].every(function (k) { return st.some(function (x) { return x.id === k; }); })) o.statuses = st;
   }
   [['keyShow', KSHOW], ['rowShow', RSHOW]].forEach(function (x) { var l = only(raw[x[0]], x[1]); if (l.some(function (k) { return k !== 'count'; })) o[x[0]] = l; });
-  o.padC = cleanPadC(raw.padC); o.stg = cleanStg(raw.stg); o.stn = cleanStn(raw.stn); if (raw.worksView === 'list') o.worksView = 'list'; o.cols2 = raw.cols2 === true;
+  o.padC = cleanPadC(raw.padC); o.stg = cleanStg(raw.stg); o.stn = cleanStn(raw.stn); o.ptg = cleanPtg(raw.ptg); o.ptn = cleanPtn(raw.ptn); if (raw.worksView === 'list') o.worksView = 'list'; o.cols2 = raw.cols2 === true;
   var c = raw.counter || {};
   if (['cat', 'bear', 'sheep', 'bloom', 'star'].indexOf(c.style) >= 0) o.counter.style = 'nature';   // 拿掉的花樣自動換成花草
   o.faces = cleanFaces(raw.faces); if (CSTYLES[c.style] || (/^u:/.test(c.style) && o.faces.some(function (x) { return !x.del && x.id === c.style.slice(2); }))) o.counter.style = c.style;
@@ -1440,7 +1441,7 @@ function workRow(w, showBar, pick) {
   var p = pctShow(w), t = [pcTag(w), isDone(w) ? '' : progText(w)].filter(Boolean).join('・');
   return '<div class="lrow' + (pick ? ' wk' + (ui.wm ? ' ck' : '') + (ui.wk[w.id] ? ' on' : '') : '') + '">' + (pick && ui.wm ? wkBox(w) : '') + '<button class="li" data-act=' + (pick ? wkTap(w) : '"go"') + ' data-v="' + (pick && ui.wm ? '' : 'work/') + esc(w.id) + '"><span class="sw tone' + hash(w.name || '') % 3 + '">' + cover(w) + '</span><span class="grow"><span class="nm">' + esc(w.name) + '</span>' +
     '<br><span class="small muted">' + esc([showBar ? '' : stOf(w.status).n, w.category, t, !showBar && isDone(w) ? w.doneDate : ''].filter(Boolean).join('・')) + '</span>' + (showBar && p !== null ? meter(w, p) : '') + '</span>' + (showBar && p !== null ? '<b>' + p + '%</b>' : '') + '</button>' +
-    (!showBar && isDoing(w) ? '<button class="ib rd" data-act="count" data-v="' + esc(w.id) + '" aria-label="' + esc(w.name) + '的計數器">' + ic('counter') + '</button>' : '') + (pick ? wkBin(w) : '') + '</div>';
+    ((!showBar || showBar === 2) && isDoing(w) ? '<button class="ib rd" data-act="count" data-v="' + esc(w.id) + '" aria-label="' + esc(w.name) + '的計數器">' + ic('counter') + '</button>' : '') + (pick ? wkBin(w) : '') + '</div>';
 }
 function rows(list, bar, empty) { return list.length ? '<div class="list">' + list.map(function (w) { return workRow(w, bar); }).join('') + '</div>' : '<div class="empty">' + ball(0, 'sleep') + '<p>' + empty + '</p></div>'; }
 function quickItem(k) {
@@ -1450,8 +1451,7 @@ function quickItem(k) {
 var BLOCKS = {
   quick: { n: '快速入口', wide: 1, h: function () { return '<div class="quick">' + S.quick.map(quickItem).join('') + '</div>'; } },
   nums: { n: '作品數字', wide: 1, h: function () { return '<div class="nums">' + S.nums.map(function (k) { return '<div><b>' + NUMS[k][1]() + '</b><span class="small">' + NUMS[k][0] + '</span></div>'; }).join('') + '</div>'; } },
-  doing: { n: '進行中的作品', h: function () { return rows(D.works.filter(isDoing).sort(byNew('updatedAt')).slice(0, 5), false, '還沒有進行中的作品。'); } },
-  progress: { n: '作品進度', h: function () { return rows(D.works.filter(function (w) { return isDoing(w) && w.progress; }).sort(byNew('updatedAt')).slice(0, 5), true, '開始作品後，這裡會顯示做到哪裡。'); } },
+  doing: { n: '進行中的作品', h: function () { return rows(D.works.filter(isDoing).sort(byNew('updatedAt')).slice(0, 5), 2, '還沒有進行中的作品。'); } },
   recent: { n: '最近新增的作品', h: function () { return rows(D.works.slice().sort(byNew('createdAt')).slice(0, 5), false, '新增的作品會出現在這裡。'); } },
   due: { n: '快到期的作品', h: function () {
     var l = D.works.filter(dueOpen).sort(function (a, b) { return a.dueDate < b.dueDate ? -1 : 1; }).slice(0, 5);
@@ -1463,7 +1463,7 @@ var BLOCKS = {
   sTops: { n: '花最多時間的作品', h: function () { return STATS.tops.h('m6'); } },
   sSts: { n: '常用針法', h: function () { return STATS.sts.h(); } }
 };
-var BICO = { quick: 'grid', nums: 'stats', doing: 'works', progress: 'rows', recent: 'star', due: 'note', months: 'stats', sHours: 'timer', sCats: 'grid', sTops: 'rows', sSts: 'stitches' };
+var BICO = { quick: 'grid', nums: 'stats', doing: 'works', recent: 'star', due: 'note', months: 'stats', sHours: 'timer', sCats: 'grid', sTops: 'rows', sSts: 'stitches' };
 function hello() { var h = new Date().getHours(); return h < 5 ? '夜深了，鉤完這圈就休息吧' : h < 11 ? '早安，今天想鉤什麼？' : h < 18 ? '午安，來鉤幾針吧' : '晚安，放鬆鉤一下吧'; }
 function renderHome() {
   return '<header class="hero">' + scene() + '<div class="in"><div class="t"><h1>' + esc(S.appName) + '</h1><p>' + hello() + '</p></div>' +
@@ -1481,14 +1481,15 @@ function renderSoon(k) {
   var p = PAGES[k];
   return bar(p.n) + '<main><div class="soon">' + ball(k === 'stitches' ? 1 : 0, 'sleep') + '<h2>' + p.n + '會在' + (p.stage || '下一次更新') + '開放</h2><p class="muted">到時候可以：</p><ul>' + p.soon.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div></main>';
 }
+function libUrlRow() { return '<div class="list" style="margin-top:16px">' + setRow('library', '材料庫網址', S.libraryUrl ? '已設定' : libHome() ? '已自動設定' : '尚未設定', 'library') + '</div>'; }
 function setRow(icon, name, sub, sheet) { return '<button class="li" data-act="sheet" data-v="' + sheet + '">' + ic(icon) + '<span class="grow"><span class="nm">' + name + '</span>' + (sub ? '<br><span class="small muted">' + sub + '</span>' : '') + '</span>' + ic('next') + '</button>'; }
 function renderSettings() {
   return bar('設定', '<button class="ib" data-act="setCols" aria-label="清單切換成' + (S.cols2 ? '一排一個' : '並排') + '">' + ic(S.cols2 ? 'rows' : 'grid') + '</button>') + '<main>' + memNote() +
     '<section class="set"><h2>' + ic('color') + '外觀</h2>' + (CL ? '<p class="small muted" style="margin:-4px 4px 10px">配色、字體、文字大小、首頁和計數器樣式只套用在這台裝置。</p>' : '') + '<div class="list g2">' + setRow('color', '主題與字體', esc(palette().name) + '、' + MODES[S.theme.mode] + '、' + esc(UF.name() || FONTS[S.theme.font][0]), 'theme') + setRow('home', 'APP 名稱', esc(S.appName), 'name') + '</div></section>' +
     '<section class="set"><h2>' + ic('lock') + '安全</h2><div class="list g2">' + setRow('lock', 'APP 密碼', lkTxt(), 'lock') + (glCan() ? '<button class="li" data-act="glOpen">' + ic('acct') + '<span class="grow"><span class="nm">Google 登入</span>' + (glTxt() ? '<br><span class="small muted">' + glTxt() + '</span>' : '') + '</span>' + ic('next') + '</button>' : '') + '</div></section>' +
-    '<section class="set"><h2>' + ic('grid') + '版面</h2><div class="list g2">' + setRow('edit', '首頁區塊', S.home.length + ' 個區塊', 'home') + setRow('more', '導覽列', S.nav.map(function (k) { return PAGES[k].n; }).join('、'), 'nav') + setRow('library', '材料庫網址', S.libraryUrl ? '已設定' : libHome() ? '已自動設定' : '尚未設定', 'library') + setRow('library', '連結材料庫', LIB ? '已連結' : '尚未連結', 'libLink') + '</div></section>' +
+    '<section class="set"><h2>' + ic('grid') + '版面</h2><div class="list g2">' + setRow('edit', '首頁區塊', S.home.length + ' 個區塊', 'home') + setRow('more', '導覽列', S.nav.map(function (k) { return PAGES[k].n; }).join('、'), 'nav') + setRow('library', '連結材料庫', LIB ? '已連結' : '尚未連結', 'libLink') + '</div></section>' +
     '<section class="set"><h2>' + ic('works') + '作品與計數器</h2><div class="list g2">' + setRow('works', '作品狀態', S.statuses.length + ' 種狀態', 'statuses') + setRow('stitches', '符號顯示方式', '鍵盤：' + S.keyShow.map(function (k) { return KSHOW[k]; }).join('、'), 'show') + setRow('plus', '補漏掉的一圈', S.rowGap ? '每一圈中間都有' : '點開那一圈再加', 'gapSet') + setRow('counter', '計數器設定', esc(styleName()) + '、' + CSIZES[S.counter.size] + '按鈕', 'cset') + setRow('timer', '自動計時', autoTxt(), 'autoT') + setRow('sun', '螢幕保持亮著', wakeTxt(), 'wakeT') + setRow('note', '預計完成日提醒', dueTxt(), 'dueSet') + setRow('trash', '垃圾桶', binItems().length ? binItems().length + ' 筆' : '', 'trash') + '</div></section>' +
-    '<section class="set"><h2>' + ic('disk') + '資料</h2><div class="list g2"><button class="li" id="clRow" data-act="sheet" data-v="cloud">' + clRow(cloudState()) + '</button>' + setRow('save', '匯出備份檔', S.backupAt ? '上次匯出：' + when(S.backupAt) : '還沒有匯出過', 'export') + setRow('grid', '匯出 Excel、PDF', '作品、做法、材料和統計', 'exp') + setRow('restore', '還原備份檔', '', 'import') + setRow('disk', '儲存狀態', '', 'storage') + '</div></section>' +
+    '<section class="set"><h2>' + ic('disk') + '資料</h2><div class="list g2"><button class="li" id="clRow" data-act="sheet" data-v="cloud">' + clRow(cloudState()) + '</button>' + setRow('save', '備份和匯出', S.backupAt ? '上次備份：' + when(S.backupAt) : '還沒有匯出過備份檔', 'bak') + '</div></section>' +
     '<section class="set"><h2>' + ic('book') + '說明</h2><div class="list g2">' + setRow('book', '使用教學', '', 'help') + setRow('info', '版本與更新紀錄', '版本 ' + VERSION, 'about') + '<button class="li" data-act="upNow">' + ic('restore') + '<span class="grow nm">檢查更新</span><span class="small muted">' + (SWNEW ? '有新版本，按一下更新' : '') + '</span></button></div></section></main>';
 }
 function drawPage() {
@@ -1551,7 +1552,10 @@ var SHEETS = {
   home: ['自訂首頁', function () { return arrange('home', BLOCKS, '首頁區塊') + arrange('nums', NUMS, '「作品數字」要顯示的資料') + arrange('quick', PAGES, '「快速入口」的按鈕'); }],
   nav: ['導覽列', function () { return arrange('nav', PAGES, '顯示的項目') + '<p class="small muted" style="margin-top:10px">手機超過 5 個時，後面的會收進「更多」。移除「設定」後，仍可從首頁右上角進入。</p>'; }],
   more: ['更多', function () { return '<div class="list">' + S.nav.slice(4).map(function (k) { return '<button class="li" data-act="go" data-v="' + k + '">' + ic(k) + '<span class="grow nm">' + PAGES[k].n + '</span></button>'; }).join('') + '</div>'; }],
-  library: ['材料庫網址', function () { return '<label class="f"><span>你平常打開「我的材料庫」的網址</span><input type="url" id="libUrl" inputmode="url" placeholder="https://" value="' + esc(S.libraryUrl) + '"></label>' + (!S.libraryUrl && libHome() ? '<p class="note">已經自動設定好，留空白就可以。<br><span class="small" style="overflow-wrap:anywhere">' + esc(libHome()) + '</span></p>' : '') + '<p class="small muted">這裡只用來打開材料庫。要看庫存和選材料，請到「連結材料庫」。</p><div class="act"><button class="btn pri" data-act="saveLib">儲存</button></div>'; }],
+  library: ['材料庫網址', function () { return '<label class="f"><span>你平常打開「我的材料庫」的網址</span><input type="url" id="libUrl" inputmode="url" placeholder="https://" value="' + esc(S.libraryUrl) + '"></label>' + (!S.libraryUrl && libHome() ? '<p class="note">已經自動設定好，留空白就可以。<br><span class="small" style="overflow-wrap:anywhere">' + esc(libHome()) + '</span></p>' : '') + '<p class="small muted">這裡只用來打開材料庫。</p><div class="act"><button class="btn pri" data-act="saveLib">儲存</button></div>'; }],
+  bak: ['備份和匯出', function () {
+    return '<div class="list">' + setRow('save', '匯出備份檔', S.backupAt ? '上次匯出：' + when(S.backupAt) : '還沒有匯出過', 'export') + setRow('restore', '還原備份檔', '用備份檔換回以前的資料', 'import') + setRow('grid', '匯出 Excel、PDF', '作品、做法、材料和統計', 'exp') + setRow('disk', '儲存狀態', '離線能不能用、用了多少空間', 'storage') + '</div>';
+  }],
   export: ['匯出備份檔', function () {
     return (missing().length ? '<p class="note warn">有 ' + missing().length + ' 份附件還沒下載到這台，匯出時會先下載。</p>' : '') + '<p>備份檔包含這台裝置上的作品、設定和附件。請存到「檔案」、Google 雲端硬碟或電腦。</p>' +
       (framed ? '<p class="note">預覽版不能下載檔案，可以改用「複製內容」。放到 GitHub 後就能下載。</p>' : '') +
@@ -1579,7 +1583,7 @@ var SHEETS = {
     return '<p class="small muted" style="margin:0 0 10px">點分類打開，再點要看的項目。再點一次就收起來。</p><div class="helps">' + g('開始使用', [
       d('把 APP 放到手機主畫面', isIOS ? l('用 Safari 打開 APP 網址。', '按「分享」按鈕。', '選「加入主畫面」，再按「新增」。') : l('用 Chrome 打開 APP 網址。', '按右上角的「⋮」。', '選「加到主畫面」或「安裝應用程式」。')),
       d('更新到新版本', p('有新版本時，下面會出現提示，按「更新」就好。沒按也沒關係，下次打開或切回小屋時會自動換。', '想馬上確認，到「設定」按「檢查更新」。上傳新檔案後，可能要等幾分鐘才看得到。')),
-      d('沒有網路時使用', p('有網路時先開啟過一次，之後沒有網路也能打開。「設定」的「儲存狀態」會顯示是否已準備好。')),
+      d('沒有網路時使用', p('有網路時先開啟過一次，之後沒有網路也能打開。到「設定」的「備份和匯出」按「儲存狀態」，會顯示是否已準備好。')),
       d('手機、平板、電腦一起用', p('第一台到「設定」的「雲端同步」連線。之後其他裝置用 Google 登入最快（看下一項），也可以在已連線的裝置按「加入其他裝置」，把連結傳到另一台打開。首頁右上角的雲朵會顯示同步狀態。', '作品、圖解和針法會同步；配色、字體、密碼這些每台裝置分開設定。匯入的字型檔可以給其他裝置用，看「換顏色和字體」。')),
       d('用 Google 登入', l('在一台已經連線的裝置，到「設定」按「Google 登入」，再按「連結 Google 帳號」。只要做一次。', '在新的裝置打開小屋，按首頁或「設定」裡的「用 Google 登入」，選同一個帳號。雲端同步、連結材料庫和材料庫網址會一起設定好。') + p('材料庫 APP 也按過「連結 Google 帳號」的話，同一台裝置的材料庫 APP 也會一起登入。每台裝置只要登入一次，平常打開還是用這台的密碼或指紋。', '能登入你 Google 帳號的人就能登入小屋，請開啟 Google 的兩步驟驗證。不想用了，可以按「停用」。'))
     ]) + g('作品和進度', [
@@ -1588,25 +1592,25 @@ var SHEETS = {
       d('圖解橫躺或顛倒，把它轉正', p('在圖下面「− 100% ＋」的旁邊按' + ic('turn') + '，每按一下往右轉 90 度，按四下就回到原本的方向。', '每張圖各自記住方向，PDF 可以一頁一頁轉。作品裡看圖解、計數器和小視窗都會一起轉；有開雲端同步的話，三台裝置也一樣。', '放大後再轉，會停在原本看的地方。「組裝與位置」的標記會跟著圖一起轉。原本的圖片檔不會改。')),
       d('漏打一圈，補在中間', p('按「進度」右上角的鉛筆，點開旁邊那一圈，再按「上面」或「下面」，就會加好一圈，直接寫做法。加錯了按「不加了」。', '想少按一下：到「設定」的「補漏掉的一圈」選「每一圈中間都有」，編輯時中間就會出現「加一圈」。這個設定只套用在這台裝置。', '後面的圈會自動往後排，完成記號、備註、換色和重複的段落都會跟著。補在已經鉤過的地方，那一圈也算完成，進度不會倒退。')),
       d('編輯、刪除某一圈', p('按「進度」右上角的鉛筆，會變成一圈一列，旁邊有鉛筆和垃圾桶。編輯時不計時，改完按「編輯好了」就回到原本的畫面。', '按鉛筆會先打開點符號的視窗。想打字、加照片或看以前的版本，按裡面的「打字」；要換回來，按「改用點符號」。', '進度裡的備註，右邊就有鉛筆（改備註）和垃圾桶（刪除）。', '正在寫某一圈的做法時，按上面圈數旁邊的' + ic('trash') + '，也可以直接刪掉這一圈，視窗不會關掉。', '刪掉一圈後，後面的圈會自動往前補。按了就會刪，不會先問。刪錯可以馬上按「復原」；連續刪了好幾圈，就一直按「復原」，會從最後刪的一個一個回來。也可以到「垃圾桶」找回。')),
-      d('分部位鉤，和換順序', p('頭、身體這些部位各自從第 1 圈開始。按部位那一排右邊的「＋」可以加部位，按最右邊的' + ic('settings') + '（部位設定）可以改名稱、總共幾圈、做幾個和做完後的提醒。每一圈怎麼鉤，按「進度」下面的「編輯」，再按「加做法」寫。', '部位做完後會自動跳到下一個。要不要跳過做好的、或留在原地，可以在「自動計時」裡選。', '要換先後，按部位那一排的「⇅」，那一排會在原地展開，直接拖曳換位置，好了按「好了」。也可以點一下部位，再按左右箭頭。做法、進度和時間都不會變。')),
+      d('分部位鉤，和換順序', p('頭、身體這些部位各自從第 1 圈開始。按部位那一排右邊的「＋」可以加部位，按最右邊的' + ic('settings') + '（部位設定）可以改名稱、總共幾圈、做幾個和做完後的提醒。每一圈怎麼鉤，按「進度」下面的「編輯」，再按「加做法」寫。', '部位做完後會自動跳到下一個。要不要跳過做好的、或留在原地，可以在「設定」的「自動計時」裡選。', '要換先後，按部位那一排的「⇅」，那一排會在原地展開，直接拖曳換位置，好了按「好了」。也可以點一下部位，再按左右箭頭。做法、進度和時間都不會變。')),
       d('同樣的步驟做好幾個（兩隻手、兩隻腳）', p('整個部位都一樣，例如手做 2 個：按部位那一排最右邊的' + ic('settings') + '（部位設定），在「同樣的做幾個」填 2。做法只要寫一次，做完第 1 個會自動從第 1 圈開始第 2 個，都做好才跳到下一個部位。', '只有前面幾圈要做好幾個，例如腳的第 1～6 圈做 2 個、再接在一起鉤：按「加做法」選「同樣的步驟做好幾個」，填從第幾圈到第幾圈、做幾個。', '兩種只要填一種。兩邊都填會相乘，例如 2 × 2 會做 4 次；這時視窗裡會出現' + ic('bang') + '，寫總共會做幾次、要改哪裡。', '最上面會寫一共做幾個、現在做到第幾個。不小心按過頭，按退回就會回到上一個的最後一圈。', '以前寫成備註的「第 1～6 圈　重複鉤 2 個」，鉤到那裡時會有按鈕，按一下就改成自動的。')),
       d('標換色', p('在「進度」下面按「編輯」，再按「換色」，先加顏色，再點顏色、點要用的那幾圈，格子就會變成那個顏色，再點一次就拿掉。連續好幾圈同一色，按住一格不放、再滑過去，就會一次標好；用電腦直接按著拖過去。滑錯了按「復原」。標的方法有三種，按上面的分頁換：「點格子」、「輪流換」（照順序點顏色，每圈輪流）、「填範圍」（很多圈同一色）。每一塊按標題可以收起來。', '同一圈裡要換色，就編輯那一圈，把游標放在要換的地方點顏色。那一塊按標題可以收起來。', '同一種線只會有一個代號，用到它的部位會寫在同一格。以前重複加的，按「合成一個」就會合起來，標過的圈不會不見。', '鉤到要換的地方會提醒。')),
       d('多加顏色（縫、繡、同一行好幾色）', p('不是照圈數換的顏色，用「多加顏色」。按「看全部」點開那一圈，按「顏色」再選「這圈多加一色」；編輯那一圈的畫面、備註、步驟按「多加顏色」；文字說明的部位，先按「編輯」再按「多加顏色」；整個部位都會用到的，在「換色」最下面加。', '可以一次點好幾個顏色，再選縫、繡、同一行裡交替，或自己寫，不選也可以。圈數、針數和進度都不會變。', '有加的那一圈旁邊會有＋和方形的色點，圓形的是換色。')),
       d('自動帶入的顏色不像，自己調', p('小屋先照線的名稱猜一個顏色。不像的話，在「多加顏色」按那個顏色右邊的' + ic('edit') + '；在「換色」直接點那個顏色。', '有三種調法：點色塊開色盤、輸入色號、按「從照片取色」再點照片上的線。材料庫裡有放照片的線才有最後一種。', '調過的顏色會跟著那一種線，換色、進度、別的作品和其他裝置都一樣。按「恢復自動」就變回原本的。只有小屋的顯示會改，材料庫的資料不會動。')),
       d('眼睛、耳朵的位置和縫合', p('在作品的「組裝與位置」按「選圖放標記」，在圖上點一下就能放標記。可以選鉤到第幾圈時裝，或全部鉤完再裝，時間到了會提醒。')),
-      d('同一個作品做好幾件', p('做好一件後，按「再做一件」，圈數會從頭開始，不用重新建作品。每一件的製作時間分開記。', '連著材料庫專案時，件數不夠會先問要不要一起加。也可以按「改專案的件數」自己增加或減少，不會動到庫存。', '作品最上面有兩條進度：「全部件數」是一共做好幾件，「這一件」是手上這件做到幾 %。按旁邊的' + ic('hnum') + '可以改成只寫數字。', '作品改成已完成後，只會寫已完成和件數，不再寫 %。如果寫「件數紀錄 2／3 件」，表示有一件沒有按過「這件做好了」。')),
-      d('同一件作品換別的配色', p('材料庫的專案有好幾個配色時，一件做好後按「換別的配色」，選配色和件數，圈數會從頭開始，做法、圖解和部位都沿用，換色代號也會變成新配色的線。', '還沒做完也可以先加：在「材料」點專案，按「加做別的配色」，現在這件做完後會接著做。', '原本配色的件數、時間和扣掉的庫存都不會變，之後可以再換回來做。')),
+      d('同一個作品做好幾件', p('做好一件後，按「再做一件」，圈數會從頭開始，不用重新建作品。每一件的製作時間分開記。', '連著材料庫專案時，件數不夠會先問要不要一起加。也可以按作品上面的件數，再按右上角的鉛筆，自己增加或減少，材料庫的專案會一起改，不會動到庫存。', '件數平常照材料庫的專案。好幾件作品共用同一個專案時，會多寫「這件作品做其中幾件」，按鉛筆可以改。', '作品最上面有兩條進度：「全部件數」是一共做好幾件，「這一件」是手上這件做到幾 %。按旁邊的' + ic('hnum') + '可以改成只寫數字。', '作品改成已完成後，只會寫已完成和件數，不再寫 %。如果寫「件數紀錄 2／3 件」，表示有一件沒有按過「這件做好了」。')),
+      d('同一件作品換別的配色', p('材料庫的專案有好幾個配色時，一件做好後按「換別的配色」，選配色和件數，圈數會從頭開始，做法、圖解和部位都沿用，換色代號也會變成新配色的線。', '這件做到一半才發現配色不對：按作品上面的件數，點要做的配色就會換過去，圈數和時間都不變，做好時扣的是新配色。已經扣過的件數不會變。', '還沒做完也可以先加：按作品上面的件數，再按「加做別的配色」，現在這件做完後會接著做。', '原本配色的件數、時間和扣掉的庫存都不會變，之後可以再換回來做。')),
       d('隔一段時間，再做新的一批', p('材料庫的專案做完後，到材料庫按「再做一批」。小屋的作品在「材料」會出現「做新的一批」，按了就會多一件作品，做法和圖解一起帶過去，圈數和時間從 0 開始。', '原本的作品和紀錄都會留著。')),
       d('刪除作品和找回', p('作品清單每一件的右邊都有垃圾桶，可以直接刪那一件；打開作品後，右上角的垃圾桶也可以刪。', '要一次刪好幾件，按作品清單右上角的垃圾桶，前面就會出現方框，點要刪的作品，再按下面的「刪除」。按「取消」方框就收起來。那裡也可以按「看垃圾桶」。', '刪掉的東西都在「設定」的「垃圾桶」，可以勾選好幾筆一次復原或永久刪除。照片、圖解裡移除的圖片和 PDF 也在裡面。'))
     ]) + g('計數器和計時', [
       d('使用計數器', p('打開後會自動選正在鉤的那件作品。按「＋1」加一，按「上一步」退回，點計數器的名字可以改數字、目標和每次增減的數量。', '用文字寫的部位，＋1 會變成「完成」。')),
       d('用自己畫的圖當計數器', p('到「計數器設定」的「數字的樣式」，選「我的」再按「加自己的圖」。可以拖動位置、調大小，也可以放好幾張隨圈數換。')),
-      d('自動計時、暫停、補記', p('按「開始鉤」或「完成」就會計時，太久沒動靜會自動停。多久才停，在「自動計時」裡設定。不小心按到停止，可以馬上按「復原」接著計時。','按暫停再按繼續，會接著原本的數字算，過了半夜也一樣。紀錄會照日期分開記。', '忘記開始的話，完成時會問要不要補記時間。')),
+      d('自動計時、暫停、補記', p('按「開始鉤」或「完成」就會計時，太久沒動靜會自動停。多久才停，在「設定」的「自動計時」改。不小心按到停止，可以馬上按「復原」接著計時。','按暫停再按繼續，會接著原本的數字算，過了半夜也一樣。紀錄會照日期分開記。', '忘記開始的話，完成時會問要不要補記時間。')),
       d('看每個部位花多久、修改時間', p('在作品的「製作時間」可以看到總時間和每個部位的時間。點部位會列出每一段，記錯的可以單獨改或刪除。', '縫合時按計時旁邊的部位名稱，選「縫合、收尾」。')),
       d('用做好的作品當材料，時間怎麼算', p('例如先做好素體，再拿它做娃娃：娃娃的「製作時間」會分開列這次自己做的、素體的時間和合計。素體的時間＝每個平均多久 × 用幾個，平均是做素體的總時間 ÷ 做好幾個。', '小屋會從材料庫專案認出是哪件作品做的。認不出來，或那個材料沒有計時，按「製作時間」旁邊的' + ic('bang') + '，再按「選哪個材料是自己做的」，可以選一件作品，或自己填做一個要多久。', '用幾個照「材料」的實際用量，沒填就照預計用量。統計只算這次自己鉤的，不會重複加。')),
       d('時間自動帶進材料庫專案', p('連到材料庫專案的作品，計時的時間會自動填進專案的人工「時數」，不用自己填。正在計時的時候，每 10 分鐘帶一次，停下來就會更新。', '只帶這次自己做的時間；材料的人工已經算在它的單價裡，不會重複算錢。在材料庫自己改過時數，就會用你填的，不會被蓋掉。材料庫的後台要更新到 34。')),
-      d('邊看影片邊用小屋', l('在三星平板或手機先打開小屋，再按下面的「最近使用」（三條線）。', '點小屋上面的小圖示，選「以彈出視窗檢視開啟」。', '拖曳視窗上面可以移到角落，拉邊角可以放大縮小，再打開影片就好。', '在作品頁、計數器或圖解頁縮小，會自動換成精簡畫面：計時、現在這一圈、「完成」和圖解。') + p('按' + ic('picture') + '看圖解，按' + ic('rows') + '只看做法；圖解用兩指或連點兩下放大。拉大視窗，或按右上角的' + ic('full') + '，就是原本的畫面。', '計時會繼續算。太久沒碰小屋會自動停，影片比較長時，可以到「自動計時」把停止時間設長一點。選項的字會因為系統版本有點不同。')),
-      d('讓螢幕保持亮著', p('在作品的「製作時間」或「設定」選「螢幕保持亮著」，可以決定多久沒碰才變暗，不用改手機的設定。')),
+      d('邊看影片邊用小屋', l('在三星平板或手機先打開小屋，再按下面的「最近使用」（三條線）。', '點小屋上面的小圖示，選「以彈出視窗檢視開啟」。', '拖曳視窗上面可以移到角落，拉邊角可以放大縮小，再打開影片就好。', '在作品頁、計數器或圖解頁縮小，會自動換成精簡畫面：計時、現在這一圈、「完成」和圖解。') + p('按' + ic('picture') + '看圖解，按' + ic('rows') + '只看做法；圖解用兩指或連點兩下放大。拉大視窗，或按右上角的' + ic('full') + '，就是原本的畫面。', '計時會繼續算。太久沒碰小屋會自動停，影片比較長時，可以到「設定」的「自動計時」把停止時間設長一點。選項的字會因為系統版本有點不同。')),
+      d('讓螢幕保持亮著', p('到「設定」選「螢幕保持亮著」，可以決定多久沒碰才變暗，不用改手機的設定。')),
       d('看統計', p('在首頁「作品數字」旁邊按「看統計」。上面可以換時間範圍，按圖上的直條會寫出那個月的內容。', '按每一塊的標題可以收起或打開。按右上角的鎖頭，可以拖曳換順序，排好再按「排好了，鎖定」。要加入或移除哪幾塊，按鉛筆。', '想放到下面的選單，到「設定」的「導覽列」加入「統計」。'))
     ]) + g('圖解和針法', [
       d('符號鍵盤的小技巧', p('加針、減針：「常用」裡直接有 V、A、TV、TA、FV、FA、EV、EA，點一下就好；也可以先點針法再點 V 或 A。T 再點 V 就是 TV（中長針加針），F 再點 A 就是 FA（長針減針），長長針 E 也一樣；想分開寫，中間先點「，」。短針加針、減針直接點 V、A。')+p('「加文字」可以把「連結手」這類說明放進做法中間，不算針數；按「這圈備註」寫的字會顯示在做法下面。按住退格鍵會一直刪，「全部清除」清掉整圈，按錯可以復原。', '連點兩次 X 會變成 2X。先按 6 再按 X 是 6X。按右括號後再按 6，會變成 *6。針數和上一圈對不起來時會提醒你。', '到「針法」新增自己的針法並填符號，就會出現在鍵盤上。')),
@@ -1616,14 +1620,15 @@ var SHEETS = {
       d('新增加針、減針的符號', p('按「新增符號」後，先選是哪一種針法，再選加針或減針、幾針，名稱、符號和針數會自動填好，也可以自己改。已經有的會告訴你，直接放進常用就好。')),
       d('自己畫針法的圖案', p('編輯針法時選「自己畫」。第一排可以選選取、手畫、直線、圓、橢圓、方形、三角形；選圖形後，在畫布上按住拖曳，放開就畫好。圓、橢圓、方形、三角形可以選空心或實心。') + p('直線快要水平、垂直或 45 度時會自動對準，圖形靠近中間會自動置中。畫錯按「上一步」，退過頭按旁邊的「重做」。') + p('按第一個箭頭「選取」，再點一下畫好的圖案，可以拖曳移動，下面的小圖示有複製、貼上、剪下、刪除和旋轉，也可以拖圓點轉任意角度。做花瓣時，先畫一片，放在離中心一點的地方，選好幾個再按「排一圈」。') + p('下面可以選粗細，「細調」可以調得更細。打開「粗細跟著筆觸變」時，畫慢會粗、畫快會細。')),
       d('電腦的快捷鍵', p('自己畫圖案時：Ctrl+Z 上一步，Ctrl+Shift+Z 或 Ctrl+Y 重做。用「選取」點了圖案後：Ctrl+C 複製、Ctrl+V 貼上、Ctrl+X 剪下、Delete 刪除，方向鍵微調位置，加按 Shift 會移動多一點。', '其他畫面看到下面有「復原」提示時，也可以按 Ctrl+Z。正在打字時，這些按鍵和平常一樣。')),
+      d('自己編輯圖解的分類', p('在「圖解」頁按「編輯分類」。可以新增分類，拖曳換順序；點鉛筆可以改名、刪除，或一次把好幾份圖解放進來。編輯圖解時也可以選分類。', '一份圖解只放在一個分類。刪掉分類時圖解不會刪除，會放到「沒分類」，刪錯了按「復原」。「全部」「收藏」固定留著，也能點鉛筆改名。', '圖解的分類和作品的分類是分開的，改一邊不會影響另一邊。三台裝置會同步。')),
       d('從圖片讀做法', p('在作品按「加做法」，打開「帶入現成的做法」再選「從圖片讀」，選打字的圖解圖片。讀到簡體字會自動轉成繁體，也可以按「改回原文」。讀完先對照原圖檢查，再加入。手繪的符號圖讀不了。')),
       d('認出圖解上寫的顏色', p('用圖片、PDF 或文字帶入做法時，像「第 1-5 圈 紅色」「R6 換白色」「12X（紅），6X（白）」會自動標上顏色。加入前可以點顏色，選要對應哪一種線。', '只能認寫出來的字。只用色塊或線的顏色表示、沒有寫字的圖解，要自己在「換色」標。')),
       d('照格子色圖換線鉤', l('在作品的「圖解」或圖解頁按「加格子色圖」，選像素圖、照片，或自己畫。', '線沒有對齊時，拖四個角或改格數，再按「做成格子圖」。', '選短針來回、一圈一圈、對角線或豆豆針。', '照著畫面鉤，鉤完一段按「這段好了」。') + p('按「改圖、裁切、換顏色」可以一格一格改，也能選材料庫的線，在毛線照片上點一下就會吸那裡的顏色。按「自動配材料庫的線」會幫每個顏色找最接近的線。圖片只在這台裝置上處理。', '按「估要用多少線」，先試鉤一小塊，填鉤了多少、用掉多少，就會估出每種顏色大約要用幾公克或幾公分。'))
     ]) + g('和材料庫一起用', [
       d('不連結，只用小屋', p('不連結材料庫也可以用小屋。作品、進度、圖解、計數器都一樣，材料在作品的「材料」按「寫線材與顏色」用文字記。', '想連結時，到「設定」按「連結材料庫」。想分開時，在同一個地方按「取消連結」，作品裡記的材料和用量都會留著。')),
-      d('第一次連結', p('到「設定」的「連結材料庫」，照畫面說明做一次就好。連好後，到「設定」的「Google 登入」按「連結 Google 帳號」（按過的話按「重新連結」），之後其他裝置用 Google 登入就會自動連好。', '材料庫網址會自動帶入，不用自己填。')),
+      d('第一次連結', p('到「設定」的「連結材料庫」，照畫面說明做一次就好。連好後，到「設定」的「Google 登入」按「連結 Google 帳號」（按過的話按「重新連結」），之後其他裝置用 Google 登入就會自動連好。', '材料庫網址會自動帶入，不用自己填。要改的話，在「連結材料庫」最下面。')),
       d('用材料庫已經有的專案', l('新增作品時選「從材料庫專案建立」，或在作品的「材料」按「選材料庫的專案」。', '選專案和配色，再選這次要做幾件。材料和用量會一起帶進來。', '做好後按「確認用量並扣庫存」，選這次做好幾件，再填到目前為止一共用了多少，按「扣庫存」，材料庫就會直接扣，不用再去按同意。') + p('扣錯可以按「退回庫存」。已經扣過的不會再扣一次；直接在材料庫扣好的件數，作品上面的件數旁邊會出現' + ic('bang') + '，點開可以選「這件做好了」或「不是這件」。', '開始鉤的時候，專案會自動從「尚未開始」改成「製作中」；每個配色的件數都做滿，會自動改成「已完成」，按錯了按「復原」。專案裡如果有沒分到配色、還沒扣的材料，會先問你。你在材料庫自己改過的狀態，不會又被改回去。要材料庫後台 37 以上。')),
-      d('新增作品時，也在材料庫建專案', p('新增作品的畫面已經先選好「一起建」，材料庫會有同名的專案，並自動連起來。不要的話改選「不用」。已經有的作品，在「材料」按「在材料庫建專案」。', '建專案不會扣庫存，做好並確認用量後才會扣。')),
+      d('新增作品時，也在材料庫建專案', p('新增作品時會一起建同名的專案，並自動連起來。不要的話，按「更多」，在「也在材料庫建一個專案」選「不用」。已經有的作品，在「材料」按「在材料庫建專案」。', '建專案不會扣庫存，做好並確認用量後才會扣。')),
       d('專案裡沒有的材料，也加進專案', l('在作品按「選材料」選好，「材料」裡會出現「也加進材料庫專案」。', '填每 1 件用多少，再選用在哪個部位（例如頭、身體），也可以寫新的部位。還不確定用多少，可以先空著。', '按「加進專案」，材料庫的專案就會多這個材料。') + p('這時不會扣庫存。已經做好的件數不會補扣，從下一件開始算。只想自己記的話，按「只留在小屋」。', '先空著的話，之後有兩種補法：到「改每件預計用量」填；或做好後按「確認用量並扣庫存」，填到目前為止實際用了多少。兩種都沒填就不會扣，扣之前會提醒一次。', '加材料要後台 30 以上，用量先空著要後台 31。在材料庫建好的專案也可以加。')),
       d('記用了什麼工具', l('打開作品的「材料」，最下面有「工具」。按「加工具」，選哪一種，選好會收成一行，再填規格（例如 2.5 mm）。', '規格下面是這個工具最近用過的，點一下就填好。要寫備註，按「＋ 備註」。', '要改或刪除，點那個工具就可以。要換成別種工具，點「哪一種工具」那一行。刪錯可以按「復原」。', '同一個工具有兩種寫法（例如「A-1」和「A1」）時，點開「哪一種工具」會問要留哪一個，確認後，用到的專案和作品會一起改。') + p('連到材料庫專案的作品，這裡就是那個專案的「工具紀錄」：在小屋改，材料庫會一起改；在材料庫改，小屋也看得到。只會改工具，不會動到庫存。', '可以選的工具和材料庫的工具清單一樣，要改清單到材料庫的「設定」。清單裡沒有的，按「其他」自己打。', '還沒連到專案時先記在小屋，連好後按「把工具加進專案」。修改專案的工具要有網路，材料庫的後台要更新到 33。')),
       d('改每件要用多少', p('在「材料」按「改每件預計用量」，會連材料庫的專案一起改，已經扣過的庫存不變。可以用公克、公分或公尺填。')),
@@ -1633,9 +1638,9 @@ var SHEETS = {
       d('換顏色和字體', p('到「設定」的「主題與字體」。點「配色」那一列會展開所有配色，選好再點一下就收起來；最後一個「自訂」可以調出自己的顏色。', '按「匯入字型檔」可以用自己的字體，只套用在這台裝置。電腦用 Chrome 或 Edge 時，也可以按「選電腦裡的字體」。可以放很多個慢慢試，不喜歡的按旁邊的垃圾桶刪掉，電腦裡安裝的字體不會被刪。', '有連結材料庫時，匯入的字型檔會自動放一份到你的 Google 雲端硬碟。其他裝置打開「主題與字體」，在「雲端的字體」點一下就能下載來用。以前匯入的按「讓其他裝置也能用」。從電腦選的字體只能在那台用。')),
       d('改變首頁和作品頁的排法', p('首頁按右上角的鉛筆，可以加入、移除和調整區塊順序。', '作品頁按「進度」旁邊的鎖頭，可以拖曳換區塊的位置，排好再鎖定。', '「設定」右上角的小圖示可以切換一排一個或並排，作品狀態和針法的清單會一起換，每台裝置各自記住。')),
       d('設定密碼和指紋', l('到「設定」的「APP 密碼」，按「設定密碼」，輸入 4～8 個數字。', '按「啟用」，就能用手機登記的指紋或臉部解鎖。', '選離開多久後要上鎖。') + p('每台裝置分開設定。忘記時在鎖住的畫面按「忘記密碼？」，連結過 Google 的話登入一次就能關掉密碼。資料不會被刪除。')),
-      d('匯出 Excel、PDF', p('全部作品：到「設定」按「匯出 Excel、PDF」，統計頁右上角也有。Excel 有作品、每一圈的做法、材料用量、製作時間等表；PDF 是可以列印的作品清單。', '只要一件：打開作品，按右上角的「⋯」，再按「匯出這件作品」，可以選 PDF 要放哪些。', '匯出的檔案是拿來看和列印的，不能還原回小屋。')),
+      d('匯出 Excel、PDF', p('全部作品：到「設定」的「備份和匯出」按「匯出 Excel、PDF」，統計頁右上角也有。Excel 有作品、每一圈的做法、材料用量、製作時間等表；PDF 是可以列印的作品清單。', '只要一件：打開作品，按右上角的「⋯」，再按「匯出這件作品」，可以選 PDF 要放哪些。', '匯出的檔案是拿來看和列印的，不能還原回小屋。')),
       d('預計完成日的提醒', p('作品填了預計完成日，快到期時首頁會提醒你，按「知道了」就收起來。每件只會說「快到了」「今天」「過期」這幾次。', '要提前幾天、過期要不要說，在「設定」的「預計完成日提醒」改。只有某一件不想被提醒，打開作品的「作品資料」，按「完成日和提醒」。', '小屋沒打開時不會跳通知。想在手機收到通知，可以在同一個地方按「加到 Google 日曆」。')),
-      d('備份資料', p('連上雲端後，每天會自動備份，可以在「雲端同步」的「雲端備份與還原」換回以前的資料。沒有連雲端時，請到「設定」按「匯出備份檔」。'))
+      d('備份資料', p('連上雲端後，每天會自動備份，可以在「雲端同步」的「雲端備份與還原」換回以前的資料。沒有連雲端時，請到「設定」的「備份和匯出」按「匯出備份檔」。'))
     ]) + '</div>';
   }],
   about: ['版本與更新紀錄', function () { return '<p class="small muted">圓體字使用 justfont 的<a href="https://github.com/justfont/Huninn" target="_blank" rel="noopener" style="color:inherit">粉圓體</a>（SIL OFL 1.1 授權，可免費使用）。簡繁對照使用 <a href="https://github.com/BYVoid/OpenCC" target="_blank" rel="noopener" style="color:inherit">OpenCC</a>（Apache License 2.0）。</p>' + CHANGELOG.map(function (c) { return '<h3>版本 ' + c.v + '（' + c.d + '）</h3><ul style="padding-left:1.3em;margin:0">' + c.items.map(function (i) { return '<li>' + i + '</li>'; }).join('') + '</ul>'; }).join(''); }],
@@ -1652,8 +1657,8 @@ function drawSheet(fresh) {
   document.body.style.overflow = sheet ? 'hidden' : '';
   ['#app', '#nav'].forEach(function (s) { $(s).inert = !!sheet; });
   if (!sheet) { box.innerHTML = ''; return; } zAll(zKeep);
-  var SH; try { SH = [typeof SHEETS[sheet][0] === 'function' ? SHEETS[sheet][0]() : SHEETS[sheet][0], SHEETS[sheet][1]()]; } catch (e) { SH = sheetErr(e); }
-  box.innerHTML = '<div class="ov"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="sh"><h2 id="shT" tabindex="-1">' + SH[0] + '</h2><button class="ib" data-act="close" aria-label="關閉">' + ic('x') + '</button></div>' + SH[1] + '</div></div>';
+  var SH; try { SH = [typeof SHEETS[sheet][0] === 'function' ? SHEETS[sheet][0]() : SHEETS[sheet][0], SHEETS[sheet][1](), SHEETS[sheet][2] ? SHEETS[sheet][2]() : '']; } catch (e) { SH = sheetErr(e); }
+  box.innerHTML = '<div class="ov"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="sh"><h2 id="shT" tabindex="-1">' + SH[0] + '</h2>' + (SH[2] || '') + '<button class="ib" data-act="close" aria-label="關閉">' + ic('x') + '</button></div>' + SH[1] + '</div></div>';
   $('.sheet', box).scrollTop = top; zAll(zBind); vcDraw();
   if (fresh) $('#shT').focus();
 }
@@ -1672,7 +1677,7 @@ var NAVF = null, FROM = '', TOPS = {};
 function goBack(v) { var f = FROM; FROM = ''; if (f && (f === 'counter' || work(f.slice(5))) && !(history.state && history.state.sheet)) history.back(); else nav(v || (f ? 'works' : 'home')); }
 function navFrom(h) { if (page === 'counter' && /^(pattern|grid)\//.test(h)) return 'counter'; return page === 'work' && work(arg) && /^(pattern\/|grid\/|(patterns|counter|stitches|library|settings)$)/.test(h) ? 'work/' + arg : ''; }
 function nav(h, tab) { var gp = /^pattern\/(.+)$/.exec(h); if (gp && (gp = pattern(gp[1])) && gxOk(gp.grid)) h = 'grid/' + gp.id; TOPS[location.hash] = window.scrollY; if (location.hash !== '#p-' + h) NAVF = { h: '#p-' + h, f: tab ? '' : navFrom(h) }; var s = history.state && history.state.sheet, same = location.hash === '#p-' + h; hideSheet(); if (page === 'works') ui.top = window.scrollY; if (s) location.replace('#p-' + h); else location.hash = 'p-' + h; if (same) route(); }
-function hideSheet() { if (sheet && (SAVERS[sheet] || DKEPT)) dropDraft(); hideLeave(); edited = false; sheet = null; draft = null; drawSheet(); if (lastFocus && lastFocus.isConnected && !/^(INPUT|TEXTAREA|SELECT)$/.test(lastFocus.tagName)) lastFocus.focus(); if (PRL) setTimeout(function () { if (PRL && !sheet) { projRefresh(); softRender(); } }, 80); }   // 關掉視窗後不要又跳出鍵盤；視窗開著時沒更新的作品補上
+function hideSheet() { if (sheet && (SAVERS[sheet] || DKEPT)) dropDraft(); hideLeave(); edited = false; sheet = null; draft = null; ui.pcE = ui.pcO = ''; drawSheet(); if (lastFocus && lastFocus.isConnected && !/^(INPUT|TEXTAREA|SELECT)$/.test(lastFocus.tagName)) lastFocus.focus(); if (PRL) setTimeout(function () { if (PRL && !sheet) { projRefresh(); softRender(); } }, 80); }   // 關掉視窗後不要又跳出鍵盤；視窗開著時沒更新的作品補上
 var tt = 0; setInterval(function () { holdSweep(); }, 60000);
 /* PEND＝還沒寫進裝置的筆數；太久沒寫完就提醒，離開頁面前也會先問 */
 var PEND = 0, PT = 0, FAILN = 0, BADSAVE = '', SLOW = false;
@@ -1942,7 +1947,7 @@ function fSeg(k, opts) { return '<div class="seg">' + Object.keys(opts).map(func
 function split(s) { return String(s || '').split(/[,，、]/).map(function (x) { return x.trim(); }).filter(function (x, i, a) { return x && a.indexOf(x) === i; }); }
 function form(f, id) { draft = { f: f, id: id || '', dirty: false }; }
 function workForm(w) {
-  if (!w && LIB && !mkCan() && !framed) libSync().then(function () { var e = $('#mkf'); if (e && sheet === 'work' && !draft.id) e.innerHTML = mkField0(); });
+  if (!w && LIB && !mkCan() && !framed) libSync().then(function () { var e = $('#mkf'); if (e && sheet === 'work' && !draft.id) { e.innerHTML = mkField0(); $('#mkn').innerHTML = mkNote(); } });
   var p = (w && w.progress) || { mode: 'rows' };
   form({ name: w ? w.name : '', status: w ? w.status : '進行中', category: w ? w.category || '' : '', folder: w ? w.folder || '' : '', tags: w ? (w.tags || []).join('、') : '', hooks: w ? (w.hooks || []).join('、') : '', yarn: w ? w.yarn || '' : '', source: w ? w.source || '' : '',
     startDate: w ? w.startDate || '' : ymd(new Date()), dueDate: w ? w.dueDate || '' : '', doneDate: w ? w.doneDate || '' : '', note: w ? w.note || '' : '', mk: !w && S.mkd !== false ? 'y' : 'n', mode: p.mode || 'percent', total: p.total || '', unit: p.unit || '圈', custom: clone((w && w.custom) || []), pcn: w ? pcSt(w).n : 1 }, w && w.id);
@@ -1994,18 +1999,19 @@ Object.assign(SHEETS, {
   work: [function () { return draft.id ? '編輯作品' : '新增作品'; }, function () {
     var f = draft.f, ow = draft.id && work(draft.id), gs = ow && pcGs(ow), nm = [f.hooks, f.yarn, f.source, f.tags, f.folder, f.note, f.category].filter(Boolean).length + f.custom.length;
     return (!draft.id && LIB && LIB.projects && LIB.projects.length ? '<div class="list"><button class="li" data-act="projNew">' + ic('library') + '<span class="grow"><span class="nm">從材料庫專案建立</span><br><span class="small muted">名稱、件數、材料和用量一起帶進來</span></span>' + ic('next') + '</button></div>' : '') + fInput('name', '作品名稱', 'text', 'maxlength="60" autocomplete="off"') +
+      (draft.id ? '' : fInput('pcn', '做幾件', 'number', 'min="1" max="999" inputmode="numeric"') + '<div id="mkn">' + mkNote() + '</div><details class="more9"' + (draft.open ? ' open' : '') + '><summary>更多' + (nm ? ' <span class="small muted">已填 ' + nm + ' 項</span>' : '') + '</summary>') +
       '<div class="f"><span>狀態</span><div class="chips in">' + S.statuses.map(function (s) { return '<button class="chip" data-act="fset" data-k="status" data-v="' + esc(s.id) + '" aria-pressed="' + (f.status === s.id) + '">' + esc(s.n) + '</button>'; }).join('') + '</div></div>' +
       mkField() + (draft.id ? '' : '<div class="f"><span>進度怎麼記</span>' + fSeg('mode', MODE_N) + '</div>') + (f.mode === 'rows' ? '<div class="cols two">' + (draft.id && partsOf(work(draft.id) || {}).length ? '<p class="small muted">每個部位的' + f.unit + '數，請在作品的「進度」裡改。</p>' : fInput('total', '總共幾' + f.unit, 'number', 'placeholder="可空白" min="0" max="2000" inputmode="numeric"')) + '<div class="f"><span>單位</span>' + fSeg('unit', { 圈: '圈', 行: '行' }) + '</div></div>' : '') +
-      '<div class="cols two">' + (gs ? '<div class="f"><span>做幾件</span><p style="padding:10px 0">' + pcSt(ow).n + ' 件<br><span class="small muted">在作品上方的件數改</span></p></div>' : fInput('pcn', '做幾件一樣的', 'number', 'min="1" max="999" inputmode="numeric"')) + fInput('dueDate', '預計完成', 'date') + (stOf(f.status).t === 'done' ? fInput('doneDate', '實際完成', 'date') : '') + '</div>' +
-      '<details class="more9"' + (draft.open ? ' open' : '') + '><summary>更多資料' + (nm ? ' <span class="small muted">已填 ' + nm + ' 項</span>' : '') + '</summary>' +
-      (draft.id ? '<div class="f"><span>進度怎麼記</span>' + fSeg('mode', MODE_N) + '</div>' : '') + fInput('startDate', '開始日期', 'date') + fInput('category', '分類', 'text', 'maxlength="20" placeholder="例如：玩偶、包包"') + fChips('category', uniq('category')) +
+      '<div class="cols two">' + (gs ? '<div class="f"><span>做幾件</span><p style="padding:10px 0">' + pcSt(ow).n + ' 件<br><span class="small muted">在作品上方的件數，按鉛筆改</span></p></div>' : (draft.id ? fInput('pcn', '做幾件一樣的', 'number', 'min="1" max="999" inputmode="numeric"') : fInput('startDate', '開始日期', 'date'))) + fInput('dueDate', '預計完成', 'date') + (stOf(f.status).t === 'done' ? fInput('doneDate', '實際完成', 'date') : '') + '</div>' +
+      (draft.id ? '<details class="more9"' + (draft.open ? ' open' : '') + '><summary>更多資料' + (nm ? ' <span class="small muted">已填 ' + nm + ' 項</span>' : '') + '</summary>' +
+      '<div class="f"><span>進度怎麼記</span>' + fSeg('mode', MODE_N) + '</div>' + fInput('startDate', '開始日期', 'date') : '') + fInput('category', '分類', 'text', 'maxlength="20" placeholder="例如：玩偶、包包"') + fChips('category', uniq('category')) +
       fInput('hooks', '鉤針尺寸', 'text', 'placeholder="例如：5/0、3.0mm"') + '<label class="f"><span>線材與顏色</span><textarea class="lo" data-f="yarn" placeholder="例如：棉線 米白、咖啡">' + esc(f.yarn) + '</textarea></label>' + fInput('source', '教學來源（網址或書名）') +
       fInput('tags', '標籤（用頓號或逗號分開）') + fChips('tags', uniq('tags'), true) + fInput('folder', '資料夾', 'text', 'maxlength="20"') + fChips('folder', uniq('folder')) +
       '<label class="f"><span>備註</span><textarea class="lo" data-f="note">' + esc(f.note) + '</textarea></label><div class="f"><span>自訂欄位</span>' + f.custom.map(function (c, i) { return '<div class="cu"><input type="text" data-cu="' + i + ':k" placeholder="名稱" aria-label="欄位名稱" value="' + esc(c.k) + '"><input type="text" data-cu="' + i + ':v" placeholder="內容" aria-label="欄位內容" value="' + esc(c.v) + '"><button class="ib" data-act="cuDel" data-i="' + i + '" aria-label="移除欄位">' + ic('x') + '</button></div>'; }).join('') +
       '<button class="btn sm" data-act="cuAdd">' + ic('plus') + '加欄位</button></div></details><div class="act stick"><button class="btn pri" data-act="saveWork">儲存</button></div>';
   }],
   status: ['作品狀態', function () { var w = work(arg); return '<div class="list g2 g2p">' + S.statuses.map(function (s) { return '<button class="li" data-act="setStatus" data-v="' + esc(s.id) + '"><span class="grow nm">' + esc(s.n) + '</span>' + (w.status === s.id ? ic('check') : '') + '</button>'; }).join('') + '</div>'; }],
-  workMore: ['更多操作', function () { return '<div class="list">' + (headOn() ? '' : headGo(work(arg))) + '<button class="li" data-act="editWork">' + ic('edit') + '<span class="grow nm">編輯</span></button><button class="li" data-act="copyWork">' + ic('copy') + '<span class="grow"><span class="nm">複製成新作品</span><br><span class="small muted">帶走作品資料和每' + unit(work(arg)) + '的說明，進度從頭開始</span></span></button><button class="li" data-act="sheet" data-v="expW">' + ic('save') + '<span class="grow"><span class="nm">匯出這件作品</span><br><span class="small muted">PDF 可以列印，Excel 可以整理</span></span></button><button class="li" data-act="askDelWork">' + ic('trash') + '<span class="grow nm">刪除作品</span></button><button class="li" data-act="hist" data-s="works" data-v="' + esc(arg) + '">' + ic('undo') + '<span class="grow nm">以前的版本</span></button>' + (zhList(work(arg)).length ? '<button class="li" data-act="zhWork">' + ic('edit') + '<span class="grow"><span class="nm">把簡體字轉成繁體</span><br><span class="small muted">部位名稱、說明和做法，先給你看再改</span></span></button>' : '') + '</div>'; }],
+  workMore: ['更多操作', function () { return '<div class="list">' + (headOn() ? '' : headGo(work(arg))) + '<button class="li" data-act="copyWork">' + ic('copy') + '<span class="grow"><span class="nm">複製成新作品</span><br><span class="small muted">帶走作品資料和每' + unit(work(arg)) + '的說明，進度從頭開始</span></span></button><button class="li" data-act="sheet" data-v="expW">' + ic('save') + '<span class="grow"><span class="nm">匯出這件作品</span><br><span class="small muted">PDF 可以列印，Excel 可以整理</span></span></button><button class="li" data-act="hist" data-s="works" data-v="' + esc(arg) + '">' + ic('undo') + '<span class="grow nm">以前的版本</span></button>' + (zhList(work(arg)).length ? '<button class="li" data-act="zhWork">' + ic('edit') + '<span class="grow"><span class="nm">把簡體字轉成繁體</span><br><span class="small muted">部位名稱、說明和做法，先給你看再改</span></span></button>' : '') + '</div>'; }],
   ask: [function () { return ASK.title; }, function () { return '<p>' + ASK.text + '</p><div class="act">' + (ASK.label ? '<button class="btn" data-act="close">取消</button><button class="btn ' + (ASK.good ? 'pri' : 'bad') + '" data-act="askYes">' + ASK.label + '</button>' : '<button class="btn pri" data-act="close">知道了</button>') + '</div>'; }],
   ptext: ['文字進度', function () { if (!draft) form({ text: work(arg).progress.text || '' }); return '<textarea data-f="text" aria-label="文字進度" placeholder="例如：身體完成，正在鉤左耳">' + esc(draft.f.text) + '</textarea><div class="act"><button class="btn pri" data-act="savePtext">儲存</button></div>'; }],
   rec: [function () { return draft.w && !draft.step ? recPager(draft.w, draft.no, draft.title) : draft.title; }, function () {
@@ -2632,15 +2638,15 @@ function pText(p) { return [p.name, p.category, p.text, p.note, p.url]; }
 function pKinds(p) { if (gxOk(p.grid)) return gxInfo(p); var f = filesOf(p); return [f.some(function (x) { return !isPdf(x); }) ? '圖片' : '', f.some(isPdf) ? 'PDF' : '', p.text ? '文字' : '', p.url ? '網址' : ''].filter(Boolean).join('、'); }
 function pPic(p) { if (gxOk(p.grid)) return '<img class="gxim" src="' + gxDraw(p) + '" alt="">'; var f = filesOf(p).find(function (x) { return !isPdf(x); }); return f ? img(f) : ball(hash(p.name) % 3); }
 function patternRow(p) { return '<button class="li" data-act="go" data-v="pattern/' + esc(p.id) + '"><span class="sw tone' + hash(p.name) % 3 + '">' + pPic(p) + '</span><span class="grow"><span class="nm">' + esc(p.name) + '</span><br><span class="small muted">' + esc([p.category, pKinds(p)].filter(Boolean).join('・')) + '</span></span>' + (p.fav ? '<span class="lov">' + ic('heartOn') + '</span>' : '') + ic('next') + '</button>'; }
-function pCats() { var o = {}; D.patterns.forEach(function (p) { if (p.category) o[p.category] = 1; }); return Object.keys(o).sort(); }
 function patternList() {
-  var l = seen(D.patterns, ui.pq, pText).filter(function (p) { return (!ui.pc || p.category === ui.pc) && (!ui.pf || p.fav); }).sort(byNew('updatedAt'));
+  var l = seen(D.patterns, ui.pq, pText).filter(function (p) { return (!ui.pc || (p.category || '-') === ui.pc) && (!ui.pf || p.fav); }).sort(byNew('updatedAt'));
   if (l.length) return '<div class="list">' + l.map(patternRow).join('') + '</div>';
   return '<div class="soon">' + ball(0, D.patterns.length ? '' : 'sleep') + '<h2>' + (D.patterns.length ? '沒有符合的圖解' : '把喜歡的圖解收進來') + '</h2><p class="muted">可以放網址、圖片、PDF 或文字圖解。</p><p style="margin-top:18px"><button class="btn pri" data-act="newPattern">' + ic('plus') + '新增圖解</button></p></div>';
 }
 function renderPatterns() {
+  if (ui.pc && !pgTabs().some(function (t) { return t[0] === ui.pc; })) ui.pc = '';
   return bar('圖解', '<button class="ib on" data-act="newPattern" aria-label="新增圖解">' + ic('plus') + '</button>') + '<main>' + memNote() + '<input type="search" id="pq" placeholder="找名稱、文字圖解或備註" aria-label="找圖解" value="' + esc(ui.pq) + '">' +
-    '<div class="chips">' + chip('pfil', '', '全部', !ui.pc && !ui.pf) + chip('pfav', '', '收藏', ui.pf) + pCats().map(function (c) { return chip('pfil', c, c, ui.pc === c); }).join('') + '</div><p style="margin:2px 0 12px"><button class="btn sm" data-act="gxAdd">' + ic('grid') + '加格子色圖</button></p><div id="pfound">' + patternList() + '</div></main>';
+    '<div class="chips">' + chip('pfil', '', pgFix('all'), !ui.pc && !ui.pf) + chip('pfav', '', pgFix('fav'), ui.pf) + pgTabs().map(function (t) { return chip('pfil', t[0], t[1], ui.pc === t[0]); }).join('') + '</div><p class="row wrap" style="margin:2px 0 12px;gap:8px"><button class="btn sm" data-act="sheet" data-v="pgEd">' + ic('edit') + '編輯分類</button><button class="btn sm" data-act="gxAdd">' + ic('grid') + '加格子色圖</button></p><div id="pfound">' + patternList() + '</div></main>';
 }
 function renderPattern() {
   var p = pattern(arg);
@@ -3264,7 +3270,7 @@ function headOn() { return FOLD.head === undefined || !!FOLD.head; }
 function headBtn() { var o = headOn(); return '<button class="ib htog" id="htog" data-act="headTog" aria-expanded="' + o + '" aria-label="' + (o ? '收起' : '打開') + '下面的按鈕">' + ic(o ? 'up' : 'down') + '</button>'; }
 function headGo(w) {   // 四個按鈕去的地方，收起時放在「⋯」裡
   var src = safeUrl(w.source || ''), p = patternsOf(w)[0];
-  return '<button class="li" data-act="count" data-v="' + esc(w.id) + '">' + ic('counter') + '<span class="grow nm">計數器</span></button>' + (p ? '<button class="li" data-act="go" data-v="pattern/' + esc(p.id) + '">' + ic('patterns') + '<span class="grow nm">看圖解</span></button>' : src ? '<a class="li" href="' + esc(src) + '" target="_blank" rel="noopener">' + ic('patterns') + '<span class="grow nm">看教學</span></a>' : '') + '<button class="li" data-act="addPhoto">' + ic('camera') + '<span class="grow nm">加照片</span></button>';
+  return '<button class="li" data-act="count" data-v="' + esc(w.id) + '">' + ic('counter') + '<span class="grow nm">計數器</span></button>' + (p ? '<button class="li" data-act="go" data-v="pattern/' + esc(p.id) + '">' + ic('patterns') + '<span class="grow nm">看圖解</span></button>' : src ? '<a class="li" href="' + esc(src) + '" target="_blank" rel="noopener">' + ic('patterns') + '<span class="grow nm">看教學</span></a>' : '') + '<button class="li" data-act="addPhoto">' + ic('camera') + '<span class="grow nm">加照片</span></button><button class="li" data-act="editWork">' + ic('edit') + '<span class="grow nm">編輯</span></button>';
 }
 function goPart(w, p) {
   PJ = null; w = saveRec('works', { id: w.id, part: p });
@@ -3892,7 +3898,7 @@ function route() {
    meta 不會同步，也不會放進備份檔。 */
 var CL = null, META = {}, STALE = true, SY = { run: false, err: '', wait: 0, sent: 0, note: '' };
 /* 只同步共用的設定；配色、字體、首頁、導覽列、計數器樣式、顯示方式都留在各自的裝置 */
-var SYNCSET = { padC: 1, stg: 1, stn: 1, faces: 1, appName: 1, statuses: 1, libraryUrl: 1, trashDays: 1, dueDays: 1, dueLate: 1 };
+var SYNCSET = { padC: 1, stg: 1, stn: 1, ptg: 1, ptn: 1, faces: 1, appName: 1, statuses: 1, libraryUrl: 1, trashDays: 1, dueDays: 1, dueLate: 1 };
 var BIG = 25 * 1048576;   // 超過這個大小的附件不上傳
 var NOCMP = { rev: 1, updatedAt: 1, createdAt: 1, blob: 1, thumb: 1, undo: 1 };
 function stable(x) { return Array.isArray(x) ? x.map(stable) : x && typeof x === 'object' ? Object.keys(x).sort().reduce(function (o, k) { if (x[k] !== undefined) o[k] = stable(x[k]); return o; }, {}) : x; }
@@ -3911,7 +3917,7 @@ function merge(store, L, B, R) {
     if (L.id === 'faces') both = true;
     if (!both) return { rec: val(L.value) === val(B.value) ? R : L, ask: [] };
     if (L.id === 'faces') return { rec: Object.assign({}, L, { value: mergeFaces(L.value, R.value) }), ask: [] };
-    if (L.id === 'palettes' || L.id === 'statuses' || L.id === 'stg' && L.value && R.value) return { rec: Object.assign({}, L, { value: byIds(L.value, R.value) }), ask: [] };
+    if (L.id === 'palettes' || L.id === 'statuses' || (L.id === 'stg' || L.id === 'ptg') && L.value && R.value) return { rec: Object.assign({}, L, { value: byIds(L.value, R.value) }), ask: [] };
     return { rec: B && L.updatedAt > R.updatedAt ? L : R, ask: [] };
   }
   var l = flat(L), r = flat(R), b = flat(B), out = {}, ask = [], dl = !!L.deletedAt, dr = !!R.deletedAt;
@@ -4433,8 +4439,8 @@ function renderWork() {
     fold('asm', 'asm', '組裝與位置', asmSum(w), asmBody(w), '<button class="btn sm" data-act="sheet" data-v="asmPic">' + ic('picture') + (asmPics(w).length ? '加另一張圖' : '選圖放標記') + '</button><button class="btn sm" data-act="pinNew">' + ic('plus') + '只加到清單</button>'), mat:
     fold('mat', 'library', '材料', matWarn(w) + (ms.length ? ms.length + ' 種' : esc(w.yarn || '').split('\n')[0] || (LIB ? '還沒選' : '還沒寫')) + (toolsOf(w).length ? '・工具 ' + toolsOf(w).length : ''), matBody(w) + '<div class="row wrap fbtn">' + (LIB ? '<button class="btn sm" data-act="matPick">' + ic('plus') + '選材料</button>' : '<button class="btn sm" data-act="yarnW">' + ic('edit') + '寫線材與顏色</button>') + '</div>' + tlBox(w)), photo:
     fold('photo', 'camera', '照片', ps.length ? ps.length + ' 張' : '還沒有', photoBody(w), '<button class="btn sm" data-act="addPhoto">' + ic('plus') + '加照片</button>'), time:
-    fold('time', 'timer', '製作時間', mtSum(w), timeBody(w), '<button class="btn sm" data-act="sheet" data-v="autoT">自動計時：' + autoTxt() + '</button><button class="btn sm" data-act="sheet" data-v="wakeT">螢幕：' + wakeTxt() + '</button>'), info:
-    fold('info', 'note', '作品資料', esc([(w.hooks || []).join('、'), w.dueDate ? w.dueDate.slice(5).replace('-', '／') + ' 前完成' : ''].filter(Boolean).join('・')) || (info ? '' : '還沒填'), '<div class="panel">' + (info || '<p class="muted">還沒有填其他資料。</p>') + '</div>', '<button class="btn sm" data-act="editWork">' + ic('edit') + '編輯資料</button><button class="btn sm" data-act="dueW">' + ic('note') + '完成日和提醒</button>') }, PB) + '</main>';
+    fold('time', 'timer', '製作時間', mtSum(w), timeBody(w)), info:
+    fold('info', 'note', '作品資料', esc([(w.hooks || []).join('、'), w.dueDate ? w.dueDate.slice(5).replace('-', '／') + ' 前完成' : ''].filter(Boolean).join('・')) || (info ? '' : '還沒填'), '<div class="panel">' + (info || '<p class="muted">還沒有填其他資料，按最上面的「編輯」就能填。</p>') + '</div>', '<button class="btn sm" data-act="dueW">' + ic('note') + '完成日和提醒</button>') }, PB) + '</main>';
 }
 /* ---------- 作品頁的區塊自己排 ----------
    平常鎖住，不會誤拖；按鎖頭打開後，區塊收成一條一條，拖曳或按箭頭換位置。
@@ -6035,16 +6041,23 @@ function pcFill(w) {   // 整件已完成後還要再做：之前沒有逐件記
   return saveRec('works', { id: w.id, pcs: o });
 }
 function pcRow(w, x, i) { var m = pcMin(w, x.id), g = (pcGs(w) || []).length > 1 ? pcGn(w, x.g) : ''; return '<div class="li"><span class="grow"><span class="nm">第 ' + (i + 1) + ' 件' + (g ? '・' + esc(g) : '') + '</span><br><span class="small muted">' + esc([x.at ? x.at.slice(5).replace('-', '／') + ' 做好' : '已做好', m ? hm(m) : ''].filter(Boolean).join('・')) + '</span></span><button class="btn sm" data-act="pcVoid" data-v="' + esc(x.id) + '">作廢</button></div>'; }
+/* 平常只看：件數照材料庫的專案，右上角的鉛筆才能改。點配色＝換成現在做的那件 */
+function pcPart(w, x, g) { return pcWant(w, x) !== Number(g.qty) || !!gsOther(w, libOf(w), x.g); }   // 這件作品只做專案的其中幾件
 SHEETS.pcs = ['做幾件', function () {
-  var w = hereWork(), s = pcSt(w), gs = pcGs(w), p = projOf(libOf(w)), l = pcLogs(w), k = pcG(w), done = isDone(w), more = s.d - (done ? s.n : l.length);
+  var w = hereWork(), s = pcSt(w), gs = pcGs(w), p = projOf(libOf(w)), l = pcLogs(w), k = pcG(w), done = isDone(w), more = s.d - (done ? s.n : l.length), tap = gs && gs.length > 1 && !s.log, ed = ui.pcE || s.n === 1 && !s.d;
   var lo = Math.max(1, s.d + (s.log ? 0 : 1));
-  return '<p>同樣的作品要做好幾件時，不用重新建。做好一件再接著做下一件，做法、圖解和備註都會留著。</p>' +
-    (gs ? '<h3>這件作品要做幾件</h3><div class="list">' + gs.map(function (x) { var g = grpOf(p, x.g), md = pcMade(w, x); return '<div class="li"><span class="grow"><span class="nm">' + esc(x.name) + '</span><br><span class="small muted">做好 ' + md + ' 件' + (g ? '，專案共 ' + fnum(g.qty) + ' 件' : '') + '</span></span>' + (g && !done ? stepper('projN', x.g, Math.min(x.n, pcWant(w, x)), Math.max(md + (!s.log && k === x.g ? 1 : 0), gs.length > 1 ? 0 : 1), Math.max(md, cntMax(w, x))) : '<b>' + pcWant(w, x) + ' 件</b>') + '</div>'; }).join('') + '</div>' + (done || pjqCan(w) ? pjqBtn(w) : (qtyCan() ? '<p class="small muted">最多到專案的件數。要做更多，按下面的按鈕，專案也會一起加。</p><div class="row">' + gs.filter(function (x) { return grpOf(p, x.g) && Math.min(x.n, pcWant(w, x)) >= cntMax(w, x); }).map(function (x) { return '<button class="btn sm" data-act="qtyUp" data-v="' + esc(x.g) + '">' + ic('plus') + (gs.length > 1 ? '「' + esc(x.name) + '」' : '專案') + '再加一件</button>'; }).join('') + '</div>' : '<p class="small muted">最多到專案的件數。要做更多，請先到材料庫改件數。</p>'))
-      : done ? '<p><b>共 ' + s.n + ' 件，都做好了</b></p>' : '<div class="list"><div class="li"><span class="grow nm">總共要做</span>' + stepper('pcN', '', s.n, lo, 999) + '</div></div>') +
-    (gs && gs.length > 1 && !s.log ? '<h3>現在這件是哪個配色</h3><div class="chips in">' + gs.map(function (x) { return '<button class="chip" data-act="pcCol" data-v="' + esc(x.g) + '" aria-pressed="' + (x.g === k) + '"' + (pcMade(w, x) < pcWant(w, x) ? '' : ' disabled') + '>' + esc(x.name) + '</button>'; }).join('') + '</div>' : '') +
-    (cwCan(w) ? '<p style="margin:12px 0"><button class="btn sm" data-act="cwList">' + ic('palette') + (cwFin(w) ? '換別的配色' : '加做別的配色') + '</button></p>' : '') +
-    (l.length || (!done && s.n > 1) ? '<h3>每一件</h3><div class="list">' + l.map(function (x, i) { return pcRow(w, x, i); }).join('') + (!done && more > 0 ? '<div class="li"><span class="grow muted">另外 ' + more + ' 件是在「確認用量」記的</span></div>' : '') + (s.log ? '' : '<div class="li now"><span class="grow"><span class="nm">第 ' + s.no + ' 件</span> <span class="pill">現在</span>' + (pcMin(w, pcKey(w)) ? '<br><span class="small muted">' + hm(pcMin(w, pcKey(w))) + '</span>' : '') + '</span></div>') + '</div>' : '') +
+  return (tap && !k ? '<p style="margin:4px 0 10px">現在這件是哪個配色？點一下就好。</p>' : '') +
+    (gs ? '<div class="list pcnl">' + gs.map(function (x) {
+      var g = grpOf(p, x.g), md = pcMade(w, x), wt = pcWant(w, x), m = g ? Math.max(md, g.made - ownOf(w, x.g) + md) : md, now = !done && !s.log && x.g === k, t = tap && !now && md < wt;
+      return '<' + (t ? 'button data-act="pcCol" data-v="' + esc(x.g) + '"' : 'div') + ' class="li"><span class="grow"><span class="nm">' + esc(x.name) + '</span>' + (now ? ' <span class="pill">現在</span>' : '') + (g && pcPart(w, x, g) ? '<br><span class="small muted">這件作品做其中 ' + wt + ' 件</span>' : !g && p ? '<br><span class="small hint">材料庫的專案裡已經沒有這個配色</span>' : '') + '</span><b>做好 ' + fnum(m) + '／' + fnum(g ? Math.max(m, g.qty) : wt) + ' 件</b></' + (t ? 'button' : 'div') + '>';
+    }).join('') + '</div>'
+      : done ? '<p><b>共 ' + s.n + ' 件，都做好了</b></p>' : '<div class="list pcnl"><div class="li"><span class="grow nm">' + (ed ? '總共要做' : '這件作品') + '</span>' + (ed ? stepper('pcN', '', s.n, lo, 999) : '<b>做好 ' + s.r + '／' + s.n + ' 件</b>') + '</div></div>') +
+    (cwNew(w).length || cwFin(w) && cwCan(w) ? '<p style="margin:12px 0"><button class="btn sm" data-act="cwList">' + ic('palette') + (cwFin(w) ? '換別的配色' : '加做別的配色') + '</button></p>' : '') +
+    (l.length || (!done && s.n > 1) ? '<button class="pcoh" data-act="pcLog" aria-expanded="' + !!ui.pcO + '"><span class="grow">每一件的紀錄</span>' + ic('down') + '</button>' + (ui.pcO ? '<div class="list">' + l.map(function (x, i) { return pcRow(w, x, i); }).join('') + (!done && more > 0 ? '<div class="li"><span class="grow muted">另外 ' + more + ' 件是在「確認用量」記的</span></div>' : '') + (s.log ? '' : '<div class="li now"><span class="grow"><span class="nm">第 ' + s.no + ' 件</span> <span class="pill">現在</span>' + (pcMin(w, pcKey(w)) ? '<br><span class="small muted">' + hm(pcMin(w, pcKey(w))) + '</span>' : '') + '</span></div>') + '</div>' : '') : '') +
     '<div class="act stick">' + (done ? '<button class="btn pri" data-act="pcMore">' + ic('plus') + '再做一件</button>' : s.log && s.left ? '<button class="btn pri" data-act="pcGo">開始第 ' + (s.d + 1) + ' 件</button>' : s.log ? '<button class="btn pri" data-act="finDone">' + ic('check') + '整件作品完成了</button>' : s.left ? '<button class="btn pri" data-act="pcFin">' + ic('check') + '第 ' + s.no + ' 件做好了</button>' : '<button class="btn" data-act="close">好</button>') + '</div>';
+}, function () {
+  var w = hereWork(), s = pcSt(w), gs = pcGs(w), ok = gs ? pjqCan(w) || (!isDone(w) && gs.some(function (x) { return grpOf(projOf(libOf(w)), x.g); })) : !isDone(w) && !(s.n === 1 && !s.d && !ui.pcE);
+  return ok ? '<button class="ib" id="pcEd" data-act="' + (gs ? 'pjQty' : 'pcEd') + '" aria-label="' + (gs && pjqCan(w) ? '改專案的件數' : '改件數') + '"' + (gs ? '' : ' aria-pressed="' + !!ui.pcE + '"') + '>' + ic('edit') + '</button>' : '';
 }];
 function pcChips(act, w) { return '<div class="list">' + pcGs(w).filter(function (x) { return pcMade(w, x) < pcWant(w, x); }).map(function (x) { return '<button class="li" data-act="' + act + '" data-v="' + esc(x.g) + '"><span class="grow"><span class="nm">' + esc(x.name) + '</span><br><span class="small muted">做好 ' + pcMade(w, x) + '／' + pcWant(w, x) + ' 件</span></span>' + ic('next') + '</button>'; }).join('') + '</div>'; }
 SHEETS.pcWhich = ['下一件做哪個配色？', function () { return pcChips('pcPick', hereWork()); }];
@@ -6054,8 +6067,10 @@ Object.assign(ACT, {
   pcGo: function () { var w = hereWork(); closeIf(); pcNext(w); },
   pcPick: function (el) { var w = hereWork(), g = el.dataset.v; closeSheet(); pcNext(w, g); },
   pcWas: function (el) { var g = el.dataset.v; closeSheet(); pcFin(work(FINW), g); },
-  pcCol: function (el) { saveRec('works', { id: hereWork().id, pg: el.dataset.v }); drawSheet(); render(); },
-  pcN: function (el) { var w = hereWork(); saveRec('works', { id: w.id, pcn: Math.max(1, Math.min(999, pcSt(w).n + Number(el.dataset.n))) }); drawSheet(); render(); },
+  pcCol: function (el) { var w = hereWork(); saveRec('works', { id: w.id, pg: el.dataset.v }); drawSheet(); render(); toast('現在做「' + pcGn(work(w.id), el.dataset.v) + '」，圈數和時間都不變'); },
+  pcEd: function () { ui.pcE = ui.pcE ? '' : 1; drawSheet(); var b = $('#pcEd'); if (b) b.focus({ preventScroll: true }); },
+  pcLog: function () { ui.pcO = ui.pcO ? '' : 1; drawSheet(); var b = $('.pcoh'); if (b) b.focus({ preventScroll: true }); },
+  pcN: function (el) { ui.pcE = 1; var w = hereWork(); saveRec('works', { id: w.id, pcn: Math.max(1, Math.min(999, pcSt(w).n + Number(el.dataset.n))) }); drawSheet(); render(); },
   pcMore: function () {
     var w = QTY === false && arguments[0] && arguments[0].id && work(arguments[0].id) || hereWork(), gs = pcGs(w), all = isDone(w), g = (arguments[0] && arguments[0].g) || pcG(w) || (gs ? gs[0].g : '');
     if (gs) { var x = gs.find(function (y) { return y.g === g && cntMax(w, y) > Math.max(y.n, pcMade(w, y)); }) || gs.find(function (y) { return cntMax(w, y) > Math.max(y.n, pcMade(w, y)); }); if (!x) { libSync(true); closeIf(); later(function () { qtyAsk(w, g, function () { ACT.pcMore({ g: g, id: w.id }); }); }); return; } }
@@ -7130,7 +7145,7 @@ function pcdAt() {
   var d = PCD, y = d.y - d.y0 + $('.sheet').scrollTop - d.s0; y = Math.max(-d.i * d.h, Math.min((d.l.length - 1 - d.i) * d.h, y)); d.j = Math.max(0, Math.min(d.l.length - 1, d.i + Math.round(y / d.h)));
   d.l.forEach(function (e, n) { e.style.transform = e === d.r ? 'translateY(' + y + 'px)' : n > d.i && n <= d.j ? 'translateY(' + -d.h + 'px)' : n < d.i && n >= d.j ? 'translateY(' + d.h + 'px)' : ''; });
 }
-function pcdEnd(ok) { var d = PCD; if (!d) return; clearInterval(d.t); PCD = null; d.r.classList.remove('drg'); d.l.forEach(function (e) { e.style.transform = ''; }); if (ok && d.j !== d.i) (sheet === 'sgEd' ? sgMove : pceMove)(d.i, d.j); }
+function pcdEnd(ok) { var d = PCD; if (!d) return; clearInterval(d.t); PCD = null; d.r.classList.remove('drg'); d.l.forEach(function (e) { e.style.transform = ''; }); if (ok && d.j !== d.i) (sheet === 'sgEd' ? sgMove : sheet === 'pgEd' ? pgMove : pceMove)(d.i, d.j); }
 document.addEventListener('pointermove', function (e) { if (PCD && e.pointerId === PCD.id) { PCD.y = e.clientY; pcdAt(); } });
 document.addEventListener('pointerup', function (e) { if (PCD && e.pointerId === PCD.id) pcdEnd(true); });
 document.addEventListener('pointercancel', function (e) { if (PCD && e.pointerId === PCD.id) pcdEnd(false); });
@@ -7338,6 +7353,74 @@ Object.assign(ACT, {
     drawSheet(); return QTY;
   }
 });
+/* ---------- 自己編輯圖解的分類 ----------
+   圖解直接記分類的名稱（category），和作品的分類分開。S.ptg＝[{ id, n }] 只記順序和還沒放圖解的分類；沒列到的名稱接在後面。
+   改名會一起改用到它的圖解；刪掉分類只清掉圖解的 category，圖解還在，算「沒分類」（-）。 */
+function cleanPtg(v) { if (!Array.isArray(v)) return null; var h = {}; return v.filter(function (x) { return x && x.id && typeof x.n === 'string' && x.n.trim() && !h['i' + x.id] && !h['n' + x.n.trim()] && (h['i' + x.id] = h['n' + x.n.trim()] = 1); }).slice(0, 60).map(function (x) { return { id: String(x.id).slice(0, 60), n: x.n.trim().slice(0, 20) }; }); }
+var PGFIX = { all: '全部', fav: '收藏' }, PGSUB = { all: '所有的圖解', fav: '按過愛心的圖解' };
+function cleanPtn(v) { var o = {}; if (!v || typeof v !== 'object') return null; Object.keys(PGFIX).forEach(function (k) { var n = typeof v[k] === 'string' ? v[k].trim().slice(0, 10) : ''; if (n && n !== PGFIX[k]) o[k] = n; }); return Object.keys(o).length ? o : null; }
+function pgFix(k) { return S.ptn && S.ptn[k] || PGFIX[k]; }
+function pgs() {   // 照順序的全部分類
+  var l = clone(S.ptg || []), h = {}, x = {}; l.forEach(function (y) { h[y.n] = 1; }); D.patterns.forEach(function (p) { if (p.category && !h[p.category]) x[p.category] = 1; });
+  return l.concat(Object.keys(x).sort().map(function (n) { return { id: 'n-' + n, n: n }; }));
+}
+function pCats() { return pgs().map(function (x) { return x.n; }); }
+function pgCount(n) { return D.patterns.filter(function (p) { return (p.category || '') === n; }).length; }
+function pgTabs() { var l = pCats().map(function (n) { return [n, n]; }); return l.length && pgCount('') ? l.concat([['-', '沒分類']]) : l; }
+function pgBad(n, k) { return n === '-' || n === '沒分類' || Object.keys(PGFIX).some(function (x) { return x !== k && (pgFix(x) === n || PGFIX[x] === n); }); }
+function pgPut(l) { return cleanPtg(l.map(function (x) { return /^n-/.test(x.id) ? { id: 'g' + uid(), n: x.n } : x; })); }
+function pgMove(i, j) { var a = pgs(); a.splice(j, 0, a.splice(i, 1)[0]); setS('ptg', pgPut(a)); }
+function pgIn(p) { return Object.prototype.hasOwnProperty.call(draft.mem, p.id) ? draft.mem[p.id] : !!draft.id && (p.category || '') === draft.old; }
+function pgBtn(p, on) { return '<button class="btn sm" data-act="pgPutIn" data-v="' + esc(p.id) + '" aria-label="' + esc(p.name) + (on ? '拿掉' : '放進來') + '">' + (on ? '' : ic('plus')) + '<span class="el">' + esc(p.name) + '</span>' + (on ? ic('x') : '') + '</button>'; }
+function pgAdd() {
+  if (!draft.q.trim() && !draft.g) return '<p class="small muted">打字找，或點上面的分類。</p>';
+  var l = seen(D.patterns, draft.q, pText).filter(function (p) { return !pgIn(p) && (draft.q.trim() || (p.category || '-') === draft.g); });
+  return l.length ? '<div class="pcad">' + l.map(function (p) { return pgBtn(p, false); }).join('') + '</div>' : '<p class="small muted">沒有其他圖解了。</p>';
+}
+SHEETS.pgEd = ['編輯分類', function () {
+  var l = pgs(), o = pgCount('');
+  return '<p>按住 ' + ic('grip') + ' 拖曳，或按箭頭換順序。點鉛筆可以改名、放圖解進來，或刪除。</p><div class="list" style="margin-top:12px">' + (l.map(function (x, i) {
+    var n = esc(x.n); return '<div class="li pcr" data-id="' + esc(x.id) + '"><span class="pcg" aria-hidden="true">' + ic('grip') + '</span><span class="grow"><span class="nm">' + n + '</span> <span class="small muted">' + pgCount(x.n) + ' 份</span></span><button class="ib" data-act="pgMv" data-v="' + i + '" data-n="-1" aria-label="' + n + '往前移"' + (i ? '' : ' disabled') + '>' + ic('up') + '</button><button class="ib" data-act="pgMv" data-v="' + i + '" data-n="1" aria-label="' + n + '往後移"' + (i < l.length - 1 ? '' : ' disabled') + '>' + ic('down') + '</button><button class="ib" data-act="pgOpen" data-v="' + n + '" aria-label="編輯' + n + '">' + ic('edit') + '</button></div>';
+  }).join('') || '<div class="li muted">目前沒有分類</div>') + '</div><p class="small muted" style="margin-top:10px">' + (o && l.length ? '還有 ' + o + ' 份圖解沒分類。' : '刪掉分類，圖解還在。') + '</p>' +
+    '<h3>固定的分類</h3><p class="small muted">只能改名，不能刪除或換位置。</p><div class="list" style="margin-top:8px">' + Object.keys(PGFIX).map(function (k) { var n = esc(pgFix(k)); return '<div class="li pcr"><span class="grow" style="padding-left:12px"><span class="nm">' + n + '</span><br><span class="small muted">' + PGSUB[k] + '</span></span><button class="ib" data-act="pgNm" data-v="' + k + '" aria-label="把「' + n + '」改名">' + ic('edit') + '</button></div>'; }).join('') + '</div>' +
+    '<div class="act stick"><button class="btn" data-act="pgOpen" data-v="">' + ic('plus') + '新增分類</button><button class="btn pri" data-act="close">完成</button></div>';
+}];
+SHEETS.pgE = [function () { return draft.id ? '編輯分類' : '新增分類'; }, function () {
+  var l = D.patterns.filter(pgIn);
+  return fInput('n', '分類名稱', 'text', 'maxlength="20" placeholder="例如：玩偶"') + '<h3>裡面的圖解（' + l.length + '）</h3>' + (l.length ? '<div class="pcad sgin">' + l.map(function (p) { return pgBtn(p, true); }).join('') + '</div><p class="small muted" style="margin-top:8px">按 × 只是拿出這個分類，圖解還在。</p>' : '<p class="small muted">還沒有圖解，從下面放進來。</p>') +
+    (D.patterns.length ? '<h3>放圖解進來</h3><input type="search" id="pgq" placeholder="找圖解的名稱" aria-label="找要放進來的圖解" value="' + esc(draft.q) + '"><div class="chips lc sgc">' + pCats().map(function (n) { return [n, n]; }).concat(pgCount('') ? [['-', '沒分類']] : []).filter(function (t) { return t[0] !== draft.old; }).map(function (t) { return chip('pgG', t[0], t[1], draft.g === t[0]); }).join('') + '</div><div id="pgf">' + pgAdd() + '</div><p class="small muted" style="margin-top:10px">一份圖解只放在一個分類，放進來就會從原本的分類移過來。</p>' : '') +
+    '<div class="act stick">' + (draft.id ? '<button class="btn bad" data-act="pgDel">刪除分類</button>' : '') + '<button class="btn pri" data-act="pgSave">儲存</button></div>';
+}];
+SHEETS.pgN = [function () { return '「' + pgFix(draft.id) + '」改名'; }, function () { return fInput('n', '名稱', 'text', 'maxlength="10" placeholder="' + PGFIX[draft.id] + '"') + '<p class="small muted">這裡放的是' + PGSUB[draft.id] + '，改名不會影響內容。清空再儲存，就變回「' + PGFIX[draft.id] + '」。</p><div class="act"><button class="btn" data-act="pgBack">取消</button><button class="btn pri" data-act="pgNOk">儲存</button></div>'; }];
+SAVERS.pgE = 'pgSave'; SHN.pgE = '圖解的分類'; SAVERS.pgN = 'pgNOk'; SHN.pgN = '分類的名稱';
+Object.assign(ACT, {
+  pgMv: function (el) { var i = +el.dataset.v, d = +el.dataset.n, j = i + d; if (j < 0 || j >= pgs().length) return; pgMove(i, j); var b = document.querySelector('.pcr:nth-child(' + (j + 1) + ') [data-act=pgMv][data-n="' + d + '"]'); if (b && b.disabled) b = b.parentNode.querySelector('[data-act=pgMv]:not(:disabled)'); if (b) b.focus({ preventScroll: true }); },
+  pgOpen: function (el) { var n = el.dataset.v; form({ n: n }, n ? 'c' : ''); draft.old = n; draft.mem = {}; draft.q = ''; draft.g = ''; openSheet('pgE'); },
+  pgNm: function (el) { var k = el.dataset.v; form({ n: pgFix(k) }, k); openSheet('pgN'); },
+  pgBack: function () { edited = false; draft = null; openSheet('pgEd'); },
+  pgNOk: function () {
+    var k = draft.id, n = draft.f.n.trim() || PGFIX[k], o = Object.assign({}, S.ptn); if (pgBad(n, k) || pCats().indexOf(n) >= 0) { toast('「' + n + '」已經用在別的分類了'); return; }
+    o[k] = n; edited = false; draft = null; openSheet('pgEd'); setS('ptn', cleanPtn(o)); toast('已改成「' + n + '」');
+  },
+  pgPutIn: function (el) { var p = pattern(el.dataset.v); if (!p) return; draft.mem[p.id] = !pgIn(p); draft.dirty = true; pgRe(); },
+  pgG: function (el) { draft.g = draft.g === el.dataset.v ? '' : el.dataset.v; draft.q = ''; pgRe(); },
+  pgSave: function () {
+    var d = draft, n = d.f.n.trim(), a = pgs(), x = d.old && a.find(function (y) { return y.n === d.old; }); if (!n) { toast('請輸入分類名稱'); return; }
+    if (pgBad(n)) { toast('「' + n + '」是固定的名稱，請換一個'); return; } if (a.some(function (y) { return y.n === n && n !== d.old; })) { toast('已經有「' + n + '」了'); return; }
+    if (!x && a.length >= 60) { toast('最多 60 個分類'); return; } if (x) x.n = n; else a.push({ id: 'g' + uid(), n: n });
+    D.patterns.slice().forEach(function (p) { var on = Object.prototype.hasOwnProperty.call(d.mem, p.id) ? d.mem[p.id] : !!d.old && p.category === d.old, c = on ? n : d.old && p.category === d.old ? '' : p.category || ''; if (c !== (p.category || '')) saveRec('patterns', { id: p.id, category: c }); });
+    if (ui.pc && ui.pc === d.old) ui.pc = n; draft = null; openSheet('pgEd'); setS('ptg', pgPut(a)); toast('已儲存「' + n + '」');
+  },
+  pgDel: function () {
+    var n = draft.old, ps = D.patterns.filter(function (p) { return p.category === n; }).map(function (p) { return p.id; }), was = pgPut(pgs());
+    ask('刪除「' + esc(n) + '」這個分類？', (ps.length ? '裡面的 ' + ps.length + ' 份圖解不會刪除，會放到「沒分類」，在「' + esc(pgFix('all')) + '」也找得到。' : '裡面沒有圖解。') + '作品的分類不會變。', '刪除分類', function () {
+      draft = null; openSheet('pgEd'); ps.forEach(function (id) { saveRec('patterns', { id: id, category: '' }); }); setS('ptg', was.filter(function (y) { return y.n !== n; })); render();
+      undoToast('已刪除「' + n + '」', function () { ps.forEach(function (id) { var p = pattern(id); if (p && !p.category) saveRec('patterns', { id: id, category: n }); }); setS('ptg', was); render(); });
+    });
+  }
+});
+function pgRe() { var x = ($('.sgc') || {}).scrollLeft; drawSheet(); if ($('.sgc')) $('.sgc').scrollLeft = x || 0; }
+document.addEventListener('input', function (e) { if (e.target.id === 'pgq' && sheet === 'pgE') { draft.q = e.target.value; if (draft.g) { draft.g = ''; [].forEach.call(document.querySelectorAll('[data-act=pgG]'), function (b) { b.setAttribute('aria-pressed', false); }); } $('#pgf').innerHTML = pgAdd(); } });
 /* ---------- 補漏掉的一圈 ----------
    在某一圈的上面或下面插入空白的一圈。後面的圈、完成記號、備註、換色、重複的段落、計數器都跟著往後一格；插在已經鉤過的地方，新的一圈也算完成，進度不會倒退。 */
 function rowIns(w, no) {
@@ -7536,24 +7619,38 @@ Object.assign(ACT, {
 });
 function pjqCan(w) { var a = libOf(w), p = projOf(a); return !!(qtyCan() && LIB.qty >= 2 && p && p.groups && !p.next && (a.gs || []).some(function (x) { return grpOf(p, x.g); })); }
 function pjqMin(w, x, g) { return Math.max(1, g.made || 0, g.linked || 0, pcMade(w, x)); }
-function pjqBtn(w) { return pjqCan(w) ? (isDone(w) ? '' : '<p class="small muted" style="margin:10px 0">最多到專案的件數。要更多或更少，可以一起改專案。</p>') + '<p style="margin:10px 0"><button class="btn sm" data-act="pjQty">' + ic('edit') + '改專案的件數</button></p>' : ''; }
-SHEETS.pjQty = ['改專案的件數', function () {
-  var w = work(draft.w), a = libOf(w), p = projOf(a); if (!p || !p.groups) return '<p>材料庫找不到這個專案。</p>'; var ch = 0, done = isDone(w);
-  return '<p>材料庫的專案「' + esc(p.name) + '」會一起改。只改件數和預計用量，<b>不會動到庫存</b>。</p><div class="list">' + a.gs.map(function (x) {
-    var g = grpOf(p, x.g); if (!g) return ''; var n = draft.q[x.g] === undefined ? g.qty : draft.q[x.g], lo = Math.min(g.qty, pjqMin(w, x, g)); if (n !== g.qty) ch++;
-    return '<div class="li"><span class="grow"><span class="nm">' + esc(x.name) + '</span><br><span class="small muted">已做 ' + fnum(g.made) + ' 件' + (n !== g.qty ? '，' + fnum(g.qty) + ' 件 → ' + n + ' 件' : n <= lo && lo > 1 ? '，不能再少了' : '') + '</span></span>' + stepper('pjqN', x.g, n, lo, 999) + '</div>';
-  }).join('') + '</div>' + (done ? '<p class="small muted">這件作品已經完成，增加件數只會改材料庫的專案。要接著做，請按件數裡的「再做一件」。</p>' : '') + '<div class="act stick"><button class="btn" data-act="close">取消</button><button class="btn pri" data-act="pjqGo"' + (ch && !QTY ? '' : ' disabled') + '>' + (QTY ? '正在儲存…' : '儲存') + '</button></div>';
+function pjqMax(w, x, g, q) { return ownOf(w, x.g) + Math.max(0, q - g.made) + libFree0(w, x); }
+function pjqLow(w, x) { var s = pcSt(w); return Math.max(pcMade(w, x) + (!s.log && pcG(w) === x.g ? 1 : 0), pcGs(w).length > 1 ? 0 : 1); }
+function pjqMine(w, x, g) {   // 這件作品做其中幾件：q 專案的件數，n 這件作品的件數，one＝要不要多出這一行
+  var q = draft.q[x.g] === undefined ? g.qty : draft.q[x.g], hi = pjqMax(w, x, g, q), lo = Math.min(hi, pjqLow(w, x)), oth = !!gsOther(w, libOf(w), x.g), was = pcWant(w, x), d = draft.n[x.g], n = d !== undefined ? d : x.a && !oth ? hi : was + q - g.qty;
+  n = Math.max(lo, Math.min(hi, n)); return { q: q, n: n, lo: lo, hi: hi, was: was, one: oth || d !== undefined || was < pjqMax(w, x, g, g.qty) };
+}
+SHEETS.pjQty = [function () { return pjqCan(work(draft.w)) ? '改專案的件數' : '這件作品做幾件'; }, function () {
+  var w = work(draft.w), a = libOf(w), p = projOf(a); if (!p || !p.groups) return '<p>材料庫找不到這個專案。</p>'; var ch = 0, done = isDone(w), can = pjqCan(w);
+  if (!can) return '<div class="list">' + a.gs.map(function (x) { var g = grpOf(p, x.g); return g ? '<div class="li"><span class="grow"><span class="nm">' + esc(x.name) + '</span><br><span class="small muted">專案共 ' + fnum(g.qty) + ' 件</span></span>' + stepper('projN', x.g, Math.min(x.n, pcWant(w, x)), pjqLow(w, x), Math.max(pcMade(w, x), cntMax(w, x))) + '</div>' : ''; }).join('') + '</div>' +
+    (qtyCan() && !p.next ? '<div class="row" style="margin-top:12px">' + a.gs.filter(function (x) { return grpOf(p, x.g) && Math.min(x.n, pcWant(w, x)) >= cntMax(w, x); }).map(function (x) { return '<button class="btn sm" data-act="qtyUp" data-v="' + esc(x.g) + '">' + ic('plus') + (a.gs.length > 1 ? '「' + esc(x.name) + '」' : '專案') + '再加一件</button>'; }).join('') + '</div>' : '<p class="small muted">最多到專案的件數。要做更多，請' + (p.next ? '在「材料」按「做新的一批」' : '先到材料庫改件數') + '。</p>') + '<div class="act stick"><button class="btn pri" data-act="close">好</button></div>';
+  return '<div class="list">' + a.gs.map(function (x) {
+    var g = grpOf(p, x.g); if (!g) return ''; var m = pjqMine(w, x, g), n = m.q, lo = Math.min(g.qty, pjqMin(w, x, g)); if (n !== g.qty || draft.n[x.g] !== undefined && m.n !== m.was) ch++;
+    return '<div class="li"><span class="grow"><span class="nm">' + esc(x.name) + '</span><br><span class="small muted">做好 ' + fnum(g.made) + ' 件' + (n !== g.qty ? '，' + fnum(g.qty) + ' 件 → ' + n + ' 件' : n <= lo && lo > 1 ? '，不能再少了' : '') + '</span></span>' + stepper('pjqN', x.g, n, lo, 999) + '</div>' +
+      (!done && m.one ? '<div class="li pjm"><span class="grow small">這件作品做其中</span>' + stepper('pjqM', x.g, m.n, m.lo, m.hi) + '</div>' : '');
+  }).join('') + '</div><p class="small muted" style="margin-top:10px">材料庫的專案一起改，不會扣庫存。</p>' + (done ? '<p class="small muted">這件作品已經完成，增加件數只會改材料庫的專案。要接著做，請按件數裡的「再做一件」。</p>' : '') + '<div class="act stick"><button class="btn" data-act="close">取消</button><button class="btn pri" data-act="pjqGo"' + (ch && !QTY ? '' : ' disabled') + '>' + (QTY ? '正在儲存…' : '儲存') + '</button></div>';
 }];
-ACT.pjQty = function () { var w = hereWork(); if (!pjqCan(w)) return; draft = { w: w.id, q: {} }; openSheet('pjQty'); };
+ACT.pjQty = function () { var w = hereWork(); if (!pcGs(w)) return; draft = { w: w.id, q: {}, n: {} }; openSheet('pjQty'); };
+ACT.pjqM = function (el) { var w = work(draft.w), k = el.dataset.v, x = pcGs(w).find(function (y) { return y.g === k; }); draft.n[k] = pjqMine(w, x, grpOf(projOf(libOf(w)), k)).n + Number(el.dataset.n); drawSheet(); };
 ACT.pjqN = function (el) { var g = grpOf(projOf(libOf(work(draft.w))), el.dataset.v), k = el.dataset.v; draft.q[k] = (draft.q[k] === undefined ? g.qty : draft.q[k]) + Number(el.dataset.n); drawSheet(); };
 ACT.pjqGo = function () {
   if (QTY) return QTY; var id = draft.w, w = work(id), a = libOf(w), p = projOf(a), was = clone(w), done = [], l; if (!p) return;
+  var mine = {}; a.gs.forEach(function (x) { var g = grpOf(p, x.g); if (g && !isDone(w) && draft.n[x.g] !== undefined) mine[x.g] = pjqMine(w, x, g).n; });
+  l = a.gs.filter(function (x) { var g = grpOf(p, x.g); return g && draft.q[x.g] !== undefined && draft.q[x.g] !== g.qty; }).map(function (x) { return { g: x.g, from: grpOf(p, x.g).qty, to: draft.q[x.g], id: uid() }; });
+  if (!l.length) {
+    if (!Object.keys(mine).length) return; var z = clone(a); z.gs.forEach(function (y) { if (mine[y.g] !== undefined) y.n = mine[y.g]; }); saveRec('works', { id: id, lib: z, mats: projMats(w, z) }); closeSheet(); render();
+    undoToast('這件作品改成做 ' + Object.keys(mine).map(function (k) { return (a.gs.length > 1 ? pcGn(w, k) + ' ' : '') + mine[k] + ' 件'; }).join('、'), function () { saveRec('works', { id: id, lib: was.lib, mats: was.mats || {} }); render(); }); return;
+  }
   if (!navigator.onLine) { toast('現在沒有網路，連上後再按一次'); return; }
-  l = a.gs.filter(function (x) { var g = grpOf(p, x.g); return g && draft.q[x.g] !== undefined && draft.q[x.g] !== g.qty; }).map(function (x) { return { g: x.g, from: grpOf(p, x.g).qty, to: draft.q[x.g], id: uid() }; }); if (!l.length) return;
   function send(x) { var o = { id: x.id, workId: id, workName: w.name, p: a.p, g: x.g, from: x.from, to: x.to, device: deviceName(), sentAt: new Date().toISOString() }; return libCall('houseQty', o).catch(function (e) { if (!e.net) throw e; return new Promise(function (r) { setTimeout(r, 1500); }).then(function () { return libCall('houseQty', o); }); }); }   // 沒收到回應時用同一個編號再問，不會改兩次
   var bad = ''; QTY = (LB.run || Promise.resolve()).then(function () { return l.reduce(function (q, x) { return q.then(function () { if (bad) return; return send(x).then(function (r) { if (r.project) qtyMerge0(r.project); if (!r.ok) { bad = r.message; return; } done.push(x); }); }); }, Promise.resolve()); }).catch(function (e) { bad = e.message; }).then(function () {
     QTY = false; if (done.length) {
-      var c = work(id), b = clone(libOf(c)); b.gs.forEach(function (y) { var d = done.find(function (x) { return x.g === y.g; }); if (!d) return; var hi = cntMax(c, y), n = isDone(c) && d.to > d.from ? y.n : y.n + d.to - d.from; y.n = Math.max(pcMade(c, y), b.gs.length > 1 ? 0 : 1, Math.min(n, hi)); });
+      var c = work(id), b = clone(libOf(c)); b.gs.forEach(function (y) { var d = done.find(function (x) { return x.g === y.g; }), hi = cntMax(c, y) + libFree0(c, y), n; if (!d && mine[y.g] === undefined) return; n = mine[y.g] !== undefined ? mine[y.g] : isDone(c) && d.to > d.from ? y.n : y.a && !gsOther(c, b, y.g) ? hi : y.n + d.to - d.from; y.n = Math.max(pcMade(c, y), b.gs.length > 1 ? 0 : 1, Math.min(n, hi)); });
       saveRec('works', { id: id, lib: b, mats: projMats(c, b) }); LIB.stamp = ''; libSave(); libPing();
     }
     if (bad) { render(); if (sheet === 'pjQty') closeSheet(); later(function () { ask(done.length ? '有一個配色沒有改成功' : '件數沒有改', esc(bad), ''); }); return; }
@@ -8057,7 +8154,7 @@ Object.assign(ACT, {
    打開編輯畫面，或在「編輯每一圈」裡，正在跑的計時先暫停；編輯完自動接著計。原本沒在計時的不會因為編輯而開始。
    timer.ed＝因為編輯而暫停的。自己按的暫停沒有這個記號，不會自己又開始。 */
 var EDS = {}, EDSKIP = false, EDW = 0, QUIET = false;
-'work workMore ptext rec pad part partOrd memo bulk addRows inAsk inNo inWhich ocr cols colEdit colRow cwScan pin asmPic stitch stitchForm patternForm faceEd gxAdd gxBlank zhWork addPhoto find findTo linkPatterns linkWorks lenSet matEdit matPick yarnW perEdit perSure cedit statuses stEdit sgEd sgE sgN'.split(' ').forEach(function (k) { EDS[k] = 1; });
+'work workMore ptext rec pad part partOrd memo bulk addRows inAsk inNo inWhich ocr cols colEdit colRow cwScan pin asmPic stitch stitchForm patternForm faceEd gxAdd gxBlank zhWork addPhoto find findTo linkPatterns linkWorks lenSet matEdit matPick yarnW perEdit perSure cedit statuses stEdit sgEd sgE sgN pgEd pgE pgN'.split(' ').forEach(function (k) { EDS[k] = 1; });
 function tidyOn(w) { return !!w && ui.tidy === w.id && !(partNow(w) || {}).text; }
 function edNow() { if (psOpen()) return true; if (sheet && EDS[sheet === 'ask' ? ASK.back : sheet]) return true; return page === 'work' && !!arg && tidyOn(work(arg)); }
 function edWatch() { clearTimeout(EDW); EDW = setTimeout(edSync, 0); }   // 視窗換來換去時，等停下來再看，不會切成好幾段
@@ -8964,7 +9061,12 @@ function perOf(p, gs) {   // 照專案設計算出的用量 { 規格: 數量（�
 }
 /* 把專案的材料和預計用量帶進作品。只動材料、名稱和預計用量；實際用量、備註、進度都不會變。
    all＝使用者自己按的，連移除過的材料也會帶回來 */
+function gsOther(w, a, g) { return D.works.find(function (y) { var b = libOf(y); return y.id !== (w && w.id) && !y.deletedAt && b && b.p === a.p && (b.gs || []).some(function (x) { return x.g === g; }); }); }
+function gsRest(w, x, g) { return ownOf(w, x.g) + Math.max(0, g.qty - g.made); }
+function gsMark(w, a) { var p = projOf(a); (a.gs || []).forEach(function (x) { var g = grpOf(p, x.g); if (!g) return; if (g.qty > 0 && x.n >= gsRest(w, x, g) && x.n > 0 && !gsOther(w, a, x.g)) x.a = 1; else delete x.a; }); }
+function gsFollow(w, a) { var p = projOf(a); return (a.gs || []).map(function (x) { var g = grpOf(p, x.g), n; if (!g || !(g.qty > 0) || gsOther(w, a, x.g) || !(x.a || x.n > 0 && x.n >= gsRest(w, x, g))) return x; n = Math.max(gsRest(w, x, g) + libFree0(w, x), pcMade(w, x), 1); return Object.assign({}, x, { n: n, a: 1 }); }); }
 function projMats(w, a, all) {
+  gsMark(w, a);
   var p = projOf(a), ms = clone(w.mats || {}), i = Object.keys(ms).reduce(function (n, k) { return Math.max(n, (ms[k].i || 0) + 1); }, 0), want = perOf(p, a.gs || []); if (!p) return ms;
   Object.keys(want).forEach(function (k) {
     var v = lvs().v[k], m = v && lvs().m[v.mid], o = ms[k]; if (!v || (o && o.del && !all && o.pj !== 2)) return; var on = o && !o.del, u = on && o.u ? o.u : vDef(v);
@@ -9003,7 +9105,7 @@ function projRefresh() {
   if (!LIB || !LIB.projects) return; if (sheet) { PRL = true; return; } PRL = false; goneRun(); var n = [];
   D.works.forEach(function (w) {
     var a = libOf(w), p = projOf(a); if (!p || w.deletedAt || (isDone(w) && linkOn(w))) return;
-    var b = Object.assign({}, a, { name: p.name, photo: p.photo || '', gs: (a.gs || []).map(function (x) { var g = grpOf(p, x.g); return g ? Object.assign({}, x, { name: g.name || '沒有命名的配色' }) : x; }) }), ms = projMats(w, b), ch = matSig(ms) !== matSig(w.mats || {});
+    var b = Object.assign({}, a, { name: p.name, photo: p.photo || '', gs: gsFollow(w, a).map(function (x) { var g = grpOf(p, x.g); return g ? Object.assign({}, x, { name: g.name || '沒有命名的配色' }) : x; }) }), ms = projMats(w, b), ch = matSig(ms) !== matSig(w.mats || {});
     if (ch || JSON.stringify(a) !== JSON.stringify(b)) { if (ch && planNew(w, ms)) n.push(w.name); saveRec('works', { id: w.id, lib: b, mats: ms }); }
   });
   if (n.length && !LIB.said) toast('已照材料庫的專案更新「' + n[0] + '」' + (n.length > 1 ? '等 ' + n.length + ' 件作品' : '') + '的預計用量');
@@ -9037,9 +9139,9 @@ Object.assign(SHEETS, {
   libProj: ['材料庫的專案', function () {
     var w = work(arg), a = libOf(w), on = linkOn(w), p = projOf(a); if (!a) return '';
     return '<h3 style="margin-top:0">' + esc(a.name) + '</h3><p>' + (on ? '這件作品已經扣過庫存。之後改件數或實際用量，只會扣或加回差額。' : '做好、確認用量後，材料庫會直接扣庫存，不用再去按同意。') + '</p>' +
-      ((a.gs || []).length && p ? '<h3>這件作品要做幾件</h3><div class="list">' + a.gs.map(function (x) { var g = grpOf(p, x.g), own = ownOf(w, x.g); return '<div class="li"><span class="grow"><span class="nm">' + esc(x.name) + '</span><br><span class="small muted">' + (g ? '專案共 ' + fnum(g.qty) + ' 件，已做 ' + fnum(g.made) + ' 件' + (own ? '，這件作品扣了 ' + own + ' 件' : '') : '專案裡已經沒有這個配色') + '</span></span>' + (g ? stepper('projN', x.g, x.n, Math.max(own, a.gs.length > 1 ? 0 : 1), g.qty) : '') + '</div>'; }).join('') + '</div><p class="small muted">件數只用來算預計用量，不會扣庫存。</p>' : '') +
+      (p && (a.gs || []).some(function (x) { return !grpOf(p, x.g); }) ? '<p class="note small">專案裡已經沒有「' + a.gs.filter(function (x) { return !grpOf(p, x.g); }).map(function (x) { return esc(x.name); }).join('、') + '」這個配色。</p>' : '') +
       (p && p.loose ? '<p class="note small">這個專案有 ' + p.loose + ' 種材料沒有分到配色，小屋不會扣，請在材料庫的專案裡確認。</p>' : '') +
-      '<div class="list" style="margin-top:14px">' + (LIB.st && projFull(p) ? '<button class="li" data-act="projFin"><span class="grow">把專案改成已完成<br><span class="small muted">件數都做滿了，會保存成本、放進作品相簿</span></span>' + ic('next') + '</button>' : '') + (cwCan(w) ? '<button class="li" data-act="cwList"><span class="grow">加做別的配色<br><span class="small muted">同一件作品接著做，不用退回庫存，原本的紀錄不變</span></span>' + ic('next') + '</button>' : '') + (pjqCan(w) ? '<button class="li" data-act="pjQty"><span class="grow">改專案的件數<br><span class="small muted">增加或減少，材料庫會一起改，不會扣庫存</span></span>' + ic('next') + '</button>' : '') + '<button class="li" data-act="projAgain"><span class="grow">重新帶入材料和預計用量<br><span class="small muted">移除過的材料也會帶回來，實際用量不會變</span></span>' + ic('next') + '</button>' +
+      '<div class="list" style="margin-top:14px">' + (LIB.st && projFull(p) ? '<button class="li" data-act="projFin"><span class="grow">把專案改成已完成<br><span class="small muted">件數都做滿了，會保存成本、放進作品相簿</span></span>' + ic('next') + '</button>' : '') + '<button class="li" data-act="projAgain"><span class="grow">重新帶入材料和預計用量<br><span class="small muted">移除過的材料也會帶回來，實際用量不會變</span></span>' + ic('next') + '</button>' +
       (perOn(p) ? '<button class="li" data-act="perOpen"><span class="grow">改每件預計用量<br><span class="small muted">會一起更新材料庫的專案，每個配色分開改</span></span>' + ic('next') + '</button>' : '') +
       (on ? '<button class="li" data-act="projBack"><span class="grow">退回庫存<br><span class="small muted">把這件作品扣掉的量加回去</span></span>' + ic('next') + '</button>'
         : '<button class="li" data-act="projPick"><span class="grow">換一個專案</span>' + ic('next') + '</button><button class="li" data-act="projOff"><span class="grow">取消連到專案<br><span class="small muted">材料和用量會留著</span></span>' + ic('next') + '</button>') + '</div>' + (p && LIB.at && !LIB.edit ? '<p class="small muted" style="margin-top:12px">想在小屋改每件預計用量，請先把材料庫更新到 2.4.0。</p>' : p && !perOn(p) ? '<p class="small muted" style="margin-top:12px">這個專案沒有分配色和每件用量，要改預計用量請到材料庫。</p>' : '') + (on ? '<p class="small muted" style="margin-top:12px">要換成別的專案，請先退回庫存。</p>' : '');
@@ -9104,6 +9206,7 @@ Object.assign(ACT, {
   mkAgain: function () { var w = work(arg), q = mkQ(w); if (!q) return; delete q.err; q.sentAt = new Date().toISOString(); render(); return libSave().then(libPush); },
   mkOff: function () { var w = work(arg); if (LB.run && !mkQ(w).err && navigator.onLine) { toast('正在送出，請等一下'); return; } delete LIB.mq[w.id]; libSave(); render(); }
 });
+function mkNote() { return !draft.id && mkCan() && draft.f.mk === 'y' ? '<p class="small muted" style="margin:-4px 0 12px">材料庫會一起建同名的專案。不要的話，到「更多」選「不用」。</p>' : ''; }
 function mkField() { return LIB && !draft.id ? '<div id="mkf">' + mkField0() + '</div>' : ''; }
 function mkField0() {   // 新增作品的選項
   if (!LIB || draft.id) return ''; if (!mkCan()) return LIB.at && !framed ? '<p class="small muted" style="margin:0 0 14px">材料庫後台更新後，這裡可以選「也在材料庫建專案」。</p>' : '';
@@ -9530,8 +9633,8 @@ document.addEventListener('input', function (e) { var t = e.target; if (t.id ===
 
 Object.assign(SHEETS, {
   libLink: ['連結材料庫', function () {
-    if (LIB) return '<div class="clst">' + ic('library') + '<div class="grow"><b>已連結材料庫</b><div class="small">' + (LIB.mats || []).length + ' 種材料' + (LIB.at ? '・更新於 ' + when(LIB.at) : '') + '</div>' + (LB.err ? '<div class="small hint">' + esc(LB.err) + '</div>' : '') + '</div></div><p style="margin-top:14px">小屋只送出請求，庫存由材料庫自己改。連到專案的作品，完成確認後會直接扣；其他作品要到材料庫按「同意」才會扣。</p><div class="act"><button class="btn bad" data-act="libOff">取消連結</button><button class="btn pri" data-act="libNow">重新讀取</button></div>';
-    return (framed ? '<p class="note warn">預覽版不能連結，請在正式的小屋使用。</p>' : '') + (glCan() ? (GL.load(), '<p>選你的 Google 帳號，就會自動連好。</p>') + glMsg() + '<p>' + glBtn('glLibIn', '用 Google 登入') + '</p><h3>或是用連結碼</h3>' : '') + '<ol style="padding-left:1.3em;margin:0"><li>打開「我的材料庫」，到「設定」按「我的鉤織小屋」。</li><li>按「產生連結碼」，再按「複製」。</li><li>回到這裡貼上，按「連結」。</li></ol><label class="f"><span>連結碼</span><textarea class="lo" id="libC" autocapitalize="off" spellcheck="false" placeholder="house1. 開頭"></textarea></label><p class="small muted">連結碼不會放進備份檔。連結過 Google 帳號的話，會放在你 Google 雲端硬碟的隱藏資料夾，其他裝置用 Google 登入就會自動連好。</p><div class="act"><button class="btn pri" data-act="libOn">連結</button></div>';
+    if (LIB) return '<div class="clst">' + ic('library') + '<div class="grow"><b>已連結材料庫</b><div class="small">' + (LIB.mats || []).length + ' 種材料' + (LIB.at ? '・更新於 ' + when(LIB.at) : '') + '</div>' + (LB.err ? '<div class="small hint">' + esc(LB.err) + '</div>' : '') + '</div></div><p style="margin-top:14px">小屋只送出請求，庫存由材料庫自己改。連到專案的作品，完成確認後會直接扣；其他作品要到材料庫按「同意」才會扣。</p><div class="act"><button class="btn bad" data-act="libOff">取消連結</button><button class="btn pri" data-act="libNow">重新讀取</button></div>' + libUrlRow();
+    return (framed ? '<p class="note warn">預覽版不能連結，請在正式的小屋使用。</p>' : '') + (glCan() ? (GL.load(), '<p>選你的 Google 帳號，就會自動連好。</p>') + glMsg() + '<p>' + glBtn('glLibIn', '用 Google 登入') + '</p><h3>或是用連結碼</h3>' : '') + '<ol style="padding-left:1.3em;margin:0"><li>打開「我的材料庫」，到「設定」按「我的鉤織小屋」。</li><li>按「產生連結碼」，再按「複製」。</li><li>回到這裡貼上，按「連結」。</li></ol><label class="f"><span>連結碼</span><textarea class="lo" id="libC" autocapitalize="off" spellcheck="false" placeholder="house1. 開頭"></textarea></label><p class="small muted">連結碼不會放進備份檔。連結過 Google 帳號的話，會放在你 Google 雲端硬碟的隱藏資料夾，其他裝置用 Google 登入就會自動連好。</p><div class="act"><button class="btn pri" data-act="libOn">連結</button></div>' + libUrlRow();
   }],
   matEdit: [function () { return esc(draft.title); }, function () {
     var us = draft.us, v = lvs().v[draft.id], n = us[+draft.f.ui].n;
