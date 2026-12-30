@@ -406,12 +406,12 @@ html.locked,html.locked body{overflow:hidden!important}html.locked #app,html.loc
 .ptt{display:block}.ptr{display:grid;grid-template-columns:minmax(0,7em) 1fr auto;gap:10px;align-items:center;padding:4px 0}.ptn{overflow-wrap:anywhere}.ptr i{height:8px;border-radius:99px;background:var(--soft);overflow:hidden}.ptr i b{display:block;height:100%;border-radius:99px;background:var(--accent)}.ptm{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.9375rem}.lookb{margin-top:14px}.lkab p,.lkh p+p{margin-top:10px}.sheet .seg+p.small{margin-top:8px}
 .timer{padding:2px 4px}.timer b{min-width:3em;text-align:center}.timer .ib:last-child{margin-left:8px}
 /* 筆的粗細 */
-.pent .chip.penp{display:inline-flex;padding:4px 16px}.pent .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.pent .chip{display:flex;align-items:center;justify-content:center;gap:5px;padding:4px;min-width:0;white-space:nowrap}.pent .chip i{width:18px;border-radius:9px;background:currentColor}.pens{display:flex;align-items:center;gap:12px}.pens span{flex:none}.pens input{flex:1;min-width:0;height:40px;accent-color:var(--primary)}.penm{margin:4px 0 0!important;min-height:1.5em}.penv{justify-content:center;gap:10px}.pkey{width:46px;height:46px;border-radius:14px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center}
+.pent .chip.penp{display:inline-flex;padding:4px 16px}.penk{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:6px}.penk svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.penf{display:flex;gap:6px}.pent .penf .chip{min-width:88px}.pent .penf .chip i{width:14px;height:14px;box-sizing:border-box;border-radius:50%;background:none;border:2px solid currentColor}.pent .penf .chip i.on{background:currentColor}.pent .penf .chip:disabled{opacity:.45}.pent .chips{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.pent .chip{display:flex;align-items:center;justify-content:center;gap:5px;padding:4px;min-width:0;white-space:nowrap}.pent .chip i{width:18px;border-radius:9px;background:currentColor}.pens{display:flex;align-items:center;gap:12px}.pens span{flex:none}.pens input{flex:1;min-width:0;height:40px;accent-color:var(--primary)}.penm{margin:4px 0 0!important;min-height:1.5em}.penv{min-height:46px;justify-content:center;gap:10px}.pkey{width:46px;height:46px;border-radius:14px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center}
 /* 畫圖案：畫布盡量大，「畫好了」固定在下面 */
 .sheet:has(>.penb){display:flex;flex-direction:column;overflow:hidden;height:92dvh;padding-bottom:calc(12px + env(safe-area-inset-bottom))}.sheet:has(>.penb)>.sh{flex:none;padding:8px 0 6px}
 .penb{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:8px}.drawb{flex:1 1 0;min-height:150px;container-type:size;display:grid;place-items:center}.draws{position:relative;box-sizing:border-box;width:min(100cqw,100cqh);aspect-ratio:1;background:var(--card);border:2px dashed var(--primary);border-radius:26px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}#dc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;color:var(--primary)}
 .penr{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:6px}.peno{display:flex;gap:6px}.peno .btn{flex:1 1 auto;padding:6px 8px;white-space:nowrap}.penb .act{flex:none;margin:0}
-@media(max-width:699px){.penr{display:grid;grid-template-columns:1fr auto;align-items:center}.pent,.peno{grid-column:1/-1}.penv{grid-column:1/-1}.penv{min-height:0}.pent .chip.penp{margin-top:2px}}
+@media(max-width:699px){.pent .chips{grid-template-columns:repeat(6,1fr)}.pent .chips .chip{flex-direction:column;gap:3px;font-size:.875rem}.penm{min-height:3em}.penr{display:grid;grid-template-columns:1fr auto;align-items:center}.pent,.peno{grid-column:1/-1}.penv{grid-column:1/-1}.penv{min-height:46px}.pent .chip.penp{margin-top:2px}}
 @media(max-width:699px) and (max-height:760px){.penv{display:none}}
 @media(min-width:700px) and (max-aspect-ratio:1/1){.sheet:has(>.penb){max-width:720px}.penr{gap:10px}}
 @media(min-width:700px) and (min-aspect-ratio:1/1){.sheet:has(>.penb){max-width:min(900px,96vw);height:94dvh;max-height:94dvh}.penb{display:grid;grid-template-columns:minmax(0,1fr) 290px;grid-template-rows:minmax(0,1fr) auto;gap:10px 20px}.drawb{grid-row:1/3}.pent .chips{grid-template-columns:1fr 1fr}.penr{gap:12px}.peno{flex-wrap:wrap}.penb .act{align-self:end}}
@@ -560,7 +560,7 @@ html:not(.vz){touch-action:pan-x pan-y}
 .cgg{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.cgc.on{box-shadow:0 0 0 2px var(--primary)}#cgsay{min-height:1.4em}
 #cgsay{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lapb{display:flex;align-items:center;gap:8px}.lapb .ib{flex:none}.lapb .grow{min-width:0}.lapp{padding:10px 14px;margin-bottom:10px}.lapp .row{align-items:center;min-height:48px;flex-wrap:nowrap}.lapp .cn{flex:none}.li.lapb{background:var(--soft)}
-.pcr{touch-action:pan-y;padding-left:4px;gap:8px}.pcg{touch-action:none;flex:none;width:40px;min-height:44px;display:flex;align-items:center;justify-content:center;cursor:grab;color:var(--sub,inherit);user-select:none;-webkit-user-select:none}.pcr.drg{position:relative;z-index:3;box-shadow:0 4px 16px rgba(0,0,0,.18)}.pcad{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.pcl .grow{min-width:0}.wz{padding:14px;margin-bottom:16px}.wz select{margin-top:10px}.wz .note{margin:10px 0 0}
+.pcr{touch-action:pan-y;padding-left:4px;gap:8px}.pcg{touch-action:none;flex:none;width:40px;min-height:44px;display:flex;align-items:center;justify-content:center;cursor:grab;color:var(--sub,inherit);user-select:none;-webkit-user-select:none}.pcr.drg{position:relative;z-index:3;box-shadow:0 4px 16px rgba(0,0,0,.18)}.pcad{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.pcl .grow{min-width:0}@media(min-width:700px) and (min-height:521px){.ptabs.lc{max-height:112px;overflow-y:auto}}.sgin .ico{opacity:.6}.wz{padding:14px;margin-bottom:16px}.wz select{margin-top:10px}.wz .note{margin:10px 0 0}
 @media(max-width:599px){.pcr{gap:4px;padding-right:4px}.pcr .sw{width:36px;height:36px;padding:6px}.pcg{width:30px}.pcr .ib{width:40px;min-width:40px}}
 .sheet:not(:has(>.pad)):not(:has(>.penb))>.sh{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}
 .pcr .sw{width:40px;height:40px;padding:7px}@media(max-width:599px){.pcr .sw{width:36px;height:36px;padding:6px}}
@@ -655,8 +655,10 @@ setTimeout(function () { BOOT.show(); }, 8000);
 BOOT.step = '準備畫面';
 
 /* ---------- 1 版本與更新紀錄 ---------- */
-var VERSION = '1.52.1';
+var VERSION = '1.54.0';
 var CHANGELOG = [
+  { v: '1.54.0', d: '2026-12-30', items: ['針法的分類可以自己編輯：在「針法」頁按「編輯分類」，可以新增、改名、刪除、換順序', '點分類的鉛筆，可以一次把好幾個針法放進來或拿掉；編輯針法時也可以選自己的分類', '刪掉分類不會刪掉針法，會放到「沒分類」，在「全部」也找得到', '符號鍵盤和「編輯常用」的分類會一起變，三台裝置也會同步'] },
+  { v: '1.53.0', d: '2026-12-30', items: ['針法「自己畫圖案」多了基本圖形：直線、圓、橢圓、方形、三角形，按住拖曳就能決定位置和大小', '圓、橢圓、方形、三角形可以選空心或實心', '直線快要水平、垂直或 45 度時會自動對準；圖形靠近中間會自動置中', '「整張改成這個粗細」「上一筆」「清除重畫」都能用在圖形上；以前畫的圖案不會變'] },
   { v: '1.52.1', d: '2026-12-30', items: ['計時改成當作「做 1 件的時間」：帶進材料庫的總時數＝1 件的時間 × 件數，每件人工不會因為件數變多而變低（材料庫後台要更新到 36）', '第 2 件以後也有計時的話，會用每件的平均；還沒做完的那一件不會拉低平均', '要做好幾件的作品，「製作時間」會分開寫每件、預估總共和全部累計，點「全部累計」可以看每一件各花多久', '用做好的作品當材料時，每個的時間也用同樣的方式平均', '「製作時間」旁邊圓圈驚嘆號的工時說明改成 5 點', '統計頁還是算實際鉤的時間'] },
   { v: '1.52.0', d: '2026-12-30', items: ['一台裝置匯入字型檔，其他裝置也能用：在「主題與字體」的「雲端的字體」點一下就會下載並換過去', '以前匯入的字體，按「讓其他裝置也能用」就會放到雲端', '字型檔存在你自己的 Google 雲端硬碟，不會公開；每台要用哪個字體還是各自選', '刪除字體時，可以選只刪這台或雲端也刪', '需要連結材料庫，而且材料庫後台要更新到 35'] },
   { v: '1.51.1', d: '2026-12-30', items: ['「主題與字體」裡，從電腦選的字體可以留很多個，不會再被新選的取代；不喜歡的按垃圾桶一個一個刪，電腦裡安裝的字體還在', '修正有些字體的小數點看不到（48.5 看起來像 485）。小數點和加減乘除這些符號現在會跟數字用同一種字，太淡的會自動用原本的', '匯入的字型檔最多可以放 30 個（原本 8 個）', '使用教學的「換顏色和字體」補上選電腦字體和刪除的說明'] },
@@ -854,7 +856,7 @@ var DEFAULTS = {
   nums: ['doing', 'done', 'rate'],
   stats: ['sum', 'made', 'time', 'cats', 'sts', 'tops', 'prog'], statR: 'm6',
   statuses: [{ id: '尚未開始', n: '尚未開始', t: 'other' }, { id: '準備材料中', n: '準備材料中', t: 'other' }, { id: '進行中', n: '進行中', t: 'doing' }, { id: '暫停中', n: '暫停中', t: 'other' }, { id: '已完成', n: '已完成', t: 'done' }, { id: '已放棄', n: '已放棄', t: 'other' }],
-  padC: null, keyShow: ['icon', 'abbr', 'name'],
+  padC: null, stg: null, keyShow: ['icon', 'abbr', 'name'],
   rowShow: ['abbr', 'name', 'count'],
   worksView: 'card', cols2: false,
   counter: { view: 'num', rows: 'list', text: 'm', style: 'cute', size: 'm', sound: false, vibrate: true, wake: true },
@@ -903,7 +905,7 @@ function cleanSettings(raw) {
     if (['進行中', '已完成'].every(function (k) { return st.some(function (x) { return x.id === k; }); })) o.statuses = st;
   }
   [['keyShow', KSHOW], ['rowShow', RSHOW]].forEach(function (x) { var l = only(raw[x[0]], x[1]); if (l.some(function (k) { return k !== 'count'; })) o[x[0]] = l; });
-  o.padC = cleanPadC(raw.padC); if (raw.worksView === 'list') o.worksView = 'list'; o.cols2 = raw.cols2 === true;
+  o.padC = cleanPadC(raw.padC); o.stg = cleanStg(raw.stg); if (raw.worksView === 'list') o.worksView = 'list'; o.cols2 = raw.cols2 === true;
   var c = raw.counter || {};
   if (['cat', 'bear', 'sheep', 'bloom', 'star'].indexOf(c.style) >= 0) o.counter.style = 'nature';   // 拿掉的花樣自動換成花草
   o.faces = cleanFaces(raw.faces); if (CSTYLES[c.style] || (/^u:/.test(c.style) && o.faces.some(function (x) { return !x.del && x.id === c.style.slice(2); }))) o.counter.style = c.style;
@@ -1600,8 +1602,9 @@ var SHEETS = {
       d('符號鍵盤的小技巧', p('加針、減針：「常用」裡直接有 V、A、TV、TA、FV、FA、EV、EA，點一下就好；也可以先點針法再點 V 或 A。T 再點 V 就是 TV（中長針加針），F 再點 A 就是 FA（長針減針），長長針 E 也一樣；想分開寫，中間先點「，」。短針加針、減針直接點 V、A。')+p('「加文字」可以把「連結手」這類說明放進做法中間，不算針數；按「這圈備註」寫的字會顯示在做法下面。按住退格鍵會一直刪，「全部清除」清掉整圈，按錯可以復原。', '連點兩次 X 會變成 2X。先按 6 再按 X 是 6X。按右括號後再按 6，會變成 *6。針數和上一圈對不起來時會提醒你。', '到「針法」新增自己的針法並填符號，就會出現在鍵盤上。')),
       d('看圖案、縮寫還是中文名稱', p('到「設定」的「符號顯示方式」，鍵盤的按鍵和每一圈的做法可以分開選，也可以好幾種一起顯示。')),
       d('自己編輯鍵盤的「常用」', p('在符號鍵盤的「常用」最後面按「編輯常用」，或在「針法」頁按「編輯鍵盤的常用」。可以加入任何針法、拖曳換順序，按 × 拿掉。拿掉只是不放在常用，針法還在。', '想換回原本的，按「恢復預設」。三台裝置會一起換。')),
+      d('自己編輯針法的分類', p('在「針法」頁按「編輯分類」。可以新增分類，拖曳換順序；點鉛筆可以改名、刪除，或一次把好幾個針法放進來。', '一個針法只放在一個分類。刪掉分類時針法不會刪除，會放到「沒分類」。刪錯了按「復原」，或按「找回原本的四類」。') + p('符號鍵盤上面的分類會一起變，三台裝置也會同步。「全部、收藏、我新增的」固定留著。')),
       d('新增加針、減針的符號', p('按「新增符號」後，先選是哪一種針法，再選加針或減針、幾針，名稱、符號和針數會自動填好，也可以自己改。已經有的會告訴你，直接放進常用就好。')),
-      d('自己畫針法的圖案', p('編輯針法時選「自己畫圖案」。上面可以選筆的粗細，「細調」可以調得更細。打開「粗細跟著筆觸變」時，畫慢會粗、畫快會細。')),
+      d('自己畫針法的圖案', p('編輯針法時選「自己畫」。第一排可以選手畫、直線、圓、橢圓、方形、三角形；選圖形後，在畫布上按住拖曳，放開就畫好。圓、橢圓、方形、三角形可以選空心或實心。') + p('直線快要水平、垂直或 45 度時會自動對準，圖形靠近中間會自動置中。畫錯按「上一筆」。') + p('下面可以選粗細，「細調」可以調得更細。打開「粗細跟著筆觸變」時，畫慢會粗、畫快會細。')),
       d('從圖片讀做法', p('在作品按「加做法」，打開「帶入現成的做法」再選「從圖片讀」，選打字的圖解圖片。讀到簡體字會自動轉成繁體，也可以按「改回原文」。讀完先對照原圖檢查，再加入。手繪的符號圖讀不了。')),
       d('認出圖解上寫的顏色', p('用圖片、PDF 或文字帶入做法時，像「第 1-5 圈 紅色」「R6 換白色」「12X（紅），6X（白）」會自動標上顏色。加入前可以點顏色，選要對應哪一種線。', '只能認寫出來的字。只用色塊或線的顏色表示、沒有寫字的圖解，要自己在「換色」標。')),
       d('照格子色圖換線鉤', l('在作品的「圖解」或圖解頁按「加格子色圖」，選像素圖、照片，或自己畫。', '線沒有對齊時，拖四個角或改格數，再按「做成格子圖」。', '選短針來回、一圈一圈、對角線或豆豆針。', '照著畫面鉤，鉤完一段按「這段好了」。') + p('按「改圖、裁切、換顏色」可以一格一格改，也能選材料庫的線，在毛線照片上點一下就會吸那裡的顏色。按「自動配材料庫的線」會幫每個顏色找最接近的線。圖片只在這台裝置上處理。', '按「估要用多少線」，先試鉤一小塊，填鉤了多少、用掉多少，就會估出每種顏色大約要用幾公克或幾公分。'))
@@ -2331,10 +2334,10 @@ function padPress(k, isSym) {
   if ((n + e).length > (draft.tg ? 4000 : 500)) return;
   t.value = draft.t = n + e; t.setSelectionRange(n.length, n.length); t.scrollTop = t.scrollHeight; padSay();
 }
-function padTabs() { return [['c', '常用']].concat(draft.w && colsOf(draft.w).length ? [['col', '換色']] : []).concat(Object.keys(GROUP).map(function (k) { return [k, GROUP[k]]; })).map(function (t) { return chip('padTab', t[0], t[1], draft.tab === t[0]); }).join(''); }
+function padTabs() { if (['c', 'col'].indexOf(draft.tab) < 0 && !sgTabs().some(function (t) { return t[0] === draft.tab; })) draft.tab = 'c'; return [['c', '常用']].concat(draft.w && colsOf(draft.w).length ? [['col', '換色']] : []).concat(sgTabs()).map(function (t) { return chip('padTab', t[0], t[1], draft.tab === t[0]); }).join(''); }
 function padKeys() {   // 常用：基本針法，加上收藏的和自己新增的
   if (draft.tab === 'col') return colsOf(draft.w).map(function (k) { var c = colOf(draft.w, k); return '<button class="kcol" data-act="colPut" data-v="' + k + '" aria-label="換成' + esc(c.n) + '">' + dot(c) + '<span>' + esc(c.n) + '</span></button>'; }).join('');
-  var l = draft.tab === 'c' ? padCommon() : D.stitches.filter(function (s) { return (s.group || 'o') === draft.tab; });
+  var l = draft.tab === 'c' ? padCommon() : D.stitches.filter(function (s) { return sgOf(s) === draft.tab; });
   if (draft.tab === 'd') l = l.map(function (s, i) { return [/^b-dc$/.test(s.id) ? 0 : /^b-dc(inc|dec)3?$/.test(s.id) ? 1 : /^b-tr$/.test(s.id) ? 2 : /^b-tr(inc|dec)3?$/.test(s.id) ? 3 : 4, i, s]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (x) { return x[2]; });
   return l.map(function (s) {
     var h = shows('keyShow', 'icon') ? iconOf(s) : '', a = shows('keyShow', 'abbr') ? s.symbol : '', n = shows('keyShow', 'name') || !h && !a, f = !shows('keyShow', 'name') && !h && !a && s.symbol;
@@ -2348,13 +2351,14 @@ function seen(list, q, f) { q = q.trim().toLowerCase(); return q ? list.filter(f
 function sText(s) { return [s.nameZh, s.nameEn, s.symbol, s.desc, s.note].concat(s.alias || []); }
 function stitchRows(l) { return '<div class="list g2">' + l.map(function (s) { return '<button class="li" data-act="stitch" data-v="' + esc(s.id) + '"><span class="sw tone1">' + sicon(s) + '</span><span class="grow"><span class="nm">' + esc(s.nameZh) + '</span><br><span class="small muted">' + esc(s.nameEn) + '</span></span>' + (s.fav ? '<span class="lov">' + ic('heartOn') + '</span>' : '') + (s.symbol ? '<span class="pill">' + esc(s.symbol) + '</span>' : '') + '</button>'; }).join('') + '</div>'; }
 function stitchList() {
-  var l = seen(D.stitches, ui.sq, sText).filter(function (s) { return ui.sf === 'fav' ? s.fav : ui.sf === 'mine' ? !s.builtin : ui.sf ? (s.group || 'o') === ui.sf : true; });
+  var l = seen(D.stitches, ui.sq, sText).filter(function (s) { return ui.sf === 'fav' ? s.fav : ui.sf === 'mine' ? !s.builtin : ui.sf ? sgOf(s) === ui.sf : true; });
   l = l.filter(function (s) { return !s.builtin; }).concat(l.filter(function (s) { return s.builtin; }));
   return l.length ? stitchRows(l) : '<div class="soon">' + ball(1, 'sleep') + '<h2>' + (ui.sf === 'mine' && !ui.sq ? '還沒有自己的針法' : ui.sf === 'fav' && !ui.sq ? '還沒有收藏的針法' : '找不到這個針法') + '</h2><p style="margin-top:14px"><button class="btn pri" data-act="newStitch">' + ic('plus') + '新增針法</button></p></div>';
 }
 function renderStitches() {
+  if (ui.sf && ui.sf !== 'fav' && ui.sf !== 'mine' && !sgTabs().some(function (t) { return t[0] === ui.sf; })) ui.sf = '';
   return bar('針法', '<button class="ib on" data-act="newStitch" aria-label="新增針法">' + ic('plus') + '</button>') + '<main>' + memNote() + '<input type="search" id="sq" placeholder="找名稱、英文或符號" aria-label="找針法" value="' + esc(ui.sq) + '">' +
-    '<div class="chips">' + chip('sfil', '', '全部', !ui.sf) + chip('sfil', 'fav', '收藏', ui.sf === 'fav') + chip('sfil', 'mine', '我新增的', ui.sf === 'mine') + Object.keys(GROUP).map(function (k) { return chip('sfil', k, GROUP[k], ui.sf === k); }).join('') + '</div><p style="margin:0 0 12px"><button class="btn sm" data-act="padEd">' + ic('edit') + '編輯鍵盤的「常用」</button></p><div id="sfound">' + stitchList() + '</div></main>';
+    '<div class="chips lc">' + chip('sfil', '', '全部', !ui.sf) + chip('sfil', 'fav', '收藏', ui.sf === 'fav') + chip('sfil', 'mine', '我新增的', ui.sf === 'mine') + sgTabs().map(function (t) { return chip('sfil', t[0], t[1], ui.sf === t[0]); }).join('') + '</div><p class="row wrap" style="margin:0 0 12px;gap:8px"><button class="btn sm" data-act="sheet" data-v="sgEd">' + ic('edit') + '編輯分類</button><button class="btn sm" data-act="padEd">' + ic('edit') + '編輯鍵盤的「常用」</button></p><div id="sfound">' + stitchList() + '</div></main>';
 }
 function filesOf(x) { return (x.fileIds || []).map(function (i) { return D.files.find(function (f) { return f.id === i; }); }).filter(Boolean); }
 function isPdf(f) { return f.type === 'application/pdf'; }
@@ -2371,26 +2375,51 @@ function saveFiles(old, own) {   // own＝屬於哪一份圖解或針法，從�
 var CK = { n: '算 1 針', v: '加針', a: '減針', o: '自己填', z: '不算針數' };
 function ckOf(s) { return s.makes === '' || s.makes == null ? 'z' : s.uses == 1 && s.makes == 1 ? 'n' : s.uses == 1 && s.makes == 2 ? 'v' : s.uses == 2 && s.makes == 1 ? 'a' : 'o'; }
 function stitchForm(s, ret) {
-  form({ nameZh: s ? s.nameZh : '', nameEn: s ? s.nameEn || '' : '', symbol: s ? s.symbol || '' : '', group: s ? s.group || 'o' : 's', icon: s ? s.icon || '' : '', ck: s ? ckOf(s) : 'n', uses: s && s.uses !== '' ? s.uses : 1, makes: s && s.makes !== '' ? s.makes : 1, desc: s ? s.desc || '' : '', steps: s ? s.steps || '' : '', note: s ? s.note || '' : '', wb: '', wk: 'n', wn: 2, wo: '' }, s && s.id);
+  form({ nameZh: s ? s.nameZh : '', nameEn: s ? s.nameEn || '' : '', symbol: s ? s.symbol || '' : '', group: s ? s.group || 'o' : page === 'stitches' && sgHas(ui.sf) ? ui.sf : sgHas('s') ? 's' : (sgs()[0] || { id: '-' }).id, icon: s ? s.icon || '' : '', ck: s ? ckOf(s) : 'n', uses: s && s.uses !== '' ? s.uses : 1, makes: s && s.makes !== '' ? s.makes : 1, desc: s ? s.desc || '' : '', steps: s ? s.steps || '' : '', note: s ? s.note || '' : '', wb: '', wk: 'n', wn: 2, wo: '' }, s && s.id);
   draft.files = s ? filesOf(s) : []; draft.ret = ret; openSheet('stitchForm');
 }
 /* ---------- 自己畫圖案：用手指或觸控筆在方格裡畫，存成線條 ----------
    粗細寫在線條前面：「M-2.8 0」是一筆的開頭，「M-3.2 1」是同一筆裡接著換粗細（跟著筆觸變）。
-   這兩個只移動、不畫線，所以還沒更新的裝置也看得到圖案，只是粗細都一樣。沒有寫的就是原本的粗細 1.8。 */
+   「M-1.8 2」是實心的圖形（填滿）。
+   這幾個只移動、不畫線，所以還沒更新的裝置也看得到圖案，只是粗細都一樣。沒有寫的就是原本的粗細 1.8。 */
 var PEN = null, PENW = 1.8, PENS = [['極細', .3], ['特細', .7], ['細', 1.2], ['一般', 1.8], ['粗', 2.8], ['特粗', 4.2]], PENT = 0, PENM = '', PENP = true;
 try { PENP = localStorage.getItem('ch_pent') !== '0'; } catch (e) {}
-function penList(k) { return k.slice(2).match(/(?:M-[\d.]+ 0)?M[^M]+(?:M-[\d.]+ 1M[^M]+)*/g) || []; }
-function penSet(x, w) { x = x.replace(/^M-[\d.]+ 0(?=M)/, '').replace(/M-[\d.]+ 1M[^L]+/g, ''); return w === 1.8 ? x : 'M-' + w + ' 0' + x; }   // 整筆同一個粗細
+function penList(k) { return k.slice(2).match(/(?:M-[\d.]+ [02])?M[^M]+(?:M-[\d.]+ 1M[^M]+)*/g) || []; }
+function penSet(x, w) { if (/^M-[\d.]+ 2M/.test(x)) return x.replace(/^M-[\d.]+/, 'M-' + w); x = x.replace(/^M-[\d.]+ 0(?=M)/, '').replace(/M-[\d.]+ 1M[^L]+/g, ''); return w === 1.8 ? x : 'M-' + w + ' 0' + x; }   // 整筆同一個粗細
 function penDraw(l, lo) {   // 粗細相同的放在一起
-  var o = {}, ks = []; l.join('').replace(/(?:M-([\d.]+) [01])?(M[^M]+)/g, function (x, w, d) { var k = 'w' + (w ? Math.max(lo || .5, Math.min(6.5, +w)) : ''); if (!o[k]) { o[k] = ''; ks.push(k); } o[k] += d; });
+  var o = {}, ks = []; l.join('').replace(/(?:M-([\d.]+) ([012]))?(M[^M]+)/g, function (x, w, t, d) { var k = 'w' + (w ? Math.max(lo || .5, Math.min(6.5, +w)) : '') + (t === '2' ? ';fill:currentColor;--n:' + ks.length : ''); if (!o[k]) { o[k] = ''; ks.push(k); } o[k] += d; });
   return ks.map(function (k) { return '<path d="' + o[k] + '"' + (k === 'w' ? '' : ' style="stroke-width:' + k.slice(1) + '"') + '/>'; }).join('');
 }
 function strokes() { return penList(draft.f.icon.indexOf('p:') === 0 ? draft.f.icon : 'p:'); }
 function setStrokes(l) { draft.f.icon = l.length ? 'p:' + l.join('') : ''; draft.dirty = true; }
 function drawBox() { return '<div class="drawb"><div class="draws"><svg id="draw" viewBox="0 0 24 24" role="img" aria-label="畫圖案的地方"><path class="gd" d="M12 1v22M1 12h22"/><g id="ds">' + penDraw(strokes(), .15) + '</g><g id="dl"></g></svg><canvas id="dc" aria-hidden="true"></canvas></div></div>'; }
+/* 基本圖形：按住拖曳，從一角拉到另一角 */
+var PENK = 'pen', PENO = false, PENKS = [['pen', '手畫', '<path d="M3 17c3-9 6-11 8-7s-2 9 1 9 5-8 9-13"/>'], ['line', '直線', '<path d="M4 20 20 4"/>'], ['circle', '圓', '<circle cx="12" cy="12" r="8.5"/>'], ['oval', '橢圓', '<ellipse cx="12" cy="12" rx="10" ry="6"/>'], ['rect', '方形', '<path d="M4 5h16v14H4z"/>'], ['tri', '三角形', '<path d="M12 4 21 20H3z"/>']];
+function penName() { return PENKS.filter(function (x) { return x[0] === PENK; })[0][1]; }
+function penShape(P) {   // 圖形的每一點；太小（只是碰一下）就不算
+  var a = P.p[0], b = P.p[P.p.length - 1], x = a[0], y = a[1], X = b[0], Y = b[1], w = X - x, h = Y - y, m = Math.max(1, PENW / 2), o = [], i, d, c;
+  if (Math.hypot(w, h) < 1) return null;
+  function mid(p, q) { c = 12 - (p + q) / 2; return Math.abs(c) < .6 && Math.min(p, q) + c >= m && Math.max(p, q) + c <= 24 - m ? c : 0; }   // 靠近中間就置中
+  if (P.k === 'line') {
+    d = Math.atan2(h, w); i = Math.round(d / (Math.PI / 4)) * Math.PI / 4;
+    if (Math.abs(d - i) < .09) { c = Math.hypot(w, h); X = x + Math.cos(i) * c; Y = y + Math.sin(i) * c; c = Math.max(Math.abs(X - x), Math.abs(Y - y)); var k = 1; [[x, X], [y, Y]].forEach(function (q) { var g = q[1] - q[0]; if (q[1] > 24 - m) k = Math.min(k, (24 - m - q[0]) / g); if (q[1] < m) k = Math.min(k, (m - q[0]) / g); }); X = x + (X - x) * k; Y = y + (Y - y) * k; }
+    c = mid(x, X); x += c; X += c; c = mid(y, Y); y += c; Y += c; return [[x, y], [X, Y]];
+  }
+  if (P.k === 'circle' || P.k === 'rect' && Math.abs(Math.abs(w) - Math.abs(h)) < 1) {   // 圓一定是正的；快要正方形時變成正方形
+    d = Math.min(Math.max(Math.abs(w), Math.abs(h)), w < 0 ? x - m : 24 - m - x, h < 0 ? y - m : 24 - m - y); w = w < 0 ? -d : d; h = h < 0 ? -d : d; X = x + w; Y = y + h;
+  }
+  if (Math.min(Math.abs(w), Math.abs(h)) < .3) return null;
+  c = mid(x, X); x += c; X += c; c = mid(y, Y); y += c; Y += c; var l = Math.min(x, X), e = Math.max(x, X), t = Math.min(y, Y), u = Math.max(y, Y);
+  if (P.k === 'rect') return [[l, t], [e, t], [e, u], [l, u], [l, t]];
+  if (P.k === 'tri') return [[(l + e) / 2, t], [e, u], [l, u], [(l + e) / 2, t]];
+  for (i = 0; i <= 72; i++) { d = i % 72 / 36 * Math.PI; o.push([(l + e) / 2 + Math.cos(d) * (e - l) / 2, (t + u) / 2 + Math.sin(d) * (u - t) / 2]); } return o;
+}
+function penSolid(k) { return PENO && k !== 'line' && k !== 'pen'; }
+function penForm(P) { var l = penShape(P), s = penSolid(P.k); return l ? (s ? 'M-' + PENW + ' 2' : PENW === 1.8 ? '' : 'M-' + PENW + ' 0') + l.map(function (q, i) { return (i ? 'L' : 'M') + penRound(q[0], 100) + ' ' + penRound(q[1], 100); }).join('') : ''; }
 function penTools() {
-  return '<div class="pent"><div class="chips in">' + PENS.map(function (x) { return '<button class="chip" data-act="penW" data-v="' + x[1] + '" aria-pressed="' + (PENW === x[1]) + '"><i style="height:' + Math.max(1, x[1] * 2) + 'px"></i>' + x[0] + '</button>'; }).join('') + '</div><label class="pens"><span class="small">細調</span><input type="range" id="penw" aria-label="筆的粗細" min="0.2" max="5" step="0.1" value="' + PENW + '"></label>' +
-    '<button class="chip penp" data-act="penP" aria-pressed="' + PENP + '">' + (PENP ? '✓ ' : '') + '粗細跟著筆觸變</button><p class="small muted penm" role="status">' + penSay() + '</p></div>';
+  var off = PENK === 'line' ? ' disabled' : '';
+  return '<div class="pent"><div class="penk" role="group" aria-label="畫什麼">' + PENKS.map(function (x) { return '<button class="chip" data-act="penK" data-v="' + x[0] + '" aria-label="' + x[1] + '" title="' + x[1] + '" aria-pressed="' + (PENK === x[0]) + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + x[2] + '</svg></button>'; }).join('') + '</div><div class="chips in">' + PENS.map(function (x) { return '<button class="chip" data-act="penW" data-v="' + x[1] + '" aria-pressed="' + (PENW === x[1]) + '"><i style="height:' + Math.max(1, x[1] * 2) + 'px"></i>' + x[0] + '</button>'; }).join('') + '</div><label class="pens"><span class="small">細調</span><input type="range" id="penw" aria-label="筆的粗細" min="0.2" max="5" step="0.1" value="' + PENW + '"></label>' +
+    (PENK === 'pen' ? '<button class="chip penp" data-act="penP" aria-pressed="' + PENP + '">' + (PENP ? '✓ ' : '') + '粗細跟著筆觸變</button>' : '<div class="penf">' + [['', '空心'], ['1', '實心']].map(function (x) { return '<button class="chip penp" data-act="penO" data-v="' + x[0] + '" aria-pressed="' + (!off && PENO === !!x[0]) + '"' + off + '><i class="' + (x[0] ? 'on' : '') + '"></i>' + x[1] + '</button>'; }).join('') + '</div>') + '<p class="small muted penm" role="status">' + penSay() + '</p></div>';
 }
 function penPrev() { var h = penDraw(strokes()); return h ? '<span class="small muted">按鍵上的樣子</span><span class="pkey">' + svgIcon(h) + '</span>' : '<span class="small muted">畫好會在這裡看到按鍵上的樣子</span>'; }
 document.addEventListener('input', function (e) {
@@ -2461,13 +2490,15 @@ var PENF = 0;
 function penShow() { if (!PENF) PENF = requestAnimationFrame(function () { PENF = 0; penPaint(); }); }
 function penPaint() {
   var c = $('#dc'), g, l, i, k; if (!c) return; var s = Math.round(c.clientWidth * Math.min(3, window.devicePixelRatio || 1)); if (c.width !== s) c.width = c.height = s;
-  g = c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, s, s); if (!PEN) return; k = s / 24; g.setTransform(k, 0, 0, k, 0, 0); g.lineCap = g.lineJoin = 'round'; g.strokeStyle = getComputedStyle(c).color; l = penCurve(PEN);
+  g = c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, s, s); if (!PEN) return; k = s / 24; g.setTransform(k, 0, 0, k, 0, 0); g.lineCap = g.lineJoin = 'round'; g.fillStyle = g.strokeStyle = getComputedStyle(c).color;
+  if (PEN.k !== 'pen') { l = penShape(PEN); if (!l) return; g.lineWidth = PENW; g.beginPath(); l.forEach(function (q, i) { g[i ? 'lineTo' : 'moveTo'](q[0], q[1]); }); if (penSolid(PEN.k)) g.fill(); g.stroke(); return; }
+  l = penCurve(PEN);
   if (l.length < 2) l.push([l[0][0] + .1, l[0][1], l[0][2]]);
   for (i = 1; i < l.length; ) { var w = l[i][2]; g.lineWidth = w; g.beginPath(); g.moveTo(l[i - 1][0], l[i - 1][1]); for (; i < l.length && l[i][2] === w; i++) g.lineTo(l[i][0], l[i][1]); g.stroke(); }
 }
 /* 畫完一筆只換畫好的圖和小預覽，不重開整個視窗，馬上可以接著畫 */
 function penDone() { $('#ds').innerHTML = penDraw(strokes(), .15); $('.penv').innerHTML = penPrev(); $('.penm').textContent = penSay(); $('[data-act=penAll]').disabled = !strokes().length; penPaint(); }
-function penSay() { return PENP ? PENM || '最粗就是你選的粗細，畫快或收筆會變細。感壓筆：壓輕變細。' : '每一筆都維持選好的粗細。'; }
+function penSay() { return PENK !== 'pen' ? penName() + '：在畫布上按住拖曳，放開就畫好。' : PENP ? PENM || '最粗就是你選的粗細，畫快或收筆會變細。感壓筆：壓輕變細。' : '每一筆都維持選好的粗細。'; }
 var PENZ = 0;
 function penSize() { var g = $('#dl'); if (!g) return; g.innerHTML = '<circle cx="12" cy="12" r="' + PENW / 2 + '" fill="currentColor" stroke="var(--card)" stroke-width=".3" paint-order="stroke"/>'; clearTimeout(PENZ); PENZ = setTimeout(function () { var x = $('#dl'); if (x) x.innerHTML = ''; }, 900); }
 document.addEventListener('pointerdown', function (e) {
@@ -2476,7 +2507,7 @@ document.addEventListener('pointerdown', function (e) {
   if (PEN && !(PEN.t === 'touch' && (pen || PEN.far < 1))) return;
   if (e.pointerType === 'touch' && Date.now() - PENT < 1000) return;   // 正在用感壓筆時，手掌碰到不畫；筆離開 1 秒後手指又能畫
   try { b.setPointerCapture(e.pointerId); } catch (x) {}
-  PEN = null; var pr = PENP, q = penAt(b, e, pr); if ($('#dl').firstChild) $('#dl').innerHTML = ''; PEN = { id: e.pointerId, t: e.pointerType, pr: pr, box: b.getBoundingClientRect(), p: [q.concat(e.timeStamp, e.pressure)], top: e.pressure, lo: e.pressure, far: 0, big: Math.max(e.width || 0, e.height || 0) > 50 }; penShow();
+  PEN = null; var pr = PENP && PENK === 'pen', q = penAt(b, e, pr); if ($('#dl').firstChild) $('#dl').innerHTML = ''; PEN = { k: PENK, id: e.pointerId, t: e.pointerType, pr: pr, box: b.getBoundingClientRect(), p: [q.concat(e.timeStamp, e.pressure)], top: e.pressure, lo: e.pressure, far: 0, big: Math.max(e.width || 0, e.height || 0) > 50 }; penShow();
 });
 document.addEventListener('pointermove', function (e) {
   if (e.pointerType === 'pen') PENT = Date.now(); if (!PEN || PEN.id !== e.pointerId || !$('#draw')) return;
@@ -2490,7 +2521,7 @@ function penAdd(e) {
 ['pointerup', 'pointercancel'].forEach(function (n) { document.addEventListener(n, function (e) {
   if (e.pointerType === 'pen') PENT = Date.now(); if (!PEN || PEN.id !== e.pointerId) return; var P = PEN, x; PEN = null; if (!$('#draw')) return;
   if (n === 'pointerup' && !(P.t === 'touch' && P.big && P.p.length < 2)) {   // 手掌輕碰一下，碰到的面積很大又沒有移動，不算
-    x = penMade(P); if (P.pr && P.p.length > 5) { var W = penCurve(P).map(function (q) { return q[2]; }), R = function (v) { return penRound(v, 10); }; PENM = '剛才這一筆：' + (penForce(P) ? '看力道（' + R(P.lo) + '～' + R(P.top) + '）' : '看速度' + (P.t === 'pen' ? '（這支筆沒有力道）' : '')) + '，粗細 ' + (R(Math.min.apply(0, W)) < R(Math.max.apply(0, W)) ? R(Math.min.apply(0, W)) + '～' : '') + R(Math.max.apply(0, W)); }
+    x = P.k === 'pen' ? penMade(P) : penForm(P); if (!x) return penDone(); if (P.pr && P.p.length > 5) { var W = penCurve(P).map(function (q) { return q[2]; }), R = function (v) { return penRound(v, 10); }; PENM = '剛才這一筆：' + (penForce(P) ? '看力道（' + R(P.lo) + '～' + R(P.top) + '）' : '看速度' + (P.t === 'pen' ? '（這支筆沒有力道）' : '')) + '，粗細 ' + (R(Math.min.apply(0, W)) < R(Math.max.apply(0, W)) ? R(Math.min.apply(0, W)) + '～' : '') + R(Math.max.apply(0, W)); }
     if (strokes().length >= 60) toast('最多畫 60 筆'); else { if (P.pr && draft.f.icon.length + x.length > 24000) { P.q = 8; x = penMade(P); } if (draft.f.icon.length + x.length > 40000) { x = penSet(x, PENW); if (P.pr) toast('這張圖的線條很多了，這一筆改成一樣粗細'); } setStrokes(strokes().concat(x)); }
     if (P.pr) penLearn(P);
   } penDone();
@@ -3431,7 +3462,7 @@ Object.assign(SHEETS, {
   pad: [function () { return draft.ced ? '編輯常用' : draft.tg ? '點符號寫' + esc(draft.tg.title === '說明' || draft.tg.title === '內容' ? draft.tg.title : '「' + draft.tg.title + '」') : draft.w ? recPager(draft.w, draft.no, '第 ' + draft.no + ' ' + padUnit()) : '點符號寫做法'; }, function () {
     if (draft.ced) return pceHtml(); var n = draft.no, u = padUnit(), tg = draft.tg, p = '', k; for (k = Math.max(1, n - 2); k < n; k++) p += '<button data-act="padAt" data-v="' + k + '"><span class="muted">第 ' + k + ' ' + u + '</span> ' + (colHtml((padGet(k) || {}).text || '', draft.w, k) || '<span class="muted">空白</span>') + '</button>';
     return '<div class="pad"><div class="pa">' + (p ? '<div class="pprev">' + p + '</div>' : '') + '<div class="pbox' + (tg ? ' free' : '') + '">' + (tg ? '' : '<b>第 ' + n + ' ' + u + '</b>') + '<textarea id="pt" rows="2" ' + (tg ? 'aria-label="文字"' : 'maxlength="500" enterkeyhint="next" aria-label="第 ' + n + ' ' + u + '的做法"') + (draft.kb ? '' : ' inputmode="none"') + '>' + esc(draft.t) + '</textarea><button class="ib" data-act="padKb" aria-label="' + (draft.kb ? '收起鍵盤' : '用鍵盤打字') + '" aria-pressed="' + draft.kb + '">' + ic('keyboard') + '</button></div><div class="pinf"><div id="pinfo">' + padInfo() + '</div><div id="pmix"></div></div>' + padTools() + '</div><div class="pst">' +
-      padShow() + '<div class="chips ptabs">' + padTabs() + '</div><div class="pk st n' + S.keyShow.length + (draft.tab === 'c' ? ' c6' : '') + '">' + padKeys() + '</div></div><div class="pnb"><div class="pk nu">' + ['1', '2', '3', '4', '5', '(', '6', '7', '8', '9', '0', ')'].map(function (x) { return '<button data-act="pk" data-v="' + x + '">' + x + '</button>'; }).join('') + '</div>' +
+      padShow() + '<div class="chips ptabs lc">' + padTabs() + '</div><div class="pk st n' + S.keyShow.length + (draft.tab === 'c' ? ' c6' : '') + '">' + padKeys() + '</div></div><div class="pnb"><div class="pk nu">' + ['1', '2', '3', '4', '5', '(', '6', '7', '8', '9', '0', ')'].map(function (x) { return '<button data-act="pk" data-v="' + x + '">' + x + '</button>'; }).join('') + '</div>' +
       '<div class="pk fn"><button data-act="pk" data-v="*" aria-label="重複幾次">*</button><button data-act="pk" data-v=",">，</button>' + (tg ? '<button data-act="padLine">換行</button>' : '<button data-act="padSame"' + (n > 1 ? '' : ' disabled') + '>同上一' + u + '</button>') + '<button data-act="pk" data-v="del" aria-label="刪除一個">' + ic('del') + '</button></div>' + (u === '行' ? '<div class="row"><button class="btn sm" data-act="padTurn">' + ic('undo') + '翻面</button><span class="small muted">片鉤每行最後翻面時使用</span></div>' : '') + '</div>' +
       '<div class="act">' + (tg ? '<button class="btn pri" data-act="padDone">' + ic('check') + (tg.back ? '寫好了' : '儲存') + '</button>' : (draft.w ? recBtn(draft.w, n, -1) : '') + '<button class="btn" data-act="padDone">完成</button><button class="btn pri" style="flex:' + (draft.w ? '1 1 auto' : 2) + '" data-act="padNext">' + (draft.w && total(draft.w) && n >= total(draft.w) ? ic('plus') + '再加一' + u : '下一' + u + ic('next')) + '</button>') + '</div></div>';
   }],
@@ -3448,7 +3479,7 @@ Object.assign(SHEETS, {
     if (draft.view === 'draw') return '<div class="penb">' + drawBox() + '<div class="penr">' + penTools() + '<div class="row penv">' + penPrev() + '</div><div class="peno"><button class="btn sm" data-act="icUndo">' + ic('undo') + '上一筆</button><button class="btn sm" data-act="icClear">清除重畫</button><button class="btn sm" data-act="penAll"' + (strokes().length ? '' : ' disabled') + '>整張改成這個粗細</button></div></div><div class="act"><button class="btn pri" data-act="icView" data-v="">畫好了</button></div></div>';
     return (draft.id ? '' : wzHtml()) + '<div class="shero tone1">' + sicon(me, 'xl') + '<div class="row"><button class="btn sm" data-act="icView" data-v="pick">選圖案</button><button class="btn sm" data-act="icView" data-v="draw">' + ic('edit') + '自己畫</button>' + (f.icon ? '<button class="btn sm" data-act="icSet" data-v="">' + (b ? '用原本的' : '只用文字') + '</button>' : '') + '</div></div>' +
       '<div class="cols two">' + fInput('nameZh', '中文名稱', 'text', 'maxlength="20" autocomplete="off"') + fInput('symbol', '符號縮寫', 'text', 'maxlength="8" autocomplete="off" autocapitalize="characters" placeholder="例如：Q"') + '</div><p class="small muted">符號縮寫會出現在鍵盤上；空白時會用中文名稱。</p>' + fInput('nameEn', '英文名稱', 'text', 'maxlength="40" autocomplete="off"') +
-      '<div class="f"><span>分組</span>' + fSeg('group', GROUP) + '</div><div class="f"><span>計算針數時</span>' + fSeg('ck', CK) + '</div>' + (f.ck === 'o' ? '<div class="cols two">' + fInput('uses', '用掉上一圈幾針', 'number', 'min="0" max="20" inputmode="numeric"') + fInput('makes', '做出幾針', 'number', 'min="0" max="20" inputmode="numeric"') + '</div>' : '') +
+      '<div class="f"><span>分類</span>' + fSeg('group', sgOpts(f.group)) + '</div><div class="f"><span>計算針數時</span>' + fSeg('ck', CK) + '</div>' + (f.ck === 'o' ? '<div class="cols two">' + fInput('uses', '用掉上一圈幾針', 'number', 'min="0" max="20" inputmode="numeric"') + fInput('makes', '做出幾針', 'number', 'min="0" max="20" inputmode="numeric"') + '</div>' : '') +
       '<label class="f"><span>說明</span><textarea class="lo" data-f="desc">' + esc(f.desc) + '</textarea></label><label class="f"><span>操作步驟（一行一步）</span><textarea class="lo" data-f="steps">' + esc(f.steps) + '</textarea></label><label class="f"><span>我的技巧</span><textarea class="lo" data-f="note">' + esc(f.note) + '</textarea></label>' + fFiles(false) +
       (b ? '<button class="btn sm" data-act="stReset">' + ic('reset') + '恢復內建的內容</button>' : '') + '<div class="act stick">' + (draft.id ? '<button class="btn bad" data-act="askDelStitch">刪除</button>' : '') + '<button class="btn pri" data-act="saveStitch">儲存</button></div>';
   }],
@@ -3565,6 +3596,8 @@ Object.assign(ACT, {
   icView: function (el) { draft.view = el.dataset.v; if (draft.view === 'draw' && draft.f.icon.indexOf('p:') !== 0) draft.keep = draft.f.icon; drawSheet(true); },
   icSet: function (el) { draft.f.icon = el.dataset.v === draft.id ? '' : el.dataset.v; draft.view = ''; draft.dirty = true; drawSheet(true); },
   penW: function (el) { PENW = +el.dataset.v; $('#penw').value = PENW; [].forEach.call(document.querySelectorAll('[data-act=penW]'), function (b) { b.setAttribute('aria-pressed', +b.dataset.v === PENW); }); penSize(); },
+  penK: function (el) { PENK = el.dataset.v; PEN = null; penPaint(); $('.pent').outerHTML = penTools(); $('.penk [data-v=' + PENK + ']').focus(); },
+  penO: function (el) { PENO = !!el.dataset.v; [].forEach.call(document.querySelectorAll('[data-act=penO]'), function (b) { b.setAttribute('aria-pressed', PENO === !!b.dataset.v); }); },
   penP: function () { PENP = !PENP; PENM = ''; try { localStorage.setItem('ch_pent', PENP ? 1 : 0); } catch (e) {} drawSheet(); },
   penAll: function () { var o = draft.f.icon, d = draft; setStrokes(strokes().map(function (x) { return penSet(x, PENW); })); drawSheet(); undoToast('整張圖都改好粗細了', function () { if (draft !== d) return; draft.f.icon = o; drawSheet(); }); },
   icUndo: function () { setStrokes(strokes().slice(0, -1)); if (!draft.f.icon) draft.f.icon = draft.keep || ''; drawSheet(); },
@@ -3720,7 +3753,7 @@ function route() {
    meta 不會同步，也不會放進備份檔。 */
 var CL = null, META = {}, STALE = true, SY = { run: false, err: '', wait: 0, sent: 0, note: '' };
 /* 只同步共用的設定；配色、字體、首頁、導覽列、計數器樣式、顯示方式都留在各自的裝置 */
-var SYNCSET = { padC: 1, faces: 1, appName: 1, statuses: 1, libraryUrl: 1, trashDays: 1, dueDays: 1, dueLate: 1 };
+var SYNCSET = { padC: 1, stg: 1, faces: 1, appName: 1, statuses: 1, libraryUrl: 1, trashDays: 1, dueDays: 1, dueLate: 1 };
 var BIG = 25 * 1048576;   // 超過這個大小的附件不上傳
 var NOCMP = { rev: 1, updatedAt: 1, createdAt: 1, blob: 1, thumb: 1, undo: 1 };
 function stable(x) { return Array.isArray(x) ? x.map(stable) : x && typeof x === 'object' ? Object.keys(x).sort().reduce(function (o, k) { if (x[k] !== undefined) o[k] = stable(x[k]); return o; }, {}) : x; }
@@ -3739,7 +3772,7 @@ function merge(store, L, B, R) {
     if (L.id === 'faces') both = true;
     if (!both) return { rec: val(L.value) === val(B.value) ? R : L, ask: [] };
     if (L.id === 'faces') return { rec: Object.assign({}, L, { value: mergeFaces(L.value, R.value) }), ask: [] };
-    if (L.id === 'palettes' || L.id === 'statuses') return { rec: Object.assign({}, L, { value: byIds(L.value, R.value) }), ask: [] };
+    if (L.id === 'palettes' || L.id === 'statuses' || L.id === 'stg' && L.value && R.value) return { rec: Object.assign({}, L, { value: byIds(L.value, R.value) }), ask: [] };
     return { rec: B && L.updatedAt > R.updatedAt ? L : R, ask: [] };
   }
   var l = flat(L), r = flat(R), b = flat(B), out = {}, ask = [], dl = !!L.deletedAt, dr = !!R.deletedAt;
@@ -6141,7 +6174,7 @@ function expSheets(ws, all) {
   var sp = stSpan('all'), md = stMade(), lg = stLogs();
   L.push({ n: '統計', c: [['期間', 14], ['完成件數', 11], ['製作時間（小時）', 18, 'h']], r: sp.b.map(function (b) { var f = function (x) { return x.d.slice(0, sp.l) === b.k; }; return [b.m ? b.y + '/' + pad(b.m) : b.y + ' 年', md.filter(f).length, r6(lg.filter(f).reduce(function (s, x) { return s + x.m; }, 0) / 60)]; }) },
     { n: '圖解', c: [['圖解', 28], ['分類', 14], ['網址', 40], ['連結的作品', 28], ['文字圖解', 60], ['備註', 30]], r: D.patterns.map(function (p) { return [p.name, p.category || '', p.url || '', (p.workIds || []).map(work).filter(Boolean).map(function (w) { return w.name; }).join('、'), pxText(p), p.note || '']; }) },
-    { n: '針法', c: [['中文名稱', 18], ['英文名稱', 28], ['符號', 10], ['分類', 14], ['說明', 48], ['個人備註', 30], ['來源', 8]], r: D.stitches.map(function (x) { return [x.nameZh || '', x.nameEn || '', x.symbol || '', GROUP[x.group || 'o'] || '', x.desc || '', x.note || '', x.builtin ? '內建' : '自訂']; }) });
+    { n: '針法', c: [['中文名稱', 18], ['英文名稱', 28], ['符號', 10], ['分類', 14], ['說明', 48], ['個人備註', 30], ['來源', 8]], r: D.stitches.map(function (x) { return [x.nameZh || '', x.nameEn || '', x.symbol || '', sgName(sgOf(x)), x.desc || '', x.note || '', x.builtin ? '內建' : '自訂']; }) });
   return L;
 }
 function hhmm(t) { var d = new Date(t); return pad(d.getHours()) + ':' + pad(d.getMinutes()); }
@@ -6919,11 +6952,11 @@ function pceRow(s, i, n) {
 var PCE = { q: '', g: '' };
 function pceAdd() {
   if (!PCE.q.trim() && !PCE.g) return '<p class="small muted">打字找，或點上面的分類。</p>';
-  var on = padCommon().map(function (s) { return s.id; }), l = seen(D.stitches, PCE.q, sText).filter(function (s) { return on.indexOf(s.id) < 0 && (!PCE.g || PCE.q || (s.group || 'o') === PCE.g); });
+  var on = padCommon().map(function (s) { return s.id; }), l = seen(D.stitches, PCE.q, sText).filter(function (s) { return on.indexOf(s.id) < 0 && (!PCE.g || PCE.q || sgOf(s) === PCE.g); });
   return l.length ? '<div class="pcad">' + l.map(function (s) { return '<button class="btn sm" data-act="pcePut" data-v="' + esc(s.id) + '">' + ic('plus') + esc(s.nameZh) + (s.symbol ? ' <span class="muted">' + esc(s.symbol) + '</span>' : '') + '</button>'; }).join('') + '</div>' : '<p class="small muted">' + (PCE.q ? '沒有找到，或已經在常用裡了。' : '這一組都在常用裡了。') + '</p>';
 }
 function pceHtml() {
-  var l = padCommon(); return '<h3 style="margin-top:0">加進常用</h3><input type="search" id="pceq" placeholder="找名稱、英文或符號" aria-label="找要加進常用的針法" value="' + esc(PCE.q) + '"><div class="chips">' + Object.keys(GROUP).map(function (k) { return chip('pceG', k, GROUP[k], PCE.g === k); }).join('') + '</div><div id="pcef">' + pceAdd() + '</div>' +
+  var l = padCommon(); return '<h3 style="margin-top:0">加進常用</h3><input type="search" id="pceq" placeholder="找名稱、英文或符號" aria-label="找要加進常用的針法" value="' + esc(PCE.q) + '"><div class="chips lc">' + sgTabs().map(function (t) { return chip('pceG', t[0], t[1], PCE.g === t[0]); }).join('') + '</div><div id="pcef">' + pceAdd() + '</div>' +
     '<h3>現在的常用</h3><p class="small muted">按住 ' + ic('grip') + ' 拖曳，或按箭頭換順序。按 × 只是不放在常用，針法還在。</p><div class="list pcl">' + (l.map(function (s, i) { return pceRow(s, i, l.length); }).join('') || '<div class="li muted">目前沒有針法</div>') + '</div>' +
     '<div class="act stick"><button class="btn" data-act="pceDef"' + (S.padC ? '' : ' disabled') + '>' + ic('reset') + '恢復預設</button><button class="btn pri" data-act="pceOk">完成</button></div>';
 }
@@ -6951,11 +6984,66 @@ function pcdAt() {
   var d = PCD, y = d.y - d.y0 + $('.sheet').scrollTop - d.s0; y = Math.max(-d.i * d.h, Math.min((d.l.length - 1 - d.i) * d.h, y)); d.j = Math.max(0, Math.min(d.l.length - 1, d.i + Math.round(y / d.h)));
   d.l.forEach(function (e, n) { e.style.transform = e === d.r ? 'translateY(' + y + 'px)' : n > d.i && n <= d.j ? 'translateY(' + -d.h + 'px)' : n < d.i && n >= d.j ? 'translateY(' + d.h + 'px)' : ''; });
 }
-function pcdEnd(ok) { var d = PCD; if (!d) return; clearInterval(d.t); PCD = null; d.r.classList.remove('drg'); d.l.forEach(function (e) { e.style.transform = ''; }); if (ok && d.j !== d.i) pceMove(d.i, d.j); }
+function pcdEnd(ok) { var d = PCD; if (!d) return; clearInterval(d.t); PCD = null; d.r.classList.remove('drg'); d.l.forEach(function (e) { e.style.transform = ''; }); if (ok && d.j !== d.i) (sheet === 'sgEd' ? sgMove : pceMove)(d.i, d.j); }
 document.addEventListener('pointermove', function (e) { if (PCD && e.pointerId === PCD.id) { PCD.y = e.clientY; pcdAt(); } });
 document.addEventListener('pointerup', function (e) { if (PCD && e.pointerId === PCD.id) pcdEnd(true); });
 document.addEventListener('pointercancel', function (e) { if (PCD && e.pointerId === PCD.id) pcdEnd(false); });
 document.addEventListener('touchmove', function (e) { if (PCD && e.cancelable) e.preventDefault(); }, { passive: false });
+
+/* ---------- 自己編輯針法的分類 ----------
+   S.stg＝[{ id, n }] 照順序；空的（null）＝原本四類。針法只記分類的 id（group），所以改名不用動到針法。
+   刪掉的分類，針法的 group 還留著，找不到分類的都算「沒分類」（-），復原分類就會回來。 */
+function cleanStg(v) { if (!Array.isArray(v)) return null; var h = {}; return v.filter(function (x) { return x && x.id && x.n && !h[x.id] && /^[\w-]{1,60}$/.test(x.id) && (h[x.id] = 1); }).slice(0, 40).map(function (x) { return { id: String(x.id), n: String(x.n).slice(0, 10) }; }); }
+function sgs() { return S.stg || Object.keys(GROUP).map(function (k) { return { id: k, n: GROUP[k] }; }); }
+function sgHas(id) { return sgs().some(function (x) { return x.id === id; }); }
+function sgOf(s) { var g = s.group || 'o'; return sgHas(g) ? g : '-'; }
+function sgName(id) { var x = sgs().filter(function (y) { return y.id === id; })[0]; return x ? x.n : '沒分類'; }
+function sgTabs() { return sgs().map(function (x) { return [x.id, x.n]; }).concat(D.stitches.some(function (s) { return sgOf(s) === '-'; }) ? [['-', '沒分類']] : []); }
+function sgOpts(v) { var o = {}; sgs().forEach(function (x) { o[x.id] = esc(x.n); }); if (!sgHas(v)) o[v] = '沒分類'; return o; }
+function sgCount(id) { return D.stitches.filter(function (s) { return sgOf(s) === id; }).length; }
+function sgMove(i, j) { var a = clone(sgs()); a.splice(j, 0, a.splice(i, 1)[0]); setS('stg', a); }
+function sgHome(s) { var b = BUILTIN.filter(function (x) { return x.id === s.id; })[0], g = b && b.group; return g && g !== draft.id && sgHas(g) ? g : '-'; }   // 拿掉時放回原本的分類
+function sgIn(s) { return Object.prototype.hasOwnProperty.call(draft.mem, s.id) ? draft.mem[s.id] : !!draft.id && sgOf(s) === draft.id; }
+function sgBtn(s, on) { return '<button class="btn sm" data-act="sgPut" data-v="' + esc(s.id) + '" aria-label="' + esc(s.nameZh) + (on ? '拿掉' : '放進來') + '">' + (on ? '' : ic('plus')) + esc(s.nameZh) + (s.symbol ? ' <span class="muted">' + esc(s.symbol) + '</span>' : '') + (on ? ic('x') : '') + '</button>'; }
+function sgAdd() {
+  if (!draft.q.trim() && !draft.g) return '<p class="small muted">打字找，或點上面的分類。</p>';
+  var l = seen(D.stitches, draft.q, sText).filter(function (s) { return !sgIn(s) && (draft.q.trim() || (draft.g === 'mine' ? !s.builtin : sgOf(s) === draft.g)); });
+  return l.length ? '<div class="pcad">' + l.map(function (s) { return sgBtn(s, false); }).join('') + '</div>' : '<p class="small muted">沒有其他針法了。</p>';
+}
+function sgRe() { var x = ($('.sgc') || {}).scrollLeft; drawSheet(); if ($('.sgc')) $('.sgc').scrollLeft = x || 0; }   // 分類那一排滑到哪就留在哪
+SHEETS.sgEd = ['編輯分類', function () {
+  var l = sgs(), o = sgCount('-');
+  return '<p>按住 ' + ic('grip') + ' 拖曳，或按箭頭換順序。點鉛筆可以改名、放針法進來，或刪除。</p><div class="list pcl" style="margin-top:12px">' + (l.map(function (x, i) {
+    var n = esc(x.n); return '<div class="li pcr" data-id="' + esc(x.id) + '"><span class="pcg" aria-hidden="true">' + ic('grip') + '</span><span class="grow"><span class="nm">' + n + '</span> <span class="small muted">' + sgCount(x.id) + ' 個</span></span><button class="ib" data-act="sgMv" data-v="' + i + '" data-n="-1" aria-label="' + n + '往前移"' + (i ? '' : ' disabled') + '>' + ic('up') + '</button><button class="ib" data-act="sgMv" data-v="' + i + '" data-n="1" aria-label="' + n + '往後移"' + (i < l.length - 1 ? '' : ' disabled') + '>' + ic('down') + '</button><button class="ib" data-act="sgOpen" data-v="' + esc(x.id) + '" aria-label="編輯' + n + '">' + ic('edit') + '</button></div>';
+  }).join('') || '<div class="li muted">目前沒有分類</div>') + '</div><p class="small muted" style="margin-top:10px">「全部、收藏、我新增的」會固定留著。' + (o ? '還有 ' + o + ' 個針法沒分類。' : '') + '</p>' +
+    '<p style="margin-top:10px"><button class="btn sm" data-act="sgDef"' + (S.stg ? '' : ' disabled') + '>' + ic('reset') + '找回原本的四類</button></p><div class="act stick"><button class="btn" data-act="sgOpen" data-v="">' + ic('plus') + '新增分類</button><button class="btn pri" data-act="close">完成</button></div>';
+}];
+SHEETS.sgE = [function () { return draft.id ? '編輯分類' : '新增分類'; }, function () {
+  var l = D.stitches.filter(sgIn);
+  return fInput('n', '分類名稱', 'text', 'maxlength="10" placeholder="例如：玩偶常用"') + '<h3>裡面的針法（' + l.length + '）</h3>' + (l.length ? '<div class="pcad sgin">' + l.map(function (s) { return sgBtn(s, true); }).join('') + '</div><p class="small muted" style="margin-top:8px">按 × 只是拿出這個分類，針法還在。</p>' : '<p class="small muted">還沒有針法，從下面放進來。</p>') +
+    '<h3>放針法進來</h3><input type="search" id="sgq" placeholder="找名稱、英文或符號" aria-label="找要放進來的針法" value="' + esc(draft.q) + '"><div class="chips lc sgc">' + sgTabs().filter(function (t) { return t[0] !== draft.id; }).concat([['mine', '我新增的']]).map(function (t) { return chip('sgG', t[0], t[1], draft.g === t[0]); }).join('') + '</div><div id="sgf">' + sgAdd() + '</div><p class="small muted" style="margin-top:10px">一個針法只放在一個分類，放進來就會從原本的分類移過來。</p>' +
+    '<div class="act stick">' + (draft.id ? '<button class="btn bad" data-act="sgDel">刪除分類</button>' : '') + '<button class="btn pri" data-act="sgSave">儲存</button></div>';
+}];
+SAVERS.sgE = 'sgSave'; SHN.sgE = '針法的分類';
+Object.assign(ACT, {
+  sgMv: function (el) { var i = +el.dataset.v, d = +el.dataset.n, j = i + d; if (j < 0 || j >= sgs().length) return; sgMove(i, j); var b = document.querySelector('.pcr:nth-child(' + (j + 1) + ') [data-act=sgMv][data-n="' + d + '"]'); if (b && b.disabled) b = b.parentNode.querySelector('[data-act=sgMv]:not(:disabled)'); if (b) b.focus({ preventScroll: true }); },
+  sgOpen: function (el) { var x = sgs().filter(function (y) { return y.id === el.dataset.v; })[0]; form({ n: x ? x.n : '' }, x && x.id); draft.mem = {}; draft.q = ''; draft.g = ''; openSheet('sgE'); },
+  sgPut: function (el) { var s = stitch(el.dataset.v); if (!s) return; draft.mem[s.id] = !sgIn(s); draft.dirty = true; sgRe(); },
+  sgG: function (el) { draft.g = draft.g === el.dataset.v ? '' : el.dataset.v; draft.q = ''; sgRe(); },
+  sgSave: function () {
+    var d = draft, n = d.f.n.trim(), a = clone(sgs()), id = d.id || 'g' + uid(), x = a.filter(function (y) { return y.id === id; })[0]; if (!n) { toast('請輸入分類名稱'); return; }
+    if (['全部', '收藏', '我新增的', '常用', '換色', '沒分類'].indexOf(n) >= 0) { toast('「' + n + '」是固定的名稱，請換一個'); return; } if (a.some(function (y) { return y.n === n && y.id !== id; })) { toast('已經有「' + n + '」了'); return; }
+    if (!x && a.length >= 40) { toast('最多 40 個分類'); return; } var ed = !x || x.n !== n; if (x) x.n = n; else a.push({ id: id, n: n });
+    Object.keys(d.mem).forEach(function (k) { var s = stitch(k); if (!s || d.mem[k] === (sgOf(s) === id)) return; saveRec('stitches', { id: k, group: d.mem[k] ? id : sgHome(s) }); });
+    draft = null; openSheet('sgEd'); if (ed) setS('stg', a); else { render(); drawSheet(); } toast('已儲存「' + n + '」');
+  },
+  sgDel: function () {
+    var id = draft.id, n = sgName(id), c = sgCount(id), was = S.stg;
+    ask('刪除「' + esc(n) + '」這個分類？', (c ? '裡面的 ' + c + ' 個針法不會刪除，會放到「沒分類」，在「全部」也找得到。' : '裡面沒有針法。') + '已經寫好的做法不會變。', '刪除分類', function () { draft = null; openSheet('sgEd'); setS('stg', sgs().filter(function (y) { return y.id !== id; })); undoToast('已刪除「' + n + '」', function () { setS('stg', was); }); });
+  },
+  sgDef: function () { var was = S.stg, o = Object.keys(GROUP).map(function (k) { return { id: k, n: GROUP[k] }; }), a = o.concat(sgs().filter(function (y) { return !GROUP[y.id]; }).map(function (y) { return o.some(function (z) { return z.n === y.n; }) ? { id: y.id, n: (y.n + '2').slice(-10) } : y; })); setS('stg', a.length > 4 ? a : null); undoToast('原本的四類回來了，自己新增的還在', function () { setS('stg', was); }); }
+});
+document.addEventListener('input', function (e) { if (e.target.id === 'sgq' && sheet === 'sgE') { draft.q = e.target.value; if (draft.g) { draft.g = ''; [].forEach.call(document.querySelectorAll('[data-act=sgG]'), function (b) { b.setAttribute('aria-pressed', false); }); } $('#sgf').innerHTML = sgAdd(); } });
 
 /* ---------- 新增符號：先選針法，再選加針或減針 ----------
    只幫忙填名稱、符號和針數，每一格都可以再改；自己改過的不會被蓋掉。 */
@@ -7769,7 +7857,7 @@ Object.assign(ACT, {
    打開編輯畫面，或在「編輯每一圈」裡，正在跑的計時先暫停；編輯完自動接著計。原本沒在計時的不會因為編輯而開始。
    timer.ed＝因為編輯而暫停的。自己按的暫停沒有這個記號，不會自己又開始。 */
 var EDS = {}, EDSKIP = false, EDW = 0, QUIET = false;
-'work workMore ptext rec pad part partOrd memo bulk addRows inAsk inNo inWhich ocr cols colEdit colRow cwScan pin asmPic stitch stitchForm patternForm faceEd gxAdd gxBlank zhWork addPhoto find findTo linkPatterns linkWorks lenSet matEdit matPick yarnW perEdit perSure cedit statuses stEdit'.split(' ').forEach(function (k) { EDS[k] = 1; });
+'work workMore ptext rec pad part partOrd memo bulk addRows inAsk inNo inWhich ocr cols colEdit colRow cwScan pin asmPic stitch stitchForm patternForm faceEd gxAdd gxBlank zhWork addPhoto find findTo linkPatterns linkWorks lenSet matEdit matPick yarnW perEdit perSure cedit statuses stEdit sgEd sgE'.split(' ').forEach(function (k) { EDS[k] = 1; });
 function tidyOn(w) { return !!w && ui.tidy === w.id && !(partNow(w) || {}).text; }
 function edNow() { if (psOpen()) return true; if (sheet && EDS[sheet === 'ask' ? ASK.back : sheet]) return true; return page === 'work' && !!arg && tidyOn(work(arg)); }
 function edWatch() { clearTimeout(EDW); EDW = setTimeout(edSync, 0); }   // 視窗換來換去時，等停下來再看，不會切成好幾段
