@@ -564,6 +564,7 @@ html:not(.vz){touch-action:pan-x pan-y}
 @media(max-width:899px){.pad .pk.st b:not(.lg){font-size:.9375rem;overflow:visible}.pad .pk.st.c6 button{gap:0 2px}.pad .pk.st.c6 .ico{width:.95rem;height:.95rem}.pad .pk.st.c6 b{font-size:.875rem;letter-spacing:-.03em}.pad .pk.st.c6 b.lg{font-size:.625rem;overflow:visible}}@media(max-width:389px),(max-height:480px){.pad .pk.st.c6 b{font-size:.8125rem}.pad .pk.st.c6 .ico{width:.85rem;height:.85rem}.pad .pk.st.c6 b.lg{font-size:.5625rem}}
 .cgg{touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.cgc.on{box-shadow:0 0 0 2px var(--primary)}#cgsay{min-height:1.4em}
 #cgsay{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scrw { margin: 0 0 12px; }
 .scrt{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 10px}.scrt h3{margin:0}.scrh{margin-top:14px}.scrh summary{min-height:44px;display:flex;align-items:center;cursor:pointer}.lapb{display:flex;align-items:center;gap:8px}.lapb .ib{flex:none}.lapb .grow{min-width:0}.lapp{padding:10px 14px;margin-bottom:10px}.lapp .row{align-items:center;min-height:48px;flex-wrap:nowrap}.lapp .cn{flex:none}.li.lapb{background:var(--soft)}
 .pcr{touch-action:pan-y;padding-left:4px;gap:8px}.pcg{touch-action:none;flex:none;width:40px;min-height:44px;display:flex;align-items:center;justify-content:center;cursor:grab;color:var(--sub,inherit);user-select:none;-webkit-user-select:none}.pcr.drg{position:relative;z-index:3;box-shadow:0 4px 16px rgba(0,0,0,.18)}.pcad{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.palh{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:6px 14px 6px 16px;margin:4px 0 10px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--text);font:inherit;text-align:left;cursor:pointer}.palh>b{min-width:0}.palhn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.palh .tdots{flex:none}.palh>.ico{flex:none;width:20px;height:20px;transition:transform .15s}.palh[aria-expanded=true]>.ico{transform:rotate(180deg)}.pcl .grow{min-width:0}@media(min-width:700px) and (min-height:521px){.ptabs.lc{max-height:112px;overflow-y:auto}}.sgin .ico{opacity:.6}.wz{padding:14px;margin-bottom:16px}.wz select{margin-top:10px}.wz .note{margin:10px 0 0}
 @media(max-width:599px){.pcr{gap:4px;padding-right:4px}.pcr .sw{width:36px;height:36px;padding:6px}.pcg{width:30px}.pcr .ib{width:40px;min-width:40px}}
@@ -662,8 +663,9 @@ setTimeout(function () { BOOT.show(); }, 8000);
 BOOT.step = '準備畫面';
 
 /* ---------- 1 版本與更新紀錄 ---------- */
-var VERSION = '1.73.0';
+var VERSION = '1.74.0';
 var CHANGELOG = [
+  { v: '1.74.0', d: '2027-01-01', items: ['作廢「只有某個部位」時，部位名稱和材料庫不一樣，也會先帶入預計用量', '找不到是材料庫的哪個部位時可以自己選，選一次就會記得；專案沒填用量時會寫清楚', '材料庫的庫存紀錄會寫清楚原因，例如「作廢：耳朵」「星星改用 045 芥黃」（材料庫要更新到 2.28.0、後台 41）'] },
   { v: '1.73.0', d: '2027-01-01', items: ['「確認最終用量」可以按「作廢」：做壞了就扣掉用掉的線，已做幾件不變', '作廢可以選「整件」或「只有某個部位」，只有壞掉的重新鉤，其他部位的進度都留著；按錯可以復原，之後也能退回', '同一個部位要做好幾個時，和上一個同色就不再提醒「要換線了」；真的換成別的顏色時還是會提醒', '做好一個時，下面不再跳出「第幾個做好了，開始第幾個」。按錯了，用「完成」旁邊的退回', '「文字說明」的部位要做好幾個時，「完成」旁邊也有退回了'] },
   { v: '1.72.0', d: '2026-12-31', items: ['線不夠時，按「改顏色」裡的「選其他顏色」，這一件可以改用材料庫其他有庫存的線', '「改顏色」裡每個顏色會寫夠用或不夠；沒設部分換色的部位，線不夠做這件時才會提醒', '做好時扣實際用的線，只影響這一件，材料庫的專案設定不變；作廢時也會加回對的線', '修正：還沒扣庫存的那件作廢後，下次會多扣一件'] },
   { v: '1.71.1', d: '2026-12-31', items: ['修正：星星這種部分換色的部位，選了顏色後，下面的顏色沒有跟著變', '選的顏色只寫一次，整個部位同一色就不再出現「現在用」「要換線了」；按「改顏色」可以取消選擇', '選顏色改用顏色圓圈，不放線材照片；顏色會照材料庫的照片抓，沒有照片就用相近的', '「換色」的顏色右邊有垃圾桶，用到的地方也能直接刪，刪錯可以復原'] },
@@ -1634,7 +1636,7 @@ var SHEETS = {
       d('同一個部位有不同樣式（熊耳、兔耳）', p('在那個部位的「部位設定」（部位那一排最右邊的' + ic('settings') + '）按「＋樣式」，寫上原本和新樣式的名稱。每個樣式各有自己的做法和圈數，新的可以從頭寫，也可以複製現在的來改。', '材料庫的專案已經分好樣式的話，會出現「帶入」，按一下就好。換配色時，會自動換成那個配色選的樣式，配色名稱後面也會寫上樣式，例如「聖誕色系・熊耳」；材料庫沒有寫的，按「每個配色做哪個」自己選。', '沒有連材料庫：在「部位設定」點另一個樣式，再按「這件改做這個」。', '有的配色才有的部位（例如只有一個配色有蝴蝶結），在「部位設定」的「哪些配色要做」選。沒做的樣式和部位不算進度，做法、勾過的圈和時間都會留著。')),
       d('同樣的步驟做好幾個（兩隻手、兩隻腳）', p('整個部位都一樣，例如手做 2 個：按部位那一排最右邊的' + ic('settings') + '（部位設定），在「同樣的做幾個」填 2。做法只要寫一次，做完第 1 個會自動從第 1 圈開始第 2 個，都做好才跳到下一個部位。', '只有前面幾圈要做好幾個，例如腳的第 1～6 圈做 2 個、再接在一起鉤：按「加做法」選「同樣的步驟做好幾個」，填從第幾圈到第幾圈、做幾個。', '兩種只要填一種。兩邊都填會相乘，例如 2 × 2 會做 4 次；這時視窗裡會出現' + ic('bang') + '，寫總共會做幾次、要改哪裡。', '最上面會寫一共做幾個、現在做到第幾個。不小心按過頭，按「完成」旁邊的退回，就會回到上一個的最後一圈。和上一個同色時不會提醒換線，換成別的顏色才會。', '以前寫成備註的「第 1～6 圈　重複鉤 2 個」，鉤到那裡時會有按鈕，按一下就改成自動的。')),
       d('標換色', p('在「進度」下面按「編輯」，再按「換色」，先加顏色，再點顏色、點要用的那幾圈，格子就會變成那個顏色，再點一次就拿掉。連續好幾圈同一色，手指橫著滑過格子，就會一次標好，滑到下一排也接得上；用電腦按著拖過去。上下滑是捲動畫面；想從上面一排直接往下滑，先按住一格不放再滑。滑錯了按「復原」。標的方法有三種，按上面的分頁換：「點格子」、「輪流換」（照順序點顏色，每圈輪流）、「填範圍」（很多圈同一色）。每一塊按標題可以收起來。', '同一圈裡要換色，就編輯那一圈，把游標放在要換的地方點顏色。那一塊按標題可以收起來。', '不要的顏色，按它右邊的' + ic('trash') + '就會刪掉，用到的地方也一起拿掉；刪錯了按「復原」。', '同一種線只會有一個代號，用到它的部位會寫在同一格。以前重複加的，按「合成一個」就會合起來，標過的圈不會不見。', '鉤到要換的地方會提醒。')),
-      d('做壞了，線已經用掉（作廢）', l('到作品的「材料」，按「確認用量並扣庫存」，再按右邊的「作廢」。', '選「整件」或「只有某個部位」。有好幾個配色時，選壞掉的是哪個配色。', '用掉的線會先帶入專案寫的預計用量，可以改成實際用掉的。專案沒寫的，自己填。', '按「作廢」，就會扣掉這些線。') + p('已做幾件不會增加。選部位的話，只有那個部位重新開始，其他部位的進度都留著；一個部位要做好幾個時，只壞 1 個就算 1 個。', '按錯了，按「復原」，線會加回庫存，進度也會回來。之後想退回，到同一個畫面最下面的「之前作廢的」按「退回」，只會加回線，進度不變。', '這件作品還沒扣過庫存，或庫存不夠時，會先記下來，下次按「扣庫存」再一起扣。', '已經算進「已做」的那件壞了，改按作品上面的件數，在做好的那一件按「作廢」。')),
+      d('做壞了，線已經用掉（作廢）', l('到作品的「材料」，按「確認用量並扣庫存」，再按右邊的「作廢」。', '選「整件」或「只有某個部位」。有好幾個配色時，選壞掉的是哪個配色。', '用掉的線會先帶入專案寫的預計用量，可以改成實際用掉的。專案沒寫的，自己填。', '部位的名稱和材料庫不一樣時，會寫是照材料庫的哪個部位帶入，不對就按「改」。找不到時，選一次就會記得。', '按「作廢」，就會扣掉這些線。') + p('已做幾件不會增加。選部位的話，只有那個部位重新開始，其他部位的進度都留著；一個部位要做好幾個時，只壞 1 個就算 1 個。', '按錯了，按「復原」，線會加回庫存，進度也會回來。之後想退回，到同一個畫面最下面的「之前作廢的」按「退回」，只會加回線，進度不變。', '這件作品還沒扣過庫存，或庫存不夠時，會先記下來，下次按「扣庫存」再一起扣。', '已經算進「已做」的那件壞了，改按作品上面的件數，在做好的那一件按「作廢」。')),
       d('線不夠，這件改用別的線', p('有「部分換色」的部位（例如星星），按做法上面的「改顏色」，每個顏色會寫夠用或不夠。都不夠或想換，就按「選其他顏色」，挑材料庫裡有庫存的線。', '其他部位的線不夠做這一件時，做法上面會寫庫存剩多少，按「換其他線」就能挑；夠用的時候不會出現。', '只會換現在這一件，下一件照原本的顏色，材料庫的專案設定也不會改。', '做好扣庫存時，會自動扣你實際用的線，不會扣原本那一種；想反悔就按「改回原本」。兩種線的單位換算不出來時，會請你自己填用了多少。', '小屋的部位名稱要和材料庫一樣才會出現。')),
       d('多加顏色（縫、繡、同一行好幾色）', p('不是照圈數換的顏色，用「多加顏色」。按「看全部」點開那一圈，按「顏色」再選「這圈多加一色」；編輯那一圈的畫面、備註、步驟按「多加顏色」；文字說明的部位，先按「編輯」再按「多加顏色」；整個部位都會用到的，在「換色」最下面加。', '可以一次點好幾個顏色，再選縫、繡、同一行裡交替，或自己寫，不選也可以。圈數、針數和進度都不會變。', '有加的那一圈旁邊會有＋和方形的色點，圓形的是換色。')),
       d('自動帶入的顏色不像，自己調', p('小屋先照線的名稱猜一個顏色。不像的話，在「多加顏色」按那個顏色右邊的' + ic('edit') + '；在「換色」直接點那個顏色。', '有三種調法：點色塊開色盤、輸入色號、按「從照片取色」再點照片上的線。材料庫裡有放照片的線才有最後一種。', '調過的顏色會跟著那一種線，換色、進度、別的作品和其他裝置都一樣。按「恢復自動」就變回原本的。只有小屋的顯示會改，材料庫的資料不會動。')),
@@ -4490,7 +4492,7 @@ function clRow(s) { return ic(s.i) + '<span class="grow"><span class="nm">雲端
 function cloudNote() { var s = cloudState(); return '<div id="clNote">' + (CL && s.c === 'bad' ? '<div class="note warn row"><span class="grow"><b>' + esc(s.t) + '</b><br>' + esc(s.s) + '</span><button class="btn" data-act="' + (confs().length && !CL.out ? 'openConf' : 'sheet') + '" data-v="cloud">查看</button></div>' : '') + '</div>'; }
 function clBox(s) { return '<div class="clst ' + s.c + '">' + ic(s.i) + '<div class="grow"><b>' + esc(s.t) + '</b><div class="small">' + esc(s.s) + '</div>' + (CL.at && s.c !== 'ok' ? '<div class="small muted">最後同步：' + when(CL.at) + '</div>' : '') + '</div></div><div class="act">' + (confs().length ? '<button class="btn pri" data-act="openConf">選擇要保留的內容</button>' : '') + '<button class="btn' + (confs().length ? '' : ' pri') + '" data-act="syncNow"' + (SY.run ? ' disabled' : '') + '>' + (SY.err ? '重試' : '立即同步') + '</button></div>'; }
 var FN = { grid: '格子圖的內容', pt: '部位', pcn: '共幾件', mq: '量產每個部位做好幾個', qm: '量產', pc: '現在做哪一件', tk: '勾選的紀錄', qs: '量產的件數', qx: '量產的件數', qf: '量產做夠的部位', qb: '原本做到哪一件', lib: '材料庫的專案', how: '怎麼裝', spot: '位置', gap: '間隔幾針', when: '什麼時候裝', at: '第幾圈', pic: '圖', x: '圖上的左右位置', y: '圖上的上下位置', from: '從第幾圈', to: '到第幾圈', name: '名稱', status: '狀態', category: '分類', folder: '資料夾', tags: '標籤', coverId: '封面照片', hooks: '鉤針', xk: '鉤法', yarn: '線材與顏色', source: '教學來源', startDate: '開始日期', dueDate: '預計完成', dueOff: '不要提醒', doneDate: '實際完成', note: '備註', fav: '收藏', custom: '自訂欄位', materials: '材料', tools: '工具', 'progress.mode': '進度的記錄方式', 'progress.percent': '完成百分比', 'progress.total': '總圈（行）數', 'progress.unit': '單位', 'progress.text': '文字進度', text: '做法／文字', xc: '多加的顏色', fileId: '照片', value: '數字', kind: '種類', inc: '每次加', dec: '每次減', target: '目標', link: '和作品一起記錄', url: '網址', nameZh: '中文名稱', nameEn: '英文名稱', symbol: '符號', icon: '圖案', uses: '用掉幾針', makes: '變成幾針', desc: '說明', steps: '做法', group: '分類', date: '日期', minutes: '分鐘', done: '完成', c: '顏色', fileIds: '照片與 PDF', workIds: '連結的作品', deletedAt: '保留或刪除' };
-function fname(k) { if (/^cx\./.test(k)) return '部位多加的顏色'; if (/^sc\./.test(k)) return '這件選的顏色'; if (/^sr\./.test(k)) return '作廢的紀錄'; var y = /^cols\.([A-Z])\./.exec(k), z = /^cr\..*\.(\d+)$/.exec(k); if (y) return '顏色 ' + y[1]; if (z) return '第 ' + z[1] + ' 圈（行）起的顏色'; var x = /^mats\.([^.]+)\.(\w+)$/.exec(k); if (x) return '材料的' + ({ plan: '預計用量', used: '實際用量', note: '備註', u: '單位', tm: '製作時間的算法' }[x[2]] || '內容'); var m = /^parts\..*\.(\w+)$/.exec(k); return FN[k] || (m ? '部位的' + ({ name: '名稱', total: '總圈（行）數', note: '說明', unit: '圈或行', xk: '鉤法' }[m[1]] || '內容') : k); }
+function fname(k) { if (/^cx\./.test(k)) return '部位多加的顏色'; if (/^sc\./.test(k)) return '這件選的顏色'; if (/^sr\./.test(k)) return '作廢的紀錄'; if (/^parts\..*\.lp$/.test(k)) return '材料庫的部位'; var y = /^cols\.([A-Z])\./.exec(k), z = /^cr\..*\.(\d+)$/.exec(k); if (y) return '顏色 ' + y[1]; if (z) return '第 ' + z[1] + ' 圈（行）起的顏色'; var x = /^mats\.([^.]+)\.(\w+)$/.exec(k); if (x) return '材料的' + ({ plan: '預計用量', used: '實際用量', note: '備註', u: '單位', tm: '製作時間的算法' }[x[2]] || '內容'); var m = /^parts\..*\.(\w+)$/.exec(k); return FN[k] || (m ? '部位的' + ({ name: '名稱', total: '總圈（行）數', note: '說明', unit: '圈或行', xk: '鉤法' }[m[1]] || '內容') : k); }
 var SN = { works: '作品', steps: '每一圈', counters: '計數器', counterLogs: '計數紀錄', timeLogs: '製作時間', patterns: '圖解', stitches: '針法', favorites: '收藏', files: '照片與 PDF', settings: '設定' };
 function showVal(k, v, rec) {
   if (k === 'deletedAt') return v ? '刪除' : '保留';
@@ -8348,7 +8350,7 @@ Object.assign(ACT, {
   phDel2: function (el) { var id = draft.id, k = el.dataset.v, f = D.files.find(function (x) { return x.id === id; }), w = work(f.workId), p = phOn(w); closeSheet(); if (p) phOp(w, p, id, k); remove('files', id, k === 'drop' ? '兩邊都刪掉了' : '已刪除小屋的照片'); }
 });
 
-ACT.pcWaste = function () { var w = work(arg); matsOf(w).forEach(function (m) { draft.f[m.id] = m.used === undefined ? '' : m.used; }); ACT.matGo(); };
+ACT.pcWaste = function () { var w = work(arg); matsOf(w).forEach(function (m) { draft.f[m.id] = m.used === undefined ? '' : m.used; }); draft.wst = 1; var r = ACT.matGo(); if (draft) draft.wst = 0; return r; };
 /* 收起來的一圈：一行，點了才展開 */
 function rowMini(w, no, r, cur, prev) {
   var u = unit(w), t = '第 ' + no + ' ' + u, on = ui.ro === w.id + ':' + no, rg = rangesAt(w, no), hint = r && r.text ? rowHint(r.text, prev) : '', bad = hint.indexOf('class="hint') >= 0 || /hint/.test(hint);
@@ -10583,11 +10585,11 @@ Object.assign(ACT, {
   matGo: function () {
     var a = libOf(work(arg)); if (a && LIB.at && !LIB.projects) { toast('材料庫還沒有更新，暫時不能直接扣'); return; } if (a && linkNow(work(arg)) && !linkOn(work(arg))) { toast('這件已經扣在另一個專案，請先退回'); return; } if (a && cntNone(work(arg))) { toast('請先選這次做好幾件'); return; }
     var lu = a ? lateUse(work(arg)) : [], lk = lu.map(function (m) { return m.id; }).join(); if (lu.length && draft.late !== lk) { draft.late = lk; drawSheet(); var le = $('#sheet [data-f="' + CSS.escape(lu[0].id) + '"]'); if (le) le.scrollIntoView({ block: 'center' }); return; }
-    var tk = pcTake(work(arg)), as = asPlan(work(arg)), w = readUse(work(arg)); if (!w) return; if (!matDiff(w).length && !(a && (!linkOn(w) || cntMoved(w)))) { closeSheet(); render(); toast('用量沒有變，不用再送'); pcSettle(tk); return; }
+    var why = a ? whyGo(work(arg)) : null, tk = pcTake(work(arg)), as = asPlan(work(arg)), w = readUse(work(arg)); if (!w) return; if (!matDiff(w).length && !(a && (!linkOn(w) || cntMoved(w)))) { closeSheet(); render(); toast('用量沒有變，不用再送'); pcSettle(tk); return; }
     var ls = matsOf(w).map(function (m) { return { vid: m.id, total: r6((Number(m.used) || 0) / (m.u.k || 1)), text: short(m.used) + ' ' + m.u.n, name: m.name }; }).filter(function (x) { return x.total || libDone(w)[x.vid]; }), pj = a && projOf(a), inP = {};
     // 專案裡有、但作品沒有用到的材料，明確告訴材料庫用了 0，才不會照設計多扣
     if (a) { if (pj && pj.groups) (a.gs || []).forEach(function (x) { (((grpOf(pj, x.g) || {}).mats) || []).forEach(function (m) { if (draft.c[x.g]) inP[m.vid] = 1; }); }); else if (pj) pj.mats.forEach(function (m) { inP[m.vid] = 1; }); Object.keys(Object.assign(inP, libDone(w))).forEach(function (k) { if (!ls.some(function (l) { return l.vid === k; })) ls.push({ vid: k, total: 0, text: '', name: ((w.mats || {})[k] || {}).name || '' }); }); ls = ls.filter(function (l) { return !as[l.vid]; }); }
-    libQueue(w, a ? { lines: ls, link: pj && pj.groups ? Object.assign({ p: a.p, c: clone(draft.c) }, libOf(w).pk && spAll(w) ? { pk: clone(libOf(w).pk) } : {}) : { p: a.p } } : { lines: ls });
+    libQueue(w, a ? { lines: ls, link: pj && pj.groups ? Object.assign({ p: a.p, c: clone(draft.c), why: why }, libOf(w).pk && spAll(w) ? { pk: clone(libOf(w).pk) } : {}) : { p: a.p } } : { lines: ls });
     closeSheet(); render(); var go = libSave().then(libPush);
     toast(navigator.onLine ? a ? '正在扣庫存' : '正在送出請求' : a ? '已記下，連上網路後會自動扣' : '已記下，連上網路後會自動送出'); pcSettle(tk); return go.then(function () { var s = matState(work(w.id)); if (s && s.s === '待確認') toast('已送出，請到材料庫按同意'); else if (LB.err) toast(LB.err + '，之後會自動再送'); });
   },
@@ -10610,14 +10612,40 @@ function scrU(w, p, g) {   // 這個部位：now 有一個鉤到一半、done �
   if (mqOn(w)) { i = mqNow(w, p); return { mq: i, now: m && i.D < i.T ? 1 : 0, done: i.free }; }
   full = partDone(w, Object.assign({ id: p }, x)); k = lapK(w, p, 'w'); return { full: full, now: m && !full ? 1 : 0, done: k + (full ? 1 : 0) };
 }
+/* 作廢一個部位時，這個部位是材料庫專案裡的哪一個。兩邊常常取不同的名字（小屋「頭」、材料庫「第一層樹（頭）」），只比名稱完全一樣會帶不到用量。
+   依序：自己選過的（parts[].lp）→ 名稱一樣 → 括號裡外有一邊一樣 → 一個包含另一個 → 標了同一條線的顏色 → 兩邊剛好各剩一個。每一步都要只有一種可能才算。 */
+function scrKy(n) { n = String(n || '').replace(/\s+/g, '').replace(/\(/g, '（').replace(/\)/g, '）'); var m = /^(.*?)（(.+)）$/.exec(n); return m ? [n, m[1], m[2]].filter(Boolean) : n ? [n] : []; }
+function scrLv(a, b) { var x = scrKy(a), y = scrKy(b); if (!x.length || !y.length) return 0; if (x[0] === y[0]) return 3; if (x.some(function (i) { return y.indexOf(i) >= 0; })) return 2; return x.some(function (i) { return y.some(function (j) { return i.indexOf(j) >= 0 || j.indexOf(i) >= 0; }); }) ? 1 : 0; }
+function scrLibs(G) {   // 專案這個配色有哪些部位，各用到設計裡的哪幾列
+  var o = (G.parts || []).map(function (x) { return { n: x.name, ls: [] }; });
+  (G.lines || []).forEach(function (L) { if (L.pack) return; var lb = String(L.label || ''), hit = o.filter(function (x) { return spnHit(lb, x.n); }), n; if (!hit.length && lb) { n = lb.split('・')[0].trim(); hit = o.filter(function (x) { return x.n === n; }); if (!hit.length) { hit = [{ n: n, ls: [] }]; o.push(hit[0]); } } hit.forEach(function (x) { x.ls.push(L.l); }); });
+  return o;
+}
+function scrPl(w, g, p) {   // { all 專案的部位, x 對到的那一個, same 名稱一樣 }
+  var G = grpOf(projOf(libOf(w)), g), all = G ? scrLibs(G) : [], hs = partsOf(w), to = {}, k, me = (w.parts || {})[p] || {}, free = function () { return all.filter(function (x) { return !Object.keys(to).some(function (i) { return to[i] === x; }); }); }, one = function (f) { var L = free(), H = hs.filter(function (h) { return !to[h.id]; }), c = H.map(function (h) { return L.filter(function (x) { return f(h, x); }); }); c.forEach(function (l, i) { if (l.length === 1 && c.filter(function (m) { return m.indexOf(l[0]) >= 0; }).length === 1) to[H[i].id] = l[0]; }); };
+  if (!hs.some(function (h) { return h.id === p; })) hs = hs.concat(Object.assign({ id: p }, me));
+  hs.forEach(function (h) { var l; if (!h.lp) return; l = all.filter(function (x) { return x.n === h.lp; }); if (!l.length) l = all.filter(function (x) { return scrLv(x.n, h.lp) > 1; }); if (l.length === 1) to[h.id] = l[0]; });
+  for (k = 3; k; k--) one(function (h, x) { return scrLv(h.name, x.n) === k; });
+  one(function (h, x) { return colsOf(w).some(function (c) { var l = ((w.cols || {})[c] || {}).to || {}; return l.l && x.ls.indexOf(l.l) >= 0 && spnKs(w, h.id).indexOf(c) >= 0; }); });
+  if (hs.length === all.length) one(function () { return true; });
+  return { all: all, x: to[p] || null, same: !!to[p] && !me.lp && scrLv(me.name, to[p].n) === 3 };
+}
+function scrWhy(w) {   // 用量從哪裡帶來的；沒有帶入時寫原因
+  var d = draft, a = libOf(w), G = grpOf(projOf(a), d.g), P = function (t, b) { return '<p class="small muted scrw">' + t + (b ? ' <button class="btn sm" data-act="scrPick">改</button>' : '') + '</p>'; }, q = function (n) { return '「' + esc(n) + '」'; }, none, i, has = d.ids.some(function (v) { return Number(d.raw[v] && d.raw[v].n) > 0; });
+  if (!G) return P('目前讀不到材料庫的專案，不能帶入用量，請自己填。');
+  if (d.sc !== 'p') { none = scrLibs(G).filter(function (x) { return !(G.lines || []).some(function (L) { return x.ls.indexOf(L.l) >= 0 && L.per > 0; }); }); return none.length && (G.lines || []).length ? P('材料庫的' + none.map(function (x) { return q(x.n); }).join('') + '沒有填用量，這裡沒有算到。') : has ? '' : P('材料庫的專案沒有填用量，請自己填。'); }
+  i = scrPl(w, d.g, d.p); if (!i.all.length) return P('材料庫的專案沒有分部位，不知道這個部位用多少，請自己填。');
+  if (!i.x || d.pick) return P(i.x ? '是材料庫的哪個部位？' : '材料庫的專案沒有叫' + q(w.parts[d.p].name) + '的部位。是下面哪一個？選了就會帶入用量，下次也會記得。') + '<div class="chips in scrw">' + i.all.map(function (x) { return '<button class="chip" data-act="scrLp" data-v="' + esc(x.n) + '" aria-pressed="' + (x === i.x) + '">' + esc(x.n) + '</button>'; }).join('') + '</div>';
+  return !has ? P('材料庫的' + q(i.x.n) + '沒有填用量，請自己填。', !i.same) : i.same ? '' : P('照材料庫' + q(i.x.n) + '的用量帶入。', 1);
+}
 function scrLines(w, g, p) {   // 專案設計裡這些要用多少線（庫存單位）：整件，或一個部位的一個
-  var P = projOf(libOf(w)), G = P && P.groups && grpOf(P, g), x = p && (w.parts || {})[p], r = x && Number(x.rn) > 1 ? Number(x.rn) : 1, o = {}, seen = {}; if (!G) return o;
+  var P = projOf(libOf(w)), G = P && P.groups && grpOf(P, g), x = p && (w.parts || {})[p], r = x && Number(x.rn) > 1 ? Number(x.rn) : 1, o = {}, seen = {}, pl = x && G ? scrPl(w, g, p).x : null, kn = {}; if (!G) return o;
   (G.lines || []).forEach(function (L) {
-    var vid = L.vid, per = L.per, q, y; if (L.pack || seen[L.l] || (x && !spnHit(L.label, x.name))) return; seen[L.l] = 1; q = (G.sp || []).find(function (z) { return z.l === L.l; });
-    if (q) { vid = q.parts[0].vid; per = q.parts[0].per; }
+    var vid = L.vid, per = L.per, q, y; if (L.pack || seen[L.l] || (x && !(pl && pl.ls.indexOf(L.l) >= 0))) return; kn[vid] = 1; seen[L.l] = 1; q = (G.sp || []).find(function (z) { return z.l === L.l; });
+    if (q) { q.parts.forEach(function (z) { kn[z.vid] = 1; }); vid = q.parts[0].vid; per = q.parts[0].per; }
     if (scrOn(w, g)) (x ? [p] : partsOf(w).map(function (z) { return z.id; })).some(function (i) { y = spnQs(w, i).find(function (z) { return z.l === L.l; }); if (!y) return false; var s = spnNow(w, y, i), v = spnLog(w) || s.end ? '' : s.vid, c = v && (y.parts.find(function (z) { return z.vid === v; }) || {}).per || per; if (s.x && v) { per = spnConv(v, s.x, c) || 0; vid = s.x; } else if (v) { vid = v; per = c; } return true; });
     if (lvs().v[vid]) o[vid] = (o[vid] || 0) + (per || 0) / r;
-  }); return o;
+  }); if (!x) (G.mats || []).forEach(function (m) { if (!kn[m.vid] && lvs().v[m.vid] && m.n > 0) o[m.vid] = (o[m.vid] || 0) + m.n; }); return o;
 }
 function scrM(w, v) { var m = (w.mats || {})[v], x = lvs().v[v]; return m && !m.del ? { n: m.name, v: m.vname, u: m.u || { n: '', k: 1 } } : x ? { n: (lvs().m[x.mid] || {}).name || '', v: vLabel(x), u: vDef(x) } : null; }
 function scrFill() {   // 帶入預計用量
@@ -10631,11 +10659,25 @@ function scrSum(w) {
   h = '<div class="note"><b>' + (l.length ? scrCan(w) ? '這次會扣' : '用掉的線' : '沒有填用量，不會扣庫存') + '</b>' + l.map(function (y) { var v = lvs().v[y.v]; return '<div style="margin-top:6px">' + esc(y.m.n + ' ' + y.m.v) + '：' + short(y.n) + ' ' + esc(y.m.u.n) + (v && y.q > v.qty + 1e-6 ? '<br><span class="hint small">庫存只有 ' + short(v.qty * (y.m.u.k || 1)) + ' ' + esc(y.m.u.n) + '，會先記下來，下次扣庫存時再一起扣</span>' : '') + '</div>'; }).join('') + '<div class="small" style="margin-top:8px">已做幾件不變。' + re + '</div>';
   if (l.length && !scrCan(w)) h += '<div class="small" style="margin-top:6px">' + (linkOn(w) ? '還有一筆正在送出' : '這件作品還沒扣過庫存') + '，會先記下來，下次按「扣庫存」時一起扣。</div>'; return h + '</div>';
 }
+/* 庫存紀錄的原因：{ 規格: { t 寫什麼, q 這個原因多扣幾個庫存單位（負的是少扣） } }，'*' 是全部都一樣。
+   材料庫照實際扣的數量算，和 q 對不上的部分會再寫「實際用量比預計多／少」。只影響文字。 */
+function whyAdd(o, v, t, q) { var x = o[v] = o[v] || { l: {}, q: 0 }; x.l[t] = (x.l[t] || 0) + 1; x.q = r6(x.q + (q || 0)); return o; }
+function whyOut(o) { Object.keys(o).forEach(function (v) { if (o[v].l) o[v] = { t: Object.keys(o[v].l).map(function (t) { return t + (o[v].l[t] > 1 ? ' ' + o[v].l[t] + ' 次' : ''); }).join('、'), q: o[v].q }; }); return o; }
+function whyScr(w, ids, rf, o) { o = o || {}; (ids || []).forEach(function (k) { var r = (w.sr || {})[k]; if (!r) return; var t = (rf ? '退回作廢' : '作廢') + (r.p ? '：' + r.nm + (r.n > 1 ? ' ' + r.n + ' 個' : '') : ' 1 件'); Object.keys(r.l).forEach(function (v) { whyAdd(o, v, t, (rf ? -1 : 1) * r.l[v][0] / (r.l[v][1] || 1)); }); }); return o; }
+function whyGo(w) {   // 按「扣庫存」這次：還沒扣的作廢、改用別的線
+  if (!draft || !draft.c) return null; if (draft.wst) return { '*': { t: '作廢 1 件，線已經用掉' } };
+  var o = whyScr(w, scrL(w).filter(function (x) { return !x.s; }).map(function (x) { return x.id; }));
+  spnEach(spnSubs(w, draft.c, {}, draft), draft.c, function (g, L, y, s) {
+    var G = grpOf(projOf(libOf(w)), g), x = G && ((G.lines || []).concat(G.sp || [])).find(function (z) { return z.l === L; }), n = (x && x.label) || '', per = spnPer(w, g, L, y.v), z = spnConv(y.v, y.x, per) || 0;
+    if (s > 0) { whyAdd(o, y.v, n + '改用「' + spName(y.x) + '」', -per); whyAdd(o, y.x, n + '用這個代替「' + spName(y.v) + '」', z); }
+    else { whyAdd(o, y.v, '作廢的' + n + '沒有用到這個', per); whyAdd(o, y.x, '作廢的' + n + '用的', -z); }
+  }); return whyOut(o);
+}
 function scrCan(w) { return !!(LIB && linkOn(w) && projOf(libOf(w)) && !(LIB.q && LIB.q[w.id])); }
-function scrSend(w, d, ids) {   // 已經扣的總量加上 d（庫存單位，負的是退回），件數照舊
+function scrSend(w, d, ids, rf) {   // 已經扣的總量加上 d（庫存單位，負的是退回），件數照舊
   var a = libOf(w), k = linkNow(w), t = Object.assign({}, libDone(w)), ls; Object.keys(d).forEach(function (v) { t[v] = Math.max(0, r6((t[v] || 0) + d[v])); });
   ls = Object.keys(t).map(function (v) { var m = scrM(w, v) || { n: '', u: { n: '', k: 1 } }; return { vid: v, total: t[v], text: short(t[v] * (m.u.k || 1)) + ' ' + m.u.n, name: m.n }; });
-  libQueue(w, { lines: ls, link: projOf(a).groups ? { p: a.p, c: clone(k.c || {}) } : { p: a.p }, sr: ids, sc: ids.length ? 1 : 2 }); return libSave().then(libPush);
+  libQueue(w, { lines: ls, link: projOf(a).groups ? { p: a.p, c: clone(k.c || {}), why: whyOut(whyScr(w, rf ? [rf] : ids, !!rf)) } : { p: a.p }, sr: ids, sc: ids.length ? 1 : 2 }); return libSave().then(libPush);
 }
 function scrDone(id, ids, back) { var w = work(id), o; if (!w || !w.sr) return; o = clone(w.sr); (back ? Object.keys(o) : ids || []).forEach(function (k) { if (o[k]) o[k].s = back ? 0 : 1; }); saveRec('works', { id: id, sr: o }); }
 function scrUsed(w, l, sg) {   // 實際用量加上（或減掉）作廢的。還沒填過的，先從已經扣的、或原本預計的開始算
@@ -10665,7 +10707,7 @@ function scrBack(id, k, z, no) {   // 退回一筆作廢：線加回庫存
   if (LIB && LIB.q && LIB.q[id]) { toast('還有一筆沒送出，連上網路送出後再退回'); return; }
   l = Object.keys(r.l).map(function (v) { d[v] = -r6(r.l[v][0] / (r.l[v][1] || 1)); return { v: v, n: r.l[v][0], k: r.l[v][1] }; }); if (r.s && !scrCan(w)) { toast('現在沒有連到這個專案，不能退回'); return; }
   o = clone(w.sr); o[k].del = true; saveRec('works', { id: id, sr: o }); scrUsed(work(id), l, -1); if (z) scrPut(id, z); if (sheet === 'scrap') drawSheet(); render();
-  if (r.s && l.length) { toast(navigator.onLine ? '正在退回' : '已記下，連上網路後會自動退回'); return scrSend(work(id), d, []); } toast('已退回這筆作廢');
+  if (r.s && l.length) { toast(navigator.onLine ? '正在退回' : '已記下，連上網路後會自動退回'); return scrSend(work(id), d, [], k); } toast('已退回這筆作廢');
 }
 SHEETS.scrap = ['作廢', function () {
   var w = work(draft.w), d = draft, gs = pcGs(w), ps = partsOf(w), u = d.sc === 'p' && scrU(w, d.p, d.g), old = scrL(w), more = d.all ? [] : matsOf(w).filter(function (m) { return d.ids.indexOf(m.id) < 0; }), B = function (k, v, t, on) { return '<button data-act="scrSet" data-k="' + k + '" data-v="' + esc(v) + '" aria-pressed="' + !!on + '">' + t + '</button>'; };
@@ -10673,7 +10715,7 @@ SHEETS.scrap = ['作廢', function () {
     (gs && gs.length > 1 ? '<h3>哪個配色</h3><div class="chips in">' + gs.map(function (x) { return B('g', x.g, cwyH(w, x.g, x.name), x.g === d.g).replace('<button', '<button class="chip"'); }).join('') + '</div>' : '') +
     (d.sc === 'p' ? '<h3>哪個部位</h3><div class="chips in">' + ps.map(function (x) { return B('p', x.id, esc(x.name), x.id === d.p).replace('<button', '<button class="chip"'); }).join('') + '</div>' +
       (u.now && u.done ? '<div class="seg" style="margin-top:12px">' + B('wh', 'now', '鉤到一半的', d.wh === 'now') + B('wh', 'done', '已經做好的', d.wh !== 'now') + '</div>' : '') + (d.mx > 1 ? '<div class="row" style="margin-top:12px"><span class="grow">壞了幾個</span>' + stepper('scrN', '', d.n, 1, d.mx).replace(/減一件/, '減一個').replace(/加一件/, '加一個') + '</div>' : '') : '') +
-    '<h3>用掉多少線</h3>' + (d.ids.length ? '' : '<p class="small muted">' + (d.sc === 'p' ? '材料庫的專案沒有寫這個部位用哪些線，' : '專案沒有寫用量，') + '請在下面自己填。</p>') +
+    '<h3>用掉多少線</h3>' + scrWhy(w) +
     d.ids.concat(d.all || !d.ids.length ? matsOf(w).map(function (m) { return m.id; }).filter(function (i) { return d.ids.indexOf(i) < 0; }) : []).map(function (v) { var m = scrM(w, v); return '<label class="f"><span>' + esc(m.n + ' ' + m.v) + '（' + esc(m.u.n) + '）</span><input type="number" min="0" step="any" inputmode="decimal" placeholder="0" data-f="' + esc(v) + '" value="' + esc(d.f[v] === undefined ? '' : d.f[v]) + '"></label>'; }).join('') +
     (more.length && d.ids.length ? '<button class="btn sm" data-act="scrAll">' + ic('plus') + '還用到別的線</button>' : '') + '<div id="scsum">' + scrSum(w) + '</div>' +
     (old.length ? '<details class="scrh"' + (ui.sro ? ' open' : '') + '><summary>之前作廢的 ' + old.length + ' 筆</summary><div class="list">' + old.map(function (r) { return '<div class="li"><span class="grow"><span class="nm">' + esc(r.nm) + (r.n > 1 ? ' ' + r.n + ' 個' : '') + '</span><br><span class="small muted">' + esc([r.at.slice(5).replace('-', '／'), gs && gs.length > 1 ? cwyT(w, r.g) : ''].concat(Object.keys(r.l).map(function (v) { var m = scrM(w, v); return (m ? m.v || m.n : '') + ' ' + short(r.l[v][0]) + ' ' + r.l[v][2]; }), r.s || !Object.keys(r.l).length ? [] : ['還沒扣庫存']).filter(Boolean).join('・')) + '</span></span><button class="btn sm" data-act="scrUndo" data-v="' + esc(r.id) + '">退回</button></div>'; }).join('') + '</div></details>' : '') +
@@ -10683,8 +10725,10 @@ document.addEventListener('input', function (e) { if (sheet === 'scrap' && e.tar
 document.addEventListener('toggle', function (e) { if (e.target.classList && e.target.classList.contains('scrh')) ui.sro = e.target.open; }, true);
 Object.assign(ACT, {
   scrap: function () { var w = work(arg), gs = pcGs(w), fin = draft && draft.fin, g = gs ? pcG(w) || gs[0].g : ''; ui.sro = false; form({}, w.id); Object.assign(draft, { w: w.id, sc: '', g: g, p: (partNow(w) || {}).id || '', n: 1, wh: 'now', fin: fin }); scrFill(); openSheet('scrap'); },
-  scrSet: function (el) { var k = el.dataset.k; draft[k] = el.dataset.v; if (k !== 'wh') draft.wh = 'now'; draft.n = 1; draft.all = false; scrFill(); drawSheet(); },
+  scrSet: function (el) { var k = el.dataset.k; draft[k] = el.dataset.v; if (k !== 'wh') draft.wh = 'now'; draft.n = 1; draft.all = false; draft.pick = 0; scrFill(); drawSheet(); },
   scrN: function (el) { draft.n += Number(el.dataset.n); scrFill(); drawSheet(); },
+  scrPick: function () { draft.pick = 1; drawSheet(); },
+  scrLp: function (el) { savePart(work(draft.w), draft.p, { lp: el.dataset.v }); draft.pick = 0; draft.all = false; scrFill(); drawSheet(); },
   scrAll: function () { draft.all = true; drawSheet(); },
   scrNo: function () { MSO = { fin: draft.fin }; ACT.matSend(); },
   scrUndo: function (el) { el.disabled = true; var r = scrBack(draft.w, el.dataset.v); if (sheet === 'scrap') drawSheet(); return r; },
